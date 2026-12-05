@@ -1,10 +1,10 @@
 # Transcriptomic field associations in colorectal cancer with patient-grouped validation
 
-[AUTHOR NAME]
+Qurbanəli Feyzullayev
 
-[AFFILIATION]
+Independent researcher
 
-Corresponding author: [AUTHOR NAME], [CORRESPONDING AUTHOR EMAIL]
+Corresponding author: Qurbanəli Feyzullayev, qurbanelifeyzullayev@gmail.com
 
 Article type: Original research
 
@@ -516,15 +516,19 @@ requires approved Type I data use and was not accessed for this study.
 
 # Author contributions
 
-[AUTHOR-APPROVED CONTRIBUTIONS]
+Qurbanəli Feyzullayev is the sole author. He conceived and designed the study,
+curated and processed the publicly available data, developed the analysis
+software, performed the analyses and validation, prepared the figures and
+tables, and wrote and revised the manuscript. He approved this version for
+public posting.
 
 # Funding
 
-[FUNDING INFORMATION]
+The author self-funded this study. No external funding was received.
 
 # Conflicts of interest
 
-[AUTHOR-APPROVED CONFLICTS OF INTEREST STATEMENT]
+The author declares no competing interests.
 
 # Acknowledgments
 

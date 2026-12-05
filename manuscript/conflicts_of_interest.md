@@ -1,3 +1,3 @@
 # Conflicts of interest
 
-[AUTHOR-APPROVED CONFLICTS OF INTEREST STATEMENT]
+The author declares no competing interests.

@@ -177,11 +177,11 @@ a single normalization step. The cutoff was fixed using GSE44076."""
 
     title_page = """# Transcriptomic field associations in colorectal cancer with patient-grouped validation
 
-[AUTHOR NAME]
+Qurbanəli Feyzullayev
 
-[AFFILIATION]
+Independent researcher
 
-Corresponding author: [AUTHOR NAME], [CORRESPONDING AUTHOR EMAIL]
+Corresponding author: Qurbanəli Feyzullayev, qurbanelifeyzullayev@gmail.com
 
 Article type: Original research
 
@@ -691,15 +691,19 @@ requires approved Type I data use and was not accessed for this study.
 
     author_contributions = """# Author contributions
 
-[AUTHOR-APPROVED CONTRIBUTIONS]
+Qurbanəli Feyzullayev is the sole author. He conceived and designed the study,
+curated and processed the publicly available data, developed the analysis
+software, performed the analyses and validation, prepared the figures and
+tables, and wrote and revised the manuscript. He approved this version for
+public posting.
 """
     funding = """# Funding
 
-[FUNDING INFORMATION]
+The author self-funded this study. No external funding was received.
 """
     conflicts = """# Conflicts of interest
 
-[AUTHOR-APPROVED CONFLICTS OF INTEREST STATEMENT]
+The author declares no competing interests.
 """
     acknowledgments = """# Acknowledgments
 
@@ -1227,7 +1231,7 @@ executed, inspected, non-empty artifact; code presence alone is insufficient.
 | F. Uncertainty | PASS | Separate fold and aggregated-OOF estimands, 1,000 group bootstraps, task-specific 1,000-permutation tests, calibration | Prospective uncertainty remains unavailable |
 | G. Reproducibility | PARTIAL | Locked Python/R files and a checksummed result inventory | See the [raw-CEL audit](ai_audit/15_raw_reproduction_continuation.md) for current input and execution evidence. Historical TAR identity remains unresolved. |
 | H. Manuscript content | PASS | Complete scientific sections, references, legends, ten tables and figure renderings | Submission metadata is tracked separately |
-| I. Submission metadata | BLOCKED | Author information and declarations remain provisional | Supply authors, affiliations, corresponding author details, approved contributions, funding, and conflicts declarations |
+| I. Authorship and declarations | PASS | The manuscript records the sole author, independent affiliation, correspondence, author contributions, funding, and competing interests | Complete any journal-specific forms at submission |
 | J. Independent Task B validation | BLOCKED | GSE44076 case status is aliased with acquisition protocol | Obtain approved Type I JGAD000785 access and verify cohort eligibility, sampling distance, and sites |
 
 Overall decision is **partial publication readiness**. Review the raw-CEL
