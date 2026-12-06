@@ -1,0 +1,3 @@
+# Post-development sensitivity amendment, 6 December 2026
+
+Evaluate the already frozen Task B out-of-fold scores on an age/sex/site overlap subset and after excluding borderline QC. These descriptive score subsets were specified after DEV-PM-01 completed. Match donors without replacement by exact sex and coarse side, with a maximum ten-year age difference. Optimize cardinality, then total absolute age difference. Bootstrap matched pairs jointly. For the QC restriction, exclude arrays with at least one archived independent technical failure metric and retain both acquisition groups. The QC metric is cohort-relative and the exclusion is descriptive. Neither restriction adapts weights, reference, feature set or threshold.

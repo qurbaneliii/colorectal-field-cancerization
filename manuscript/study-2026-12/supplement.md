@@ -16,6 +16,7 @@ GSE44076 contains 246 arrays across 148 donors. The Task B endpoint uses 148 sam
 | Transport summary, classification counts and calibration | [Table S4](evidence/transport_summary.csv) |
 | Paired changes and descriptive bin calibration | [Table S5](evidence/paired_preprocessing_contrasts.csv) · [Table S6](evidence/transport_calibration_bins.csv) |
 | Transport readout and independent numerical replay | [Score lineage](../../results/TRANSPORT-PM-01/scores.json) · [Replay](../../results/VERIFY-PM-01/replay.json) |
+| Post-development QC restriction and demographic matching | [Subset estimates](../../results/VERIFY-PM-01/task_b_subsets.csv) · [SAP amendment](../../reports/study_release/SAP-amendment.md) |
 | Historical null tests and panel sensitivity | [Null tables](../../results/metrics/group_preserving_permutation_tests.csv) · [Historical scope](../../reports/ai_audit/FINAL_EXECUTIVE_RESEARCH_REPORT.md) |
 
 ## Comparisons with prior work
