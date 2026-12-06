@@ -80,7 +80,7 @@ def plot(out, others, cohort, transport, paired):
         title="C   GSE41258 transport",
     )
     ax[2].invert_yaxis()
-    ax[2].legend(loc="lower right", frameon=False, fontsize=8)
+    ax[2].legend(loc="upper left", frameon=False, fontsize=8)
     for ext in ("png", "pdf"):
         fig.savefig(out / f"benchmark-v1.{ext}", dpi=220)
     plt.close(fig)

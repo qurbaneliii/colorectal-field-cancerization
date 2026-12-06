@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use these analysis materials, cite this repository and the original GEO studies."
+title: "Colorectal field cancerization analysis"
+type: software
+authors:
+  - given-names: Qurbanəli
+    family-names: Feyzullayev
+repository-code: "https://github.com/qurbaneliii/colorectal-field-cancerization"
