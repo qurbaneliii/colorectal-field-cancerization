@@ -143,11 +143,19 @@ def main() -> None:
 
     for name in ("inputs.json", "stages.csv", "full-data-test.log"):
         shutil.copyfile(args.evidence / name, args.output / name)
+    optional_logs = ("runtime.json", "R-session.txt")
+    runtime_evidence = {}
+    for name in optional_logs:
+        src = args.evidence / name
+        if src.is_file():
+            shutil.copyfile(src, args.output / name)
+            runtime_evidence[name] = sha256(src)
     evidence = {
         "analysis_commit": revision,
         "workflow_commit": workflow_revision,
         "workflow_run_id": os.environ.get("GITHUB_RUN_ID"),
         "workflow_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+        "runtime_sha256": runtime_evidence,
         "archive_identity": args.archive_identity,
         "inputs_sha256": sha256(args.output / "inputs.json"),
         "stages_sha256": sha256(args.output / "stages.csv"),
