@@ -245,8 +245,20 @@ def score(path, sha, archive, specimens, dest, r_command):
     probes = (path / "probes.txt").read_text().splitlines()
     universe = json.loads((path / "rank_universe.json").read_text())
     weights = json.loads((path / "weights.json").read_text())
+    if (
+        not isinstance(universe, list)
+        or not universe
+        or len(set(universe)) != len(universe)
+        or weights["features"] != PANEL
+        or not set(PANEL).issubset(universe)
+        or tuple(training["sample_id"]) != ref.training_ids
+    ):
+        raise ValueError("Locked rank universe, panel or training reference mismatch")
     result = []
     archive_sha = file_sha256(archive)
+    pins = json.loads((ROOT / "results/ai_audit/current_geo_archive_pins.json").read_text())
+    if archive_sha != pins["archives"]["GSE41258_RAW.tar"]:
+        raise ValueError("GSE41258 archive digest mismatch")
     with (
         new_directory(dest) as out,
         TemporaryDirectory(dir=out) as temp,
@@ -255,7 +267,11 @@ def score(path, sha, archive, specimens, dest, r_command):
         cel = Path(temp) / "input.CEL.gz"
         stats = Path(temp) / "pm.bin"
         for row in data.itertuples():
-            cel.write_bytes(tar.extractfile(row.member).read())
+            member = tar.getmember(row.member)
+            if not member.isfile():
+                raise ValueError("Specimen must identify a regular CEL archive member")
+            with tar.extractfile(member) as handle:
+                cel.write_bytes(handle.read())
             if file_sha256(cel) != row.cel_sha256:
                 raise ValueError("Input CEL hash mismatch")
             subprocess.run(
@@ -273,6 +289,8 @@ def score(path, sha, archive, specimens, dest, r_command):
             if len(pm) != len(probes) + 4097 or not np.isfinite(pm).all():
                 raise ValueError("Incomplete PM statistics")
             genes = ref.transform(pd.DataFrame({row.sample_id: pm[:-4097]}, index=probes), mapping)
+            if not set(universe).issubset(genes.columns):
+                raise ValueError("Assay does not cover the complete frozen rank universe")
             x = genes[universe].rank(axis=1, pct=True)[weights["features"]]
             probability = float(linear(x, weights)[0])
             result.append(
