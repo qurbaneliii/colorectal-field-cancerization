@@ -1,10 +1,10 @@
 # Transcriptomic field associations in colorectal cancer with patient-grouped validation
 
-[AUTHOR NAME]
+Qurbanəli Feyzullayev
 
-[AFFILIATION]
+Independent researcher
 
-Corresponding author: [AUTHOR NAME], [CORRESPONDING AUTHOR EMAIL]
+Corresponding author: Qurbanəli Feyzullayev, qurbanelifeyzullayev@gmail.com
 
 Article type: Original research
 
