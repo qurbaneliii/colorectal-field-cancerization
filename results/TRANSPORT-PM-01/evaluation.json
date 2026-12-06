@@ -1,0 +1,23 @@
+{
+  "donors": 190,
+  "endpoint": "primary_tumor_vs_normal_colon",
+  "labels_sha256": "4ee46b17769b9479bc7bf57c897d521f585ac1b76b984a733a7d208f8c1585e5",
+  "metrics": {
+    "balanced_accuracy": 0.9367828304292393,
+    "brier_score": 0.027587750685474706,
+    "f1_macro": 0.9490710382513661,
+    "fn": 2.0,
+    "fp": 6.0,
+    "log_loss": 0.12113825111641584,
+    "pr_auc": 0.9935940707228667,
+    "roc_auc": 0.9828941776455589,
+    "sensitivity": 0.988950276243094,
+    "specificity": 0.8846153846153846,
+    "tn": 46.0,
+    "tp": 179.0
+  },
+  "negative": 52,
+  "positive": 181,
+  "sample_count": 233,
+  "score_manifest_sha256": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035"
+}
