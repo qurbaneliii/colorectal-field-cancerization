@@ -1,0 +1,17 @@
+{
+  "experiment": "HANDLE-B-02",
+  "commit": "4d9ff67752c19629a7ebc145bf01f511b1159a64",
+  "input_sha256": {
+    "STATISTICAL_ANALYSIS_PLAN.md": "1fa925651a293276d7af647c8c92324b1c9cd3a06065c14d8027002c778ae66e",
+    "GSE37175_series_matrix.txt.gz": "28682187fc1b8bee8cb2ff7865ed02de7ff63bffa85e7864adb77019a023eb81",
+    "GPL6947.annot.gz": "244c4ef6394abd8c87309318f3f27e9e63c45d2d1c3e89303818f1f63a290824",
+    "index.json": "a734fa0af873270839c398d8aac9a071731ff2e6b44b93b6f396521a91627574",
+    "gse44076_samples.csv": "ef866c70f52adcf094fa56f211fd5d80519aee05d72715b1e779233ad6231dd9",
+    "donor_means.csv": "698add57dba973f6ce7597ce3ce49d52c945cfb9af0b07c07a3079aff981d682"
+  },
+  "output_sha256": {
+    "handling_association.csv": "9a61c1042f5304fa2298f7594e8573893e1c0e3402414ca37a3162ac9c414e2c",
+    "handling_scores.csv": "9975c8798a501e87848b8805d5ad75fe679a8ed6ac1cacd1260e1aea86ab6aa1",
+    "handling_signature.csv": "aec0839e95cbd60e09df502abfe9d674e597a0708da1c9b98cc92b2f15c0e906"
+  }
+}

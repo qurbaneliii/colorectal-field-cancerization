@@ -1,0 +1,17 @@
+method,metric,lower,upper,resampling,draws
+cohort_rma_qc_only_0.5,roc_auc,0.8526479591836735,0.9530612244897959,stratified donors; conditional,2000
+cohort_rma_qc_only_0.5,brier,0.12155786301675982,0.1697853781263677,stratified donors; conditional,2000
+cohort_rma_qc_only_0.5,accuracy,0.8040540540540541,0.9121621621621622,stratified donors; conditional,2000
+cohort_rma_qc_only_0.5,log_loss,0.41006721992708167,0.6029920236418221,stratified donors; conditional,2000
+crossfit_platt_0.5,roc_auc,0.9999999999999999,1.0,stratified donors; conditional,2000
+crossfit_platt_0.5,brier,0.00013786373027241267,0.005682369654444661,stratified donors; conditional,2000
+crossfit_platt_0.5,accuracy,1.0,1.0,stratified donors; conditional,2000
+crossfit_platt_0.5,log_loss,0.004308778685126568,0.022843232234752747,stratified donors; conditional,2000
+native_0.5,roc_auc,0.9999999999999999,1.0,stratified donors; conditional,2000
+native_0.5,brier,0.001194117900135706,0.013207634856613337,stratified donors; conditional,2000
+native_0.5,accuracy,0.9797297297297297,1.0,stratified donors; conditional,2000
+native_0.5,log_loss,0.017154524327532342,0.05031234215899597,stratified donors; conditional,2000
+native_crossfit_threshold,roc_auc,0.9999999999999999,1.0,stratified donors; conditional,2000
+native_crossfit_threshold,brier,0.001194117900135706,0.013207634856613337,stratified donors; conditional,2000
+native_crossfit_threshold,accuracy,0.9797297297297297,1.0,stratified donors; conditional,2000
+native_crossfit_threshold,log_loss,0.017154524327532342,0.05031234215899597,stratified donors; conditional,2000

@@ -46,7 +46,13 @@ PLAN = ROOT / "reports/task_b_forensics/STATISTICAL_ANALYSIS_PLAN.md"
 
 
 def training_reference(grids, samples, y, donor, train, test):
-    partition(train, test, donor, y)
+    if (
+        len(set(train)) != len(train)
+        or len(set(test)) != len(test)
+        or set(donor[train]) & set(donor[test])
+        or len(set(y[train])) != 2
+    ):
+        raise ValueError("Invalid grouped training boundary")
     return FrozenQuantile.fit(grids, samples[train], samples[test])
 
 

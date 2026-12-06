@@ -1,0 +1,15 @@
+{
+  "experiment": "SPATIAL-B-02",
+  "commit": "4d9ff67752c19629a7ebc145bf01f511b1159a64",
+  "input_sha256": {
+    "STATISTICAL_ANALYSIS_PLAN.md": "1fa925651a293276d7af647c8c92324b1c9cd3a06065c14d8027002c778ae66e",
+    "GSE90627_series_matrix.txt.gz": "f464e9c6f1d95194789f603c7b53795c32f416aceef01c192961fa2ebfcec86f",
+    "GPL17077.soft.txt": "af4ee11e8a775a1b9c21e4cd24cf58cdf545029ab830252ac38bf50db7340766",
+    "task_b_final_signature.csv": "309fbccfaab60e8aa777e5fdc1e9eea1df91e3d00d487d4ce812ca6dc23c37d8",
+    "supplementary_full_raw_cel_de_results.csv": "cbfc125c5cb044e8b4fd45f748da867b0c4e5c58b60f141b288ed4c6ace705f7"
+  },
+  "output_sha256": {
+    "panel_coverage.csv": "9e376bc09e9ac29d8d51dfcfde42be6bc232378b7c7d1d6a317d3531ffbe8c38",
+    "spatial_contrasts.csv": "506b976161edea25b22988131989ec783eb268852b9a3300d19664a4c9e96538"
+  }
+}
