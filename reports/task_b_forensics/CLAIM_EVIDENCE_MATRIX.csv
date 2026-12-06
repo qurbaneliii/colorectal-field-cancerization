@@ -1,0 +1,9 @@
+claim,artifact,strength,limitation
+Archive exact AUC and AP 1.0,results/TASK-B-REPLAY-02/hosted_summary.json,supported,conditional on design; tracked original source bytes unavailable
+Disease and acquisition effects separately inestimable,results/TASK-B-DESIGN-02/design.json,supported,different sampling study needed
+Native and calibrated local AUC both 1.0,results/NEST-CAL-B-02/summary.csv,supported,no acquisition-matched validation
+Platt log loss improves internally,results/NEST-CAL-B-02/paired_calibration.csv,supported,fixed-score uncertainty; not transport
+GSE4107 cutoff fails,results/TASK-B-FIGURES-02/external_summary.json,supported,exposed four-gene comparison; case contrast shared
+Handling-associated score shifts across observed groups,results/HANDLE-B-02/handling_association.csv,exploratory,separate ex vivo perturbation
+FOS within-case spatial rank contrast,results/SPATIAL-B-02/spatial_contrasts.csv,exploratory,fixed-gene sensitivity; incomplete original panel
+Cancer-specific field molecular effect,reports/task_b_forensics/CONFOUNDING_IDENTIFIABILITY_REPORT.md,not identifiable,no crossed acquisition support

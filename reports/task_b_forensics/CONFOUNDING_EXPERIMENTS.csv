@@ -1,0 +1,13 @@
+family,experiment,status,result,source
+C01,"Age, sex, side",TESTED,AUC 0.6955,results/VERIFY-PM-01/development_intervals.csv
+C02,Two archived RMA intensity QC summaries,TESTED,AUC 0.9055; no observed scan or processing dates,results/NEST-CAL-B-02/summary.csv
+C03,Stress-only,TESTED,AUC 0.9973,results/VERIFY-PM-01/development_intervals.csv
+C04,Composition-only,TESTED,AUC 0.9857,results/VERIFY-PM-01/development_intervals.csv
+C05,Stress removal,TESTED,AUC 1.0,results/VERIFY-PM-01/development_intervals.csv
+C06,Composition gene removal,TESTED,AUC 1.0,results/VERIFY-PM-01/development_intervals.csv
+C07,Fold-local composition projection and archived demographic variants,TESTED,Frozen composition projection AUC 0.8869,results/VERIFY-PM-01/development_intervals.csv
+C08,44 matched age-sex-side pairs,TESTED,AUC 1.0; acquisition alias remains,results/VERIFY-PM-01/task_b_subsets.csv
+C09,Independent surgical handling signature,TESTED,AUC 0.6299,results/HANDLE-B-02/handling_association.csv
+C10,Handling score and OOF probabilities,TESTED,Spearman rho 0.378 overall and 0.439 within CRC-associated,results/HANDLE-B-02/handling_association.csv
+C11,Identification simulation,TESTED,only combined coefficient is estimable under exact alias,results/ROBUST-B-02/synthetic_identification.csv
+C12,Refitted shuffled-label negative control,TESTED,"0 of 19 null draws reached observed AUC, not a biological null",results/ROBUST-B-02/negative_control.csv

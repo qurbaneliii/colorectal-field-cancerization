@@ -1,0 +1,8 @@
+category,identifier,evidence,disposition
+archived,November raw reproduction,43846818826,reuse
+archived,December exact baseline,47672965215,reuse
+archived,December exact integration,47674178280,reuse
+archived,Frozen development and conditional checks,results/DEV-PM-01,reuse
+archived,Locked external Task C,results/TRANSPORT-PM-01,reuse
+archived,Assay and procurement assessment,reports/study_release/ASSAY_FEASIBILITY.md,reuse
+new,Follow-up benchmark,reports/task_b_forensics/EXPERIMENT_REGISTRY.csv,active

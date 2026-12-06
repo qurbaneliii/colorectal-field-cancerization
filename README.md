@@ -142,6 +142,16 @@ historical replay, single-array development and locked scoring commands. The
 the retrospective preprocessing benchmark and the limits of the acquisition-confounded
 Task B comparison.
 
+### Task B prediction forensics
+
+A separate follow-up reproduced exact archived AUC and average precision, tested
+fold-local raw-CEL preprocessing and cross-fitted calibration, and re-evaluated
+the previously exposed GSE4107 sensitivity. Diagnosis and collection method were
+completely aliased in GSE44076. All 22 GSE4107 probabilities fell below the fixed
+0.50 cutoff. [Final research report](reports/task_b_forensics/FINAL_RESEARCH_REPORT.md) ·
+[Manuscript evidence](manuscript/task-b-forensics.md) ·
+[Runbook](reports/task_b_forensics/RUNBOOK.md)
+
 ### Software license
 
 The project's original analysis software is available under the MIT license.

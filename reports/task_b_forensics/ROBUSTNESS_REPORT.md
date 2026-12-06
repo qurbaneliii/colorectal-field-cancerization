@@ -1,0 +1,9 @@
+# Robustness and uncertainty
+
+The learning curve uses five archived outer folds in the first repeat. At 30, 60, 90 and all available outer-training donors, pooled AUC was 1.0000, 1.0000, 0.9996 and 1.0000. Balanced accuracy varied between 0.970 and 0.990. The donor-conditional bootstrap does not account for repeated selection of splits or a new patient population. The interval degenerates at exact perfect separation on fixed scores. [Learning curve](../../results/ROBUST-B-02/learning_curve.csv)
+
+In 19 artificial label shuffles, the procedure refit all preprocessing references, feature rankings, hyperparameters and thresholds. No shuffled AUC reached the observed 1.0, giving the minimum Monte Carlo resolution 1/20. Within observed acquisition strata, shuffling disease labels is degenerate. Cross-acquisition exchangeability here is artificial, so this is an engineering negative control. It cannot establish a disease-specific hypothesis test. [Null outputs](../../results/ROBUST-B-02/negative_control.csv)
+
+Separate synthetic data recover the disease coefficient around 0.98 when partial procurement overlap is present. Under exact alias, the design rank falls to two and the crude contrast estimates the combined simulated coefficient around 2.01. The adjusted effect is marked inestimable. This example supports the design logic and carries no empirical information on colorectal biology. [Simulation](../../results/ROBUST-B-02/synthetic_identification.csv)
+
+The previous project covers cohort-wide deposition, fold-trained PM references, rank-only prediction, matched age/sex/site subgroups and sample-alone scoring checks. Broader random-seed, platform and empirical measurement-noise campaigns are not included. Between-cohort uncertainty cannot be estimated from a single exposed external Task B cohort. A future precision calculation and enrollment exclusions are in the prior [validation design](../study_release/VALIDATION_PRECISION.md).

@@ -1,0 +1,8 @@
+scenario,representation,evidence,result,scope
+P0,historical cohort-wide RMA,results/TASK-B-REPLAY-02/hosted_summary.json,AUC 1.000,retrospective cohort processing
+P1,training reference mean PM quantiles,results/NEST-CAL-B-02/summary.csv,AUC 1.000,"local CEL extraction, training-only quantiles; no frozen probe effects"
+P2,established fRMA/SCAN,reports/study_release/ASSAY_FEASIBILITY.md,sequence-coordinate preflight passed for SCAN,full established comparison not executed
+P3,sample-local PM percentile ranks,results/PAIR-PM-01/paired_development.csv,frozen-minus-rank Task B AUC +0.00041,same-cohort conditional paired comparison
+P4,deposited preprocessed expression,results/ai_audit/current_geo_task_b_raw_vs_deposited.csv,rounding-level agreement in selected sensitivity arms,legacy matrix sensitivity
+P5,shared four-gene deposited-expression panel,results/GSE4107-REPLAY-02/gse4107_transfer_metrics.csv,AUC 0.99167; balanced accuracy 0.50,exposed external association; full panel blocked
+P5 diagnostic,within-sample shared gene ranks,results/GSE4107-SHIFT-02/assay_rank_shift.csv,class-specific rank contrasts,descriptive platform and cohort comparison

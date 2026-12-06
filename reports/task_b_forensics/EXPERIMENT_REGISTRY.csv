@@ -1,0 +1,10 @@
+id,evaluation,status,artifact
+TASK-B-REPLAY-02,Pinned archive forensic replay,TESTED,results/TASK-B-REPLAY-02/hosted_summary.json
+TASK-B-DESIGN-02,Rank and overlap diagnostic,TESTED,results/TASK-B-DESIGN-02/design.json
+NEST-CAL-B-02,Real fully nested grouped calibration,TESTED,results/NEST-CAL-B-02/run.json
+HANDLE-B-02,Independent paired handling signature,TESTED,results/HANDLE-B-02/run.json
+SPATIAL-B-02,Paired surgical spatial exploration,TESTED,results/SPATIAL-B-02/run.json
+GSE4107-REPLAY-02,"Fixed retrospective, exposed external sensitivity",TESTED,results/GSE4107-REPLAY-02/run.json
+GSE4107-SHIFT-02,Descriptive external probability-scale investigation,TESTED,results/GSE4107-SHIFT-02/run.json
+ROBUST-B-02,"Negative control, learning curve and simulation",TESTED,results/ROBUST-B-02/run.json
+TASK-B-MATCHED,Truly independent acquisition-matched CRC effect,BLOCKED,reports/task_b_forensics/EXTERNAL_VALIDATION_REPORT.md
