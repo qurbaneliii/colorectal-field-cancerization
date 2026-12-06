@@ -17,3 +17,7 @@ Sensitivity arms prespecified for Task B include stress gene removal, removal of
 ## Transcriptomic association
 
 Retain the archived limma contrasts and separate BH families for tumor versus adjacent (patient-blocked) and adjacent versus healthy (unpaired). Report log2 effect, uncertainty and tested gene universe. Examine measured age/sex/site, stress, QC and composition sensitivity only where estimable. Composition markers may reflect tissue processing. Report the 101 high-confidence genes, the 74 with composition-adjusted support and predictive panels separately. Donor-aware pseudobulk would require cell-level data with verifiable donor mapping. No new single-cell inference is prespecified.
+
+## Post-development sensitivity amendment
+
+Evaluate the already frozen Task B out-of-fold scores on an age/sex/site overlap subset and after excluding borderline QC. These descriptive score subsets were specified after DEV-PM-01 completed. Match donors without replacement by exact sex and coarse side, with a maximum ten-year age difference. Optimize cardinality, then total absolute age difference. Bootstrap matched pairs jointly. For the QC restriction, exclude arrays with at least one archived independent technical failure metric and retain both acquisition groups. The QC metric is cohort-relative and the exclusion is descriptive. Neither restriction adapts weights, reference, feature set or threshold.
