@@ -26,6 +26,7 @@ ARCH = RES / "TASK-B-REPLAY-02/hosted_summary.json"
 HANDLE = RES / "HANDLE-B-02"
 ROBUST = RES / "ROBUST-B-02"
 COLORS = {"healthy": "#206f70", "adjacent_normal": "#af552b"}
+TISSUE = {"healthy": "Healthy", "adjacent_normal": "CRC-associated"}
 
 
 def checked(directory, name):
@@ -119,14 +120,19 @@ def build(out):
     axes[1].legend(frameon=False, fontsize=8)
     for label, part in ext.groupby("y_true"):
         axes[2].hist(
-            part.score, bins=np.linspace(0, 0.5, 21), color=COLORS[label], alpha=0.7, label=label
+            part.score,
+            bins=np.geomspace(1e-5, 0.55, 22),
+            color=COLORS[label],
+            alpha=0.7,
+            label=label,
         )
     axes[2].axvline(0.5, color="#555", ls="--", label="Locked cutoff")
     axes[2].set(
         xlabel="GSE4107 probability",
         ylabel="Unique donors",
         title="C  Threshold transport",
-        xlim=(0, 0.53),
+        xlim=(1e-5, 0.55),
+        xscale="log",
     )
     axes[2].legend(frameon=False, fontsize=8)
     write(panel, out, "task-b-diagnosis")
@@ -135,7 +141,7 @@ def build(out):
     )
 
     panel, axes = plt.subplots(1, 3, figsize=(12.6, 3.6), layout="constrained")
-    for title, data in [("GSE44076 native OOF", frozen), ("GSE4107 exposed test", ext)]:
+    for title, data in [("GSE44076 native OOF (148)", frozen), ("GSE4107 exposed test (22)", ext)]:
         p, y = data.score, data.observed
         x, t, _ = roc_curve(y, p)
         axes[0].plot(x, t, label=title)
@@ -144,7 +150,9 @@ def build(out):
         axes[1].axhline(y.mean(), color="#aaa", ls=":", lw=1)
     axes[0].plot([0, 1], [0, 1], ls="--", color="#aaa")
     axes[0].set(xlabel="False positive rate", ylabel="True positive rate", title="A  ROC")
-    axes[1].set(xlabel="Recall", ylabel="Precision", title="B  Precision and recall")
+    axes[1].set(
+        xlabel="Recall", ylabel="Precision", title="B  Precision and recall", ylim=(0, 1.02)
+    )
     axes[0].legend(frameon=False, fontsize=7, loc="lower right")
     for label, color in COLORS.items():
         train = dev.loc[dev.y_true.eq(label), "score"].to_numpy()
@@ -152,14 +160,14 @@ def build(out):
         axes[2].scatter(
             np.sort(train),
             np.linspace(0, 1, len(train)),
-            label=f"Dev fit · {label}",
+            label=f"Dev fit · {TISSUE[label]}",
             s=6,
             color=color,
         )
         axes[2].plot(
             np.sort(test),
             np.linspace(0, 1, len(test)),
-            label=f"Test · {label}",
+            label=f"Test · {TISSUE[label]}",
             color=color,
             ls="--",
         )
@@ -168,8 +176,10 @@ def build(out):
         xlabel="Four-gene refit score",
         ylabel="Empirical cumulative fraction",
         title="C  Score distributions",
+        xscale="log",
+        xlim=(1e-5, 1.03),
     )
-    axes[2].legend(frameon=False, fontsize=6, loc="upper left")
+    axes[2].legend(frameon=False, fontsize=6, loc="lower center")
     write(panel, out, "task-b-transport")
     thresholds = np.unique(np.r_[0, ext.score.to_numpy(), 0.5, 1])
     pd.DataFrame(
