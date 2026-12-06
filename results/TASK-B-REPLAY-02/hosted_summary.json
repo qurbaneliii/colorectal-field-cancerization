@@ -1,0 +1,218 @@
+[
+  {
+    "bundle_analysis_commit": "835263e526053d2043daf04eeb2212863489a047",
+    "source": "results/metrics/nested_panel_outer_predictions.csv",
+    "source_sha256": "2baccfb91f9b06ad34ec3d5294692526a6302a4db6c65bd17a13982e699b5b6e",
+    "metadata_sha256": "ef866c70f52adcf094fa56f211fd5d80519aee05d72715b1e779233ad6231dd9",
+    "model": "outer-selected compact Elastic Net policy",
+    "distinct_donors": 148,
+    "predictions": 444,
+    "outer_folds": 15,
+    "archive_curves": "PASS",
+    "tracked_figure_source_digest_match": false,
+    "tracked_figure_points_match": true,
+    "aggregate": {
+      "n": 148,
+      "case_count": 98,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "trapezoidal_pr_auc": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "mcc": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "tn": 50,
+      "fp": 0,
+      "fn": 0,
+      "tp": 98,
+      "brier": 0.026838805687603474,
+      "log_loss": 0.16476213784585336,
+      "calibration_in_large": 0.37191215200707545,
+      "calibration_intercept": null,
+      "calibration_slope": null,
+      "calibration_status": "separated"
+    },
+    "class_score_summary": {
+      "adjacent_normal": {
+        "min": 0.6895019014676412,
+        "median": 0.8647962113221486,
+        "max": 0.970306932926178
+      },
+      "healthy": {
+        "min": 0.0479061603546142,
+        "median": 0.14422573645909623,
+        "max": 0.45397698879241943
+      }
+    },
+    "min_fold_auc": 1.0,
+    "min_fold_average_precision": 0.9999999999999998,
+    "false_decision_folds": 0,
+    "calibration_bins": [
+      {
+        "bin": 0,
+        "count": 19,
+        "cases": 0,
+        "mean_score": 0.08357939385531236,
+        "observed_fraction": 0.0
+      },
+      {
+        "bin": 1,
+        "count": 18,
+        "cases": 0,
+        "mean_score": 0.15212971082440124,
+        "observed_fraction": 0.0
+      },
+      {
+        "bin": 2,
+        "count": 19,
+        "cases": 6,
+        "mean_score": 0.4097727850863808,
+        "observed_fraction": 0.3157894736842105
+      },
+      {
+        "bin": 3,
+        "count": 18,
+        "cases": 18,
+        "mean_score": 0.7890473560050683,
+        "observed_fraction": 1.0
+      },
+      {
+        "bin": 4,
+        "count": 18,
+        "cases": 18,
+        "mean_score": 0.8326765254691795,
+        "observed_fraction": 1.0
+      },
+      {
+        "bin": 5,
+        "count": 19,
+        "cases": 19,
+        "mean_score": 0.8683926891862301,
+        "observed_fraction": 1.0
+      },
+      {
+        "bin": 6,
+        "count": 18,
+        "cases": 18,
+        "mean_score": 0.8939088560916759,
+        "observed_fraction": 1.0
+      },
+      {
+        "bin": 7,
+        "count": 19,
+        "cases": 19,
+        "mean_score": 0.928200620308257,
+        "observed_fraction": 1.0
+      }
+    ]
+  },
+  {
+    "bundle_analysis_commit": "7f4101a0e6b94e68ed2aa4f2f1a72ca45819a280",
+    "source": "results/metrics/nested_panel_outer_predictions.csv",
+    "source_sha256": "2baccfb91f9b06ad34ec3d5294692526a6302a4db6c65bd17a13982e699b5b6e",
+    "metadata_sha256": "ef866c70f52adcf094fa56f211fd5d80519aee05d72715b1e779233ad6231dd9",
+    "model": "outer-selected compact Elastic Net policy",
+    "distinct_donors": 148,
+    "predictions": 444,
+    "outer_folds": 15,
+    "archive_curves": "PASS",
+    "tracked_figure_source_digest_match": false,
+    "tracked_figure_points_match": true,
+    "aggregate": {
+      "n": 148,
+      "case_count": 98,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "trapezoidal_pr_auc": 1.0,
+      "balanced_accuracy": 1.0,
+      "macro_f1": 1.0,
+      "mcc": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "tn": 50,
+      "fp": 0,
+      "fn": 0,
+      "tp": 98,
+      "brier": 0.026838805687603474,
+      "log_loss": 0.16476213784585336,
+      "calibration_in_large": 0.37191215200707545,
+      "calibration_intercept": null,
+      "calibration_slope": null,
+      "calibration_status": "separated"
+    },
+    "class_score_summary": {
+      "adjacent_normal": {
+        "min": 0.6895019014676412,
+        "median": 0.8647962113221486,
+        "max": 0.970306932926178
+      },
+      "healthy": {
+        "min": 0.0479061603546142,
+        "median": 0.14422573645909623,
+        "max": 0.45397698879241943
+      }
+    },
+    "min_fold_auc": 1.0,
+    "min_fold_average_precision": 0.9999999999999998,
+    "false_decision_folds": 0,
+    "calibration_bins": [
+      {
+        "bin": 0,
+        "count": 19,
+        "cases": 0,
+        "mean_score": 0.08357939385531236,
+        "observed_fraction": 0.0
+      },
+      {
+        "bin": 1,
+        "count": 18,
+        "cases": 0,
+        "mean_score": 0.15212971082440124,
+        "observed_fraction": 0.0
+      },
+      {
+        "bin": 2,
+        "count": 19,
+        "cases": 6,
+        "mean_score": 0.4097727850863808,
+        "observed_fraction": 0.3157894736842105
+      },
+      {
+        "bin": 3,
+        "count": 18,
+        "cases": 18,
+        "mean_score": 0.7890473560050683,
+        "observed_fraction": 1.0
+      },
+      {
+        "bin": 4,
+        "count": 18,
+        "cases": 18,
+        "mean_score": 0.8326765254691795,
+        "observed_fraction": 1.0
+      },
+      {
+        "bin": 5,
+        "count": 19,
+        "cases": 19,
+        "mean_score": 0.8683926891862301,
+        "observed_fraction": 1.0
+      },
+      {
+        "bin": 6,
+        "count": 18,
+        "cases": 18,
+        "mean_score": 0.8939088560916759,
+        "observed_fraction": 1.0
+      },
+      {
+        "bin": 7,
+        "count": 19,
+        "cases": 19,
+        "mean_score": 0.928200620308257,
+        "observed_fraction": 1.0
+      }
+    ]
+  }
+]
