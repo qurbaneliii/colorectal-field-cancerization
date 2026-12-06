@@ -1,0 +1,19 @@
+python -m pip check
+WARNING: The directory '/home/agent/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+No broken requirements found.
+python -m compileall -q src scripts tests
+python -m ruff check src scripts tests
+All checks passed!
+python -m pytest -q -m "not full_data"
+.........................................                                [100%]
+41 passed, 28 deselected in 3.57s
+python scripts/run_synthetic_smoke_test.py
+{
+  "status": "PASS",
+  "prediction_rows": 96,
+  "metric_rows": 8,
+  "assignment_rows": 192,
+  "coefficient_rows": 40
+}
+External result verified at locked threshold 0.41
+PASS: 744 independently recalculated metrics and all execution hashes

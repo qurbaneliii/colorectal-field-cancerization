@@ -26,7 +26,7 @@ def main():
         approval = json.loads(args.approval_record.read_text())
         fields = ["dataset", "approval_id", "authorized_investigator", "institution", "expiry",
                   "approved_compute", "ethics_record", "permitted_purpose"]
-        if any(not str(approval.get(field, "")).strip() for field in fields):
+        if any(not isinstance(approval.get(field), str) or not approval[field].strip() for field in fields):
             parser.error("Approval record lacks required fields; schema checking does not grant authorization")
         if date.fromisoformat(approval["expiry"]) < date.today():
             parser.error("Approval record has expired")

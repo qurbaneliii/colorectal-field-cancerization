@@ -3,6 +3,9 @@ import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import numpy as np
 import pandas as pd
@@ -53,6 +56,14 @@ def evaluate(lock_path, model_path, mapping_path, matrix_path, metadata_path, *,
     values = expression[ordered.tolist()].to_numpy(dtype=float)
     if not np.isfinite(values).all():
         raise ValueError("Non-finite locked feature values")
+    if ("mean" in model) != ("scale" in model):
+        raise ValueError("Incomplete model scaler")
+    if "scale" in model:
+        mean, scale = (np.asarray(model[key], dtype=float) for key in ("mean", "scale"))
+        if (mean.shape != coefficients.shape or scale.shape != coefficients.shape
+                or not np.isfinite(mean).all() or not np.isfinite(scale).all() or (scale <= 0).any()):
+            raise ValueError("Invalid model scaler")
+        values = (values - mean) / scale
     probability = pd.Series(expit(values @ coefficients + model["intercept"]), index=expression.index)
 
     # Outcome metadata enters only after the complete fixed score vector exists.
