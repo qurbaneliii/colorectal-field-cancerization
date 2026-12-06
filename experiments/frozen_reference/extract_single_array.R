@@ -4,6 +4,15 @@ args <- commandArgs(trailingOnly=TRUE)
 stopifnot(length(args) == 2L)
 suppressPackageStartupMessages({library(oligo); library(affy); library(preprocessCore)})
 dir.create(args[2], recursive=TRUE, showWarnings=FALSE)
+write_sidecars <- function(result, dest, gsm) {
+    write.csv(data.frame(probe_id=names(result$percentile), percentile=as.numeric(result$percentile)),
+              file.path(dest, paste0(gsm, "_ranks.csv")), row.names=FALSE)
+    writeBin(as.double(result$quantiles), file.path(dest, paste0(gsm, "_quantiles.bin")),
+             size=8, endian="little")
+    write.csv(data.frame(sample_id=gsm, cel_sha256=result$cel_sha256, pm_count=result$pm_count,
+                         code_sha256=result$code_sha256), file.path(dest, paste0(gsm, "_input.csv")),
+              row.names=FALSE)
+}
 for (accession in c("GSE44076", "GSE41258")) {
   meta <- read.csv(file.path("data/metadata", paste0(tolower(accession), "_samples.csv")))
   meta <- meta[meta$inclusion_status == "included", ]
@@ -13,6 +22,11 @@ for (accession in c("GSE44076", "GSE41258")) {
   stopifnot(!anyDuplicated(ids), all(meta$geo_accession %in% ids))
   dest <- file.path(args[2], accession)
   dir.create(dest, showWarnings=FALSE)
+  design <- if (accession == "GSE44076") "pd.hg.u219" else "hgu133acdf"
+  cache_contract <- list(design=design, design_version=as.character(packageVersion(design)),
+                         lock=digest::digest(file="renv.lock", algo="sha256"),
+                         mapping=digest::digest(file=file.path("data/metadata",
+                           paste0(accession, "_probe_gene_mapping_raw_cel_rma.csv")), algo="sha256"))
   probe_indices <- NULL
   for (gsm in meta$geo_accession) {
     output <- file.path(dest, paste0(gsm, ".rds"))
@@ -22,7 +36,11 @@ for (accession in c("GSE44076", "GSE41258")) {
     code_hash <- digest::digest(file="experiments/frozen_reference/extract_single_array.R", algo="sha256")
     if (file.exists(output)) {
       old <- readRDS(output)
-      if (identical(old$cel_sha256, hash) && identical(old$code_sha256, code_hash)) next
+      if (identical(old$cel_sha256, hash) && identical(old$code_sha256, code_hash) &&
+          identical(old$cache_contract, cache_contract)) {
+        write_sidecars(old, dest, gsm)
+        next
+      }
       stop("Stale cache must be inspected: ", output)
     }
     if (is.null(probe_indices) && accession == "GSE44076") {
@@ -51,16 +69,10 @@ for (accession in c("GSE44076", "GSE41258")) {
     ranks <- (rank(corrected, ties.method="average") - 0.5) / length(corrected)
     summary <- tapply(ranks, labels, median)
     quantiles <- quantile(corrected, probs=seq(0, 1, length.out=4097), names=FALSE, type=7)
-    result <- list(sample=gsm, cel_sha256=hash, code_sha256=code_hash,
+    result <- list(cache_contract=cache_contract, sample=gsm, cel_sha256=hash, code_sha256=code_hash,
                    pm_count=length(values), percentile=summary, quantiles=quantiles)
     saveRDS(result, output)
-    write.csv(data.frame(probe_id=names(summary), percentile=as.numeric(summary)),
-              file.path(dest, paste0(gsm, "_ranks.csv")), row.names=FALSE)
-    writeBin(as.double(quantiles), file.path(dest, paste0(gsm, "_quantiles.bin")),
-             size=8, endian="little")
-    write.csv(data.frame(sample_id=gsm, cel_sha256=hash, pm_count=length(values),
-                         code_sha256=code_hash), file.path(dest, paste0(gsm, "_input.csv")),
-              row.names=FALSE)
+    write_sidecars(result, dest, gsm)
     cat(accession, gsm, length(values), length(summary), "PASS\n")
     rm(raw_cel)
   }

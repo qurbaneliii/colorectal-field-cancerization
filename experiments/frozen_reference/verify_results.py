@@ -29,7 +29,17 @@ def metrics(y, scores, threshold):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--replay-output", type=Path, help="New CSV outside the snapshot")
     args = parser.parse_args()
+    if args.replay_output and (args.replay_output.resolve().is_relative_to(args.output.resolve())
+                               or args.replay_output.exists()):
+        parser.error("Replay output must be a new file outside the snapshot")
+    manifest = args.output / "publication_manifest.json"
+    # Fresh runs can be verified before publication packaging.
+    publication = json.loads(manifest.read_text()) if manifest.exists() else {}
+    for name, expected_hash in publication.items():
+        if file_sha256(args.output / name.replace("\\", "/")) != expected_hash:
+            raise ValueError(f"Publication hash mismatch: {name}")
     execution = json.loads((args.output / "execution.json").read_text())
     for name, sha in execution["outputs"].items():
         assert file_sha256(args.output / name.replace("\\", "/")) == sha, name
@@ -54,7 +64,8 @@ def main():
         for metric, value in metrics(part.observed, part.score, .41).items():
             np.testing.assert_allclose(value, expected.loc[method, metric], atol=1e-10, rtol=1e-8)
             rows.append({"scope": method, "metric": metric, "value": value, "status": "PASS"})
-    pd.DataFrame(rows).to_csv(args.output / "independent_metric_replay.csv", index=False)
+    if args.replay_output:
+        pd.DataFrame(rows).to_csv(args.replay_output, index=False, mode="x")
     print(f"PASS: {len(rows)} independently recalculated metrics and all execution hashes")
 
 
