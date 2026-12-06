@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "inventory_commit": "0860817f76eea01c85406a273d368f59a8ab4b41",
+  "inventory_commit": "a1735d02f82228e97c48ec27e0a366e2a6a44e47",
   "workflow_commit": null,
-  "inventoried_utc": "2026-12-06T17:36:30.426266+00:00",
+  "inventoried_utc": "2026-12-06T17:39:03.476309+00:00",
   "hash_policy": "exact bytes SHA-256",
   "artifacts": [
     {
@@ -142,8 +142,8 @@
     },
     {
       "path": "manuscript/study-2026-12/manuscript.md",
-      "bytes": 13583,
-      "sha256": "8a1c6a3e3048209327090ad8986deb9e993dfabdd903dea24d790b871eae84a3",
+      "bytes": 13582,
+      "sha256": "36615e09ddee0b1eee8b17e5df128ee2c83ac32087f3e5429a7c5cc67c0d7984",
       "role": "draft publication",
       "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
       "producer": "study authorship draft",
