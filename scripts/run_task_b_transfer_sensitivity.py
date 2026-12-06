@@ -134,10 +134,15 @@ def main() -> None:
         sealed.rename("probability_adjacent_normal").rename_axis("sample_id").to_csv(
             output / "gse4107_unlabelled_scores.csv",
         )
-        train_values = primary.loc[common, training["geo_accession"]].T.to_numpy()
-        train_scores = positive_scores(
-            fitted, within_sample_percentile_rank(train_values)[:, columns], "adjacent_normal",
+        pd.DataFrame(values, index=sealed.index, columns=genes).rename_axis("sample_id").to_csv(
+            output / "gse4107_unlabelled_ranks.csv",
         )
+        train_values = primary.loc[common, training["geo_accession"]].T.to_numpy()
+        train_ranks = within_sample_percentile_rank(train_values)[:, columns]
+        train_scores = positive_scores(fitted, train_ranks, "adjacent_normal")
+        pd.DataFrame(
+            train_ranks, index=training["geo_accession"].rename("sample_id"), columns=genes,
+        ).to_csv(output / "gse4107_refit_development_ranks.csv")
         pd.DataFrame({
             "sample_id": training["geo_accession"], "y_true": training["tissue_class"],
             "probability_adjacent_normal": train_scores,
