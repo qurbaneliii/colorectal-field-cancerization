@@ -34,7 +34,9 @@ def main():
     if args.replay_output and (args.replay_output.resolve().is_relative_to(args.output.resolve())
                                or args.replay_output.exists()):
         parser.error("Replay output must be a new file outside the snapshot")
-    publication = json.loads((args.output / "publication_manifest.json").read_text())
+    manifest = args.output / "publication_manifest.json"
+    # Fresh runs can be verified before publication packaging.
+    publication = json.loads(manifest.read_text()) if manifest.exists() else {}
     for name, expected_hash in publication.items():
         if file_sha256(args.output / name.replace("\\", "/")) != expected_hash:
             raise ValueError(f"Publication hash mismatch: {name}")

@@ -41,3 +41,20 @@ def test_uncertain_metadata_never_silently_eligible(field, value):
     data = metadata()
     data.loc[0, field] = value
     assert not screen(data).iloc[0].eligible
+
+
+def test_null_approval_is_rejected_before_metadata_access(tmp_path):
+    import json
+    from pathlib import Path
+    import subprocess
+    import sys
+
+    fields = ("dataset", "approval_id", "authorized_investigator", "institution",
+              "approved_compute", "ethics_record", "permitted_purpose")
+    approval = tmp_path / "approval.json"
+    approval.write_text(json.dumps({**dict.fromkeys(fields), "expiry": "2099-01-01"}))
+    command = Path(__file__).resolve().parents[1] / "scripts/prepare_independent_validation.py"
+    run = subprocess.run([sys.executable, str(command), "absent", str(tmp_path / "out"),
+                          "--mode", "authorized-research", "--approval-record", str(approval)],
+                         capture_output=True, text=True)
+    assert run.returncode == 2 and "lacks required fields" in run.stderr
