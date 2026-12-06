@@ -28,6 +28,7 @@ MAPPING = ROOT / "data/metadata"
 PANEL = ["CEMIP", "ETV4"]
 ENDPOINT = "primary_tumor_vs_normal_colon"
 ASSAY = ["sample_id", "donor_id", "specimen_id", "accession", "platform", "member", "cel_sha256"]
+GSE41258_ARCHIVE_SHA = "740aaf0c5ec4c0ba72107b1d4ef50b5a309cb5cab88aa29ea73fc48594f778ee"
 CDF_SHA = "3b2bdb336b43bab4f11a6a054616511809d87b791638bb4da133a197afde5190"
 
 
@@ -145,6 +146,7 @@ def fit(cache, cdf, dest, r_command):
             chip="HG-U133A",
             training_accession="GSE44076",
             evaluation_accession="GSE41258",
+            evaluation_archive_sha256=GSE41258_ARCHIVE_SHA,
             annotation="hgu133acdf 2.18.0; unique manufacturer mapping",
             cdf_sha256=CDF_SHA,
             transform="RMA background, median PM percentile, frozen quantiles, shared-gene rank",
@@ -256,8 +258,8 @@ def score(path, sha, archive, specimens, dest, r_command):
         raise ValueError("Locked rank universe, panel or training reference mismatch")
     result = []
     archive_sha = file_sha256(archive)
-    pins = json.loads((ROOT / "results/ai_audit/current_geo_archive_pins.json").read_text())
-    if archive_sha != pins["archives"]["GSE41258_RAW.tar"]:
+    # The original schema-1 public bundle used the protocol constant for its archive.
+    if archive_sha != lock.get("evaluation_archive_sha256", GSE41258_ARCHIVE_SHA):
         raise ValueError("GSE41258 archive digest mismatch")
     with (
         new_directory(dest) as out,
