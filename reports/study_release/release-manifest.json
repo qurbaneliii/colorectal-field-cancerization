@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "inventory_commit": "a1735d02f82228e97c48ec27e0a366e2a6a44e47",
+  "inventory_commit": "beb272c67213bb09bc85cfde0610a834f9c3d2d8",
   "workflow_commit": null,
-  "inventoried_utc": "2026-12-06T17:39:03.476309+00:00",
+  "inventoried_utc": "2026-12-06T17:40:19.471863+00:00",
   "hash_policy": "exact bytes SHA-256",
   "artifacts": [
     {
@@ -172,8 +172,8 @@
     },
     {
       "path": "manuscript/study-2026-12/supplement.md",
-      "bytes": 4070,
-      "sha256": "76372404ffb7c173a4e471d88b02057c49fff7383f87682662084aed318b78fd",
+      "bytes": 4779,
+      "sha256": "ad5185f39891adf6c5eb1ef70dc03029ae78020629a92f14f2b5ee57e1463951",
       "role": "draft publication",
       "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
       "producer": "study authorship draft",
@@ -440,6 +440,34 @@
         "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
         "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
         "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/PAIR-PM-01/execution.json",
+      "bytes": 490,
+      "sha256": "62520547778e2283f18d0e4e31b84427640ce5c9393aacb3e652af646a10a9a3",
+      "role": "measured evidence",
+      "analysis_commit": "02fbae9447182122d1840477a1dce4d5b2d9a074",
+      "producer": "experiments/study_release/paired_development.py",
+      "format": "json",
+      "input_sha256": {
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/PAIR-PM-01/execution.json": "62520547778e2283f18d0e4e31b84427640ce5c9393aacb3e652af646a10a9a3"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/PAIR-PM-01/paired_development.csv",
+      "bytes": 1080,
+      "sha256": "b60a546ba8c610d7027e65fc37875c0c43a57378d56da775f9bb31fe561279fb",
+      "role": "measured evidence",
+      "analysis_commit": "02fbae9447182122d1840477a1dce4d5b2d9a074",
+      "producer": "experiments/study_release/paired_development.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/PAIR-PM-01/execution.json": "62520547778e2283f18d0e4e31b84427640ce5c9393aacb3e652af646a10a9a3"
       },
       "status": "VERIFIED"
     }
