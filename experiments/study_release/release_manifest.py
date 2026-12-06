@@ -82,6 +82,28 @@ def stored():
                     inputs,
                 )
             )
+    biology = RESULTS / "tables/supplementary_full_raw_cel_de_results.csv"
+    source_manifest = ROOT / "reports/result_artifact_manifest.csv"
+    files.append(
+        (
+            biology,
+            "archived gene effect evidence",
+            None,
+            "R/04_differential_expression.R",
+            [source_manifest],
+        )
+    )
+    for ext in ("png", "pdf"):
+        figure = RESULTS / f"figures/paired_tumor_vs_adjacent_volcano.{ext}"
+        files.append(
+            (
+                figure,
+                "archived publication figure",
+                None,
+                "scripts/build_publication_figures.py",
+                [biology, source_manifest],
+            )
+        )
     pairing = RESULTS / "PAIR-PM-01/execution.json"
     paired_revision = json.loads(pairing.read_text())["revision"]
     for path in (pairing, pairing.with_name("paired_development.csv")):

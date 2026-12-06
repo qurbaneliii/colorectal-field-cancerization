@@ -46,7 +46,7 @@ Frozen L2 classified 179 of 181 tumors and 46 of 52 normals correctly. The paire
 
 ## Discussion
 
-High discrimination for Task B persisted after filtering curated marker lists. Strong stress-only and composition-only discrimination and attenuation under residualization demonstrate that the contrast carries multiple correlated signals. Neither residualization nor covariate adjustment supplies the missing acquisition strata. The observed cohort contrast warrants investigation in histologically confirmed pretreatment sigmoid mucosa collected by endoscopic biopsy from cases and controls. Ikuta and colleagues provide a controlled-access lead. Donor eligibility, specimen distance, assay comparability and SNORA12 coverage require verification under the approved protocol. [Ikuta et al.](https://doi.org/10.1186/s12943-024-02159-9)
+High discrimination for Task B persisted after filtering curated marker lists. Strong stress-only and composition-only discrimination and attenuation under residualization demonstrate that the contrast carries multiple correlated signals. Neither residualization nor covariate adjustment supplies the missing acquisition strata. The observed cohort contrast warrants investigation in histologically confirmed pretreatment sigmoid mucosa collected by endoscopic biopsy from cases and controls. Ikuta and colleagues provide a controlled-access lead. Donor eligibility and specimen distance require verification under the approved protocol. The reported TruSeq Stranded mRNA method enriches polyadenylated transcripts. It leaves quantification of the mature SNORA12 snoRNA and the array-to-sequencing score scale unverified. [Ikuta et al.](https://doi.org/10.1186/s12943-024-02159-9)
 
 In the tumor–normal comparison, the L2 contrast held the classifier family and endpoint constant. Frozen preprocessing changed background-corrected probe summarization as well as normalization relative to joint RMA. The observed specificity difference therefore belongs to the entire preprocessing contrast. The rank-only development arm gives a narrower comparison under common probe summarization. Established fRMA and SCAN are relevant single-array methods. Comparison requires chip-specific support and reference provenance. [McCall et al.](https://doi.org/10.1093/biostatistics/kxp059) · [Piccolo et al.](https://doi.org/10.1016/j.ygeno.2012.08.003)
 
@@ -89,6 +89,10 @@ The author declares no competing interests.
 ![Calibration and paired transport differences](evidence/calibration-v1.png)
 
 **Figure 2.** Retrospective GSE41258 calibration by decile of the unit score scale and paired frozen-minus-joint RMA L2 differences. Marker size reflects bin occupancy. The diagonal indicates perfect descriptive calibration. [Figure 2](evidence/calibration-v1.pdf)
+
+![Paired tumor versus adjacent-normal limma analysis](../../results/figures/paired_tumor_vs_adjacent_volcano.png)
+
+**Figure 3.** Archived paired GSE44076 differential expression. Each point is a gene. Dashed lines mark BH FDR 0.05 and absolute log2 fold change 0.5. The full gene table includes confidence intervals. [Archived figure](../../results/figures/paired_tumor_vs_adjacent_volcano.pdf) · [Source data](../../results/tables/supplementary_full_raw_cel_de_results.csv)
 
 ## Supplement
 

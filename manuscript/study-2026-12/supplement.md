@@ -4,12 +4,32 @@
 
 GSE44076 contains 246 arrays across 148 donors. The Task B endpoint uses 148 samples and Task C uses 196 samples. GSE41258 contains 390 arrays, of which 233 from 190 donors belong to the canonical retrospective test. The development group uses no GSE41258 outcomes. The assay roster for transport was selected in earlier work. The dataset registry records the sampling, expected endpoints and open verification requirements. GSE166427 is a SuperSeries containing the development data. GSE4107 repeats the acquisition contrast and serves as sensitivity evidence. GSE90627 can address within-case distance. GSE95132 can contribute biological sensitivity. JGAD000785 has no eligible donor count or verified coverage for the five-gene model. [Registry](../../reports/study_release/dataset_registry.csv) · [Analysis plan](../../reports/study_release/SAP.md)
 
+## Processing and evaluation boundaries
+
+```mermaid
+flowchart LR
+    A[Verified development CELs] --> B[Single-array PM ranks and quantiles]
+    B --> C[Inner and outer donor-grouped training reference]
+    C --> D[Panel, scaler, model and internal cutoff]
+    A --> E[Joint cohort RMA and limma]
+    B --> H[Prespecified two-gene transport refit]
+    H --> F[Seal annotation, reference and numeric classifier]
+    G[Unlabeled GSE41258 CEL roster] --> I[Single-array score]
+    F --> I
+    I --> J[Seal probabilities and decisions]
+    K[External tissue outcomes] --> L[Verify and join by sample and donor]
+    J --> L
+    L --> M[Metrics and donor-cluster intervals]
+```
+
+The independent Task B design has a different endpoint and an unresolved assay gate. The diagram shows the executed Task C transport refit.
+
 ## Evidence tables
 
 | Item | Evidence |
 |---|---|
 | Acquisition counts, tumor distance and positivity | [Design](../../reports/study_release/task_b_design.csv) · [Rank](../../reports/study_release/design_rank.json) |
-| DE model counts and BH families | [Table S1](../../results/tables/table_3_unadjusted_and_adjusted_de_summary.csv) |
+| DE model counts and BH families | [Table S1](../../results/tables/table_3_unadjusted_and_adjusted_de_summary.csv) · [Full effects and confidence intervals](../../results/tables/supplementary_full_raw_cel_de_results.csv) |
 | High-confidence and composition-adjusted genes | [Table S2](../../results/tables/final_high_confidence_field_signature.csv) |
 | Frozen and rank development benchmark | [Table S3](evidence/development_summary.csv) · [Full conditional intervals](../../results/VERIFY-PM-01/development_intervals.csv) |
 | Frozen interpolation minus rank with common donor draws | [Paired conditional estimates](../../results/PAIR-PM-01/paired_development.csv) |
