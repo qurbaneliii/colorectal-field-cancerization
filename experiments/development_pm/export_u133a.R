@@ -1,0 +1,8 @@
+args <- commandArgs(trailingOnly=TRUE)
+stopifnot(length(args)==3)
+load(args[1])
+probes <- sort(ls(hgu133acdf), method="radix")
+pm <- lapply(probes, function(name) hgu133acdf[[name]][,"pm"])
+groups <- rep(seq_along(probes), lengths(pm))
+writeBin(as.integer(rbind(unlist(pm, use.names=FALSE), groups)),args[2],size=4L,endian="little")
+writeLines(probes,args[3])

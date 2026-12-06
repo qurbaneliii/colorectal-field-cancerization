@@ -1,12 +1,12 @@
 # One HG-U219 CEL. Probe ordering is supplied by the pinned pd.hg.u219 design.
 args <- commandArgs(trailingOnly=TRUE)
-stopifnot(length(args) == 3L, getRversion() == "4.5.1",
+stopifnot(length(args) %in% c(3L,4L), getRversion() == "4.5.1",
           packageVersion("affyio") == "1.78.0", packageVersion("preprocessCore") == "1.70.0")
 design <- readBin(args[2], integer(), n=file.size(args[2])/4, size=4, endian="little")
 fid <- design[seq(1L, length(design), 2L)]
 group <- design[seq(2L, length(design), 2L)]
 header <- affyio::read.celfile.header(args[1])
-stopifnot(identical(header$cdfName, "HG-U219"))
+stopifnot(identical(header$cdfName, if (length(args)==4L) args[4] else "HG-U219"))
 raw <- affyio::read.celfile(args[1], intensity.means.only=TRUE)
 pm <- raw$INTENSITY$MEAN[fid]
 stopifnot(all(is.finite(pm)))
