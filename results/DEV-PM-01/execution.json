@@ -1,0 +1,25 @@
+{
+  "experiment": "DEV-PM-01",
+  "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+  "python": "3.12.14",
+  "seed": 44076,
+  "elapsed_seconds": 37.09003678299996,
+  "peak_rss_kib": 819284,
+  "inputs": {
+    "gse44076_samples.csv": "ef866c70f52adcf094fa56f211fd5d80519aee05d72715b1e779233ad6231dd9",
+    "GSE44076_probe_gene_mapping_raw_cel_rma.csv": "cf7fa37fd4e8a41c1b7228ccf4a7d265a796b27306cc581bcd7fe11fff515c24",
+    "reference_boundaries.csv": "3596ec03c28e46ddb590860c109ed6b48d61a8f0d2646add648acf1e13cea3b2",
+    "mcpcounter_genes_b6eac73e.tsv": "408f6c5d02c8f9bd2f1599c598367881853520934f8ce398a4886a8b296922bb",
+    "preanalytical_stress_gene_audit.csv": "b1624d4b567015ddf05f755be7909088e31e804ee7203f6027b75ec945dc2e9d",
+    "index.json": "faab286c22ca24aee075a6f4ba963af547eedf1dcdac05f2da10b645ee9452ca",
+    "renv.lock": "c220080aaeb4cce28f0b15d1ff61f456d600376d3ff97ce35206d4d95efab8e7",
+    "requirements-lock.txt": "a0de6dafc8b45589d24bd8e22ec947ec5b3f74ccd87ab3875bcf1e21573e70ed",
+    "SAP.md": "3a9f83400ec7571a46b835e24d316108fd85d4d55bfca30fe721629ab145c3a8"
+  },
+  "outputs": {
+    "partitions.csv": "141eefe53f698c4c6b553efc64628201a5ceeb06d1d914a0dae77e56af63adf0",
+    "fold_metrics.csv": "5f0cfe765ccbe7b8e3f36e30b95e46e9825e99e789f5019598e8d9909c4bde0b",
+    "predictions.csv": "8132b91b78d0e1fbb83e42ef88a18bf5af25490afb79826996535fa61f5a0e3d",
+    "policies.csv": "38f1760d69b55545a447ccc4acaf644477897b9334411600f833d8b022a4edb1"
+  }
+}
