@@ -68,6 +68,23 @@ def evaluate(lock_path, model_path, mapping_path, matrix_path, metadata_path, *,
 
     # Outcome metadata enters only after the complete fixed score vector exists.
     metadata = pd.read_csv(metadata_path, dtype=str, keep_default_na=False)
+    if "training_donors" in lock:
+        donors = lock["training_donors"]
+        if (not isinstance(donors, list) or not donors
+                or not all(isinstance(donor, str) and donor.strip() for donor in donors)
+                or len(set(donors)) != len(donors)):
+            raise ValueError("Expected unique canonical training donor identities")
+        if "donor_id" in metadata and metadata.donor_id.isin(donors).any():
+            raise ValueError("Development and evaluation donor overlap")
+    if "eligible" in metadata:
+        if ("platform" not in metadata or "platform" not in lock
+                or not metadata.platform.eq(lock["platform"]).all()
+                or not metadata.eligible.eq("True").all()
+                or not {"healthy", "cancer_associated_normal"} == {
+                    lock["negative_tissue"], lock["positive_tissue"]}):
+            raise ValueError("Eligibility output disagrees with the Task B assay or endpoint")
+        if "training_donors" not in lock:
+            raise ValueError("Eligibility output requires the canonical training donor inventory")
     if (ANNOTATION.difference(metadata) or metadata[list(ANNOTATION)].apply(
             lambda column: column.str.strip().eq("").any()).any()
             or metadata.sample_id.duplicated().any() or not set(metadata.tissue).issubset(LABELS)

@@ -1,0 +1,13 @@
+{
+  "fold_metrics_checked": 4140,
+  "outer_splits": 30,
+  "inner_splits": 120,
+  "heldout_predictions": 11652,
+  "input_manifest_sha256": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+  "outputs": {
+    "development_intervals.csv": "d30352686381f22fdff82d7dc38291bad9391ebcf82dd7f782fa37796129c22c",
+    "repeat_mean.csv": "2d666bb64c10ba6906dd7ac6ac48be64fd1d40434a4797ebf1de95ac7c221656",
+    "transport_intervals.csv": "faa2b61d813d34767d65a3346feefc285fa8ad4fb29f56fc8a66a0677dced3a1",
+    "feature_stability.csv": "796770cc211e5beffc13989955d63611d2e0da47b71e86fb722944fee024ba87"
+  }
+}
