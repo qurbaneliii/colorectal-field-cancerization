@@ -82,6 +82,18 @@ def stored():
                     inputs,
                 )
             )
+    pairing = RESULTS / "PAIR-PM-01/execution.json"
+    paired_revision = json.loads(pairing.read_text())["revision"]
+    for path in (pairing, pairing.with_name("paired_development.csv")):
+        files.append(
+            (
+                path,
+                "measured evidence",
+                paired_revision,
+                "experiments/study_release/paired_development.py",
+                [replay, pairing],
+            )
+        )
     return [
         dict(
             path=path.relative_to(ROOT).as_posix(),

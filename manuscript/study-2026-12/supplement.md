@@ -12,12 +12,17 @@ GSE44076 contains 246 arrays across 148 donors. The Task B endpoint uses 148 sam
 | DE model counts and BH families | [Table S1](../../results/tables/table_3_unadjusted_and_adjusted_de_summary.csv) |
 | High-confidence and composition-adjusted genes | [Table S2](../../results/tables/final_high_confidence_field_signature.csv) |
 | Frozen and rank development benchmark | [Table S3](evidence/development_summary.csv) · [Full conditional intervals](../../results/VERIFY-PM-01/development_intervals.csv) |
+| Frozen interpolation minus rank with common donor draws | [Paired conditional estimates](../../results/PAIR-PM-01/paired_development.csv) |
 | Grouped predictions, fold metrics, feature selection and thresholds | [Archive](../../results/DEV-PM-01) · [Frequency](../../results/VERIFY-PM-01/feature_stability.csv) |
 | Transport summary, classification counts and calibration | [Table S4](evidence/transport_summary.csv) |
 | Paired changes and descriptive bin calibration | [Table S5](evidence/paired_preprocessing_contrasts.csv) · [Table S6](evidence/transport_calibration_bins.csv) |
 | Transport readout and independent numerical replay | [Score lineage](../../results/TRANSPORT-PM-01/scores.json) · [Replay](../../results/VERIFY-PM-01/replay.json) |
 | Post-development QC restriction and demographic matching | [Subset estimates](../../results/VERIFY-PM-01/task_b_subsets.csv) · [SAP amendment](../../reports/study_release/SAP-amendment.md) |
 | Historical null tests and panel sensitivity | [Null tables](../../results/metrics/group_preserving_permutation_tests.csv) · [Historical scope](../../reports/ai_audit/FINAL_EXECUTIVE_RESEARCH_REPORT.md) |
+
+## Additional paired development inference
+
+Both arms used the same median PM summarization and donor resamples. The frozen-minus-rank AUC difference was 0.00041 (conditional 95% CI 0.00000–0.00204) for Task B and −0.00031 (−0.00115–0.00000) for Task C. Frozen Task C Brier score exceeded the rank arm by 0.00351 (0.00040–0.00775), conditional on the two development procedures and stored predictions. All 2,000 draws were valid per task. The comparison accounts for common-case variation and does not quantify refitting or independent cohort variability.
 
 ## Comparisons with prior work
 
