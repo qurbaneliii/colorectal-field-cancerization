@@ -11,6 +11,7 @@ on:
           - github-hosted
           - phase-ii-replay
           - compare-exports
+          - task-b-forensics
         default: self-hosted
       inputs:
         description: Archive identity
@@ -256,3 +257,34 @@ jobs:
             ${{ runner.temp }}/hosted-export-comparison.csv
             ${{ runner.temp }}/baseline-replay.csv
             ${{ runner.temp }}/integration-replay.csv
+
+  task-b-forensics:
+    if: inputs.runner == 'task-b-forensics'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-lock.txt
+      - name: Recover and reconcile exact archived predictions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14221831791/zip" > original.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16000344000/zip" > baseline.zip
+          echo "96b0909b9213a2849a2c14efd0cfd8dfdf4b907ddece5b7472fc66394ea3c357  original.zip" | sha256sum -c -
+          echo "f16b862dbf442b3f8bfc1382de9bdadce3da163bf57e5a83b2c68df1623cab3b  baseline.zip" | sha256sum -c -
+          unzip -q original.zip -d original
+          unzip -q baseline.zip -d baseline
+          python "$GITHUB_WORKSPACE/experiments/task_b_forensics/replay.py" original task-b-original
+          python "$GITHUB_WORKSPACE/experiments/task_b_forensics/replay.py" baseline task-b-baseline
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-task-b-forensics
+          path: ${{ runner.temp }}/task-b-*/
