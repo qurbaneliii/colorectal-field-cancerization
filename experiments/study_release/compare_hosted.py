@@ -88,6 +88,14 @@ def main():
             a.fresh / name
         ).read_bytes().replace(b"\r\n", b"\n"):
             change = "line endings"
+        elif name.startswith("results/figures/") and name.endswith((".pdf", ".svg")):
+            png = str(Path(name).with_suffix(".png"))
+            if png in old and old[png] == new.get(png):
+                change = "vector bytes changed, companion raster exact"
+            else:
+                change = "vector bytes changed, raster requires review"
+        elif name.startswith("manuscript/"):
+            change = "manuscript wording or metadata"
         else:
             change = "render, provenance or content difference pending interpretation"
         rows.append(
@@ -110,6 +118,16 @@ def main():
             ["path", "comparison"],
         ].to_string(index=False)
     )
+    pending = data.loc[
+        data.comparison.isin(
+            [
+                "render, provenance or content difference pending interpretation",
+                "manuscript wording or metadata",
+            ]
+        ),
+        "path",
+    ]
+    print("Other changed paths: " + ", ".join(pending))
     data.to_csv("hosted-export-comparison.csv", index=False)
 
 
