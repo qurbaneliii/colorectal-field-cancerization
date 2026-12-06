@@ -60,6 +60,7 @@ def main() -> None:
     parser.add_argument("--external-annotation", required=True, type=Path)
     parser.add_argument("--external-geo-text", required=True, type=Path)
     parser.add_argument("--output", type=Path, default=ROOT / "results/ai_audit")
+    parser.add_argument("--retain-scores", action="store_true", help="Save prediction-level audit evidence.")
     args = parser.parse_args()
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
@@ -122,14 +123,36 @@ def main() -> None:
     (output / "gse4107_transfer_lock.json").write_text(
         json.dumps(lock, indent=2) + "\n", encoding="utf-8"
     )
-    # Open external sample outcomes only after the model and threshold are fixed.
-    cohort = early_onset_metadata(args.external_geo_text)
+    # The assay table supplies only the identifiers and measurements for score generation.
     external = aggregate_probe_expression(read_geo_series_matrix(args.external_matrix), external_mapping)
-    values = external.loc[common, cohort["sample_id"]].T.to_numpy()
-    scores = positive_scores(fitted, within_sample_percentile_rank(values)[:, columns], "adjacent_normal")
+    values = external.loc[common].T.to_numpy()
+    values = within_sample_percentile_rank(values)[:, columns]
+    sealed = pd.Series(positive_scores(fitted, values, "adjacent_normal"), index=external.columns)
+    if not sealed.index.is_unique:
+        raise ValueError("Duplicate GSE4107 score identity")
+    if args.retain_scores:
+        sealed.rename("probability_adjacent_normal").rename_axis("sample_id").to_csv(
+            output / "gse4107_unlabelled_scores.csv",
+        )
+        train_values = primary.loc[common, training["geo_accession"]].T.to_numpy()
+        train_scores = positive_scores(
+            fitted, within_sample_percentile_rank(train_values)[:, columns], "adjacent_normal",
+        )
+        pd.DataFrame({
+            "sample_id": training["geo_accession"], "y_true": training["tissue_class"],
+            "probability_adjacent_normal": train_scores,
+            "role": "development_resubstitution",
+        }).to_csv(output / "gse4107_refit_development_scores.csv", index=False)
+    # External outcomes enter only after both the model and assay scores are frozen.
+    cohort = early_onset_metadata(args.external_geo_text)
+    if set(sealed.index) != set(cohort["sample_id"]):
+        raise ValueError("GSE4107 sample roster disagrees with sealed score identities")
+    scores = sealed.loc[cohort["sample_id"]].to_numpy()
     cohort["probability_adjacent_normal"] = scores
     cohort["probability_healthy"] = 1 - scores
     cohort["y_pred"] = np.where(scores >= threshold, "adjacent_normal", "healthy")
+    if args.retain_scores:
+        cohort.to_csv(output / "gse4107_evaluation_predictions.csv", index=False)
     observed = cohort["y_true"].to_numpy()
     metrics = classification_metrics(
         observed, cohort["y_pred"].to_numpy(), np.column_stack([1 - scores, scores]),
