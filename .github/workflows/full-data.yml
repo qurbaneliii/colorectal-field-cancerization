@@ -9,6 +9,7 @@ on:
         options:
           - self-hosted
           - github-hosted
+          - phase-ii-replay
         default: self-hosted
       inputs:
         description: Archive identity
@@ -187,3 +188,27 @@ jobs:
           path: ${{ runner.temp }}/raw-evidence/
           if-no-files-found: ignore
           retention-days: 14
+
+  phase-ii-replay:
+    if: inputs.runner == 'phase-ii-replay'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-lock.txt
+      - name: Verify original archive identity and replay predictions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14221831791/zip" > original.zip
+          echo "96b0909b9213a2849a2c14efd0cfd8dfdf4b907ddece5b7472fc66394ea3c357  original.zip" | sha256sum -c -
+          unzip -q original.zip -d original
+          python "$GITHUB_WORKSPACE/scripts/verify_phase_ii.py" original replay.csv
+          python -c 'import pandas as pd; assert len(pd.read_csv("replay.csv")) == 1465'
