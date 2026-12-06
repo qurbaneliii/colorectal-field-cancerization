@@ -234,16 +234,25 @@ jobs:
           cd "$RUNNER_TEMP"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14221831791/zip" > original.zip
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16000344000/zip" > baseline.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16000094749/zip" > integration.zip
           echo "96b0909b9213a2849a2c14efd0cfd8dfdf4b907ddece5b7472fc66394ea3c357  original.zip" | sha256sum -c -
           echo "f16b862dbf442b3f8bfc1382de9bdadce3da163bf57e5a83b2c68df1623cab3b  baseline.zip" | sha256sum -c -
+          echo "976850bba3cbe5a00cf9a80a9cbef31bcb2adca8605502572219a6f12d56bdbb  integration.zip" | sha256sum -c -
           unzip -q original.zip -d original
           unzip -q baseline.zip -d baseline
+          unzip -q integration.zip -d integration
           python "$GITHUB_WORKSPACE/experiments/study_release/compare_hosted.py" \
             original baseline 835263e526053d2043daf04eeb2212863489a047 7f4101a0e6b94e68ed2aa4f2f1a72ca45819a280
+          mv hosted-export-comparison.csv baseline-export-comparison.csv
+          python "$GITHUB_WORKSPACE/experiments/study_release/compare_hosted.py" \
+            baseline integration 7f4101a0e6b94e68ed2aa4f2f1a72ca45819a280 55215f1ceda2c7a4996e920b78f813422e39326f
           python "$GITHUB_WORKSPACE/scripts/verify_phase_ii.py" baseline baseline-replay.csv
+          python "$GITHUB_WORKSPACE/scripts/verify_phase_ii.py" integration integration-replay.csv
       - uses: actions/upload-artifact@v4
         with:
           name: host-export-comparison
           path: |
+            ${{ runner.temp }}/baseline-export-comparison.csv
             ${{ runner.temp }}/hosted-export-comparison.csv
             ${{ runner.temp }}/baseline-replay.csv
+            ${{ runner.temp }}/integration-replay.csv
