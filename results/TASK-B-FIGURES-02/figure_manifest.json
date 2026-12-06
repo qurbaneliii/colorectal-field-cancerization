@@ -1,0 +1,22 @@
+{
+  "script": "experiments/task_b_forensics/figures.py",
+  "input_sha256": {
+    "results/TASK-B-REPLAY-02/hosted_summary.json": "b9a56b647e34f4a39e9c834b10b27cb0ead7154e46282a4081a41ba5438eba44",
+    "results/NEST-CAL-B-02/donor_means.csv": "698add57dba973f6ce7597ce3ce49d52c945cfb9af0b07c07a3079aff981d682",
+    "results/GSE4107-REPLAY-02/gse4107_evaluation_predictions.csv": "805ccf60990cba1b78592d8fefac1ef306ca1fb8a352242a8a907d57a52ba706",
+    "results/GSE4107-REPLAY-02/gse4107_refit_development_scores.csv": "8f7698b40957bff8be9824f8ae1a83fbc4c5a386f5cdbe7c9580570e81407cc2",
+    "results/ROBUST-B-02/learning_curve.csv": "443d3db2c903bec30228cf445c7eda8fde30ea32a4a2092dc54c38103299708c",
+    "results/HANDLE-B-02/handling_scores.csv": "9975c8798a501e87848b8805d5ad75fe679a8ed6ac1cacd1260e1aea86ab6aa1"
+  },
+  "output_sha256": {
+    "calibration_bins.csv": "a2470a3f11db2be46fcaf64f0e92657b8ac2eba8a4117a133217cb918fc33e92",
+    "exploratory_threshold_curve.csv": "bb1a3483fab69c91676694cf6534b3730a1997b5fae57ba753770cf0409ca1eb",
+    "external_summary.json": "6a6b6e5278ac6f534e7294d1bf07abcdfd8363cf05962f4db4d6a4284fc528dc",
+    "task-b-diagnosis.pdf": "de213ab5721e24bf481aeb6da266f8ed1c86020402135bfe560d7d056c49059a",
+    "task-b-diagnosis.png": "1568ad2a1c323edd97a6c8b9971875aa54afaa3a9a52293a8dddb15ea26032f7",
+    "task-b-robustness.pdf": "5c1a43e4ef6d9cc8c376eb63725d0f09f3d4e16a9b96ac36754001e548bc4a2e",
+    "task-b-robustness.png": "aa0c3de413a753cf07dd55db2226ad6aafbde86fa882ad53f0adeb3a159ea7bc",
+    "task-b-transport.pdf": "2a58e5fafa2f9a18bbb561a1542428c96a849f497405ad490408192ceb38f455",
+    "task-b-transport.png": "cd17a3f38de81790823c6a924f6d5066ac7df08a27605c8df61129cea9bf1a5d"
+  }
+}
