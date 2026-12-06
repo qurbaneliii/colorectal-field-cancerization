@@ -175,18 +175,7 @@ a single normalization step. The cutoff was fixed using GSE44076."""
         read("external_patient_tissue_structure.csv")["has_both_tissues"].sum()
     )
 
-    title_page = """# Transcriptomic field associations in colorectal cancer with patient-grouped validation
-
-Qurbanəli Feyzullayev
-
-Independent researcher
-
-Corresponding author: Qurbanəli Feyzullayev, qurbanelifeyzullayev@gmail.com
-
-Article type: Original research
-
-Running title: Colorectal transcriptomic field cancerization
-"""
+    title_page = (ROOT / "config/manuscript/title_page.md").read_text(encoding="utf-8")
 
     abstract = f"""# Abstract
 
@@ -689,22 +678,9 @@ were unavailable, leaving historical byte identity unresolved. JGAD000785
 requires approved Type I data use and was not accessed for this study.
 """
 
-    author_contributions = """# Author contributions
-
-Qurbanəli Feyzullayev is the sole author. He conceived and designed the study,
-curated and processed the publicly available data, developed the analysis
-software, performed the analyses and validation, prepared the figures and
-tables, and wrote and revised the manuscript. He approved this version for
-public posting.
-"""
-    funding = """# Funding
-
-The author self-funded this study. No external funding was received.
-"""
-    conflicts = """# Conflicts of interest
-
-The author declares no competing interests.
-"""
+    author_contributions = (ROOT / "config/manuscript/author_contributions.md").read_text(encoding="utf-8")
+    funding = (ROOT / "config/manuscript/funding.md").read_text(encoding="utf-8")
+    conflicts = (ROOT / "config/manuscript/conflicts_of_interest.md").read_text(encoding="utf-8")
     acknowledgments = """# Acknowledgments
 
 The author thanks the investigators who generated and publicly deposited

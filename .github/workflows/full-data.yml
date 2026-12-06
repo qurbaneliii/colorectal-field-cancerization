@@ -9,6 +9,8 @@ on:
         options:
           - self-hosted
           - github-hosted
+          - phase-ii-replay
+          - compare-exports
         default: self-hosted
       inputs:
         description: Archive identity
@@ -29,18 +31,39 @@ jobs:
     timeout-minutes: 1440
     steps:
       - uses: actions/checkout@v4
+      - name: Allocate an isolated run directory
+        shell: bash
+        run: |
+          run_base=$(mktemp -d "$RUNNER_TEMP/crc-run.XXXXXXXX")
+          echo "RUN_BASE=$run_base" >> "$GITHUB_ENV"
+          echo "GEO_CACHE=${CRC_GEO_CACHE:-$run_base/geo-cache}" >> "$GITHUB_ENV"
+      - name: Verify analysis revision and archive identity
+        shell: bash
+        env:
+          ARCHIVE_IDENTITY: ${{ inputs.inputs }}
+          ANALYSIS_SHA: ${{ inputs.analysis_sha }}
+        run: bash scripts/prepare_pinned_run.sh
       - name: Restore locked environments
-        run: make restore-r verify-env
+        shell: bash
+        run: cd "$RUN_BASE/raw-analysis" && make restore-r verify-env
       - name: Execute full publication pipeline
-        run: make all
+        shell: bash
+        run: bash scripts/execute_pinned_run.sh
+      - name: Verify fresh output hashes
+        shell: bash
+        env:
+          ARCHIVE_IDENTITY: ${{ inputs.inputs }}
+        run: |
+          python scripts/collect_hosted_outputs.py --worktree "$RUN_BASE/raw-analysis" \
+            --evidence "$RUN_BASE/raw-evidence" --output "$RUN_BASE/raw-outputs" \
+            --archive-identity "$ARCHIVE_IDENTITY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: compact-publication-evidence
           path: |
-            reports/
-            results/tables/
-            results/metrics/
+            ${{ env.RUN_BASE }}/raw-evidence/
+            ${{ env.RUN_BASE }}/raw-outputs/
           retention-days: 30
 
   hosted-reproduction:
@@ -64,6 +87,10 @@ jobs:
         with:
           r-version: "4.5.1"
           use-public-rspm: false
+      - name: Set isolated execution paths
+        run: |
+          echo "RUN_BASE=$RUNNER_TEMP" >> "$GITHUB_ENV"
+          echo "GEO_CACHE=$RUNNER_TEMP/geo-cache" >> "$GITHUB_ENV"
       - name: Install system libraries
         run: |
           sudo apt-get update
@@ -82,27 +109,7 @@ jobs:
           ARCHIVE_IDENTITY: ${{ inputs.inputs }}
           ANALYSIS_SHA: ${{ inputs.analysis_sha }}
         run: |
-          analysis_sha="${ANALYSIS_SHA:-$GITHUB_SHA}"
-          [[ "$analysis_sha" =~ ^[0-9a-f]{40}$ ]]
-          if [[ "$analysis_sha" != "$GITHUB_SHA" ]]; then
-            git fetch --no-tags --depth=1 origin "$analysis_sha"
-          fi
-          git worktree add --detach "$RUNNER_TEMP/raw-analysis" "$analysis_sha"
-          cd "$RUNNER_TEMP/raw-analysis"
-          test "$(git rev-parse HEAD)" = "$analysis_sha"
-          # Replays share caches only when their input pins and dependency locks agree.
-          for pin in data/metadata/data_manifest.csv results/ai_audit/current_geo_archive_pins.json \
-              requirements-lock.txt renv.lock; do
-            cmp "$GITHUB_WORKSPACE/$pin" "$pin"
-          done
-          cd "$GITHUB_WORKSPACE"
-          pins=()
-          if [[ "$ARCHIVE_IDENTITY" == current-geo ]]; then
-            pins=(--alternate-pins results/ai_audit/current_geo_archive_pins.json)
-          fi
-          python scripts/stage_geo_inputs.py --download --cache "$RUNNER_TEMP/geo-cache" \
-            --worktree "$RUNNER_TEMP/raw-analysis" \
-            --evidence "$RUNNER_TEMP/raw-evidence/inputs.json" "${pins[@]}"
+          bash scripts/prepare_pinned_run.sh
       - name: Save verified GEO cache
         if: steps.geo-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -159,27 +166,7 @@ jobs:
           key: ${{ steps.r-cache.outputs.cache-primary-key }}
       - name: Execute and record the raw-CEL pipeline
         run: |
-          set -o pipefail
-          cd "$RUNNER_TEMP/raw-analysis"
-          logs="$RUNNER_TEMP/raw-evidence"
-          touch "$logs/pipeline-start"
-          printf 'stage,status,exit_code\n' > "$logs/stages.csv"
-          blocked=0
-          for target in audit extract preprocess convert differential-expression sensitivity composition \
-              stress train compact-panel enrichment confounding permutation threshold validate \
-              tables figures manuscript quality full-data-test; do
-            if (( blocked )); then
-              printf '%s,BLOCKED,\n' "$target" >> "$logs/stages.csv"
-              continue
-            fi
-            if make "$target" 2>&1 | tee "$logs/$target.log"; then
-              printf '%s,PASS,0\n' "$target" >> "$logs/stages.csv"
-            else
-              printf '%s,FAIL,%s\n' "$target" "$?" >> "$logs/stages.csv"
-              blocked=1
-            fi
-          done
-          exit "$blocked"
+          bash scripts/execute_pinned_run.sh
       - name: Collect fresh publication outputs and verify hashes
         env:
           ARCHIVE_IDENTITY: ${{ inputs.inputs }}
@@ -202,3 +189,70 @@ jobs:
           path: ${{ runner.temp }}/raw-evidence/
           if-no-files-found: ignore
           retention-days: 14
+
+  phase-ii-replay:
+    if: inputs.runner == 'phase-ii-replay'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-lock.txt
+      - name: Verify original archive identity and replay predictions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14221831791/zip" > original.zip
+          echo "96b0909b9213a2849a2c14efd0cfd8dfdf4b907ddece5b7472fc66394ea3c357  original.zip" | sha256sum -c -
+          unzip -q original.zip -d original
+          python "$GITHUB_WORKSPACE/scripts/verify_phase_ii.py" original replay.csv
+          python -c 'import pandas as pd; assert len(pd.read_csv("replay.csv")) == 1465'
+
+  compare-exports:
+    if: inputs.runner == 'compare-exports'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements-lock.txt
+      - name: Verify and compare the original and exact-revision exports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14221831791/zip" > original.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16000344000/zip" > baseline.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16000094749/zip" > integration.zip
+          echo "96b0909b9213a2849a2c14efd0cfd8dfdf4b907ddece5b7472fc66394ea3c357  original.zip" | sha256sum -c -
+          echo "f16b862dbf442b3f8bfc1382de9bdadce3da163bf57e5a83b2c68df1623cab3b  baseline.zip" | sha256sum -c -
+          echo "976850bba3cbe5a00cf9a80a9cbef31bcb2adca8605502572219a6f12d56bdbb  integration.zip" | sha256sum -c -
+          unzip -q original.zip -d original
+          unzip -q baseline.zip -d baseline
+          unzip -q integration.zip -d integration
+          python "$GITHUB_WORKSPACE/experiments/study_release/compare_hosted.py" \
+            original baseline 835263e526053d2043daf04eeb2212863489a047 7f4101a0e6b94e68ed2aa4f2f1a72ca45819a280
+          mv hosted-export-comparison.csv baseline-export-comparison.csv
+          python "$GITHUB_WORKSPACE/experiments/study_release/compare_hosted.py" \
+            baseline integration 7f4101a0e6b94e68ed2aa4f2f1a72ca45819a280 55215f1ceda2c7a4996e920b78f813422e39326f
+          python "$GITHUB_WORKSPACE/scripts/verify_phase_ii.py" baseline baseline-replay.csv
+          python "$GITHUB_WORKSPACE/scripts/verify_phase_ii.py" integration integration-replay.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: host-export-comparison
+          path: |
+            ${{ runner.temp }}/baseline-export-comparison.csv
+            ${{ runner.temp }}/hosted-export-comparison.csv
+            ${{ runner.temp }}/baseline-replay.csv
+            ${{ runner.temp }}/integration-replay.csv

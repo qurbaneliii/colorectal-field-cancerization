@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "740aaf0c5ec4c0ba72107b1d4ef50b5a309cb5cab88aa29ea73fc48594f778ee",
+  "bundle_sha256": "769e72193faae36bc78fc6f31ce84710f8994dd52dc14c91b6f7b193c443d126",
+  "classes": [
+    "normal_colon",
+    "primary_tumor"
+  ],
+  "count": 233,
+  "cutoff": 0.41,
+  "endpoint": "primary_tumor_vs_normal_colon",
+  "inputs_sha256": "6f1bc3c0d907865bf3d6a7a4ac035dd7cdcf903e30540e41ebd40543a85e1682",
+  "model_sha256": "4b88f062601e885032318df964893b2c38993b04d4dd181f77ef0e26188781ef",
+  "reference_sha256": "0c86ece1ebc88f01627851732ba66650ebbcc1295f279c3e1e35399b05691461",
+  "schema": 1,
+  "scores_sha256": "f003c20ff413bbf80b1804566c96f4a83a62ecc98cb0051fb2df19ed135af7e2"
+}

@@ -3,6 +3,9 @@ import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import numpy as np
 import pandas as pd
@@ -53,10 +56,35 @@ def evaluate(lock_path, model_path, mapping_path, matrix_path, metadata_path, *,
     values = expression[ordered.tolist()].to_numpy(dtype=float)
     if not np.isfinite(values).all():
         raise ValueError("Non-finite locked feature values")
+    if ("mean" in model) != ("scale" in model):
+        raise ValueError("Incomplete model scaler")
+    if "scale" in model:
+        mean, scale = (np.asarray(model[key], dtype=float) for key in ("mean", "scale"))
+        if (mean.shape != coefficients.shape or scale.shape != coefficients.shape
+                or not np.isfinite(mean).all() or not np.isfinite(scale).all() or (scale <= 0).any()):
+            raise ValueError("Invalid model scaler")
+        values = (values - mean) / scale
     probability = pd.Series(expit(values @ coefficients + model["intercept"]), index=expression.index)
 
     # Outcome metadata enters only after the complete fixed score vector exists.
     metadata = pd.read_csv(metadata_path, dtype=str, keep_default_na=False)
+    if "training_donors" in lock:
+        donors = lock["training_donors"]
+        if (not isinstance(donors, list) or not donors
+                or not all(isinstance(donor, str) and donor.strip() for donor in donors)
+                or len(set(donors)) != len(donors)):
+            raise ValueError("Expected unique canonical training donor identities")
+        if "donor_id" in metadata and metadata.donor_id.isin(donors).any():
+            raise ValueError("Development and evaluation donor overlap")
+    if "eligible" in metadata:
+        if ("platform" not in metadata or "platform" not in lock
+                or not metadata.platform.eq(lock["platform"]).all()
+                or not metadata.eligible.eq("True").all()
+                or not {"healthy", "cancer_associated_normal"} == {
+                    lock["negative_tissue"], lock["positive_tissue"]}):
+            raise ValueError("Eligibility output disagrees with the Task B assay or endpoint")
+        if "training_donors" not in lock:
+            raise ValueError("Eligibility output requires the canonical training donor inventory")
     if (ANNOTATION.difference(metadata) or metadata[list(ANNOTATION)].apply(
             lambda column: column.str.strip().eq("").any()).any()
             or metadata.sample_id.duplicated().any() or not set(metadata.tissue).issubset(LABELS)

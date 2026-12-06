@@ -14,12 +14,18 @@ write_sidecars <- function(result, dest, gsm) {
               row.names=FALSE)
 }
 for (accession in c("GSE44076", "GSE41258")) {
-  meta <- read.csv(file.path("data/metadata", paste0(tolower(accession), "_samples.csv")))
-  meta <- meta[meta$inclusion_status == "included", ]
+  if (accession == "GSE41258") {
+    roster <- read.csv("results/phase_iii/frozen_preprocessing/external_frozen_locked_scores.csv",
+                       colClasses=c(sample_id="character", score="NULL"))
+    sample_ids <- roster$sample_id
+  } else {
+    meta <- read.csv("data/metadata/gse44076_samples.csv")
+    sample_ids <- meta$geo_accession[meta$inclusion_status == "included"]
+  }
   files <- list.files(file.path(args[1], accession), recursive=TRUE, full.names=TRUE,
                       pattern="[Cc][Ee][Ll]\\.gz$")
   ids <- regmatches(basename(files), regexpr("GSM[0-9]+", basename(files)))
-  stopifnot(!anyDuplicated(ids), all(meta$geo_accession %in% ids))
+  stopifnot(!anyDuplicated(ids), all(sample_ids %in% ids))
   dest <- file.path(args[2], accession)
   dir.create(dest, showWarnings=FALSE)
   design <- if (accession == "GSE44076") "pd.hg.u219" else "hgu133acdf"
@@ -28,7 +34,7 @@ for (accession in c("GSE44076", "GSE41258")) {
                          mapping=digest::digest(file=file.path("data/metadata",
                            paste0(accession, "_probe_gene_mapping_raw_cel_rma.csv")), algo="sha256"))
   probe_indices <- NULL
-  for (gsm in meta$geo_accession) {
+  for (gsm in sample_ids) {
     output <- file.path(dest, paste0(gsm, ".rds"))
     # Resume only verified per-CEL and code-identical statistics.
     cel <- files[match(gsm, ids)]

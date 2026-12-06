@@ -49,7 +49,5 @@ platform$normalized_probe_sets <- nrow(probe_expr)
 platform$normalized_genes <- nrow(gene_expr)
 write.csv(platform, "data/metadata/GSE41258_platform_validation.csv", row.names = FALSE)
 if (!identical(Sys.getenv("SKIP_ARRAY_QUALITY_METRICS"), "1")) {
-if (!identical(Sys.getenv("SKIP_ARRAY_QUALITY_METRICS"), "1")) {
   run_array_quality_metrics(eset, metadata, "GSE41258")
-}
 }

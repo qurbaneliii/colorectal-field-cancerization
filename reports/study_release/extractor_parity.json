@@ -1,0 +1,8 @@
+{
+  "verified_samples": 246,
+  "equal_cache_payload_hashes": 246,
+  "distinct_extractor_digests": [
+    "b873beedd4cfca796eab5035e95d051873b6f9d7fa85730bfea783609a66d5ae",
+    "9a9083eb9037955379234282046665b7415fe7d5d4abe162aeb46ed3331c057e"
+  ]
+}
