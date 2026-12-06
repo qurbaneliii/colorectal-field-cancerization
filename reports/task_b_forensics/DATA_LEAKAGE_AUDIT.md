@@ -1,0 +1,9 @@
+# Leakage and calibration boundaries
+
+Historical compact-panel outer splits have disjoint donors and align with the archived fold assignments. Feature ranking and panel choice operate within outer development splits. The cohort-wide RMA transform estimates normalization across the entire cohort before cross-validation. This is confirmed test-distribution contamination for an independently applicable score. It is distinct from direct outcome leakage. The historical raw and deposited expression routes remain retrospective comparators.
+
+The prior single-array PM pipeline separates local extraction from training-reference interpolation. The fixed annotation mapping requires no outcome or cohort estimate. Within a split, local nuisance projections, supervised feature rankings, scaling and classifier fits use only its training data. Calibration must additionally avoid exposing the calibration unit to supervised selection or tuning of its input score. NEST-CAL-B-02 uses a new selection procedure inside every calibration-score training subset. The outer holdout is never passed to the tuning helper. Training cutoffs are derived from cross-fitted predictions and are frozen for outer scoring.
+
+The original archive used float32 estimator output. Binary columns sum to one within float32 rounding. The audit had initially applied a tighter float64 sum tolerance and stopped before verifying the curves. A bound of two float32 epsilons preserves the check. The corrected replay verified predictions, folds, labels and curves. Probability magnitudes still require calibration assessment even under perfect ranking.
+
+Independent test outcomes are unavailable for Task B. The previously exposed GSE4107 result stays out of method selection. The Task C transport artifact is separately locked and corresponds to a different tissue endpoint.
