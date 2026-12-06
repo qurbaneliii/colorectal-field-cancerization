@@ -1,0 +1,20 @@
+[
+  {
+    "package": "pd.hg.u219",
+    "version": "3.12.0",
+    "source_sha256": "b311612d90887834e0a3e17a857712becba73baa87bbcda3f803391a0bdc7812",
+    "archive_sequence_sha256": "4c883036b88894283b34d4a9cce91ab87d2dc8375c60375210d677b5d3b69b62",
+    "width": 25,
+    "matched_unique_coordinates": 548517,
+    "status": "PASS"
+  },
+  {
+    "package": "pd.hg.u133a",
+    "version": "3.12.0",
+    "source_sha256": "f354a89524b839a6ef1f8329500b2e94756440776f99185cdc61cd2f6a2c7321",
+    "archive_sequence_sha256": "da8a5b6505435d3ef2851d5daeda369447606aea60ec4b83a67027a32c1c2fcb",
+    "width": 25,
+    "matched_unique_coordinates": 247965,
+    "status": "PASS"
+  }
+]

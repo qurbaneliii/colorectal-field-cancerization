@@ -5,7 +5,9 @@ Package catalogs and sources were examined against Bioconductor 3.21. Neither pa
 | Comparator | HG-U219 | HG-U133A | Execution decision |
 |---|---|---|---|
 | fRMA | A manufacturer probe package exists, while the 3.21 annotation catalog has no HG-U219 fRMA reference vector package | hgu133afrmavecs 1.5.0, GPL ≥2, is available | Cross-platform comparison BLOCKED by the lack of a comparable locked development reference and unaudited reference-training cohort overlap. An HG-U133A-only assay check would answer a different question. |
-| SCAN.UPC 2.50.0, MIT | pd.hg.u219 3.12.0 and hgu219probe 2.18.0 are cataloged | pd.hg.u133a 3.12.0 and hgu133aprobe 2.18.0 are cataloged | NOT RUN. Source inspection verified the oligo CEL entry point and probe-sequence model. Exact SCAN package routing, sequence alignment to PM coordinates and finite output for both chip types still require real-CEL acceptance. |
+| SCAN.UPC 2.50.0, MIT | pd.hg.u219 3.12.0 and hgu219probe 2.18.0 are cataloged | pd.hg.u133a 3.12.0 and hgu133aprobe 2.18.0 are cataloged | Sequence-coordinate preflight PASS. SCAN normalization NOT RUN. Both native designs package unique 25-mer PM sequences in the same coordinate order as their SQLite PM probes. Finite output and model comparability still require real-CEL acceptance. |
+
+SCAN identifies PM probes with width 25 through the oligo pmSequence entry point. The package archive audit verified 548,517 HG-U219 and 247,965 HG-U133A sequences against their corresponding SQLite feature IDs. [Sequence evidence](scan_sequence_preflight.json)
 
 SCAN estimates sequence-dependent nuisance effects per array. fRMA depends on chip-specific learned parameters. The current PM comparator uses development-fitted quantile grids and frozen annotation. The rank-only comparison holds probeset summarization fixed and removes the target interpolation. Joint RMA and the frozen PM method differ at both normalization and summarization.
 
