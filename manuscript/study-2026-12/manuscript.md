@@ -1,6 +1,7 @@
 # Single-array preprocessing and transport of colorectal tissue transcriptomic scores
 
-Qurbanəli Feyzullayev · Independent researcher  
+Qurbanəli Feyzullayev · Independent researcher
+
 Corresponding author · qurbanelifeyzullayev@gmail.com
 
 ## Abstract
