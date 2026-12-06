@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "inventory_commit": "beb272c67213bb09bc85cfde0610a834f9c3d2d8",
+  "inventory_commit": "beb78fa7577cdb4bbf7da22e6341a35983817e42",
   "workflow_commit": null,
-  "inventoried_utc": "2026-12-06T17:40:19.471863+00:00",
+  "inventoried_utc": "2026-12-06T17:42:50.887792+00:00",
   "hash_policy": "exact bytes SHA-256",
   "artifacts": [
     {
@@ -142,8 +142,8 @@
     },
     {
       "path": "manuscript/study-2026-12/manuscript.md",
-      "bytes": 13582,
-      "sha256": "36615e09ddee0b1eee8b17e5df128ee2c83ac32087f3e5429a7c5cc67c0d7984",
+      "bytes": 14204,
+      "sha256": "0569d208393f59df1dbfc7e55172624c81759a9d7d453646ac51ea38bbc4cebb",
       "role": "draft publication",
       "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
       "producer": "study authorship draft",
@@ -172,8 +172,8 @@
     },
     {
       "path": "manuscript/study-2026-12/supplement.md",
-      "bytes": 4779,
-      "sha256": "ad5185f39891adf6c5eb1ef70dc03029ae78020629a92f14f2b5ee57e1463951",
+      "bytes": 5700,
+      "sha256": "5e6e72e4a3ca4fb81bdcf557e3caff27780d0fd4249fdafd832beeac9392f8f0",
       "role": "draft publication",
       "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
       "producer": "study authorship draft",
@@ -440,6 +440,47 @@
         "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
         "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
         "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/tables/supplementary_full_raw_cel_de_results.csv",
+      "bytes": 43554866,
+      "sha256": "cbfc125c5cb044e8b4fd45f748da867b0c4e5c58b60f141b288ed4c6ace705f7",
+      "role": "archived gene effect evidence",
+      "analysis_commit": null,
+      "producer": "R/04_differential_expression.R",
+      "format": "csv",
+      "input_sha256": {
+        "reports/result_artifact_manifest.csv": "2f6d4057f407d15cfbcdd6d67dae048dae9e8083a21f3f8e91a1e6c97a342a89"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/figures/paired_tumor_vs_adjacent_volcano.png",
+      "bytes": 492783,
+      "sha256": "01d7100183a2fe84106fe17166e1f12a9d41561b504f5dcb9fa79a8674c3db2f",
+      "role": "archived publication figure",
+      "analysis_commit": null,
+      "producer": "scripts/build_publication_figures.py",
+      "format": "png",
+      "input_sha256": {
+        "results/tables/supplementary_full_raw_cel_de_results.csv": "cbfc125c5cb044e8b4fd45f748da867b0c4e5c58b60f141b288ed4c6ace705f7",
+        "reports/result_artifact_manifest.csv": "2f6d4057f407d15cfbcdd6d67dae048dae9e8083a21f3f8e91a1e6c97a342a89"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/figures/paired_tumor_vs_adjacent_volcano.pdf",
+      "bytes": 255921,
+      "sha256": "f959a2ef817c13be819101b07f207f73d36d94be5e0a86ec81994bf1f0bdc8a5",
+      "role": "archived publication figure",
+      "analysis_commit": null,
+      "producer": "scripts/build_publication_figures.py",
+      "format": "pdf",
+      "input_sha256": {
+        "results/tables/supplementary_full_raw_cel_de_results.csv": "cbfc125c5cb044e8b4fd45f748da867b0c4e5c58b60f141b288ed4c6ace705f7",
+        "reports/result_artifact_manifest.csv": "2f6d4057f407d15cfbcdd6d67dae048dae9e8083a21f3f8e91a1e6c97a342a89"
       },
       "status": "VERIFIED"
     },
