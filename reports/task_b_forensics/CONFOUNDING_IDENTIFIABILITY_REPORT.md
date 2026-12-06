@@ -1,0 +1,9 @@
+# Task B identifiability
+
+GSE44076 contains 148 distinct Task B donors, 50 healthy colonoscopy controls and 98 CRC-associated normal resection specimens. The source study describes macroscopically normal mucosa from the proximal surgical margin and a minimum distance of 10 cm from the tumor. It also has 98 complete tumor–normal pairs. The latter supply a within-patient specimen contrast with a different target.
+
+In the design `[1, CRC status, resection]`, the two exposure columns are identical. The rank is two and the exact null vector is `[0, 1, -1]`. For any gene and any scalar h, adding h to the disease coefficient and removing h from the procurement coefficient preserves its fitted values. A model can therefore estimate their sum in this study, with covariate conditioning where justified. No modeling method can recover separate coefficients from the observed cells alone. Demographic strata can have both diagnoses, but neither collection method has both diagnoses. [Design output](../../results/TASK-B-DESIGN-02/design.json) · [Source study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4023701/)
+
+Batch, scan date, processing date and center have no donor-level values in the repository Task B metadata. Normal-sample stage fields are placeholders. Individual distance, ischemia duration and detailed preservation are unavailable at donor level. Technical diagnostics derived from expression are downstream assay summaries and must be treated as such. [Missingness](../../results/TASK-B-DESIGN-02/metadata_missingness.csv)
+
+The missing comparison is a normal-biopsy contrast between cases and controls at common sites, handling and histological eligibility. Pairing procurement methods within cases in another study can inform handling hypotheses. Transporting such effects across settings would require justified invariance or a design with independent overlap of diagnosis and acquisition.
