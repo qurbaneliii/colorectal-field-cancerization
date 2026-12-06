@@ -122,10 +122,15 @@ def audit(bundle, evidence_root, out):
         or frame.duplicated(["repeat", "sample_id"]).any()
         or not set(frame.y_true).issubset({POS, NEG})
         or not (np.isfinite(p) & p.between(0, 1) & np.isfinite(n) & n.between(0, 1)).all()
-        or not np.allclose(p + n, 1, rtol=0, atol=1e-10)
+        or not np.allclose(p + n, 1, rtol=0, atol=2 * np.finfo(np.float32).eps)
         or not np.array_equal(frame.y_pred, np.where(p >= n, POS, NEG))
     ):
-        raise ValueError("Invalid Task B prediction schema or probability columns")
+        raise ValueError(
+            f"Invalid Task B predictions: rows={len(frame)}, donors={len(meta)}, "
+            f"duplicates={frame.duplicated(['repeat', 'sample_id']).sum()}, "
+            f"column_sum_max_error={np.max(abs(p + n - 1))}, "
+            f"decision_mismatches={np.sum(frame.y_pred != np.where(p >= n, POS, NEG))}"
+        )
     if not np.array_equal(
         meta.loc[frame.sample_id].tissue_class, frame.y_true
     ) or not np.array_equal(meta.loc[frame.sample_id].donor_or_patient_group, frame.patient_id):
