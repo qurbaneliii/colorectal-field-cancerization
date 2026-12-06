@@ -81,7 +81,11 @@ The author declares no competing interests.
 
 ## Figure legends
 
+![Specimen flow and discrimination benchmark](evidence/benchmark-v1.png)
+
 **Figure 1.** GSE44076 specimen flow and procurement, donor-grouped development Task B AUC, and GSE41258 transport AUC and specificity. Intervals condition on the stored predictions. [Figure 1](evidence/benchmark-v1.pdf)
+
+![Calibration and paired transport differences](evidence/calibration-v1.png)
 
 **Figure 2.** Retrospective GSE41258 calibration by decile of the unit score scale and paired frozen-minus-joint RMA L2 differences. Marker size reflects bin occupancy. The diagonal indicates perfect descriptive calibration. [Figure 2](evidence/calibration-v1.pdf)
 
