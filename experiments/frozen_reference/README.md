@@ -31,3 +31,10 @@ The committed result files preserve their measured bytes through `.gitattributes
 
 This is fixed-panel conditional research. See the protocol and limitations before
 interpreting a successful software run as evidence about clinical transport.
+
+
+This entry point is the archived fixed-panel comparison. It uses the published
+external specimen roster during extraction and opens outcome metadata after both
+score tables have been written. For separate executable fit, scoring and
+evaluation stages from CEL files, use the study runbook.
+[Study runbook](../../reports/study_release/RUNBOOK.md)
