@@ -20,8 +20,8 @@ METRICS = ["roc_auc", "balanced_accuracy", "f1_macro", "brier_score", "log_loss"
 def contrasts(y, frame, ix):
     values = []
     for method in ["frozen", "rank"]:
-        p = frame["probability"][method].to_numpy()[ix]
-        d = frame["decision"][method].to_numpy()[ix]
+        p = frame["probability"][method].to_numpy(dtype=float)[ix]
+        d = frame["decision"][method].to_numpy(dtype=bool)[ix]
         values.append(binary_metrics(y[ix], d, p))
     return [values[0][name] - values[1][name] for name in METRICS]
 
