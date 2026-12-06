@@ -141,3 +141,10 @@ historical replay, single-array development and locked scoring commands. The
 [English manuscript and supplement](manuscript/study-2026-12/manuscript.md) report
 the retrospective preprocessing benchmark and the limits of the acquisition-confounded
 Task B comparison.
+
+### Software license
+
+The project's original analysis software is available under the MIT license.
+GEO records, third-party packages, probe annotations and external reference
+materials remain governed by their source terms. [MIT license](LICENSE) ·
+[GEO data disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html)

@@ -51,6 +51,6 @@ Python 3.12.14 locked dependencies, pip check, compileall, Ruff, synthetic smoke
 | Software readiness | BLOCKED for full release | Local core, synthetic and narrow raw-CEL acceptance passed. Full-data workflow and export collector completion must be recorded for the designated analysis revisions. |
 | Retrospective evidence readiness | PASS for measured scope | Raw-CEL development, retrospective fixed-panel transport, independent replays and figure row sources verified. This scope uses the documented conditional estimands and benchmark. |
 | Task B acquisition-matched validation | BLOCKED | Verified Type I access and allowed outputs, eligible matched donors, canonical overlap review, SNORA12 and full-model scale/assay verification are required. |
-| Submission readiness | BLOCKED | Waiting for author approval, domain review, publication disclosures, a license decision and journal checklist review. English draft, supplement, reporting crosswalk and shortlist prepared. |
+| Submission readiness | BLOCKED | Waiting for author approval, domain review, publication disclosures and journal checklist review. The owner approved the MIT software license. English draft, supplement, reporting crosswalk and shortlist prepared. |
 
 Issues #5, #6 and #7 remain open. #5 needs historical TAR or member evidence. #6 needs the controlled-data and assay gates. #7 needs an established single-array comparison and acceptance of the remaining development sensitivities.

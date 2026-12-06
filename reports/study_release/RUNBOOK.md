@@ -17,7 +17,7 @@ Both replay commands read the tracked snapshots. Pass `--replay-output /path/to/
 
 ## Current GEO full-data pipeline
 
-The audited revision is `7f4101a0e6b94e68ed2aa4f2f1a72ca45819a280`. The integration workflow replay was dispatched at `55215f1ceda2c7a4996e920b78f813422e39326f`. Use `archive=current-geo` for the public current-GEO archive identity when invoking the corresponding local preparation. The workflow dispatch field is named `inputs` and uses `current-geo`. The historical TAR byte identity remains open. The collector checks generation timestamps, stage success, analysis/workflow revision and output digests. When using a local workflow, prepare the five locked inputs in a separate worktree using the staging CLI, then execute `make all` there.
+The audited revision is `7f4101a0e6b94e68ed2aa4f2f1a72ca45819a280`. The integration workflow replay was dispatched at `55215f1ceda2c7a4996e920b78f813422e39326f`. Use the current-GEO pin file as the local staging argument. For workflow dispatch set `inputs=current-geo`. The historical TAR byte identity remains open. The collector checks generation timestamps, stage success, analysis/workflow revision and output digests. When using a local workflow, prepare the five locked inputs in a separate worktree using the staging CLI, then execute `make all` there.
 
 [Baseline workflow](https://github.com/qurbaneliii/colorectal-field-cancerization/actions/runs/47672965215) · [Integration workflow](https://github.com/qurbaneliii/colorectal-field-cancerization/actions/runs/47674178280) · [Pins](current-geo-inputs.json)
 
@@ -45,4 +45,5 @@ The original DEV-PM-01 used analysis revision `34d1598f63bc1eb598124ab21c510ce13
 
 ## Run and release policy
 
-Raw archives, probe designs and generated matrices use bytewise SHA-256. Text differences are examined with explicit CRLF-to-LF conversion only during historical reconciliation. Release checks use exact bytes. Publication PDFs may record new renderer timestamps. The release manifest records the shipped PDF bytes. Original historical model cards and table aliases remain where existing scripts reference them. Archived evidence has its own source provenance. The repository owner must choose a software license before a formal release.
+Raw archives, probe designs and generated matrices use bytewise SHA-256. Text differences are examined with explicit CRLF-to-LF conversion only during historical reconciliation. Release checks use exact bytes. Publication PDFs may record new renderer timestamps. The release manifest records the shipped PDF bytes. Original historical model cards and table aliases remain where existing scripts reference them. Archived evidence has its own source provenance. The owner approved MIT for the original analysis software on 6 December 2026.
+GEO records, third-party packages and annotation materials follow their source terms.
