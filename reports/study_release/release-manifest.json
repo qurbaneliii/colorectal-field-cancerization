@@ -1,0 +1,447 @@
+{
+  "schema": 1,
+  "inventory_commit": "0860817f76eea01c85406a273d368f59a8ab4b41",
+  "workflow_commit": null,
+  "inventoried_utc": "2026-12-06T17:36:30.426266+00:00",
+  "hash_policy": "exact bytes SHA-256",
+  "artifacts": [
+    {
+      "path": "manuscript/study-2026-12/evidence/benchmark-v1.pdf",
+      "bytes": 21864,
+      "sha256": "9999265c271fb102d2555da01e19943bba8f0ea088ab0a0230d35e24298177c0",
+      "role": "draft publication",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/publication.py",
+      "format": "pdf",
+      "input_sha256": {
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/phase_iii/frozen_preprocessing/publication_manifest.json": "0bd01da31013d9ba1d08172a0d368037734246540db6edb9b0761a4c4ed865fb"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "manuscript/study-2026-12/evidence/benchmark-v1.png",
+      "bytes": 145115,
+      "sha256": "dc5fafecfb6e0a579494c83ba6988d8f80df0770d16a16723c9645c9d8da46e1",
+      "role": "draft publication",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/publication.py",
+      "format": "png",
+      "input_sha256": {
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/phase_iii/frozen_preprocessing/publication_manifest.json": "0bd01da31013d9ba1d08172a0d368037734246540db6edb9b0761a4c4ed865fb"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "manuscript/study-2026-12/evidence/calibration-v1.pdf",
+      "bytes": 23839,
+      "sha256": "8f53ab91bd02b0588b88352954f6eec84b8b7ae291c8ac48f715d146ac82cc2e",
+      "role": "draft publication",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/publication.py",
+      "format": "pdf",
+      "input_sha256": {
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/phase_iii/frozen_preprocessing/publication_manifest.json": "0bd01da31013d9ba1d08172a0d368037734246540db6edb9b0761a4c4ed865fb"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "manuscript/study-2026-12/evidence/calibration-v1.png",
+      "bytes": 160917,
+      "sha256": "55b9bd16006105bf230f721816458acc10382b72bceabea7bcde8b8b3f2e6c56",
+      "role": "draft publication",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/publication.py",
+      "format": "png",
+      "input_sha256": {
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/phase_iii/frozen_preprocessing/publication_manifest.json": "0bd01da31013d9ba1d08172a0d368037734246540db6edb9b0761a4c4ed865fb"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "manuscript/study-2026-12/evidence/development_summary.csv",
+      "bytes": 19266,
+      "sha256": "95a334b675324275b6765042c1f238f6ba6bc65390100b3687e48bfab1b72090",
+      "role": "draft publication",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/publication.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/phase_iii/frozen_preprocessing/publication_manifest.json": "0bd01da31013d9ba1d08172a0d368037734246540db6edb9b0761a4c4ed865fb"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "manuscript/study-2026-12/evidence/paired_preprocessing_contrasts.csv",
+      "bytes": 1191,
+      "sha256": "3d135bd952404d028621cd44f2b6b817609fdfe794b65eae1ce2f80f99ea4d35",
+      "role": "draft publication",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/publication.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/phase_iii/frozen_preprocessing/publication_manifest.json": "0bd01da31013d9ba1d08172a0d368037734246540db6edb9b0761a4c4ed865fb"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "manuscript/study-2026-12/evidence/transport_calibration_bins.csv",
+      "bytes": 1873,
+      "sha256": "6f83fc8d358d254dceb936888e0671c9b30a5ef10c5fcc93f3ca139fc7900332",
+      "role": "draft publication",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/publication.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/phase_iii/frozen_preprocessing/publication_manifest.json": "0bd01da31013d9ba1d08172a0d368037734246540db6edb9b0761a4c4ed865fb"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "manuscript/study-2026-12/evidence/transport_summary.csv",
+      "bytes": 6684,
+      "sha256": "ece227ebc9eff32a05f5b0dc5390d1403293ca9fb0a5c408ffc4111c598e2be0",
+      "role": "draft publication",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/publication.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/phase_iii/frozen_preprocessing/publication_manifest.json": "0bd01da31013d9ba1d08172a0d368037734246540db6edb9b0761a4c4ed865fb"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "manuscript/study-2026-12/journals.md",
+      "bytes": 2923,
+      "sha256": "3c7701e3d21605ba9ff42b2be4a2799aa6eaa5d9519badcf0374fcbcfcc4a644",
+      "role": "draft publication",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "study authorship draft",
+      "format": "md",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "reports/study_release/SAP.md": "3a9f83400ec7571a46b835e24d316108fd85d4d55bfca30fe721629ab145c3a8"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "manuscript/study-2026-12/manuscript.md",
+      "bytes": 13583,
+      "sha256": "8a1c6a3e3048209327090ad8986deb9e993dfabdd903dea24d790b871eae84a3",
+      "role": "draft publication",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "study authorship draft",
+      "format": "md",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "reports/study_release/SAP.md": "3a9f83400ec7571a46b835e24d316108fd85d4d55bfca30fe721629ab145c3a8"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "manuscript/study-2026-12/reporting.md",
+      "bytes": 3363,
+      "sha256": "a534641e117707abacb4d5f4a0b06c27c1e802e23228d71d0eff38db3a2d9b1b",
+      "role": "draft publication",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "study authorship draft",
+      "format": "md",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "reports/study_release/SAP.md": "3a9f83400ec7571a46b835e24d316108fd85d4d55bfca30fe721629ab145c3a8"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "manuscript/study-2026-12/supplement.md",
+      "bytes": 4070,
+      "sha256": "76372404ffb7c173a4e471d88b02057c49fff7383f87682662084aed318b78fd",
+      "role": "draft publication",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "study authorship draft",
+      "format": "md",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "reports/study_release/SAP.md": "3a9f83400ec7571a46b835e24d316108fd85d4d55bfca30fe721629ab145c3a8"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/DEV-PM-01/execution.json",
+      "bytes": 1482,
+      "sha256": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+      "role": "measured evidence",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/development_pm/run.py",
+      "format": "json",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "reports/study_release/SAP.md": "3a9f83400ec7571a46b835e24d316108fd85d4d55bfca30fe721629ab145c3a8"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/DEV-PM-01/fold_metrics.csv",
+      "bytes": 70795,
+      "sha256": "5f0cfe765ccbe7b8e3f36e30b95e46e9825e99e789f5019598e8d9909c4bde0b",
+      "role": "measured evidence",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/development_pm/run.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "reports/study_release/SAP.md": "3a9f83400ec7571a46b835e24d316108fd85d4d55bfca30fe721629ab145c3a8"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/DEV-PM-01/partitions.csv",
+      "bytes": 253385,
+      "sha256": "141eefe53f698c4c6b553efc64628201a5ceeb06d1d914a0dae77e56af63adf0",
+      "role": "measured evidence",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/development_pm/run.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "reports/study_release/SAP.md": "3a9f83400ec7571a46b835e24d316108fd85d4d55bfca30fe721629ab145c3a8"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/DEV-PM-01/policies.csv",
+      "bytes": 20359,
+      "sha256": "38f1760d69b55545a447ccc4acaf644477897b9334411600f833d8b022a4edb1",
+      "role": "measured evidence",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/development_pm/run.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "reports/study_release/SAP.md": "3a9f83400ec7571a46b835e24d316108fd85d4d55bfca30fe721629ab145c3a8"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/DEV-PM-01/predictions.csv",
+      "bytes": 963853,
+      "sha256": "8132b91b78d0e1fbb83e42ef88a18bf5af25490afb79826996535fa61f5a0e3d",
+      "role": "measured evidence",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/development_pm/run.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "reports/study_release/SAP.md": "3a9f83400ec7571a46b835e24d316108fd85d4d55bfca30fe721629ab145c3a8"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/TRANSPORT-PM-01/bundle.json",
+      "bytes": 2666,
+      "sha256": "769e72193faae36bc78fc6f31ce84710f8994dd52dc14c91b6f7b193c443d126",
+      "role": "bundle inventory",
+      "analysis_commit": "e60eba1ea6e092b3334c8237e9ffd7622966d1f4",
+      "producer": "experiments/development_pm/transport.py",
+      "format": "json",
+      "input_sha256": {
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/TRANSPORT-PM-01/bundle.json": "769e72193faae36bc78fc6f31ce84710f8994dd52dc14c91b6f7b193c443d126"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/TRANSPORT-PM-01/evaluation.json",
+      "bytes": 696,
+      "sha256": "064e0c8e421be2fb88cb272219e9664115049a6690e450e410c878b7e3ee94b7",
+      "role": "measured evidence",
+      "analysis_commit": "e60eba1ea6e092b3334c8237e9ffd7622966d1f4",
+      "producer": "experiments/development_pm/transport.py",
+      "format": "json",
+      "input_sha256": {
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/TRANSPORT-PM-01/bundle.json": "769e72193faae36bc78fc6f31ce84710f8994dd52dc14c91b6f7b193c443d126"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/TRANSPORT-PM-01/historical_parity.json",
+      "bytes": 165,
+      "sha256": "2495a590f720da6002af9b119caf05580a689607c04e2bde16eb9e48f658e7fa",
+      "role": "measured evidence",
+      "analysis_commit": "e60eba1ea6e092b3334c8237e9ffd7622966d1f4",
+      "producer": "experiments/development_pm/transport.py",
+      "format": "json",
+      "input_sha256": {
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/TRANSPORT-PM-01/bundle.json": "769e72193faae36bc78fc6f31ce84710f8994dd52dc14c91b6f7b193c443d126"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/TRANSPORT-PM-01/raw_invariance.json",
+      "bytes": 170,
+      "sha256": "2f8dcb38fe4987210e7d762fff2222d5bdaca25180641c6738aaa05df12f8c71",
+      "role": "measured evidence",
+      "analysis_commit": "e60eba1ea6e092b3334c8237e9ffd7622966d1f4",
+      "producer": "experiments/development_pm/transport.py",
+      "format": "json",
+      "input_sha256": {
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/TRANSPORT-PM-01/bundle.json": "769e72193faae36bc78fc6f31ce84710f8994dd52dc14c91b6f7b193c443d126"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/TRANSPORT-PM-01/scores.csv",
+      "bytes": 27299,
+      "sha256": "f003c20ff413bbf80b1804566c96f4a83a62ecc98cb0051fb2df19ed135af7e2",
+      "role": "measured evidence",
+      "analysis_commit": "e60eba1ea6e092b3334c8237e9ffd7622966d1f4",
+      "producer": "experiments/development_pm/transport.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/TRANSPORT-PM-01/bundle.json": "769e72193faae36bc78fc6f31ce84710f8994dd52dc14c91b6f7b193c443d126"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/TRANSPORT-PM-01/scores.json",
+      "bytes": 684,
+      "sha256": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+      "role": "measured evidence",
+      "analysis_commit": "e60eba1ea6e092b3334c8237e9ffd7622966d1f4",
+      "producer": "experiments/development_pm/transport.py",
+      "format": "json",
+      "input_sha256": {
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/TRANSPORT-PM-01/bundle.json": "769e72193faae36bc78fc6f31ce84710f8994dd52dc14c91b6f7b193c443d126"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/TRANSPORT-PM-01/weights.json",
+      "bytes": 285,
+      "sha256": "4b88f062601e885032318df964893b2c38993b04d4dd181f77ef0e26188781ef",
+      "role": "measured evidence",
+      "analysis_commit": "e60eba1ea6e092b3334c8237e9ffd7622966d1f4",
+      "producer": "experiments/development_pm/transport.py",
+      "format": "json",
+      "input_sha256": {
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035",
+        "results/TRANSPORT-PM-01/bundle.json": "769e72193faae36bc78fc6f31ce84710f8994dd52dc14c91b6f7b193c443d126"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/VERIFY-PM-01/development_intervals.csv",
+      "bytes": 42778,
+      "sha256": "d30352686381f22fdff82d7dc38291bad9391ebcf82dd7f782fa37796129c22c",
+      "role": "measured evidence",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/verify_study.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/VERIFY-PM-01/feature_stability.csv",
+      "bytes": 6686,
+      "sha256": "796770cc211e5beffc13989955d63611d2e0da47b71e86fb722944fee024ba87",
+      "role": "measured evidence",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/verify_study.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/VERIFY-PM-01/repeat_mean.csv",
+      "bytes": 319563,
+      "sha256": "2d666bb64c10ba6906dd7ac6ac48be64fd1d40434a4797ebf1de95ac7c221656",
+      "role": "measured evidence",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/verify_study.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/VERIFY-PM-01/replay.json",
+      "bytes": 614,
+      "sha256": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+      "role": "measured evidence",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/verify_study.py",
+      "format": "json",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/VERIFY-PM-01/task_b_subsets.csv",
+      "bytes": 3325,
+      "sha256": "5cdc39e0e73c86acc657ea03846e9953be07a05c1bf164fcb14eb17ba3362df0",
+      "role": "measured evidence",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/task_b_subsets.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035"
+      },
+      "status": "VERIFIED"
+    },
+    {
+      "path": "results/VERIFY-PM-01/transport_intervals.csv",
+      "bytes": 6715,
+      "sha256": "faa2b61d813d34767d65a3346feefc285fa8ad4fb29f56fc8a66a0677dced3a1",
+      "role": "measured evidence",
+      "analysis_commit": "34d1598f63bc1eb598124ab21c510ce133d71bc8",
+      "producer": "experiments/study_release/verify_study.py",
+      "format": "csv",
+      "input_sha256": {
+        "results/DEV-PM-01/execution.json": "5a5d18e2bea7e0e242338b2fc169732b79817cd59208141374e1e2782574185d",
+        "results/VERIFY-PM-01/replay.json": "96a1a2d4a3e5c6343364ef565faa21c8eeba2cc4e66da0f207ee09d6ba2d8804",
+        "results/TRANSPORT-PM-01/scores.json": "0e449b9be9a69202766f6f39b14ee928d631d8eb3092cbc2f03115fdda2d6035"
+      },
+      "status": "VERIFIED"
+    }
+  ]
+}
