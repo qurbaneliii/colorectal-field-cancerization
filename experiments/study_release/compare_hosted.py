@@ -96,6 +96,24 @@ def main():
                 change = "vector bytes changed, raster requires review"
         elif name.startswith("manuscript/"):
             change = "manuscript wording or metadata"
+        elif name.startswith("models/") and name.endswith(".json"):
+            left, right = [json.loads((root / name).read_text()) for root in (a.original, a.fresh)]
+            env = {"repository_commit", "software_versions"}
+            fields = {key for key in left.keys() | right.keys() if left.get(key) != right.get(key)}
+            change = (
+                "model card provenance only"
+                if fields <= env
+                else "model card fields: " + "|".join(sorted(fields))
+            )
+        elif name == "reports/external_validation_report.json":
+            left, right = [json.loads((root / name).read_text()) for root in (a.original, a.fresh)]
+            left.pop("evidence", None)
+            right.pop("evidence", None)
+            change = (
+                "external report provenance only"
+                if left == right
+                else "external report scientific content differs"
+            )
         else:
             change = "render, provenance or content difference pending interpretation"
         rows.append(
