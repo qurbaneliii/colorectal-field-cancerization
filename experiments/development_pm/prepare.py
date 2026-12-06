@@ -14,7 +14,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from src.data.provenance import file_sha256  # noqa: E402
+from src.data.provenance import file_sha256
 
 
 DESIGN_SHA = "509ad38eba47a07fe4ffea9593fc533551d63ea6c5ac07054721493417010662"
