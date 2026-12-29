@@ -9,6 +9,7 @@ import subprocess
 import sys
 import zipfile
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,6 +23,7 @@ BUNDLES = {
     "16000094749": "976850bba3cbe5a00cf9a80a9cbef31bcb2adca8605502572219a6f12d56bdbb",
 }
 METRICS = "results/metrics/"
+PANEL = ["CLC", "DYNC1H1", "FOS", "VIP", "SNORA12"]
 KEEP = {
     "nested_panel_outer_predictions.csv": "task",
     "fold_assignments.csv": "task",
@@ -94,7 +96,31 @@ def run(archives, out):
                 abs(value[a] - old[b]) for a, b in [("roc_auc", "roc_auc"), ("brier", "brier_score"),
                                                     ("macro_f1", "f1_macro"),
                                                     ("log_loss", "log_loss")])))
+    # Does held-out loss exceed the inner-validation loss of the panel each fold selected?
+    chosen = pd.read_csv(io.BytesIO(first["nested_panel_selection_decisions.csv"]))
+    chosen = chosen[chosen.task.eq(TASK) & chosen.selected].copy()
+    outer = pd.read_csv(io.BytesIO(first["nested_panel_outer_predictions.csv"]))
+    outer = outer[outer.task.eq(TASK)]
+    outer = outer.assign(loss=-np.log(outer.probability_adjacent_normal.where(
+        outer.y_true.eq(POS), outer.probability_healthy)))
+    keys = ["repeat", "outer_fold"]
+    gap = chosen[[*keys, "panel_size", "inner_log_loss"]].merge(
+        outer.groupby(keys, as_index=False).loss.mean().rename(columns={"loss": "outer_log_loss"}),
+        on=keys, validate="one_to_one")
+    gap["outer_minus_inner"] = gap.outer_log_loss - gap.inner_log_loss
+
+    # The archived model is parameterised for "healthy"; negate to describe the case class.
+    weights = pd.read_csv(io.BytesIO(first["elastic_net_fold_coefficients.csv"]))
+    weights = weights[weights.task.eq(TASK) & weights.gene_symbol.isin(PANEL)]
+    if set(weights["class"]) != {NEG}:
+        raise ValueError("Unexpected coefficient class")
+    signs = weights.assign(w=-weights.coefficient).groupby("gene_symbol").w.agg(
+        folds="size", folds_positive=lambda v: int((v > 0).sum()),
+        folds_negative=lambda v: int((v < 0).sum()), mean_case_coefficient="mean").reset_index()
+
     out.mkdir(parents=True, exist_ok=False)
+    gap.to_csv(out / "archived_panel_inner_outer_gap.csv", index=False)
+    signs.to_csv(out / "panel_fold_coefficient_signs.csv", index=False)
     for name, frame in tables.items():
         frame.to_csv(out / name, index=False)
     pd.DataFrame(rows).to_csv(out / "restated_confounding_metrics.csv", index=False)
@@ -108,7 +134,8 @@ def run(archives, out):
         note="Task B rows only; empty tumor-probability columns removed; values otherwise verbatim",
         output_sha256={p.name: file_sha256(p) for p in sorted(out.glob("*.csv"))})
     (out / "run.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    print(pd.DataFrame(rows).T.to_string())
+    print(pd.DataFrame(rows).T.to_string(), signs.to_string(), sep="\n")
+    print(gap.describe().to_string())
 
 
 if __name__ == "__main__":
