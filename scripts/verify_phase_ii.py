@@ -82,9 +82,11 @@ def main():
         assert set(zip(fold.sample_id, fold.patient_id)) == set(zip(expected.sample_id, expected.patient_id))
         classes = sorted(fold.y_true.unique())
         if len(classes) == 2:
-            positive = classes[1]
+            # Archived tables predate the positive_class column and used sorted class order.
+            stored = metrics.loc[key].get("positive_class")
+            positive = stored if isinstance(stored, str) else classes[1]
             probabilities = fold[["probability_" + label for label in classes]].to_numpy(float)
-            scores = probabilities[:, 1] / probabilities.sum(axis=1)
+            scores = probabilities[:, classes.index(positive)] / probabilities.sum(axis=1)
             add("nested_fold", key, binary_metrics(fold.y_true.eq(positive), fold.y_pred.eq(positive),
                                                   scores), metrics.loc[key], source)
         else:

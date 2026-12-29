@@ -20,6 +20,7 @@ from src.data.provenance import expression_path, result_root
 from src.modeling.evaluation import (
     classification_metrics,
     grouped_bootstrap_metrics,
+    positive_label,
     prediction_probabilities,
 )
 from src.modeling.pipelines import build_pipeline
@@ -329,6 +330,7 @@ def main() -> None:
                 "n_samples": len(averaged),
                 "n_patients": averaged["patient_id"].nunique(),
                 "panel_genes_locked": scenario != "demographic_only",
+                "positive_class": positive_label(classes),
                 **measured,
             }
         )
