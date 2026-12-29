@@ -1,9 +1,31 @@
-# External evidence and enrollment gate
+# External evidence and validation status
 
-**GSE4107** is a previously explored Task B association sensitivity. The published workflow has two reduced-panel recipes. The deposited-expression development refit reproduced AUC 0.99167. The archived current-GEO raw-RMA refit recorded AUC 0.98333. Both used 22 external donors and failed to call any CRC-associated donor at 0.50. The procurement contrast is shared with development, so this evidence cannot isolate disease-specific transport. [Calibration transfer](CALIBRATION_TRANSFER_REPORT.md) · [Original external study](https://pubmed.ncbi.nlm.nih.gov/17317818/)
+Updated 29 December 2026.
 
-**GSE41258** is retrospective Task C tumor–normal transport. It contains 233 specimens in 190 donors and is not a Task B cohort. The prior two-gene study showed stable ranking and a cutoff-sensitive specificity difference across preprocessing routes. Neither the full five-gene Task B score nor the three-gene Task C score has exact transport on that platform. [Model evidence](../study_release/MODEL_CARD.md)
+**Verdict.** Task B has no independent validation. The only external Task B cohort scored so far was already
+known to the project and has the same collection problem. No cohort that would fix this is openly available.
 
-**JGAD000785/JGAS000655** is the priority acquisition-matched lead. The original study reports 78 participants including 17 healthy, 55 CRC and 6 adenoma donors. These are recruitment numbers. A usable contrast requires one verified pretreatment normal sigmoid endoscopic specimen per donor, at least 10 cm from tumor for CRC, comparable handling, independent donor check and compatible assay scale. TruSeq Stranded mRNA enriches polyadenylated transcripts. Mature SNORA12 measurement remains unverified. The NBDC Type I conditions require approval and controlled storage. No restricted files were retrieved. The approval package must specify eligible researchers, computing location, retention, aggregate export limits and minimum required matrix plus specimen metadata. Confirm that appropriately licensed processed matrices can meet the assay gate before applying for or downloading raw reads. [Access and assay assessment](../study_release/ASSAY_FEASIBILITY.md) · [Precision planning](../study_release/VALIDATION_PRECISION.md) · [NBDC dataset](https://humandbs-production.ddbj.nig.ac.jp/dataset/JGAD000785)
+| Cohort | Endpoint | Status | What it shows |
+|---|---|---|---|
+| GSE4107 | Task B, four genes | Previously exposed sensitivity analysis, not validation | 22 donors. AUC 0.992 with the deposited matrix and 0.983 with raw RMA. At the locked 0.50 cutoff no patient is called positive, so sensitivity is 0. The collection contrast is the same as in development ([source](https://pubmed.ncbi.nlm.nih.gov/17317818/), [transfer report](CALIBRATION_TRANSFER_REPORT.md)) |
+| GSE41258 | Task C, tumour against normal | A different endpoint | 233 specimens from 190 donors. It says nothing about healthy against cancer-associated normal mucosa ([model card](../study_release/MODEL_CARD.md)) |
+| GSE37175, GSE90627 | Handling and location | Exploratory | Surgical tissue only, no healthy donors |
+| JGAD000785 | Task B with matched collection | BLOCKED | Controlled access. Up to 17 healthy and 55 CRC donors, all biopsied. SNORA12 not measurable ([access and feasibility](IKUTA_ACCESS_AND_FEASIBILITY.md)) |
 
-The prior work searched GEO/SRA, BioStudies, EGA, JGA/NBDC and TCGA/GTEx leads. The follow-up targeted published GEO matching, ex vivo handling and distance metadata. Discovery of a public association dataset does not restore prospective independence. See the [registry](DATASET_ELIGIBILITY_REGISTRY.csv) and [search record](DATASET_SEARCH_LOG.md).
+## Gate
+
+| Requirement for validation | JGAD000785 |
+|---|---|
+| Same collection method in both groups | PASS |
+| Donor-level independence from development | PARTIAL (plausible, needs identity check) |
+| Hospital and batch recorded and not aliased | BLOCKED (not published) |
+| Original five-gene model can be computed | FAIL |
+| Precision target (interval width 0.20 or less) | FAIL (about 0.26 at best, assuming AUC 0.70) |
+| Legal access | BLOCKED (approved institutional application needed) |
+
+A future test must fix the genes, normalisation, model and cutoff before labels are joined to expression.
+Public differential-expression tables from the same donors may support a direction check. They may not be
+used to choose genes for a test in those donors.
+
+See the [registry](DATASET_ELIGIBILITY_REGISTRY.csv), [search log](DATASET_SEARCH_LOG.md) and
+[precision planning](../study_release/VALIDATION_PRECISION.md).

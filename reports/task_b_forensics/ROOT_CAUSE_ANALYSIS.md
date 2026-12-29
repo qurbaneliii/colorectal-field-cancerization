@@ -1,20 +1,37 @@
 # Root-cause evidence matrix
 
-| Hypothesis | Status | Evidence and decision boundary |
-|---|---|---|
-| H01 Incorrect plotting or probabilities | Refuted under tested conditions | Both pinned hosted bundles reproduce the Git-tracked curve coordinates, positive-class convention, AUC, AP and calibration bins. Original tracked source bytes differ. |
-| H02 Patient-level leakage | Refuted under tested conditions | All 15 archive folds had disjoint donors and matched saved held-out identities. Three repeats were averaged per donor. |
-| H03 Global supervised feature selection | Refuted for the audited compact outer fits | The code ranks on outer training. Global descriptive differential expression and final panel refit are separate stages. The fully cross-fitted follow-up isolates each calibration evaluation from all training and tuning. |
-| H04 Cohort-wide preprocessing | Confirmed for historical RMA | Normalization used all arrays before splitting. AUC remains 1.0 under the independent PM representation with fold-trained reference, so cohort-wide RMA is not necessary for perfect ranking here. |
-| H05 Acquisition protocol | Confirmed complete alias | 50/50 controls use colonoscopy and 98/98 CRC-associated specimens use resection. Rank 2/3 and no shared acquisition stratum. Its standalone effect magnitude is unidentifiable. |
-| H06 Ischemia and handling | Supported as a plausible contributor | Stress-only AUC 0.9973 in DEV-PM-01. A 14-pair GSE37175 ex vivo delay signature gives Task B AUC 0.630. Duration, procedure and disease are not independently observed here. |
-| H07 Cell composition | Supported | Composition-proxy AUC 0.9857 and fold-local residualized AUC 0.887 in DEV-PM-01. Filtering marker genes alone preserved discrimination. Proxy scores concern RNA patterns rather than directly measured cell fractions. |
-| H08 Demographics/anatomy | Supported as a partial predictor | Metadata-only AUC 0.696 with age, sex and coarse side. No diagnosis-by-procurement overlap remains even after matching age, sex and side. |
-| H09 Platform and technical quality | Supported as shift, cause unallocated | Two cohort-RMA intensity summaries gave AUC 0.906. GSE4107 gene ranks and score log odds differed strongly within both classes. Platform, processing and cohort differ simultaneously. |
-| H10 Overfitting | Inconclusive beyond development | Learning remains high on the fixed development design with as few as 30 training donors. Negative-control refits do not reproduce observed discrimination. Generalization under a common procurement protocol remains unmeasured. |
-| H11 Cancer-specific field effect | Not identifiable | Case and acquisition coefficients are not separately estimable. Within-case FOS spatial differences support local heterogeneity under surgical sampling and cannot establish the missing cancer-free contrast. |
-| H12 Calibration and cutoff transport | Confirmed in exposed GSE4107 | Four-gene AUC 0.9917 and no positive calls at 0.50. Both class distributions concentrate far below cutoff. Platt improvement is measured within GSE44076 only. |
-| H13 Artifact provenance | Confirmed unresolved historical bytes | Exact hosted sources verified and numerical curve coordinates match. The old tracked source digest remains unmatched. |
-| H14 Interactions | Inconclusive | Multiple predictive proxies coexist. The exact acquisition alias precludes isolating their causal contributions. |
+Updated 29 December 2026. Statuses: `CONFIRMED`, `SUPPORTED`, `REFUTED UNDER TESTED CONDITIONS`,
+`INCONCLUSIVE`, `NOT IDENTIFIABLE`, `BLOCKED`.
 
-[Design](CONFOUNDING_IDENTIFIABILITY_REPORT.md) · [Prediction audit](TASK_B_FORENSIC_AUDIT.md) · [Prior matched sensitivities](../../results/VERIFY-PM-01/task_b_subsets.csv) · [Transport](CALIBRATION_TRANSFER_REPORT.md)
+**Short answer.** The perfect score is not a plotting, labelling, leakage, overfitting or array-batch
+artefact. It reflects a widespread expression difference between two groups that were also collected
+differently. The share due to cancer cannot be determined from this cohort.
+
+| ID | Possible cause of the perfect score | Status | Evidence |
+|---|---|---|---|
+| H01 | Wrong plotting, probabilities or class order | REFUTED UNDER TESTED CONDITIONS | 2,719 independent recalculations with no failure. A separate error was CONFIRMED: threshold metrics described healthy donors as positive. It does not affect AUC |
+| H02 | Same donor in training and test | REFUTED UNDER TESTED CONDITIONS | 15 folds, disjoint donors, unique arrays |
+| H03 | Genes selected with test-fold labels | REFUTED UNDER TESTED CONDITIONS | For the nested policies. CONFIRMED for later fixed-panel scenarios, whose panel used all donors |
+| H04 | Joint normalisation | REFUTED UNDER TESTED CONDITIONS as the cause | Its use is confirmed. Allowing Task B test arrays into the reference changed probabilities by at most 0.0009 and no call |
+| H05 | Different collection of the two classes | CONFIRMED as an exact alias. Effect size NOT IDENTIFIABLE | Rank 2 of 3 with two empty cells |
+| H06 | Ischaemia and handling | SUPPORTED as a contributor | Stress genes alone 0.997. External delay signature 0.630. Not necessary: removing listed genes leaves 1.000 |
+| H07 | Cell composition or tissue depth | SUPPORTED as a contributor | Markers alone 0.986. Adjusted score 0.887 |
+| H08 | Age, sex and side | SUPPORTED as a minor contributor | Metadata alone 0.696. Matched pairs still 1.000 |
+| H09 | Hybridisation plate or scan date | REFUTED UNDER TESTED CONDITIONS | Read from CEL headers. Balanced by class. AUC 1.000 within and across plates |
+| H10 | RNA extraction or labelling batch | INCONCLUSIVE | Not recorded. The groups have separate registration-number blocks |
+| H11 | Overfitting inside the cohort | REFUTED UNDER TESTED CONDITIONS | Training and held-out results are nearly equal. Shuffled labels fail. 565 genes reach AUC 0.90 alone |
+| H12 | Cancer-specific field effect | NOT IDENTIFIABLE | No case and control share a collection method |
+| H13 | Interaction of the above | NOT IDENTIFIABLE | Several correlated proxies under one alias |
+
+| ID | Related finding | Status | Evidence |
+|---|---|---|---|
+| R1 | The locked cutoff fails in GSE4107 | CONFIRMED | AUC 0.992, but all 22 donors called healthy. The cohort was already exposed and shares the collection contrast |
+| R2 | Bytes behind the tracked figure digest | INCONCLUSIVE | Numbers match two hosted bundles. The file itself was not found in any Git object |
+| R3 | Performance under matched collection | BLOCKED | No accessible eligible cohort |
+
+IDs were renumbered on 29 December: the former H09 (platform shift) and H12 (cutoff transport) are now R1, the
+former H10 is H11, H11 is H12, H13 is R2 and H14 is H13.
+
+[Design](CONFOUNDING_IDENTIFIABILITY_REPORT.md) · [Predictions](TASK_B_FORENSIC_AUDIT.md) ·
+[Leakage and overfitting](DATA_LEAKAGE_AUDIT.md) · [Biology](BIOLOGICAL_INTERPRETATION.md) ·
+[Transport](CALIBRATION_TRANSFER_REPORT.md)
