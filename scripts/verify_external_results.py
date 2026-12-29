@@ -27,6 +27,9 @@ ARTIFACTS = {
 }
 INTERVALS = "results/metrics/external_validation_bootstrap_ci.csv"
 REPORT = "reports/external_validation_report.json"
+LOCK = "requirements-lock.txt"
+# Exact dependency lock used by the published model run; never regenerate it.
+SNAPSHOT_LOCK = "config/execution_locks/external_validation_snapshot.txt"
 EXECUTION_ONLY = {
     "data/processed/GSE44076_gene_expression_raw_cel_rma.parquet",
     "data/processed/GSE41258_gene_expression_raw_cel_rma.parquet",
@@ -87,7 +90,9 @@ def verify(root: Path) -> dict:
     elif mode != "historical_prediction_replay":
         raise ValueError("Unknown external result evidence mode")
     for name in sorted(names):
-        if artifact_sha256(root / name) != evidence["sha256"].get(name):
+        # A snapshot records the lock it ran with, which later pin updates must not invalidate.
+        source = SNAPSHOT_LOCK if mode == "model_execution_snapshot" and name == LOCK else name
+        if artifact_sha256(root / source) != evidence["sha256"].get(name):
             raise ValueError(f"External evidence hash mismatch for {name}")
     return expected
 
