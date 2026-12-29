@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pytest
@@ -18,6 +19,7 @@ from scripts.run_acquisition_proxy_sensitivity import (
 from scripts.run_data_audit import record_input_manifest
 from scripts.run_processed_matrix_pipeline import load_probe_mapping
 from src.modeling.evaluation import classification_metrics, positive_label
+from src.visualization.publication_figures import save_figure
 
 # Six adjacent (one missed) and four healthy (two missed): every rate differs by class.
 Y_TRUE = np.array(["adjacent_normal"] * 6 + ["healthy"] * 4)
@@ -107,3 +109,16 @@ def test_a05_newer_r_output_replaces_a_stale_parquet(tmp_path):
     assert needs_conversion(parquet, fallback)
     os.utime(parquet, (300, 300))
     assert not needs_conversion(parquet, fallback)
+
+
+def test_a12_failed_figure_write_is_an_error(tmp_path, monkeypatch):
+    figure = plt.figure()
+    (tmp_path / "old.png").write_bytes(b"previous rendering")
+
+    def refuse(*args, **kwargs):
+        raise OSError("read-only")
+
+    monkeypatch.setattr(figure, "savefig", refuse)
+    with pytest.raises(OSError, match="read-only"):
+        save_figure(figure, tmp_path / "old")
+    plt.close(figure)
