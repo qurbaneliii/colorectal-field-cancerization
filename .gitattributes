@@ -2,3 +2,9 @@
 results/phase_iii/independent_validation/** -text
 # Preserve measured execution artifacts byte-for-byte, including recorded digests.
 results/phase_iii/frozen_preprocessing/** -text
+# The committed artifact manifest records byte-exact hashes of these trees.
+results/** -text
+reports/** -text
+manuscript/** -text
+models/** -text
+data/metadata/** -text

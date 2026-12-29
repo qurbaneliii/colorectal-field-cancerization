@@ -1,11 +1,8 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import os
-import subprocess
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -14,6 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.build_artifact_manifest import (
+    MANIFEST,
+    RUN_INVENTORY,
+    artifact_manifest,
+    run_inventory,
+)
 from scripts.verify_external_results import verify
 
 TABLES = ROOT / "results/tables"
@@ -42,33 +45,6 @@ def external_interval(frame: pd.DataFrame, metric: str) -> str:
 
 def write(name: str, value: str) -> None:
     (MANUSCRIPT / name).write_text(value.strip() + "\n", encoding="utf-8")
-
-
-def artifact_manifest(commit: str) -> pd.DataFrame:
-    rows: list[dict[str, object]] = []
-    created = datetime.now(timezone.utc).isoformat()
-    for base in (
-        ROOT / "results",
-        REPORTS,
-        MANUSCRIPT,
-        ROOT / "data/metadata",
-        ROOT / "models",
-    ):
-        for path in sorted(base.rglob("*")):
-            if not path.is_file() or path == REPORTS / "result_artifact_manifest.csv":
-                continue
-            relative = path.relative_to(ROOT).as_posix()
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            rows.append(
-                {
-                    "path": relative,
-                    "size_bytes": path.stat().st_size,
-                    "sha256": digest,
-                    "observed_at_utc": created,
-                    "inventory_head_commit": commit,
-                }
-            )
-    return pd.DataFrame(rows)
 
 
 def main() -> None:
@@ -1347,16 +1323,11 @@ audit for the run-specific gates and historical archive identity.
         readiness.strip() + "\n", encoding="utf-8"
     )
 
-    commit = subprocess.run(
-        ["git", "rev-parse", "HEAD"],
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
-    manifest = artifact_manifest(commit)
-    manifest.to_csv(REPORTS / "result_artifact_manifest.csv", index=False)
-    if manifest.empty or not manifest["size_bytes"].gt(0).all():
-        raise AssertionError("Artifact manifest contains an empty or missing file")
+    run_inventory(ROOT).to_csv(ROOT / RUN_INVENTORY, index=False)
+    manifest = artifact_manifest(ROOT)
+    manifest.to_csv(ROOT / MANIFEST, index=False)
+    if manifest.empty:
+        raise AssertionError("Artifact manifest is empty")
     if "[REF]" in (MANUSCRIPT / "manuscript.md").read_text(encoding="utf-8"):
         raise AssertionError("Citation placeholder remains in manuscript")
     print(

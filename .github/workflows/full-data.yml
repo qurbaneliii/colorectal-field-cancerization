@@ -166,8 +166,10 @@ jobs:
           printf 'stage,status,exit_code\n' > "$logs/stages.csv"
           blocked=0
           for target in audit extract preprocess convert differential-expression sensitivity composition \
-              stress train compact-panel enrichment confounding permutation threshold validate \
-              tables figures manuscript quality full-data-test; do
+              stress train compact-panel acquisition enrichment confounding permutation threshold \
+              validate tables figures manuscript quality full-data-test; do
+            # Replays of earlier commits have no acquisition stage.
+            if ! grep -q "^$target:" Makefile; then continue; fi
             if (( blocked )); then
               printf '%s,BLOCKED,\n' "$target" >> "$logs/stages.csv"
               continue

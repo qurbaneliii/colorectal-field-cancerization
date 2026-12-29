@@ -29,6 +29,7 @@ results/metrics/**
 !results/metrics/compact_panel_fold_metrics.csv
 results/differential_expression/**
 !results/differential_expression/.gitkeep
+reports/run_artifact_inventory.csv
 results/enrichment/**
 !results/enrichment/.gitkeep
 !results/enrichment/*.csv
