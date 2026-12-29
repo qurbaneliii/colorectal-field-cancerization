@@ -49,6 +49,27 @@ def save_expression(frame: pd.DataFrame, path: Path, id_name: str) -> None:
     frame.reset_index(names=id_name).to_parquet(path, index=False)
 
 
+def load_probe_mapping(config: dict, metadata_root: Path, accession: str) -> pd.DataFrame:
+    """Use the raw-CEL route's probe annotation so both routes name genes identically.
+
+    GEO platform tables carry retired symbols (CYR61 for CCN1). Joining the two routes on
+    symbols from different annotations silently removes every renamed gene.
+    """
+    matched = metadata_root / f"{accession}_probe_gene_mapping_raw_cel_rma.csv"
+    if matched.exists():
+        mapping = pd.read_csv(matched, dtype=str)
+        return mapping[mapping["mapping_status"].eq("mapped_unique")]
+    print(f"WARNING: {matched.name} is missing; using the GEO table, whose symbols can differ")
+    geo_table = metadata_root / f"{accession}_probe_gene_mapping.csv"
+    if geo_table.exists():
+        return pd.read_csv(geo_table, dtype=str)
+    annotation = config["annotation"][config["expected"][accession]["platform"]]
+    return fetch_platform_mapping(
+        annotation["url"], annotation["id_column"], annotation["symbol_column"],
+        annotation["entrez_column"], geo_table,
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--figures-only", action="store_true")
@@ -75,24 +96,12 @@ def main() -> None:
         provenance = "geo_deposited_series_matrix"
         gene_path = expression_path(processed_root, accession, "gene", provenance)
         probe_path = expression_path(processed_root, accession, "probe", provenance)
-        mapping_path = metadata_root / f"{accession}_probe_gene_mapping.csv"
         if args.figures_only and gene_path.exists():
             gene_table = pd.read_parquet(gene_path)
             gene = gene_table.set_index("gene_symbol")
         else:
             probe = read_geo_series_matrix(matrix_path)
-            ann = config["annotation"][config["expected"][accession]["platform"]]
-            mapping = (
-                pd.read_csv(mapping_path, dtype=str)
-                if mapping_path.exists()
-                else fetch_platform_mapping(
-                    ann["url"],
-                    ann["id_column"],
-                    ann["symbol_column"],
-                    ann["entrez_column"],
-                    mapping_path,
-                )
-            )
+            mapping = load_probe_mapping(config, metadata_root, accession)
             gene = aggregate_probe_expression(probe, mapping)
             save_expression(probe, probe_path, "probe_id")
             save_expression(gene, gene_path, "gene_symbol")
