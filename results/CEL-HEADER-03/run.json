@@ -1,0 +1,24 @@
+{
+  "experiment": "CEL-HEADER-03",
+  "commit": "b34ef18ff5b6bba26223cb8fcb659a97aa0c50d5",
+  "script_sha256": "6df5d656b2bb7cd811cc55ebdfe24b9b760264499e97228460d0d499c889ac5c",
+  "arrays": 246,
+  "distinct_scanners": 1,
+  "tumor_normal_pairs_on_one_plate": 98,
+  "tumor_normal_pairs": 98,
+  "post_hoc_lab_sequence_auc": 0.4389795918367347,
+  "post_hoc_plate_rows_with_both_classes": 8,
+  "input_sha256": {
+    "GSE44076_RAW.tar": "059abdaa76f731c9d1af116875bb60663fb875c296bbf01e353de48eeed0a030",
+    "data/metadata/gse44076_samples.csv": "ef866c70f52adcf094fa56f211fd5d80519aee05d72715b1e779233ad6231dd9",
+    "results/ai_audit/gse44076_raw_integrity_members.csv": "7be71986caee5664ba5793302980ed85b08dac954e0d1af39d526ed26d9370ff",
+    "results/NEST-CAL-B-02/donor_means.csv": "698add57dba973f6ce7597ce3ce49d52c945cfb9af0b07c07a3079aff981d682",
+    "reports/task_b_forensics/HEADER_AND_DIRECTION_PLAN.md": "e951cfbf8928a562fff1ec5416bed56bab975aff5bb98521c7d299e4d772fac7"
+  },
+  "output_sha256": {
+    "alias_diagnostics.csv": "895e2f3b97c51e91ab59ecb191c80339b4371b134a05de953334e8026a3ce187",
+    "array_processing.csv": "46f717ab67ff2c7c0a270154dc20f37f47f30f8545b16c9a0d9ccba50feffd99",
+    "existing_score_within_groups.csv": "4670ded7ba1a312331bd4097a99523077e8c13558e252784a631c88c2f291f03",
+    "processing_by_class.csv": "f17c39f0cd8e3403a9977f0c1e63b41fcf612fd8677ace726c624e0f2911d1c6"
+  }
+}
