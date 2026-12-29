@@ -276,7 +276,7 @@ cross validation folds, feature and panel selection may use test outcomes, and
 thresholds may be tuned on external labels. Nested cross-validation is required
 when tuning is part of the model-building procedure [10], and grouped resampling
 is necessary when observations share a patient or donor [11]. This study was
-therefore designed around raw-data provenance, prespecified covariate and
+therefore designed around raw-data provenance, defined covariate and
 composition sensitivity, training-only transformations, grouped nested
 validation, task-specific permutation tests, and explicit separation of the
 primary model from the cross-platform transport refit.
@@ -362,7 +362,7 @@ analysis type.
 
 Task B (healthy versus adjacent-normal) was the primary predictive endpoint;
 Task C (tumor versus adjacent-normal) was secondary; Task A was supporting.
-Elastic Net logistic regression [8] was prespecified as the interpretable model,
+Elastic Net logistic regression [8] was designated as the primary interpretable model,
 with calibrated linear SVM and random forest comparators. All scaling, variance
 filtering, univariate selection, residualization, hyperparameter tuning, feature
 ranking, and compact-panel selection occurred within training partitions for
@@ -404,8 +404,12 @@ resolved toward 0.5 and then the lower threshold. Because {task_c_genes[0]} was
 absent from GPL96, the exact three-gene serialized primary model was not directly
 transportable. A distinct two-gene refit using {', '.join(common_task_c)} and
 GSE44076 outcomes was serialized and labeled as a transport refit. External
-labels were used for evaluation of the locked model and threshold. The cohort
-had already been analyzed in prior repository work. The primary estimand used
+labels were used for evaluation of the locked model and threshold.
+
+This analysis was not preregistered. GSE41258 had already been analyzed in an
+earlier version of this work, with one array per patient and a threshold of 0.5.
+The current external estimand, threshold rule, panel-size candidates, and Tier 1
+rule were set after those results existed. The primary estimand used
 all canonical patient-tissue rows and patient-cluster bootstrap intervals (1,000
 replicates); one-array-per-patient and threshold 0.5 were sensitivities.
 
@@ -557,8 +561,7 @@ intercept was {number(external_primary['calibration_intercept'])} and slope was
 {number(external_primary['calibration_slope'])}. Thus ranking remained strong,
 but the locked threshold produced incomplete specificity and non-ideal
 calibration transport. Threshold 0.5 and one-array-per-patient results remain
-labeled sensitivities rather than replacements for the prespecified primary
-estimand.
+labeled sensitivities rather than replacements for the primary estimand.
 """
 
     discussion = f"""# Discussion
@@ -652,6 +655,10 @@ genes is absent on GPL96. Its two-gene transport refit is not the exact serializ
 primary model. Strong ROC-AUC coexists with imperfect locked-threshold specificity
 and calibration. Patient-cluster bootstrap accounts for repeated tissues but
 does not correct dataset shift.
+
+No analysis plan was registered. The external estimand, the threshold rule, and
+the Tier 1 rule replaced earlier versions after a first GSE41258 analysis, so the
+external evaluation is not a first look at that cohort.
 
 The models are retrospective biomarker-discovery tools. They have not undergone
 assay validation, decision-curve analysis, prospective calibration, clinical
@@ -778,7 +785,7 @@ FDR 0.05 and absolute log2 fold change 0.5; no longitudinal interpretation is ma
 
 **Figure 9. High-confidence field signature and gene distributions.** Heatmap
 and representative distributions use GSE44076 RMA expression across 50 healthy,
-98 adjacent-normal, and 98 tumor arrays. Tier 1 status comes from the prespecified
+98 adjacent-normal, and 98 tumor arrays. Tier 1 status comes from the configured
 multi-evidence rule, not clustering; group summaries are cross-sectional.
 
 **Figure 10. Tissue composition and evidence tiers.** MCP-counter 1.2.0 scores
@@ -988,7 +995,7 @@ never jointly normalized.
 All-array pre/post-RMA densities, RLE, MA diagnostics, PCA, correlations,
 hierarchical clustering, sample medians/IQRs, and non-finite checks were
 executed. `arrayQualityMetrics` completed for both cohorts and affyPLM NUSE was
-used only for GPL96. No GSE44076 array met the prespecified requirement of at
+used only for GPL96. No GSE44076 array met the configured requirement of at
 least two independent severe technical failures; biological PCA separation was
 not an exclusion criterion.
 
@@ -1022,7 +1029,7 @@ direction agreement, and significance retention are exported separately.
 
 ## Field-gene evidence tiers
 
-Prespecified evidence integration produced {len(high)} high-confidence and
+Evidence integration produced {len(high)} high-confidence and
 {len(provisional):,} provisional field-associated genes. The broad exploratory
 screen is explicitly separate. Tiering uses adjusted statistical evidence,
 effect size, sample-direction consistency, subgroup agreement, raw-versus-
@@ -1112,7 +1119,7 @@ imputed.
 ## Threshold locking
 
 The transport threshold {number(threshold_row['threshold'], 2)} maximized the
-prespecified balanced-accuracy criterion on patient-aggregated repeated grouped
+configured balanced-accuracy criterion on patient-aggregated repeated grouped
 GSE44076 OOF rank probabilities. Ties were resolved toward 0.5 and then the
 lower threshold. GSE41258 labels were never accessed for this choice; 0.5 is
 reported only as a sensitivity.

@@ -229,7 +229,7 @@ def main() -> None:
                 "selected_model": "elastic_net",
                 "elastic_net_mean_macro_f1": elastic_mean,
                 "best_comparator_point_estimate": float(task_summary["mean"].iloc[0]),
-                "decision_rule": "Elastic Net was prespecified as the primary scientific model; comparators are sensitivity benchmarks.",
+                "decision_rule": "Elastic Net was designated as the primary scientific model; comparators are sensitivity benchmarks.",
                 "analysis_provenance": provenance,
             }
         )
@@ -246,7 +246,7 @@ def main() -> None:
 
     rationale = f"""# Model selection rationale
 
-Elastic Net is the prespecified primary model because the study is a sparse,
+Elastic Net is the designated primary model because the study is a sparse,
 interpretable biomarker-discovery analysis. Linear SVM and Random Forest are
 benchmarks, not candidates selected by their external-cohort behavior. All
 models used the same repeated nested patient/donor-group folds, and all learned

@@ -361,7 +361,7 @@ def finalize_qc_exclusion_sensitivity() -> None:
     ].iloc[0]
     report = f"""# QC exclusion sensitivity
 
-No GSE44076 array met the prespecified custom-QC exclusion rule of at least two
+No GSE44076 array met the configured custom-QC exclusion rule of at least two
 independent severe technical failures. `{borderline}` had one severe custom
 IQR flag and was retained in the primary analysis; the sensitivity analysis
 excluded it. arrayQualityMetrics flags remained review signals and did not

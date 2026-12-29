@@ -412,7 +412,7 @@ this biological tier.
     (ROOT / "reports/covariate_adjustment_sensitivity.md").write_text(report, encoding="utf-8")
     qc_report = f"""# QC exclusion sensitivity
 
-No GSE44076 sample met the prespecified exclusion rule of at least two
+No GSE44076 sample met the configured exclusion rule of at least two
 independent severe technical failures. {', '.join(borderline) if borderline else 'No sample'}
 had exactly one severe custom-QC flag and was retained in the primary analysis.
 A secondary U1 age/sex-adjusted limma model omitted that sample.
