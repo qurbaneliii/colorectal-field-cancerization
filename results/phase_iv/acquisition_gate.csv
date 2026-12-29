@@ -1,0 +1,11 @@
+comparison,accession,role,endpoint,status,reason,case_donors,control_donors,case_method,control_method,scored
+adenoma_adjacent_vs_healthy,GSE315715,primary,adenoma-associated mucosa (not CRC),ELIGIBLE,same recorded collection method in both groups,8,10,endoscopic_biopsy,endoscopic_biopsy,True
+polyp_uninvolved_vs_healthy,GSE76987,primary,polyp-associated mucosa (not CRC),ELIGIBLE,same recorded collection method in both groups,15,10,endoscopic_biopsy,endoscopic_biopsy,True
+prior_crc_vs_healthy_affymetrix,GSE23194,primary,mucosa 1-19 years after curative CRC resection,ELIGIBLE,same recorded collection method in both groups,5,12,endoscopic_biopsy,endoscopic_biopsy,True
+prior_crc_vs_healthy_illumina,GSE23011,primary,mucosa 1-19 years after curative CRC resection,ELIGIBLE,same recorded collection method in both groups,4,4,endoscopic_biopsy,endoscopic_biopsy,True
+near_vs_far_crypts,GSE97689,primary,within-patient distance from the tumour (crypt fractions),PAIRED_UNVERIFIED,"both sites come from the same patient, but the method is not stated",23,23,unverified,unverified,True
+near_vs_far_rectum,GSE90627,secondary_exposed,within-patient distance from the tumour (1 cm versus resection end),ELIGIBLE,same recorded collection method in both groups,32,32,surgical_resection,surgical_resection,True
+adenoma_adjacent_all_sites,GSE315715,sensitivity,"as the primary comparison, but includes rectal cases without rectal controls",ELIGIBLE,same recorded collection method in both groups,16,10,endoscopic_biopsy,endoscopic_biopsy,True
+polyp_sporadic_only,GSE76987,sensitivity,polyp-associated mucosa without serrated polyposis syndrome,ELIGIBLE,same recorded collection method in both groups,10,10,endoscopic_biopsy,endoscopic_biopsy,True
+crc_adjacent_vs_healthy_gse315715,GSE315715,aliased_demonstration,"CRC-adjacent mucosa, surgery versus colonoscopy",ALIASED,collection method separates the two groups completely,6,10,surgical_resection,endoscopic_biopsy,True
+crc_adjacent_vs_healthy_gse20916,GSE20916,aliased_demonstration,"CRC-adjacent full-thickness colon, surgery versus colonoscopy",ALIASED,collection method separates the two groups completely,16,7,surgical_resection,endoscopic_biopsy,True

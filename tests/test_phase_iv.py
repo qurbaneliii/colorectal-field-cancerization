@@ -207,3 +207,25 @@ def test_classifier_donors_do_not_overlap_and_metrics_are_reproducible(modules):
     for model, part in predictions[predictions["set"].eq("external_test")].groupby("model"):
         value = core.auc(part["decision"].to_numpy(), part["label"].to_numpy())
         assert value == pytest.approx(metrics.loc[model, "test_auc"], abs=1e-4)
+
+
+def test_only_the_rule_selected_classifier_counts():
+    """The best test score belongs to a model the frozen rule did not choose."""
+    metrics = pd.read_csv(RESULTS / "classifier_metrics.csv")
+    chosen = metrics.loc[metrics["selected"]].iloc[0]
+    assert chosen["cv_auc_mean"] == metrics["cv_auc_mean"].max()
+    assert chosen["test_auc"] < metrics["test_auc"].max()
+    assert chosen["test_ci_low"] < 0.5
+
+
+def test_report_quotes_the_saved_numbers():
+    report = (ROOT / "reports/phase_iv/04_EXPERIMENT_RESULTS.md").read_text(encoding="utf-8")
+    table = pd.read_csv(RESULTS / "comparison_results.csv")
+    primary = table[table["primary_family"].fillna(False).astype(bool)]
+    assert len(primary) == 8 and (primary["p_holm"] < 0.05).sum() == 1
+    for row in primary[primary["auc"].notna()].itertuples():
+        assert f"AUC {row.auc:.3f} ({row.ci_low:.3f}-{row.ci_high:.3f})" in report
+    for row in pd.read_csv(RESULTS / "task_c_portable_metrics.csv").itertuples():
+        assert f"{row.auc:.3f} ({row.auc_low:.3f}-{row.auc_high:.3f})" in report
+    for row in pd.read_csv(RESULTS / "classifier_metrics.csv").itertuples():
+        assert f"{row.test_auc:.3f} ({row.test_ci_low:.3f}-{row.test_ci_high:.3f})" in report

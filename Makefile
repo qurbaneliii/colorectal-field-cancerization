@@ -4,7 +4,7 @@ RSCRIPT ?= Rscript
 # The aggregate targets share intermediate files between prerequisite stages.
 .NOTPARALLEL:
 
-.PHONY: help restore-r verify-env audit extract preprocess convert processed-matrix qc differential-expression sensitivity composition stress train compact-panel acquisition matched-collection confounding permutation threshold validate enrichment figures tables manuscript quality test smoke full-data-test sensitivity-all all
+.PHONY: help restore-r verify-env audit extract preprocess convert processed-matrix qc differential-expression sensitivity composition stress train compact-panel acquisition matched-collection phase-iv confounding permutation threshold validate enrichment figures tables manuscript quality test smoke full-data-test sensitivity-all all
 
 help:
 	@echo "make all              Full raw-CEL publication pipeline"
@@ -63,6 +63,12 @@ acquisition:
 # Exploratory and outside "make all": downloads 155 MB from GEO on first use.
 matched-collection:
 	$(PYTHON) experiments/gse161023/run_analysis.py data/interim/gse161023
+
+phase-iv:
+	$(PYTHON) experiments/phase_iv/download.py data/interim/phase_iv
+	$(PYTHON) experiments/phase_iv/run_analysis.py data/interim/phase_iv
+	$(PYTHON) experiments/phase_iv/posthoc.py data/interim/phase_iv
+	$(PYTHON) experiments/phase_iv/baseline_audit.py
 
 confounding:
 	$(PYTHON) scripts/run_task_b_confounding_sensitivity.py

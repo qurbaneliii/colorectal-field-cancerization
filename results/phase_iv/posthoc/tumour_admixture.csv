@@ -1,0 +1,3 @@
+part,genes,spearman_with_gse97689,null_abs_p95,p_two_sided,median_tumour_fraction,patients_with_positive_fraction
+whole shift,9467,0.689184,0.564716,0.000999001,0.071737,26
+tumour profile removed,9467,0.561535,0.430849,0.000999001,0.071737,26

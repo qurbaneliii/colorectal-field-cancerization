@@ -1,0 +1,11 @@
+contrast,compared_with,genes,spearman,null_abs_p95,p_two_sided,fdr
+near_vs_far_crypts,gse44076_adjacent_vs_healthy_ALIASED,17372,0.136826,0.188712,0.161838,0.202298
+near_vs_far_crypts,gse44076_tumor_vs_adjacent,17372,0.31806,0.248808,0.00799201,0.03996
+near_vs_far_rectum,gse44076_adjacent_vs_healthy_ALIASED,9880,0.290861,0.305255,0.0699301,0.174825
+near_vs_far_rectum,gse44076_tumor_vs_adjacent,9880,0.395634,0.443317,0.11988,0.196946
+adenoma_adjacent_vs_healthy,gse44076_adjacent_vs_healthy_ALIASED,18012,0.245433,0.252096,0.0559441,0.174825
+adenoma_adjacent_vs_healthy,gse44076_tumor_vs_adjacent,18012,0.195207,0.23375,0.134865,0.196946
+polyp_uninvolved_vs_healthy,gse44076_adjacent_vs_healthy_ALIASED,14634,-0.0737631,0.244494,0.581419,0.581419
+polyp_uninvolved_vs_healthy,gse44076_tumor_vs_adjacent,14634,0.0553874,0.16412,0.545455,0.581419
+near_vs_far_rectum,near_vs_far_crypts,9467,0.689184,0.54588,0.000999001,0.00999001
+polyp_uninvolved_vs_healthy,adenoma_adjacent_vs_healthy,14634,0.239886,0.286001,0.137862,0.196946

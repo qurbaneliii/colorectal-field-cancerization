@@ -1,0 +1,4 @@
+result,source,positive_class,arrays_or_pairs,donors,positive,negative,auc_recomputed,auc_published,auc_if_score_were_flipped,sensitivity,specificity
+"Task B internal, GSE44076 nested panel","hosted run file, sha256 68fc96d057b2",adjacent_normal,148,148,98,50,1.0,1.0,0.0,1.0,1.0
+"Task C external, GSE41258 locked",results/tables/supplementary_external_predictions.csv,primary_tumor,233,190,181,52,0.9829,0.9829,0.0171,1.0,0.5577
+"Task B locked panel, GSE161023 right colon",results/gse161023/scores.csv,CRC patient,113,113,106,7,0.4757,0.476,0.5243,1.0,0.1429
