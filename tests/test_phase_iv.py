@@ -1,0 +1,209 @@
+"""Phase IV: eligibility gate, donor grouping, mapping, direction, leakage and saved results."""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+CODE = ROOT / "experiments/phase_iv"
+RESULTS = ROOT / "results/phase_iv"
+
+
+@pytest.fixture(scope="module")
+def modules():
+    sys.path.insert(0, str(CODE))
+    try:
+        import core
+        import run_analysis
+        yield core, run_analysis
+    finally:
+        sys.path.remove(str(CODE))
+
+
+@pytest.fixture(scope="module")
+def config():
+    return yaml.safe_load((CODE / "config.yaml").read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def manifest():
+    return pd.read_csv(
+        ROOT / "data/metadata/phase_iv_sample_manifest.csv", dtype=str, keep_default_na=False
+    )
+
+
+def group(method, donors, accession="GSE1"):
+    return pd.DataFrame({"accession": accession, "procurement": method, "donor": donors})
+
+
+CASES, CONTROLS = ["a", "b", "c", "d"], ["e", "f", "g", "h"]
+
+
+@pytest.mark.parametrize(("cases", "controls", "paired", "status"), [
+    (group("biopsy", CASES), group("biopsy", CONTROLS), False, "ELIGIBLE"),
+    (group("surgery", CASES), group("biopsy", CONTROLS), False, "ALIASED"),
+    (group("unverified", CASES), group("unverified", CONTROLS), False, "BLOCKED"),
+    (group("surgery", CASES), group("unverified", CONTROLS), False, "BLOCKED"),
+    (group("biopsy", CASES, "GSE2"), group("biopsy", CONTROLS), False, "INELIGIBLE"),
+    (group("biopsy", CASES), group("biopsy", CASES), False, "INELIGIBLE"),
+    (group("biopsy", CASES[:3]), group("biopsy", CONTROLS), False, "INELIGIBLE"),
+    (group("surgery", CASES), group("surgery", CASES), True, "ELIGIBLE"),
+    (group("surgery", CASES), group("surgery", CASES[:3]), True, "INELIGIBLE"),
+    (group("unverified", CASES), group("unverified", CASES), True, "PAIRED_UNVERIFIED"),
+])
+def test_acquisition_gate(modules, cases, controls, paired, status):
+    assert modules[0].acquisition_gate(cases, controls, paired)["status"] == status
+
+
+def test_primary_comparisons_pass_the_gate_and_gse44076_fails(modules, config, manifest):
+    core, run = modules
+    data = run.Data.__new__(run.Data)
+    data.manifest = manifest
+    gate = run.gate_all(data, config).set_index("comparison")
+    primary = gate[gate["role"].eq("primary")]
+    assert primary["status"].isin(config["allowed_status"]).all()
+    assert gate.loc[gate["role"].eq("aliased_demonstration"), "status"].eq("ALIASED").all()
+    gse44076 = core.acquisition_gate(
+        group("surgical_resection", CASES), group("endoscopic_biopsy", CONTROLS), False
+    )
+    assert gse44076["status"] == "ALIASED"
+
+
+def test_manifest_has_one_row_per_sample_and_no_blocked_cohort(manifest):
+    assert not manifest["geo_accession"].duplicated().any()
+    assert "GSE161023" not in set(manifest["accession"])
+    assert manifest["procurement_source"].ne("").all()
+    pairs = manifest[manifest["accession"].eq("GSE97689")].groupby("donor").size()
+    assert (len(pairs), set(pairs)) == (23, {4})
+
+
+def test_mapping_uses_the_brightest_probe_and_drops_unmapped_rows(modules):
+    values = pd.DataFrame({"s1": [1.0, 5, 9, 2], "s2": [1.0, 7, 9, 2]}, index=list("wxyz"))
+    entrez = pd.Series({"w": "10", "x": "10", "y": "99", "z": "20"})
+    out = modules[0].collapse(values, entrez, pd.Index(["10", "20"]))
+    assert out.loc["10"].tolist() == [5, 7]
+    assert list(out.index) == ["10", "20"]
+
+
+def test_score_direction_missing_genes_and_monotone_invariance(modules):
+    core, _ = modules
+    rng = np.random.default_rng(0)
+    values = pd.DataFrame(rng.normal(size=(50, 6)), index=[str(i) for i in range(50)])
+    values.loc["0", [3, 4, 5]] += 20
+    values.loc["1", [3, 4, 5]] -= 20
+    signature = pd.Series({"0": 1.0, "1": -1.0, "absent": 1.0})
+    score, coverage = core.signed_score(core.percentile(values), signature)
+    label = np.array([0, 0, 0, 1, 1, 1])
+    assert core.auc(score.to_numpy(), label) == 1
+    assert core.auc(core.signed_score(core.percentile(values), -signature)[0].to_numpy(), label) == 0
+    assert coverage["measured"] == 2 and not coverage["coverage_ok"]
+    rescaled, _ = core.signed_score(core.percentile(np.exp(values / 9) * 3), signature)
+    pd.testing.assert_series_equal(score, rescaled)
+
+
+def test_repeated_samples_become_one_value_per_donor(modules):
+    _, run = modules
+    table = pd.DataFrame(
+        {"donor": ["p", "p", "p", "p", "q", "q"], "label": [1, 1, 0, 0, 1, 0]}, index=list("abcdef")
+    )
+    values = pd.Series([1.0, 3, 0, 0, 5, 4], index=list("abcdef"))
+    assert run.paired_differences(values, table).to_dict() == {"p": 2.0, "q": 1.0}
+
+
+def test_inference_matches_known_answers(modules):
+    core, _ = modules
+    label = np.repeat([1, 0], 10)
+    separated = core.auc_test(np.r_[np.arange(10) + 100.0, np.arange(10.0)], label, 1, 2000)
+    assert separated["auc"] == 1 and separated["p_two_sided"] < 0.001
+    null = core.auc_test(np.random.default_rng(3).normal(size=20), label, 1, 2000)
+    assert null["ci_low"] < null["auc"] < null["ci_high"]
+    shifted = core.paired_test(np.random.default_rng(1).normal(2, 1, 20), 1, 2000)
+    assert shifted["ci_low"] > 0 and shifted["p_two_sided"] < 0.001
+    assert core.holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
+    assert core.benjamini_hochberg([0.01, 0.04, 0.03]).tolist() == pytest.approx([0.03, 0.04, 0.04])
+
+
+def test_pooled_auc_never_compares_across_studies(modules):
+    label = np.array([1, 1, 1, 0, 0, 0])
+    low, high = np.array([3.0, 4, 5, 0, 1, 2]), np.array([103.0, 104, 105, 100, 101, 102])
+    assert modules[0].stratified_auc_test([(low, label), (high, label)], 1, 200)["auc"] == 1
+
+
+def test_training_steps_never_see_held_out_or_external_samples(modules, config):
+    """Changing a held-out sample must not change the model fitted without it."""
+    _, run = modules
+    rng = np.random.default_rng(5)
+    x, y = rng.random((24, 60)), np.repeat([0, 1], 12)
+    settings = json.loads(json.dumps(config))
+    settings["classifier"]["top_variance_genes"] = 20
+    train = np.r_[0:10, 12:22]
+    changed = x.copy()
+    changed[[10, 11, 22, 23]] = 1e3
+    for kind in settings["classifier"]["candidates"][1:]:
+        chosen = [run.choose_c(kind, v[train], y[train], settings) for v in (x, changed)]
+        models = [run.make_model(kind, chosen[0], settings).fit(v[train], y[train])
+                  for v in (x, changed)]
+        assert chosen[0] == chosen[1]
+        np.testing.assert_array_equal(models[0][-1].coef_, models[1][-1].coef_)
+        assert models[0][-1].coef_.shape[1] == 20
+
+
+def test_nested_cv_is_at_chance_for_random_labels(modules, config):
+    _, run = modules
+    rng = np.random.default_rng(8)
+    aucs = [
+        run.nested_cv("ridge_hallmark", rng.normal(size=(30, 10)), rng.permutation([0, 1] * 15),
+                      config, 1)[0]
+        for _ in range(15)
+    ]
+    assert 0.35 < np.mean(aucs) < 0.65
+
+
+# ---- Saved evidence ----
+def test_freeze_still_matches_the_repository():
+    freeze = json.loads((RESULTS / "FREEZE.json").read_text(encoding="utf-8"))
+    for name, digest in freeze["repository_files"].items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
+
+
+def test_distance_signature_is_not_scored_where_it_was_learnt():
+    table = pd.read_csv(RESULTS / "comparison_results.csv")
+    learnt = table[table["signature"].eq("distance_from_gse97689")]
+    assert "near_vs_far_crypts" not in set(learnt["comparison"])
+
+
+def test_saved_aucs_follow_from_saved_donor_scores(modules):
+    core, _ = modules
+    donors = pd.read_csv(RESULTS / "donor_scores.csv")
+    table = pd.read_csv(RESULTS / "comparison_results.csv")
+    checked = 0
+    for row in table.itertuples():
+        part = donors[donors["comparison"].eq(row.comparison) & donors["signature"].eq(row.signature)]
+        if part.empty:
+            continue
+        if np.isnan(row.auc):
+            wide = part.pivot(index="donor", columns="label", values="value")
+            assert (wide[1] - wide[0]).mean() == pytest.approx(row.mean_difference, abs=1e-4)
+        else:
+            assert not part["donor"].duplicated().any()
+            value = core.auc(part["value"].to_numpy(), part["label"].to_numpy())
+            assert value == pytest.approx(row.auc, abs=1e-4)
+        checked += 1
+    assert checked > 70
+
+
+def test_classifier_donors_do_not_overlap_and_metrics_are_reproducible(modules):
+    core, _ = modules
+    predictions = pd.read_csv(RESULTS / "classifier_predictions.csv")
+    metrics = pd.read_csv(RESULTS / "classifier_metrics.csv").set_index("model")
+    assert metrics["selected"].sum() == 1
+    sets = predictions.groupby("set")["geo_accession"].agg(set)
+    assert not sets["external_test"] & sets["train_held_out"]
+    for model, part in predictions[predictions["set"].eq("external_test")].groupby("model"):
+        value = core.auc(part["decision"].to_numpy(), part["label"].to_numpy())
+        assert value == pytest.approx(metrics.loc[model, "test_auc"], abs=1e-4)

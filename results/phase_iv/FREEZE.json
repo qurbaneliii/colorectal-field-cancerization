@@ -1,0 +1,38 @@
+{
+ "frozen_at_utc": "2026-12-29T12:56:37+00:00",
+ "statement": "Recorded before any expression value of a Phase IV cohort was compared between groups. Only headers, row IDs and a noise dry run were used.",
+ "repository_files": {
+  "reports/phase_iv/03_ANALYSIS_PROTOCOL.md": "6d4ce694a7f4b612109796fc01c111f6737aa60b184fbc3e7e7c2df83fa0935f",
+  "reports/phase_iv/dataset_registry.csv": "3e64c9ae220e21bba3cbe98eeb931fed4adaca431cef727ad148cdcca59b5d9b",
+  "experiments/phase_iv/core.py": "2be6b4a38adece0b391effdaa1ff458ce092fcfd87a7a248f729292600f5ae05",
+  "experiments/phase_iv/run_analysis.py": "584fe81c4f8dc38ea2c06729226b39df1035f34e6ab5fea71119a1122ba3c538",
+  "experiments/phase_iv/build_manifest.py": "ab5b44d44cebb4cb85ae93b1d7acaa1cf3b153affd47268a9789312c079d3cee",
+  "experiments/phase_iv/config.yaml": "a5ce57c527da157d2f58dede60b2384654d0c12c3951942ab4431b732f17f54f",
+  "data/metadata/phase_iv_sample_manifest.csv": "8d493bcd7f6566536eee4a58ba2107eae4767e4d88480ed5f4da902d81e53d77",
+  "data/metadata/GSE44076_probe_gene_mapping_raw_cel_rma.csv": "cf7fa37fd4e8a41c1b7228ccf4a7d265a796b27306cc581bcd7fe11fff515c24",
+  "config/msigdb_hallmark_v7.5.1.csv": "d21eef227000124e2eb0864e8ccb6865e743cdc0a967af379a88e7acc1cce572",
+  "config/immediate_early_stress_genes.tsv": "a49c1ec904de81b9a634d4d259f30db45e9e28c439dbb3ef5ff2813e3ead625d",
+  "config/sampling_depth_genes.tsv": "416d0d0855493cccceb9da96a1df2c38cf9d52cfe46ff90846ee7fc2af604396",
+  "results/tables/final_high_confidence_field_signature.csv": "f133a3648ca15bf4b84dbcf4c1bfd21d702a5420c63125ba14b6eeb922502255",
+  "results/tables/supplementary_full_raw_cel_de_results.csv": "cbfc125c5cb044e8b4fd45f748da867b0c4e5c58b60f141b288ed4c6ace705f7",
+  "results/tables/supplementary_sample_metadata.csv": "dc3ee1cd3bd5dde85e33922776bf105d9ff5f96c0fbf006a2344863f7a68b6bc"
+ },
+ "input_files": {
+  "GSE315715_RAW.tar": "13b9c3cb6c0ab3b01ecda3aae9619f9732f248fac7f095f229b3940550d3c082",
+  "GSE76987_RightColonProcessed.xlsx": "e73e82a07b6a5fdd53aab3855a840e28335fad4058ce0eb8800a4cd6860071b9",
+  "GSE76987_LeftColonProcessed.xlsx": "c8e4f5bc1b92e764fc18aac0dc2442c8dd4f755214b6f5ceca59e0d1349beb3e",
+  "GSE97689_series_matrix.txt.gz": "7f49d3970681ed3f74c04de859ac73d092949633af9233f132f141b6f97c9ae2",
+  "GSE90627_series_matrix.txt.gz": "f464e9c6f1d95194789f603c7b53795c32f416aceef01c192961fa2ebfcec86f",
+  "GSE23194_series_matrix.txt.gz": "612a33b8125a354d7738556f82785e0b8af60e56379c01672f59e76cd7c9e237",
+  "GSE23011_series_matrix.txt.gz": "401dfccaa99839a74032a07fd2e8bb3008bbc40f71d71deadb9d2311822aac1e",
+  "GSE20916_series_matrix.txt.gz": "2d162a88d1f44502f2d1e3ad45df7bfcd25870a4a36dbc21f808587416653964",
+  "GSE106582_series_matrix.txt.gz": "fb8f357665b57d6cca404f9db4275d9bdbd212c274e29e91467415ac6c7e425b",
+  "GSE44076_series_matrix.txt.gz": "096db6c83516d01e39a8c1e3b84b2b3759d9edb133e0ce40807251a69b2671bb",
+  "GPL6244.annot.gz": "99ee70f87e02c75ff1c8dc57b6c40c0482c7ef2760e004301315ac34344ac6dc",
+  "GPL570.annot.gz": "d7cd44352127b1e34f3a720ebea86093ef255a38f1612a85a2962b71bde8f394",
+  "GPL6883.annot.gz": "4fb5f0d72015dec8f2d19f9bc4260c8afd08e80206e88e0ff952938041d91576",
+  "GPL10558.annot.gz": "c914fdbe1130906ce3b9c97f5a75280591c89c617c168fb687c641f683e76b45",
+  "GPL17077.txt": "3f967e8c265fe56343f5b79e21b522128d987804fae8a4245ed2e69b03b037f1",
+  "Homo_sapiens.gene_info.gz": "53aa5776707e8ba17d3a5e4d4599e8cfe464c07ca761aab62adacaa7d305caaf"
+ }
+}

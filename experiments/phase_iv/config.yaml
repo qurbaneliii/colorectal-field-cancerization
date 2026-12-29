@@ -1,0 +1,100 @@
+# Phase IV analysis settings. Hashed in results/phase_iv/FREEZE.json before scoring.
+seed: 42
+draws: 10000            # bootstrap and permutation draws
+random_signatures: 1000
+concordance_draws: 1000
+signatures:
+  tumor_direction: {per_side: 100, max_fdr: 0.05, min_abs_log2fc: 1.0}
+  distance: {per_side: 50}
+# A comparison is confirmatory only if the acquisition gate returns an allowed status.
+allowed_status: [ELIGIBLE, PAIRED_UNVERIFIED]
+comparisons:
+  adenoma_adjacent_vs_healthy:
+    accession: GSE315715
+    case: adenoma_adjacent
+    control: healthy
+    site: colon
+    role: primary
+    endpoint: adenoma-associated mucosa (not CRC)
+  polyp_uninvolved_vs_healthy:
+    accession: GSE76987
+    case: polyp_uninvolved
+    control: healthy
+    site: right
+    role: primary
+    endpoint: polyp-associated mucosa (not CRC)
+  prior_crc_vs_healthy_affymetrix:
+    accession: GSE23194
+    case: prior_crc
+    control: healthy
+    role: primary
+    stratum: prior_crc
+    endpoint: mucosa 1-19 years after curative CRC resection
+  prior_crc_vs_healthy_illumina:
+    accession: GSE23011
+    case: prior_crc
+    control: healthy
+    role: primary
+    stratum: prior_crc
+    endpoint: mucosa 1-19 years after curative CRC resection
+  near_vs_far_crypts:
+    accession: GSE97689
+    case: near
+    control: far
+    paired: true
+    role: primary
+    endpoint: within-patient distance from the tumour (crypt fractions)
+  near_vs_far_rectum:
+    accession: GSE90627
+    case: n1
+    control: proximal
+    paired: true
+    role: secondary_exposed
+    endpoint: within-patient distance from the tumour (1 cm versus resection end)
+  adenoma_adjacent_all_sites:
+    accession: GSE315715
+    case: adenoma_adjacent
+    control: healthy
+    role: sensitivity
+    endpoint: as the primary comparison, but includes rectal cases without rectal controls
+  polyp_sporadic_only:
+    accession: GSE76987
+    case: polyp_uninvolved
+    control: healthy
+    site: right
+    exclude_subgroup: Serrated Polyposis
+    role: sensitivity
+    endpoint: polyp-associated mucosa without serrated polyposis syndrome
+  crc_adjacent_vs_healthy_gse315715:
+    accession: GSE315715
+    case: crc_adjacent
+    control: healthy
+    site: colon
+    role: aliased_demonstration
+    endpoint: CRC-adjacent mucosa, surgery versus colonoscopy
+  crc_adjacent_vs_healthy_gse20916:
+    accession: GSE20916
+    case: crc_adjacent
+    control: healthy
+    role: aliased_demonstration
+    endpoint: CRC-adjacent full-thickness colon, surgery versus colonoscopy
+classifier:
+  train: polyp_uninvolved_vs_healthy
+  test: adenoma_adjacent_vs_healthy
+  outer_folds: 5
+  outer_repeats: 20
+  inner_folds: 4
+  top_variance_genes: 1000
+  c_grid: [0.01, 0.1, 1.0]
+  permutations: 200
+  candidates: [ridge_hallmark, elastic_net_genes, linear_svm_genes]   # ties go to the first
+task_c_portable:
+  accession: GSE106582
+  development: GSE44076
+markers:
+  epithelial: [EPCAM, CDH1, KRT8, KRT18, KRT19, KRT20, CDX2, VIL1, CLDN7]
+  stromal: [COL1A1, COL1A2, COL3A1, COL6A3, DCN, LUM, SPARC, THY1, PDGFRB, VIM]
+  immune: [PTPRC, CD3D, CD3E, CD2, CD79A, MS4A1, CD19, CD68, CD163, LYZ]
+  crypt_top: [CA1, CA4, SLC26A3, AQP8, GUCA2A, MS4A12, CEACAM7, CLCA4]
+  crypt_base: [MKI67, TOP2A, LGR5, ASCL2, SMOC2, PCNA, CCNB1, CDK1]
+composition_covariates: [stromal, immune, crypt_base]
