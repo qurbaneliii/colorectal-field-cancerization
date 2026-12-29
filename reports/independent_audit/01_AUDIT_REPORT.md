@@ -189,3 +189,22 @@ against 0.983 for the published two-gene model. Others failed (PACC1: 1.000 inte
 - Cohort-wide RMA, threshold choice on a panel selected from all samples, FOXQ1 missing on GPL96, and the
   unmatched historical TAR hashes are documented correctly.
 - There is no ethics statement in the manuscript. It is flagged for the author and was not written.
+
+## Added during the fix phase
+
+The text above is kept as first written, before any code changed. These points correct or extend it.
+
+| Topic | Correction |
+|---|---|
+| New finding **A19** (High, D, CONFIRMED), `scripts/run_processed_matrix_pipeline.py:78-91` with `scripts/run_covariate_sensitivity.py:241-242` | The two expression routes used different gene names, so 2,611 of 18,490 genes were dropped before evidence tiers were assigned. Tier 1 is 107 genes, not 101. "Probe mapping: same mapping regenerated" was true for each table, but I had not yet compared the two tables with each other |
+| A01 | The stress-only classifier has ROC AUC 0.998 in the earlier audit and 0.997 here. A panel reselected **without** stress or marker genes still reaches macro-F1 1.000. Stress genes are sufficient for the separation and not necessary |
+| A06 | 0.843 comes from reselecting the panel inside each fold after residualization, with stress and marker genes removed |
+| A08 | With 107 genes the counts are 77, 66 and 62 |
+| A14 | Fixed by using twenty terms, not by changing the text to five |
+| A15 | The P value over all three tissues is 0.999. The 0.96 above compares healthy with adjacent |
+| Leakage | 100 label shuffles with tuning repeated gave a mean macro-F1 of 0.492 (maximum 0.625) |
+| Baseline | All 20 stages passed. See `00_BASELINE.md` |
+| Cosmetic, not fixed | Long pathway names overlap in some enrichment dot plots |
+
+Other files: [baseline](00_BASELINE.md), [changelog](02_CHANGELOG.md), [metrics](03_METRICS_BEFORE_AFTER.md),
+[limitations](04_UNRESOLVED_LIMITATIONS.md), [claim verdicts](05_CLAIM_VERDICTS.md).
