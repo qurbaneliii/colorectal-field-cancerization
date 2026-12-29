@@ -1,5 +1,7 @@
 # Task B investigation progress
 
+> Status on 6 December 2026. Current gates are in [FINAL_RESEARCH_V2_REPORT](FINAL_RESEARCH_V2_REPORT.md#gates) and the resume point is in [RESEARCH_STATE](RESEARCH_STATE.md).
+
 The initial recovery recorded main at `876f52c0cff4d3614de2dced9253559a1f31dacd` and started this isolated branch at integration revision `61262fb673cf07e892a792a7673f12f242f06585`. This is a retrospective follow-up. The [analysis plan](STATISTICAL_ANALYSIS_PLAN.md) and [exploratory amendments](EXPLORATORY_ADDITIONS.md) define the applicable success criteria.
 
 | Phase | Status | Executed evidence and boundary |

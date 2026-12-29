@@ -1,17 +1,69 @@
-# Research state, 6 December 2026
+# Research state and resume checkpoint
 
-The recovered default branch is `876f52c0cff4d3614de2dced9253559a1f31dacd`. Clean study integration `61262fb673cf07e892a792a7673f12f242f06585` is the base of the isolated `study/task-b-forensics` worktree. No default branch changes were made. PR #11 is a draft. It incorporates the previous verified hosted raw-CEL studies without changing the claim that Task B lacks acquisition-matched validation.
+29 December 2026. Branch `claude/clever-babbage-avfwiu`, built on `study/task-b-forensics` (`92244ff`), which is
+stacked on [PR #11](https://github.com/qurbaneliii/colorectal-field-cancerization/pull/11) (`61262fb`) and `main`
+(`876f52c`). Neither `main` nor PR #11 was changed, and no pull request was opened.
 
-The prior raw-CEL baseline and integration ran 20 stages each, passed 54 and 70 tests, and exported 196 verified fresh artifacts each. The original November execution and both December executions used pinned current GEO. The earlier historical TAR hashes remain a separate unresolved provenance question.
+## Recovered state
 
-| Prior item | Status |
+The 6 December study had already replayed the hosted predictions, shown the collection alias, and run the
+nested calibration, handling, spatial and robustness experiments. Five files named in the current request
+did not exist in any branch: `PREPROCESSING_COMPARISON.md`, `IKUTA_ACCESS_AND_FEASIBILITY.md`,
+`FINAL_RESEARCH_V2_REPORT.md`, `LOCKED_EXTERNAL_EVALUATION_PLAN.md` and `AGENTS.md`. The first three were
+created. The fourth is covered by the earlier
+[analysis plan](../phase_iii/independent_validation/04_PRESPECIFIED_ANALYSIS_PLAN.md) and was not duplicated.
+
+## Done on 29 December
+
+| Work | Output |
 |---|---|
-| Train-reference CEL extraction, locked Task C transport and held-out score integrity | Completed within the previous study scope |
-| Retrospective full-data RMA reproducibility | Completed for the two exact Linux revisions |
-| Original Task B figure and compact-panel probabilities | Reconciled through the pinned hosted evidence, see the forensic audit and exact result there |
-| Separation of acquisition and case status for Task B | Not identifiable from GSE44076 |
-| Acquisition-matched validation | Blocked on cohort eligibility and assay/governance conditions |
-| GSE4107 | Previously exposed, four-gene transport sensitivity; separate deposited and raw-CEL refits |
-| New calibration and independent handling-factor evidence | See the versioned experimental registry |
+| Independent recalculation, and the class-convention error found and fixed | `results/TASK-B-RECHECK-03`, `src/modeling/evaluation.py` |
+| Expiring predictions preserved | `results/TASK-B-ARCHIVE-03` |
+| Plates and scan dates read from CEL headers | `results/CEL-HEADER-03` |
+| Overfitting, plate transfer, normalisation and random panels | `results/TASK-B-GAP-03` |
+| Public Ikuta tables: donors and gene directions | `results/IKUTA-DEG-03` |
+| NEST-CAL-B-02, DEV-PM-01 and ROBUST-B-02 rebuilt from raw CEL files | 8, 4 and 4 tables, all byte-identical |
 
-[Previous execution record](../study_release/EXECUTION.md) · [Artifact inventory](../study_release/integrated-main/inventory.csv) · [PR #11](https://github.com/qurbaneliii/colorectal-field-cancerization/pull/11)
+## Failed or abandoned attempts
+
+- The Ikuta supplement could not be fetched from PMC (browser check), Europe PMC (transfer cut off) or the
+  publisher (HTTP 503). EMBL-EBI BioStudies served it.
+- The first robustness rerun hit a 100-second limit and wrote nothing. The second finished and matched.
+- The first run of `overfit_routes.py` stopped on an internal check that demanded bit-identical floats. The
+  check now allows 1e-12. The planned 1e-6 gate was not changed.
+- Regenerated figures match in data but not in pixels, because a different font is installed.
+- 1,568 Git blobs were searched for the older figure source without success.
+
+## Not done
+
+| Item | Why |
+|---|---|
+| Joint RMA rerun and 28 `full_data` tests | Need the complete R pipeline and the 1.4 GB GSE41258 archive |
+| SCAN.UPC comparison | Would not change identifiability. Low priority |
+| Extraction and labelling batch | Not recorded in public files. Ask the GSE44076 authors |
+| Any test with matched collection | Controlled access |
+
+## Blockers
+
+1. JGAD000785 needs an eligible principal investigator, ethics approval or waiver, institutional authorisation
+   and Type I storage. NBDC resumes work on 4 January 2027.
+2. The hosted artifacts 16000344000 and 16000094749 expire on 5 January 2027. Task B rows are preserved. Task A
+   and C rows in those bundles are not.
+
+## Resume
+
+```bash
+git fetch origin claude/clever-babbage-avfwiu
+```
+
+```bash
+git switch claude/clever-babbage-avfwiu
+```
+
+```bash
+python -m pytest -q -m 'not full_data'
+```
+
+Then choose: decide the primary biopsy site for a future JGAD000785 application, or write to the GSE44076
+authors about extraction batches and handling times. Commands for every experiment are in the
+[runbook](RUNBOOK.md).
