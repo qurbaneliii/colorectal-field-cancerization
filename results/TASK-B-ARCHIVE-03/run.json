@@ -1,0 +1,39 @@
+{
+  "experiment": "TASK-B-ARCHIVE-03",
+  "commit": "f2426e495aa35266f2cc1915d8b18775f7f7eebf",
+  "script_sha256": "782938fcd4ee5cbb7240a6168d5259ec596f12fdcc6c6cce18e6ee63c489e558",
+  "bundles": [
+    {
+      "artifact_id": "16000344000",
+      "zip_sha256": "f16b862dbf442b3f8bfc1382de9bdadce3da163bf57e5a83b2c68df1623cab3b",
+      "analysis_commit": "7f4101a0e6b94e68ed2aa4f2f1a72ca45819a280"
+    },
+    {
+      "artifact_id": "16000094749",
+      "zip_sha256": "976850bba3cbe5a00cf9a80a9cbef31bcb2adca8605502572219a6f12d56bdbb",
+      "analysis_commit": "55215f1ceda2c7a4996e920b78f813422e39326f"
+    }
+  ],
+  "source_file_sha256": {
+    "nested_panel_outer_predictions.csv": "2baccfb91f9b06ad34ec3d5294692526a6302a4db6c65bd17a13982e699b5b6e",
+    "fold_assignments.csv": "98ae80ca3cd1e1fe75cea82b6f3df4f2938c774163b2e98a7de511717cf63273",
+    "nested_cv_predictions.csv": "718be89dbef6839a8719116eff277401ada575d30d00a421e0653aa10e5395b2",
+    "elastic_net_fold_coefficients.csv": "dbab87c85748574ef1b9a0c833063cea3dbf5633b1c7dc79591aab17302f2be4",
+    "nested_cv_feature_selections.csv": "8bd3447a7f807ebfc1b2f33ba31d7add604786b9f1b93d8f57913a2db7bcc11b",
+    "nested_panel_selection_decisions.csv": "11d8783566cb2c58743792744f170ceedda89aa9eb92575bc744892587fca73f",
+    "task_b_confounding_oof_predictions.csv": "5e529474915346915cd743d24dcaf5fda478e4fb6e3a17da0b44aaf8c6c41897"
+  },
+  "note": "Task B rows only; empty tumor-probability columns removed; values otherwise verbatim",
+  "output_sha256": {
+    "archived_panel_inner_outer_gap.csv": "a1a43f696131d57f4f0ad258951f237c711a64dd65d5d54e1f1cd83b3fa668fa",
+    "elastic_net_fold_coefficients.csv": "aea1e8e6768e972725478a491ada7921a483023e02c1d6d82fe3d7ea42b15768",
+    "fold_assignments.csv": "da1570451f6d316d5fe9db326d39b7f0d59402c7548b23144d39ef2b5f656354",
+    "nested_cv_feature_selections.csv": "685babbe8004c58c9209be4b8c2e7c35cccfa73acffc2309c0119758fa07a68f",
+    "nested_cv_predictions.csv": "dc7fd13664ddf89fe6d63294d8dfae3f2484ce456c2b038704feb291ba476300",
+    "nested_panel_outer_predictions.csv": "42b31caee29be3be6cb783c807ba4f38f328c9a389319125a77b3d044da1cf46",
+    "nested_panel_selection_decisions.csv": "84b93b9535777801b0afef977e302e9099f3cbf80336b0148ec66831f93c9b5f",
+    "panel_fold_coefficient_signs.csv": "7dbb67fcc1cc5c174eceff96e3e49975bd0906c4a54444333026f49a5a2b1259",
+    "restated_confounding_metrics.csv": "0d8af710366cad1b39863d2cb286c69fabdfabbf59fd706ca28edf98dd9efc50",
+    "task_b_confounding_oof_predictions.csv": "5e529474915346915cd743d24dcaf5fda478e4fb6e3a17da0b44aaf8c6c41897"
+  }
+}
