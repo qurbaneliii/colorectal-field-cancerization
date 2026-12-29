@@ -1,14 +1,14 @@
 {
   "GSE44076": {
-    "genes": 19040,
+    "genes": 18490,
     "samples": 246
   },
   "GSE41258": {
-    "genes": 13299,
+    "genes": 12650,
     "samples": 390
   },
-  "common_genes": 11336,
-  "field_candidates_processed_matrix_sensitivity": 1654,
+  "common_genes": 12039,
+  "field_candidates_processed_matrix_sensitivity": 1610,
   "provenance": "geo_deposited_series_matrix",
   "scale_note": {
     "GSE44076": "observed values are compatible with log2 expression",

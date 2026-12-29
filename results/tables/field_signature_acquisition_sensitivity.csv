@@ -1,0 +1,6 @@
+model,tested_genes,significant_genes,high_confidence_genes,high_confidence_retained,median_absolute_effect,method,analysis_provenance
+age_sex,18490,1579,107,107,1.275569992595789,ordinary least squares; BH; not limma-moderated,raw_cel_rma
+age_sex_plate,18490,1583,107,107,1.2788406862734065,ordinary least squares; BH; not limma-moderated,raw_cel_rma
+age_sex_composition,18490,1078,107,77,0.6889074514101654,ordinary least squares; BH; not limma-moderated,raw_cel_rma
+age_sex_composition_depth,18490,1106,107,66,0.6101231786146428,ordinary least squares; BH; not limma-moderated,raw_cel_rma
+age_sex_composition_depth_stress,18490,1003,107,62,0.6277563997608968,ordinary least squares; BH; not limma-moderated,raw_cel_rma

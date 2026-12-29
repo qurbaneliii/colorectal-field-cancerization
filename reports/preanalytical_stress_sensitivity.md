@@ -1,6 +1,6 @@
 # Preanalytical stress and immediate-early sensitivity
 
-The prespecified flag set contains 24 immediate-early, AP-1,
+The curated flag set contains 24 immediate-early, AP-1,
 feedback, and acute-response genes documented from the curated immediate-early
 response analysis of Tullai et al. (Journal of Biological Chemistry 2007;
 282:23981-23995; DOI: 10.1074/jbc.M702044200). The set is versioned at
@@ -8,11 +8,11 @@ response analysis of Tullai et al. (Journal of Biological Chemistry 2007;
 than automatically removed because acute signaling can reflect tissue handling,
 true mucosal biology, or both.
 
-- Curated genes present in the tested matrix: 22
-- Flagged genes in the 101-gene high-confidence field set: 3
-- Prevalence in the high-confidence field set: 3.0%
+- Curated genes present in the tested matrix: 24
+- Flagged genes in the 107-gene high-confidence field set: 3
+- Prevalence in the high-confidence field set: 2.8%
 - Flagged genes among the top 100 high-confidence candidates: 3
-- High-confidence set after flag-only removal sensitivity: 98 genes
+- High-confidence set after flag-only removal sensitivity: 104 genes
 
 Flagged high-confidence genes: JUN, NR4A1, NR4A2.
 

@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 
+import json
 import os
 import struct
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -176,3 +178,63 @@ def test_a15_plate_barcode_is_read_from_the_cel_header():
     assert plate_fields(payload) == {column: f"{column}-value" for column in FIELDS.values()}
     with pytest.raises(ValueError, match="Command Console"):
         plate_fields(b"CEL text")
+
+
+@pytest.mark.parametrize(
+    "table",
+    ["results/tables/task_b_confounding_sensitivity.csv", "results/metrics/nested_cv_metrics.csv"],
+)
+def test_a03_saved_task_b_tables_use_adjacent_normal(root: Path, table: str):
+    frame = pd.read_csv(root / table)
+    if "task" in frame:
+        frame = frame[frame["task"].eq("task_b_field_effect")]
+    assert set(frame["positive_class"]) == {"adjacent_normal"}
+    np.testing.assert_allclose(frame["sensitivity"], frame["recall_adjacent_normal"])
+    np.testing.assert_allclose(frame["specificity"], frame["recall_healthy"])
+
+
+def test_a19_every_tested_gene_receives_an_evidence_tier(root: Path):
+    tested = pd.read_csv(root / "results/tables/covariate_adjusted_field_effect_concordance.csv")
+    tiers = pd.read_csv(root / "results/tables/field_gene_evidence_tiers.csv")
+    assert set(tiers["gene_symbol"]) == set(tested["gene_symbol"])
+
+
+def test_a06_readme_numbers_come_from_generated_tables(root: Path):
+    readme = " ".join((root / "README.md").read_text(encoding="utf-8").split())
+    tables = root / "results/tables"
+    high = pd.read_csv(tables / "final_high_confidence_field_signature.csv")
+    assert f"**{len(high)} genes**; {int(high['composition_robust'].sum())} retain" in readme
+    proxies = pd.read_csv(tables / "task_b_acquisition_proxy_baselines.csv").set_index("predictor")
+    confounding = pd.read_csv(tables / "task_b_confounding_sensitivity.csv").set_index("scenario")
+    ablations = pd.read_csv(
+        root / "results/ai_audit/current_geo_task_b_ablations.csv"
+    ).set_index("scenario")
+    external = pd.read_csv(root / "results/metrics/external_validation_metrics.csv")
+    external = external[external["is_primary"]].iloc[0]
+    for value in (
+        proxies.loc["handling_stress_genes", "f1_macro"],
+        proxies.loc["single_gene:VIP", "f1_macro"],
+        proxies.loc["sampling_depth_genes", "f1_macro"],
+        confounding.loc["age_sex_location_residualized", "f1_macro"],
+        confounding.loc["composition_and_demographic_residualized", "f1_macro"],
+        confounding.loc["demographic_only", "f1_macro"],
+        ablations.loc["fold_selected_residualized", "f1_macro"],
+        external["specificity"],
+    ):
+        assert f"{value:.3f}" in readme
+
+
+def test_a01_manuscript_discloses_stress_overlap_and_alias(root: Path):
+    text = " ".join((root / "manuscript/manuscript.md").read_text(encoding="utf-8").split())
+    panel = pd.read_csv(root / "results/tables/task_b_final_signature.csv")["gene_symbol"]
+    stress = pd.read_csv(root / "config/immediate_early_stress_genes.tsv", sep="\t")["gene_symbol"]
+    for gene in sorted(set(panel) & set(stress)):
+        assert f"{gene} belongs to that stress set" in text
+    assert "cannot be attributed to field cancerization" in text
+    assert "This analysis was not preregistered" in text
+
+
+def test_a10_task_b_model_card_states_the_acquisition_alias(root: Path):
+    card = json.loads((root / "models/task_b_final_model_card.json").read_text(encoding="utf-8"))
+    assert "surgical margin" in card["acquisition_confounding"]
+    assert "surgical margin" in (root / "reports/task_b_model_card.md").read_text(encoding="utf-8")

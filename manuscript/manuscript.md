@@ -37,14 +37,15 @@ evaluated on GSE41258 with patient-cluster bootstrap uncertainty.
 
 Age/sex adjustment identified 1,580
 genes at Benjamini-Hochberg FDR <0.05 and absolute log2 fold change >=0.5;
-101 formed the high-confidence field signature and 1,370
-were provisional. Of the high-confidence genes, 74/101
+107 formed the high-confidence field signature and 1,547
+were provisional. Of the high-confidence genes, 77/107
 retained direction and significance after composition-PC adjustment and
 3 overlapped the curated stress set. The primary Task B panel was
-CLC, DYNC1H1, FOS, VIP, SNORA12. The donor-bootstrap medians and 95% intervals were
+CLC, DYNC1H1, FOS, VIP, SNORA12; FOS belongs to that stress set. The donor-bootstrap medians and 95% intervals were
 1.000 (1.000-1.000) for out-of-fold ROC-AUC and
-0.027 (0.023-0.031) for Brier score. Validation under matched acquisition
-protocols remains outstanding. The secondary Task C panel was FOXQ1, CEMIP, ETV4. Only
+0.027 (0.023-0.031) for Brier score. The curated stress genes alone
+separated the same groups almost as well (macro-F1 0.992, ROC-AUC 0.997). Validation under
+matched acquisition protocols remains outstanding. The secondary Task C panel was FOXQ1, CEMIP, ETV4. Only
 CEMIP, ETV4 were represented on GPL96, so the external analysis
 used a separately labeled common-gene rank-transport refit, not direct transport
 of the exact serialized model. In 233 canonical patient-tissue
@@ -57,9 +58,9 @@ at the GSE44076-locked threshold.
 
 ## Conclusions
 
-The Task B panel discriminated the sampled GSE44076 mucosa cohorts. The
-acquisition protocol was aliased with case status, leaving the cancer-specific
-contribution unresolved. GSE41258 evaluates the separate Task C tumor-normal
+The Task B panel discriminated the sampled GSE44076 mucosa cohorts. Healthy
+samples were colonoscopy biopsies and adjacent samples were surgical margins, so
+the result cannot be attributed to field cancerization. GSE41258 evaluates the separate Task C tumor-normal
 endpoint. These retrospective findings support biomarker discovery. Clinical
 utility and causal mechanisms remain unevaluated.
 
@@ -96,7 +97,7 @@ cross validation folds, feature and panel selection may use test outcomes, and
 thresholds may be tuned on external labels. Nested cross-validation is required
 when tuning is part of the model-building procedure [10], and grouped resampling
 is necessary when observations share a patient or donor [11]. This study was
-therefore designed around raw-data provenance, prespecified covariate and
+therefore designed around raw-data provenance, defined covariate and
 composition sensitivity, training-only transformations, grouped nested
 validation, task-specific permutation tests, and explicit separation of the
 primary model from the cross-platform transport refit.
@@ -177,11 +178,24 @@ used signed limma statistics. Redundant GO terms were reduced by semantic
 similarity; every output records the set, direction, database, universe, and
 analysis type.
 
+## Post hoc acquisition-proxy analysis
+
+After the primary results were known, we tested whether plausible markers of
+specimen collection carry the Task B signal. Fixed-feature logistic models used
+the same grouped outer splits. Predictors were the 24 stress genes, 16 smooth-muscle
+and enteric-neural markers of bowel-wall depth, each panel gene alone, and 200
+random panels of equal size. Marker scores were also compared with tumor, which is
+a surgical specimen. Tier 1 genes were re-tested after adding depth and stress scores
+to the composition model by ordinary least squares. For Task C, single genes were
+ranked on GSE44076 and scored once on GSE41258. These analyses were exploratory,
+and no model or threshold was changed because of them. Array plates were read
+from the CEL headers.
+
 ## Predictive modeling and internal validation
 
 Task B (healthy versus adjacent-normal) was the primary predictive endpoint;
 Task C (tumor versus adjacent-normal) was secondary; Task A was supporting.
-Elastic Net logistic regression [8] was prespecified as the interpretable model,
+Elastic Net logistic regression [8] was designated as the primary interpretable model,
 with calibrated linear SVM and random forest comparators. All scaling, variance
 filtering, univariate selection, residualization, hyperparameter tuning, feature
 ranking, and compact-panel selection occurred within training partitions for
@@ -199,7 +213,9 @@ cross-validation selected hyperparameters and panel size from candidates 3, 5,
 the configured macro-F1 tolerance, balanced-accuracy floor, and Brier-loss limit
 was selected. Outer-fold means and variability describe model-building-policy
 performance; patient/donor bootstrap intervals of sample-aggregated repeated OOF
-predictions describe a separate estimand. Calibration was assessed with curves,
+predictions describe a separate estimand. These intervals are conditional on the
+fitted predictions and have zero width when no error occurs, so exact binomial
+intervals are given for per-class recall. Calibration was assessed with curves,
 Brier score, log loss, intercept, and slope where estimable [12].
 
 Stability used all repeat-fold opportunities in its denominator. A gene was
@@ -223,8 +239,12 @@ resolved toward 0.5 and then the lower threshold. Because FOXQ1 was
 absent from GPL96, the exact three-gene serialized primary model was not directly
 transportable. A distinct two-gene refit using CEMIP, ETV4 and
 GSE44076 outcomes was serialized and labeled as a transport refit. External
-labels were used for evaluation of the locked model and threshold. The cohort
-had already been analyzed in prior repository work. The primary estimand used
+labels were used for evaluation of the locked model and threshold.
+
+This analysis was not preregistered. GSE41258 had already been analyzed in an
+earlier version of this work, with one array per patient and a threshold of 0.5.
+The current external estimand, threshold rule, panel-size candidates, and Tier 1
+rule were set after those results existed. The primary estimand used
 all canonical patient-tissue rows and patient-cluster bootstrap intervals (1,000
 replicates); one-array-per-patient and threshold 0.5 were sensitivities.
 
@@ -275,15 +295,15 @@ contrast identified 4,502
 genes. These contrasts describe cross-sectional group differences and paired
 tumor differences; they do not establish temporal progression.
 
-Evidence integration yielded 101 Tier 1 high-confidence and
-1,370 Tier 2 provisional field-associated genes. The complete
+Evidence integration yielded 107 Tier 1 high-confidence and
+1,547 Tier 2 provisional field-associated genes. The complete
 gene-level table preserves adjusted estimates, subgroup direction, preprocessing
 agreement, QC sensitivity, trajectory, composition status, and evidence score.
 
 ## Tissue composition and stress sensitivity
 
-74/101 (73.3%) high-confidence
-genes remained composition robust and 27 were composition
+77/107 (72.0%) high-confidence
+genes remained composition robust and 30 were composition
 sensitive. MCP-counter scores differed most strongly for fibroblasts
 (adjusted adjacent-minus-healthy 1.376)
 and endothelial cells (0.360),
@@ -291,9 +311,17 @@ with BH FDR values 4.93e-22
 and 2.83e-25.
 This attenuation indicates substantial microenvironmental contribution but does
 not distinguish altered cell abundance from altered expression within cells.
-The curated set contained 24 genes, 22
-were measured, and 3 overlapped Tier 1; 98 Tier 1
-genes remained after removal.
+The curated set contained 24 genes, 24
+were measured, and 3 overlapped Tier 1; 104 Tier 1
+genes remained after removal. A further 14 were in Tier 2,
+including FOS.
+
+MCP-counter does not measure smooth muscle or enteric nerve. Adding scores for
+both to the age, sex, and composition model left 66/107 Tier 1 genes
+significant in the same direction, and adding the stress score left 62/107.
+Array plate did not explain the contrast: 3 plates were balanced
+across tissue classes, and 107/107 genes were
+retained after plate adjustment.
 
 ## Biological enrichment
 
@@ -323,12 +351,24 @@ CLC, DYNC1H1, FOS, VIP, SNORA12. Donor-bootstrap medians and intervals for aggre
 repeated OOF predictions were ROC-AUC 1.000 (1.000-1.000),
 macro-F1 1.000 (1.000-1.000),
 Brier score 0.027 (0.023-0.031), and log loss
-0.164 (0.153-0.178). The group-level permutation p value was
+0.164 (0.153-0.178). Correct calls were 98/98 (exact 95% CI 0.963-1.000)
+for adjacent-normal and 50/50 (exact 95% CI 0.929-1.000) for healthy samples. The group-level permutation p value was
 0.0010.
-Four panel genes met strict stability; SNORA12
-did not and is explicitly labeled exploratory.
+4 of 5 panel genes met strict stability; SNORA12 did not and is labeled exploratory.
 
-Task B remained strong after age/sex/location residualization (macro-F1
+Simple acquisition proxies performed almost as well as the panel. The stress genes
+alone gave macro-F1 0.992, ROC-AUC 0.997; depth markers gave
+macro-F1 0.956, ROC-AUC 0.993; VIP alone gave macro-F1 0.977, ROC-AUC 0.998; and FOS
+alone gave macro-F1 0.955, ROC-AUC 0.986. Random five-gene panels had a median macro-F1 of
+0.756. The stress score was also higher in tumor than in healthy
+mucosa (ROC-AUC 0.927), which is expected if it follows surgery.
+A panel reselected in each fold without stress or MCP-counter marker genes still
+gave macro-F1 1.000. These genes are therefore sufficient
+for discrimination but not necessary.
+
+The following sensitivities used the final panel, which was selected on all 148
+donors, and are conditional on that selection. Task B remained strong after
+age/sex/location residualization (macro-F1
 0.977) and
 in the age/sex-matched subset (1.000).
 The demographics-only model reached macro-F1
@@ -336,6 +376,7 @@ The demographics-only model reached macro-F1
 composition-plus-demographic residualization reduced macro-F1 to
 0.850
 (ROC-AUC 0.939),
+or 0.843 when the panel was reselected inside each residualized fold,
 which is a central limitation and is consistent with a substantial stromal or
 immune contribution to the classifier signal.
 
@@ -375,16 +416,20 @@ intercept was -2.066 and slope was
 2.620. Thus ranking remained strong,
 but the locked threshold produced incomplete specificity and non-ideal
 calibration transport. Threshold 0.5 and one-array-per-patient results remain
-labeled sensitivities rather than replacements for the prespecified primary
-estimand.
+labeled sensitivities rather than replacements for the primary estimand.
+
+The two-gene model showed no clear advantage over single genes. Of the ten genes
+that best separated GSE44076 tumors from adjacent tissue, 3 reached at least the
+same external ROC-AUC. The others ranged down to
+0.696, so internal separation did not guarantee transfer.
 
 # Discussion
 
-This analysis supports reproducible transcriptomic differences between
-adjacent-normal colorectal mucosa and mucosa from cancer-free donors. The signal
-was not an artifact of the unadjusted contrast: 1,580
+This analysis found consistent transcriptomic differences between surgical-margin
+mucosa from cancer patients and biopsy mucosa from cancer-free donors. Adjustment
+for recorded age and sex did not remove them: 1,580
 genes remained after age/sex adjustment, effect estimates were highly concordant
-after adding tumor location, and 101 genes met a deliberately stricter,
+after adding tumor location, and 107 genes met a deliberately stricter,
 multicomponent high-confidence definition. These are candidate field-associated
 genes, not proof that a tumor caused each alteration or that each alteration
 pre-dated cancer.
@@ -393,7 +438,7 @@ The dominant enrichment pattern involved extracellular-matrix organization,
 collagen and proteoglycan turnover, stromal activation, vascular development,
 and angiogenic signaling. MCP-counter analysis materially qualifies that result:
 fibroblast and endothelial scores were elevated in adjacent tissue, and only
-74/101 Tier 1 genes retained composition-adjusted support.
+77/107 Tier 1 genes retained composition-adjusted support.
 Both robust and sensitive sets still showed ECM themes, suggesting that the
 bulk-tissue signal plausibly combines epithelial transcription with altered
 microenvironmental abundance or state. Bulk arrays cannot separate those
@@ -407,8 +452,8 @@ including fatty-acid and organic-acid catabolism, while strong Tier 1 evidence
 was more ECM-centered. This difference argues against treating every significant
 gene as equivalently robust. Immediate-early and stress-response genes were a
 small but visible part of the Tier 1 list. Removing the curated set left
-98 genes and preserved the main ECM interpretation, but sample
-handling remains incompletely recorded and cannot be ruled out as a contributor.
+104 genes and preserved the main ECM interpretation, but sample
+handling remains incompletely recorded and is a likely contributor.
 
 The Task B panel (CLC, DYNC1H1, FOS, VIP, SNORA12) directly addresses the paper's
 healthy-versus-adjacent question. Grouped nested validation, training-only panel
@@ -416,7 +461,12 @@ selection, calibration assessment, bootstrap uncertainty, and a group-level
 permutation null reduce common sources of leakage. Nonetheless, very high
 within-cohort performance can reflect cohort recruitment, demographics, tissue
 handling, anatomic sampling, and composition in addition to biological field
-effects. Residualization and matching support—but cannot prove—robustness.
+effects. Residualization and matching address demographics only. Every healthy
+sample remains a biopsy and every adjacent sample remains surgical in each of
+these analyses. FOS is an immediate-early gene, VIP is expressed by enteric
+neurons, and stress or depth markers alone nearly matched the panel. Specimen
+handling and sampling depth are therefore sufficient explanations for most of
+the discrimination, although they do not exclude a field effect.
 Independent healthy and adjacent-normal cohorts processed under harmonized
 protocols are required before generalization can be claimed.
 
@@ -446,7 +496,7 @@ and slope were -2.066 and
 The comparison changes the expression route in both cohorts and cannot isolate
 a single normalization step. The cutoff was fixed using GSE44076.
 
-The study's strongest contribution is methodological alignment: biological
+The study's main contribution is methodological alignment: biological
 field genes, the primary Task B classifier, the supporting Task A model, and the
 secondary Task C transfer model are no longer conflated. Prospective translation
 would require independent field-effect cohorts, standardized sampling distance
@@ -471,6 +521,8 @@ The primary Task B estimate comes from internal grouped validation. Controls
 were recruited during colonoscopy and cancer-associated mucosa came from
 surgical margins at least 10 cm from tumor. Class and acquisition are aliased,
 so the observed discrimination cannot establish a cancer-specific field effect.
+Genes that respond to handling and genes that mark deeper wall layers nearly
+reproduce the panel's performance. RNA extraction batch is unknown.
 See the independent audit for the external cohort-association sensitivity.
 The permutation tests reuse splits and hyperparameters derived from the
 observed labels. Their p values describe conditional cohort diagnostics.
@@ -480,6 +532,10 @@ genes is absent on GPL96. Its two-gene transport refit is not the exact serializ
 primary model. Strong ROC-AUC coexists with imperfect locked-threshold specificity
 and calibration. Patient-cluster bootstrap accounts for repeated tissues but
 does not correct dataset shift.
+
+No analysis plan was registered. The external estimand, the threshold rule, and
+the Tier 1 rule replaced earlier versions after a first GSE41258 analysis, so the
+external evaluation is not a first look at that cohort.
 
 The models are retrospective biomarker-discovery tools. They have not undergone
 assay validation, decision-curve analysis, prospective calibration, clinical
@@ -492,8 +548,9 @@ the three cross-sectional tissue groups.
 Raw-CEL reanalysis of GSE44076 identified tissue-group expression associations.
 A five-gene panel distinguished the sampled healthy and adjacent mucosa in
 internal grouped validation. Acquisition protocol and case status were aliased,
-so the study cannot isolate a cancer-specific field effect. Composition
-sensitivity implicates stromal and vascular context in the cohort association.
+so the study cannot isolate a cancer-specific field effect. Handling-stress genes
+alone separated the groups almost as well. Composition sensitivity implicates
+stromal and vascular context in the cohort association.
 A separate three-gene tumor-versus-adjacent model supported
 cross-platform tumor-normal ranking in GSE41258 through a clearly labeled
 two-gene transport refit, with incomplete threshold and calibration transport.
@@ -601,7 +658,7 @@ FDR 0.05 and absolute log2 fold change 0.5; no longitudinal interpretation is ma
 
 **Figure 9. High-confidence field signature and gene distributions.** Heatmap
 and representative distributions use GSE44076 RMA expression across 50 healthy,
-98 adjacent-normal, and 98 tumor arrays. Tier 1 status comes from the prespecified
+98 adjacent-normal, and 98 tumor arrays. Tier 1 status comes from the configured
 multi-evidence rule, not clustering; group summaries are cross-sectional.
 
 **Figure 10. Tissue composition and evidence tiers.** MCP-counter 1.2.0 scores
@@ -661,9 +718,9 @@ gene, representation, panel-size, or threshold selection.
 Supplementary data include complete sample metadata; exclusion logs; CEL archive
 and platform audits; probe-to-gene mappings; full U0/U1/U2/QC and paired limma
 results; evidence tiers; composition and stress sensitivity; GO/Reactome and
-ranked enrichment outputs; fold assignments; repeated OOF predictions;
-hyperparameters; feature coefficients and stability; nested panel-selection
-decisions; task-specific permutation tests; threshold provenance; external
+ranked enrichment outputs; feature stability; fold-level performance;
+acquisition-proxy and single-gene baselines; task-specific permutation tests; threshold provenance; external
 patient-tissue structure, predictions, and patient-cluster bootstrap intervals;
-model cards; and a SHA-256 artifact manifest. Large raw and intermediate files
-are reconstructed by the documented workflow and are not committed.
+model cards; and a SHA-256 artifact manifest. Fold assignments, internal
+out-of-fold predictions, fold-level hyperparameters, serialized models, and raw
+and intermediate matrices are not committed. The documented workflow recreates them.

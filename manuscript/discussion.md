@@ -1,10 +1,10 @@
 # Discussion
 
-This analysis supports reproducible transcriptomic differences between
-adjacent-normal colorectal mucosa and mucosa from cancer-free donors. The signal
-was not an artifact of the unadjusted contrast: 1,580
+This analysis found consistent transcriptomic differences between surgical-margin
+mucosa from cancer patients and biopsy mucosa from cancer-free donors. Adjustment
+for recorded age and sex did not remove them: 1,580
 genes remained after age/sex adjustment, effect estimates were highly concordant
-after adding tumor location, and 101 genes met a deliberately stricter,
+after adding tumor location, and 107 genes met a deliberately stricter,
 multicomponent high-confidence definition. These are candidate field-associated
 genes, not proof that a tumor caused each alteration or that each alteration
 pre-dated cancer.
@@ -13,7 +13,7 @@ The dominant enrichment pattern involved extracellular-matrix organization,
 collagen and proteoglycan turnover, stromal activation, vascular development,
 and angiogenic signaling. MCP-counter analysis materially qualifies that result:
 fibroblast and endothelial scores were elevated in adjacent tissue, and only
-74/101 Tier 1 genes retained composition-adjusted support.
+77/107 Tier 1 genes retained composition-adjusted support.
 Both robust and sensitive sets still showed ECM themes, suggesting that the
 bulk-tissue signal plausibly combines epithelial transcription with altered
 microenvironmental abundance or state. Bulk arrays cannot separate those
@@ -27,8 +27,8 @@ including fatty-acid and organic-acid catabolism, while strong Tier 1 evidence
 was more ECM-centered. This difference argues against treating every significant
 gene as equivalently robust. Immediate-early and stress-response genes were a
 small but visible part of the Tier 1 list. Removing the curated set left
-98 genes and preserved the main ECM interpretation, but sample
-handling remains incompletely recorded and cannot be ruled out as a contributor.
+104 genes and preserved the main ECM interpretation, but sample
+handling remains incompletely recorded and is a likely contributor.
 
 The Task B panel (CLC, DYNC1H1, FOS, VIP, SNORA12) directly addresses the paper's
 healthy-versus-adjacent question. Grouped nested validation, training-only panel
@@ -36,7 +36,12 @@ selection, calibration assessment, bootstrap uncertainty, and a group-level
 permutation null reduce common sources of leakage. Nonetheless, very high
 within-cohort performance can reflect cohort recruitment, demographics, tissue
 handling, anatomic sampling, and composition in addition to biological field
-effects. Residualization and matching support—but cannot prove—robustness.
+effects. Residualization and matching address demographics only. Every healthy
+sample remains a biopsy and every adjacent sample remains surgical in each of
+these analyses. FOS is an immediate-early gene, VIP is expressed by enteric
+neurons, and stress or depth markers alone nearly matched the panel. Specimen
+handling and sampling depth are therefore sufficient explanations for most of
+the discrimination, although they do not exclude a field effect.
 Independent healthy and adjacent-normal cohorts processed under harmonized
 protocols are required before generalization can be claimed.
 
@@ -66,7 +71,7 @@ and slope were -2.066 and
 The comparison changes the expression route in both cohorts and cannot isolate
 a single normalization step. The cutoff was fixed using GSE44076.
 
-The study's strongest contribution is methodological alignment: biological
+The study's main contribution is methodological alignment: biological
 field genes, the primary Task B classifier, the supporting Task A model, and the
 secondary Task C transfer model are no longer conflated. Prospective translation
 would require independent field-effect cohorts, standardized sampling distance

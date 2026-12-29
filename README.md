@@ -23,21 +23,27 @@ group means are not interpreted as longitudinal progression.
 - GSE41258: 390 HG-U133A arrays audited; 233 tumor/normal arrays from 190 patients are
   eligible for external validation.
 - Raw RMA assertions: 49,386 GSE44076 and 22,283 GSE41258 probe sets.
-- High-confidence field signature: **101 genes**; 74 retain
-  composition-adjusted support and 3 overlap the curated immediate-early/stress set.
-- Primary Task B compact panel: **CLC, DYNC1H1, FOS, VIP, SNORA12**. The primary
-  raw-CEL estimate is internal. Validation under matched acquisition protocols
-  remains outstanding.
-- Task B confounding challenge: macro-F1 was 0.977 after fold-local age/sex/location
-  residualization and 0.850 after demographics plus two composition PCs learned
-  inside each outer-training fold (demographic-only baseline 0.626).
+- High-confidence field signature: **107 genes**; 77 retain composition-adjusted support,
+  66 after also adjusting for muscle and nerve markers of sampling depth, and 3 overlap
+  the curated immediate-early/stress set.
+- Primary Task B compact panel: **CLC, DYNC1H1, FOS, VIP, SNORA12**. Every healthy
+  sample is a colonoscopy biopsy and every adjacent sample a surgical margin, so the
+  near-perfect internal score **cannot be read as evidence of field cancerization**.
+  FOS is on the study's own handling-stress list. The stress genes alone reach macro-F1
+  0.992, VIP alone 0.977, and bowel-wall depth markers 0.956.
+- Task B confounding challenge with the panel fixed after selection on all donors:
+  macro-F1 0.977 after fold-local age/sex/location residualization and 0.850 after adding
+  two composition PCs. Reselecting the panel in each residualized fold gives 0.843. The
+  demographic-only baseline is 0.626.
 - Secondary Task C compact panel: **FOXQ1, CEMIP, ETV4**. All three meet the strict
   stability rule; only **CEMIP** and **ETV4** are present on GPL96.
 - External Task C primary analysis: 233 canonical patient-tissue arrays from 190
   patients; patient-clustered ROC AUC 0.9829 and macro-F1 0.8282 at the
-  GSE44076-locked threshold of 0.41. The two-gene transport refit is distinct from the
+  GSE44076-locked threshold of 0.41, where specificity is only 0.558. Several single genes
+  chosen on GSE44076 reach a similar ROC AUC. The two-gene transport refit is distinct from the
   exact three-gene primary model.
-- Reproduction and scientific readiness are documented in the independent audit.
+- The [independent audit](reports/independent_audit/01_AUDIT_REPORT.md) lists defects,
+  fixes, limitations and the verdict on each claim.
 
 See [the final readiness report](reports/publication_readiness_final.md),
 [the manuscript](manuscript/manuscript.md), and

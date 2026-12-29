@@ -1,6 +1,17 @@
 import subprocess
+from pathlib import Path
 
-from scripts.build_artifact_manifest import artifact_manifest, run_inventory
+import pandas as pd
+
+from scripts.build_artifact_manifest import MANIFEST, artifact_manifest, run_inventory
+
+
+def test_a11_manifest_matches_every_committed_artifact(root: Path):
+    recorded = pd.read_csv(root / MANIFEST).set_index("path")["sha256"]
+    observed = artifact_manifest(root).set_index("path")["sha256"]
+    assert sorted(set(observed.index) - set(recorded.index)) == [], "not recorded"
+    assert sorted(set(recorded.index) - set(observed.index)) == [], "recorded but absent"
+    assert observed.index[observed.ne(recorded.loc[observed.index])].tolist() == [], "hash differs"
 
 
 def test_a11_manifest_skips_ignored_files_and_run_inventory_keeps_them(tmp_path):
