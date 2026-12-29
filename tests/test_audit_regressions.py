@@ -3,6 +3,7 @@ from __future__ import annotations
 
 
 import os
+import struct
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -11,6 +12,7 @@ import pytest
 
 from scripts.build_publication_tables import top_terms
 from scripts.convert_r_outputs import needs_conversion
+from scripts.extract_gse44076_plates import FIELDS, plate_fields
 from scripts.run_acquisition_proxy_sensitivity import (
     adjusted_effects,
     marker_score,
@@ -161,3 +163,16 @@ def test_a14_pathway_overlap_ranks_across_sets_and_keeps_twenty():
     )
     terms = top_terms(frame, ["up", "down"])
     assert len(terms) == 20 and "best" in terms and "ignored" not in terms
+
+
+def test_a15_plate_barcode_is_read_from_the_cel_header():
+    def text(value: str) -> bytes:
+        return struct.pack(">i", len(value)) + value.encode("utf-16-be")
+
+    payload = b"\x3b" + bytes(9)
+    for name, column in FIELDS.items():
+        value = f"{column}-value".encode("utf-16-be")
+        payload += text(name) + struct.pack(">i", len(value)) + value + text("text/plain")
+    assert plate_fields(payload) == {column: f"{column}-value" for column in FIELDS.values()}
+    with pytest.raises(ValueError, match="Command Console"):
+        plate_fields(b"CEL text")

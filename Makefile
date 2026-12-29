@@ -24,6 +24,7 @@ audit:
 
 extract:
 	$(RSCRIPT) R/01_extract_and_audit_cel.R
+	$(PYTHON) scripts/extract_gse44076_plates.py
 
 preprocess:
 	$(RSCRIPT) R/02_preprocess_gse44076.R

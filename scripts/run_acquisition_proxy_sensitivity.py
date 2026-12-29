@@ -166,8 +166,13 @@ def main() -> None:
     components = left[:, :count] * singular[:count]
     depth_scores = np.column_stack([marker_score(field_expression, genes) for genes in depth_sets.values()])
     stress_score = marker_score(field_expression, stress).to_numpy()[:, None]
+    plates = pd.read_csv(ROOT / "data/metadata/gse44076_array_plates.csv", dtype=str)
+    plate = pd.get_dummies(
+        plates.set_index("geo_accession").loc[field.index, "plate_barcode"], drop_first=True
+    ).to_numpy(dtype=float)
     models = {
         "age_sex": [demographics],
+        "age_sex_plate": [demographics, plate],
         "age_sex_composition": [demographics, components],
         "age_sex_composition_depth": [demographics, components, depth_scores],
         "age_sex_composition_depth_stress": [demographics, components, depth_scores, stress_score],
@@ -246,6 +251,10 @@ also raise these genes, so this is supporting evidence and not proof.
 ## Task C single genes
 
 {single[['development_rank', 'gene_symbol', 'direction', 'development_roc_auc', 'external_roc_auc']].round(3).to_markdown(index=False)}
+
+The plate model uses the array-plate barcode stored in the CEL headers. Plates
+are balanced across tissue classes, so array batch does not explain the contrast.
+It says nothing about collection method, which has no overlap between classes.
 
 Muscle and nerve markers were chosen by the auditor after the panel was known.
 Adjusting for them can also remove real biology.

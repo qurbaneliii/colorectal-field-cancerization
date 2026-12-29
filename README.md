@@ -63,6 +63,7 @@ Rscript R/00_install_packages.R
 Rscript R/verify_environment.R
 .\.venv-publication\Scripts\python scripts/run_data_audit.py
 Rscript R/01_extract_and_audit_cel.R
+.\.venv-publication\Scripts\python scripts/extract_gse44076_plates.py
 Rscript R/02_preprocess_gse44076.R
 Rscript R/03_preprocess_gse41258.R
 .\.venv-publication\Scripts\python scripts/convert_r_outputs.py
