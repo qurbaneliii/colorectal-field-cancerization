@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 import sklearn
 import yaml
+from scipy.stats import binomtest
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -212,6 +213,39 @@ def average_repeated_predictions(frame: pd.DataFrame) -> pd.DataFrame:
     return averaged
 
 
+ACQUISITION_ALIAS = (
+    "Every healthy training sample is a colonoscopy biopsy and every adjacent-normal sample "
+    "is a surgical margin. The class cannot be separated from the collection method, so the "
+    "score must not be read as a cancer-specific field effect."
+)
+
+
+def exact_intervals(averaged: pd.DataFrame) -> list[dict[str, object]]:
+    """Clopper-Pearson interval per class, each patient contributing one sample per class.
+
+    A bootstrap of perfectly separated scores has zero width. The exact interval still
+    reflects the number of patients.
+    """
+    rows = []
+    for label, frame in averaged.groupby("y_true"):
+        if frame["patient_id"].duplicated().any():
+            raise ValueError(f"{label}: exact intervals need one sample per patient")
+        correct = int(frame["y_pred"].eq(label).sum())
+        interval = binomtest(correct, len(frame)).proportion_ci(method="exact")
+        rows.append(
+            {
+                "tissue_class": label,
+                "patients": len(frame),
+                "correct": correct,
+                "recall": correct / len(frame),
+                "ci_lower": interval.low,
+                "ci_upper": interval.high,
+                "method": "exact Clopper-Pearson; repeat-averaged OOF call",
+            }
+        )
+    return rows
+
+
 def write_model_artifact(
     task: str,
     genes: list[str],
@@ -289,6 +323,7 @@ def write_model_artifact(
             if is_task_b
             else "External evaluation is performed only after a label-independent common-gene transport refit."
         ),
+        "acquisition_confounding": ACQUISITION_ALIAS if is_task_b else "not_applicable",
         "clinical_readiness": "not clinically ready",
     }
     artifact = {"model": model, **card}
@@ -607,9 +642,14 @@ def main() -> None:
     task_c_internal.to_csv(tables_root / "task_c_panel_decision_matrix.csv", index=False)
 
     uncertainty_rows: list[dict[str, object]] = []
+    exact_rows: list[dict[str, object]] = []
     for task in ("task_b_field_effect", "task_c_tumor_vs_adjacent"):
         frame = selected_predictions[selected_predictions["task"].eq(task)]
         averaged = average_repeated_predictions(frame)
+        exact_rows.extend(
+            {"task": task, **row, "analysis_provenance": provenance}
+            for row in exact_intervals(averaged)
+        )
         metrics = [
             "roc_auc",
             "pr_auc",
@@ -635,6 +675,10 @@ def main() -> None:
             )
     uncertainty = pd.DataFrame(uncertainty_rows)
     uncertainty.to_csv(metrics_root / "nested_panel_oof_bootstrap_ci.csv", index=False)
+
+    pd.DataFrame(exact_rows).to_csv(
+        tables_root / "nested_panel_exact_recall_intervals.csv", index=False
+    )
 
     cards = {}
     for task in ("task_b_field_effect", "task_c_tumor_vs_adjacent"):
@@ -697,11 +741,17 @@ outer test fold was evaluated once.
 - Final full-development panel: {', '.join(task_b_signature['gene_symbol'])}
 - Panel-size origin: GSE44076 grouped inner CV only
 - Independent healthy-versus-adjacent validation: unavailable
+- Acquisition confounding: {ACQUISITION_ALIAS}
 - Intended use: retrospective biomarker discovery; not clinically ready
 
 Patient/donor-bootstrap intervals of aggregated repeated OOF predictions:
 
 {task_b_ci.to_markdown(index=False)}
+
+An interval of zero width means that no resample contained a ranking error. It
+does not mean that the estimate is certain. Exact per-class recall intervals are
+in `nested_panel_exact_recall_intervals.csv`. All intervals are conditional on
+the fitted out-of-fold predictions and do not include model refitting.
 """
     (reports_root / "task_b_field_effect_model_report.md").write_text(
         task_b_report, encoding="utf-8"
@@ -716,6 +766,7 @@ Patient/donor-bootstrap intervals of aggregated repeated OOF predictions:
 - Panel size selected with grouped inner CV only
 - Internal validation: repeated patient/donor-grouped nested CV
 - External validation: none available for the field-effect task
+- Acquisition confounding: {ACQUISITION_ALIAS}
 - Status: internally validated only; not clinically ready
 """
     (reports_root / "task_b_model_card.md").write_text(

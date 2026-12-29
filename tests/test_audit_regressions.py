@@ -16,6 +16,7 @@ from scripts.run_acquisition_proxy_sensitivity import (
     rank_single_genes,
     summarize,
 )
+from scripts.run_compact_panel_analysis import exact_intervals
 from scripts.run_data_audit import record_input_manifest
 from scripts.run_processed_matrix_pipeline import load_probe_mapping
 from src.modeling.evaluation import classification_metrics, positive_label
@@ -122,3 +123,18 @@ def test_a12_failed_figure_write_is_an_error(tmp_path, monkeypatch):
     with pytest.raises(OSError, match="read-only"):
         save_figure(figure, tmp_path / "old")
     plt.close(figure)
+
+
+def test_a07_exact_interval_keeps_width_for_perfect_calls():
+    frame = pd.DataFrame(
+        {
+            "patient_id": [f"h{i}" for i in range(50)] + [f"a{i}" for i in range(98)],
+            "y_true": ["healthy"] * 50 + ["adjacent_normal"] * 98,
+        }
+    )
+    frame["y_pred"] = frame["y_true"]
+    rows = {row["tissue_class"]: row for row in exact_intervals(frame)}
+    assert rows["healthy"]["ci_lower"] == pytest.approx(0.9289, abs=1e-3)
+    assert rows["adjacent_normal"]["ci_lower"] == pytest.approx(0.9631, abs=1e-3)
+    with pytest.raises(ValueError, match="one sample per patient"):
+        exact_intervals(pd.concat([frame, frame]))
