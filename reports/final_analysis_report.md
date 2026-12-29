@@ -275,7 +275,7 @@ compared explicitly rather than conflated.
 The study is retrospective and single-cohort for Task B. Healthy and adjacent
 samples differ demographically, bulk expression is composition-sensitive, and
 processing metadata are incomplete. Acquisition-matched field-effect validation
-remains outstanding. GPL96 lacks one Task C gene, and external threshold and
+remains outstanding: a check in GSE161023 with seven controls was inconclusive. GPL96 lacks one Task C gene, and external threshold and
 calibration transport are imperfect. Prospective clinical utility remains
 unevaluated. The
 [raw-CEL audit](ai_audit/15_raw_reproduction_continuation.md) records archive

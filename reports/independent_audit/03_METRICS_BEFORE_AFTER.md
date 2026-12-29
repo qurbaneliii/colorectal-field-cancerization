@@ -61,6 +61,7 @@ The adjusted differential-expression count is unchanged at 1,580.
 | Panel reselected without stress or marker genes | 1.000 | Stress genes are sufficient, not necessary |
 | Panel reselected inside each residualized fold | 0.843 | Compare with 0.850 for the fixed panel |
 | Exact 95% intervals, Task B recall | 98/98: 0.963-1; 50/50: 0.929-1 | Replaces zero-width intervals |
+| Locked Task B panel in GSE161023, 106 cancer and 7 cancer-free patients | AUC 0.476 (0.261-0.709) | Not shown, and inconclusive with 7 controls |
 | Tier 1 kept after adding muscle and nerve scores | 66 of 107 | "Composition robust" was too strong |
 | Tier 1 kept after also adding the stress score | 62 of 107 | |
 | Tier 1 kept after plate adjustment | 107 of 107 | Array batch is not the cause |

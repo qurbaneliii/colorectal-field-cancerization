@@ -163,3 +163,15 @@ The two-gene model showed no clear advantage over single genes. Of the ten genes
 that best separated GSE44076 tumors from adjacent tissue, 3 reached at least the
 same external ROC-AUC. The others ranged down to
 0.696, so internal separation did not guarantee transfer.
+
+## Exploratory matched-collection check of Task B
+
+In GSE161023 right-colon mucosa, with matched collection assumed, the locked Task B
+panel signal was not shown. Between 106 patients with and 7 without colorectal cancer, ROC-AUC was
+0.476 (95% bootstrap interval 0.261-0.709), below the
+random-panel 95th percentile of 0.719. Without a 17-year-old control it was
+0.388 (95% bootstrap interval 0.220-0.575). The 24 stress genes gave
+0.652 (95% bootstrap interval 0.381-0.888). Of the Tier 1 genes, 69/107
+changed in the GSE44076 direction (one-sided permutation p=0.280).
+With 7 controls the check cannot exclude a moderate effect, so this result is neither
+validation nor evidence that a field effect is absent.

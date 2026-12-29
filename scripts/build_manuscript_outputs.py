@@ -131,6 +131,15 @@ a single normalization step. The cutoff was fixed using GSE44076."""
     )
     external_structure = read("external_patient_tissue_structure.csv")
     permutation_by_task = permutations.set_index("task")
+    matched = json.loads((ROOT / "results/gse161023/results.json").read_text(encoding="utf-8"))
+    matched_panel, matched_tier1 = matched["primary"], matched["tier1_direction"]
+    matched_adults = matched["primary_without_17_year_old"]
+
+    def auc_ci(row: dict) -> str:
+        return (
+            f"{number(row['auc'])} (95% bootstrap interval "
+            f"{number(row['ci_low'])}-{number(row['ci_high'])})"
+        )
 
     def de_count(model: str, comparison: str) -> int:
         row = de.loc[de["model"].eq(model) & de["comparison"].eq(comparison)].iloc[0]
@@ -243,7 +252,10 @@ retained direction and significance after composition-PC adjustment and
 {', '.join(task_b_genes)}; {', '.join(panel_stress)} belongs to that stress set. The donor-bootstrap medians and 95% intervals were
 {interval(task_b_ci, 'roc_auc')} for out-of-fold ROC-AUC and
 {interval(task_b_ci, 'brier_score')} for Brier score. The curated stress genes alone
-separated the same groups almost as well ({proxy('handling_stress_genes')}). Validation under
+separated the same groups almost as well ({proxy('handling_stress_genes')}). In right-colon
+mucosa from GSE161023 ({matched_panel['n_crc']} cancer and {matched_panel['n_control']} cancer-free patients, matched collection
+assumed), the locked panel signal was {matched_panel['verdict']}: ROC-AUC {auc_ci(matched_panel)}.
+With so few controls this is inconclusive. Validation under
 matched acquisition protocols remains outstanding. The secondary Task C panel was {', '.join(task_c_genes)}. Only
 {', '.join(common_task_c)} were represented on GPL96, so the external analysis
 used a separately labeled common-gene rank-transport refit, not direct transport
@@ -392,6 +404,21 @@ to the composition model by ordinary least squares. For Task C, single genes wer
 ranked on GSE44076 and scored once on GSE41258. These analyses were exploratory,
 and no model or threshold was changed because of them. Array plates were read
 from the CEL headers.
+
+## Exploratory matched-collection check
+
+GSE161023 [19] contains Illumina HumanHT-12 v4 profiles of normal mucosa from patients with
+and without colorectal cancer. A written plan fixed the samples, score, statistic
+and decision rule after the GSE44076 results were known and, by the author's account,
+before any GSE161023 expression value was opened. It was not registered. Open details were fixed and hashed before the CRC
+comparison. Only right-colon samples with known cancer status were used, because a
+related preprint describes sampling by surgical stripping of resected specimens or by rectal
+biopsy [20]. Collection method is not recorded per sample, so matching is
+assumed. The score was the mean within-sample percentile rank of the locked panel
+genes, signed by their GSE44076 direction, with no refitting and no threshold.
+A signal required a stratified bootstrap interval above 0.5 and an ROC-AUC above the 95th
+percentile of 1,000 random panels. Tier 1 directions were compared with labels permuted within batch
+after adjustment for age, sex, and batch.
 
 ## Predictive modeling and internal validation
 
@@ -625,6 +652,18 @@ The two-gene model showed no clear advantage over single genes. Of the ten genes
 that best separated GSE44076 tumors from adjacent tissue, {better} reached at least the
 same external ROC-AUC. The others ranged down to
 {number(single_genes['external_roc_auc'].min())}, so internal separation did not guarantee transfer.
+
+## Exploratory matched-collection check of Task B
+
+In GSE161023 right-colon mucosa, with matched collection assumed, the locked Task B
+panel signal was {matched_panel['verdict']}. Between {matched_panel['n_crc']} patients with and {matched_panel['n_control']} without colorectal cancer, ROC-AUC was
+{auc_ci(matched_panel)}, below the
+random-panel 95th percentile of {number(matched_panel['random_p95'])}. Without a 17-year-old control it was
+{auc_ci(matched_adults)}. The 24 stress genes gave
+{auc_ci(matched['stress'])}. Of the Tier 1 genes, {matched_tier1['same_direction']}/{matched_tier1['measurable']}
+changed in the GSE44076 direction (one-sided permutation p={number(matched_tier1['p_one_sided'])}).
+With {matched_panel['n_control']} controls the check cannot exclude a moderate effect, so this result is neither
+validation nor evidence that a field effect is absent.
 """
 
     discussion = f"""# Discussion
@@ -671,6 +710,9 @@ these analyses. {', '.join(panel_stress)} is an immediate-early gene, VIP is exp
 neurons, and stress or depth markers alone nearly matched the panel. Specimen
 handling and sampling depth are therefore sufficient explanations for most of
 the discrimination, although they do not exclude a field effect.
+In a small check where collection was assumed to match, the panel did not separate patients with
+and without cancer (ROC-AUC {number(matched_panel['auc'])}, {matched_panel['n_control']} controls). This fits an acquisition
+explanation but does not prove one, because platform and patients also differed.
 Independent healthy and adjacent-normal cohorts processed under harmonized
 protocols are required before generalization can be claimed.
 
@@ -699,7 +741,8 @@ prospective evaluation in the intended population.
 
     limitations = """# Limitations
 
-This study is retrospective and uses two public microarray cohorts. Healthy and
+This study is retrospective and uses two public microarray cohorts, plus a third for one
+exploratory check. Healthy and
 cancer-bearing participants were not randomized or prospectively matched, so
 unmeasured demographic, clinical, anatomic, medication, and processing factors
 may remain. Recorded covariates were incomplete, particularly in GSE41258.
@@ -717,6 +760,8 @@ so the observed discrimination cannot establish a cancer-specific field effect.
 Genes that respond to handling and genes that mark deeper wall layers nearly
 reproduce the panel's performance. RNA extraction batch is unknown.
 See the independent audit for the external cohort-association sensitivity.
+The GSE161023 check had seven controls, who had surgery for unrecorded reasons, a different array
+platform, and no per-sample record of collection method. It is inconclusive.
 The permutation tests reuse splits and hyperparameters derived from the
 observed labels. Their p values describe conditional cohort diagnostics.
 
@@ -764,7 +809,9 @@ archives and generated intermediate matrices are intentionally excluded from
 Git. The historical TAR hashes and separately pinned current GEO archives are
 documented in the reproduction audit. The original historical archive bytes
 were unavailable, leaving historical byte identity unresolved. JGAD000785
-requires approved Type I data use and was not accessed for this study.
+requires approved Type I data use and was not accessed for this study. GSE161023, used
+for one exploratory check, is available at
+https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161023.
 """
 
     author_contributions = """# Author contributions
@@ -810,6 +857,8 @@ scientific Python ecosystem.
 16. Yu G, Wang LG, Han Y, He QY. clusterProfiler: an R package for comparing biological themes among gene clusters. OMICS. 2012;16(5):284-287. doi:10.1089/omi.2011.0118. PMID:22455463.
 17. Jassal B, Matthews L, Viteri G, et al. The Reactome pathway knowledgebase. Nucleic Acids Research. 2020;48(D1):D498-D503. doi:10.1093/nar/gkz1031. PMID:31691815.
 18. Tullai JW, Schaffer ME, Mullenbrock S, Sholder G, Kasif S, Cooper GM. Immediate-early and delayed primary response genes are distinct in function and genomic architecture. Journal of Biological Chemistry. 2007;282(33):23981-23995. doi:10.1074/jbc.M702044200. PMID:17575275.
+19. Vaughan-Shaw PG, Timofeeva M, Ooi LY, et al. Differential genetic influences over colorectal cancer risk and gene expression in large bowel mucosa. International Journal of Cancer. 2021;149(5):1100-1108. doi:10.1002/ijc.33616. PMID:33937989.
+20. Vaughan-Shaw P, Ooi L, Timofeeva M, et al. Factors influencing patterns of gene expression in large bowel mucosa. bioRxiv [preprint]. 2022. doi:10.1101/2022.08.30.505238.
 """
 
     figure_legends = f"""# Figure legends
@@ -918,7 +967,7 @@ Supplementary data include complete sample metadata; exclusion logs; CEL archive
 and platform audits; probe-to-gene mappings; full U0/U1/U2/QC and paired limma
 results; evidence tiers; composition and stress sensitivity; GO/Reactome and
 ranked enrichment outputs; feature stability; fold-level performance;
-acquisition-proxy and single-gene baselines; task-specific permutation tests; threshold provenance; external
+acquisition-proxy and single-gene baselines; the GSE161023 plan, scores and results; task-specific permutation tests; threshold provenance; external
 patient-tissue structure, predictions, and patient-cluster bootstrap intervals;
 model cards; and a SHA-256 artifact manifest. Fold assignments, internal
 out-of-fold predictions, fold-level hyperparameters, serialized models, and raw
@@ -1277,7 +1326,7 @@ compared explicitly rather than conflated.
 The study is retrospective and single-cohort for Task B. Healthy and adjacent
 samples differ demographically, bulk expression is composition-sensitive, and
 processing metadata are incomplete. Acquisition-matched field-effect validation
-remains outstanding. GPL96 lacks one Task C gene, and external threshold and
+remains outstanding: a check in GSE161023 with seven controls was inconclusive. GPL96 lacks one Task C gene, and external threshold and
 calibration transport are imperfect. Prospective clinical utility remains
 unevaluated. The
 [raw-CEL audit](ai_audit/15_raw_reproduction_continuation.md) records archive

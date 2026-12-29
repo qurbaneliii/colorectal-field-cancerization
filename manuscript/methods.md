@@ -81,6 +81,21 @@ ranked on GSE44076 and scored once on GSE41258. These analyses were exploratory,
 and no model or threshold was changed because of them. Array plates were read
 from the CEL headers.
 
+## Exploratory matched-collection check
+
+GSE161023 [19] contains Illumina HumanHT-12 v4 profiles of normal mucosa from patients with
+and without colorectal cancer. A written plan fixed the samples, score, statistic
+and decision rule after the GSE44076 results were known and, by the author's account,
+before any GSE161023 expression value was opened. It was not registered. Open details were fixed and hashed before the CRC
+comparison. Only right-colon samples with known cancer status were used, because a
+related preprint describes sampling by surgical stripping of resected specimens or by rectal
+biopsy [20]. Collection method is not recorded per sample, so matching is
+assumed. The score was the mean within-sample percentile rank of the locked panel
+genes, signed by their GSE44076 direction, with no refitting and no threshold.
+A signal required a stratified bootstrap interval above 0.5 and an ROC-AUC above the 95th
+percentile of 1,000 random panels. Tier 1 directions were compared with labels permuted within batch
+after adjustment for age, sex, and batch.
+
 ## Predictive modeling and internal validation
 
 Task B (healthy versus adjacent-normal) was the primary predictive endpoint;

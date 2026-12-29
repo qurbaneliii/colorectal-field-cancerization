@@ -9,7 +9,7 @@
 | 3 | There is a high-confidence field signature | **Weaken** | Real group difference, but 101 was a miscount (A19), and "field" is not shown | Now 107 genes. Acquisition sensitivity added |
 | 4 | The signature is "composition robust" | **Weaken** | Muscle and nerve were never measured. Retention falls further when they are added | Both figures reported |
 | 5 | Task B classification is near-perfect in internal validation | **Supported as arithmetic** | Recomputed and rerun identically | Kept with exact intervals |
-| 6 | The Task B panel detects a field effect | **Remove** | Class equals collection method. Stress genes alone reach macro-F1 0.992 | Text says it cannot be attributed to field cancerization |
+| 6 | The Task B panel detects a field effect | **Remove** | Class equals collection method. Stress genes alone reach macro-F1 0.992. The signal was not shown in GSE161023 (AUC 0.476, 7 controls, inconclusive) | Text says it cannot be attributed to field cancerization |
 | 7 | Residualization and matching support robustness | **Weaken** | They address demographics only and use a panel chosen on all donors | Condition stated, 0.843 added |
 | 8 | Stress genes are a small part of the findings | **Weaken** | FOS is in the primary panel | Disclosed in abstract, results and discussion |
 | 9 | Task B sensitivity, specificity, predictive values and PR-AUC in the tables | **Remove the old values** | Healthy was treated as positive | Regenerated |

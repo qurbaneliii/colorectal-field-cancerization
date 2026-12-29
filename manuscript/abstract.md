@@ -32,7 +32,10 @@ retained direction and significance after composition-PC adjustment and
 CLC, DYNC1H1, FOS, VIP, SNORA12; FOS belongs to that stress set. The donor-bootstrap medians and 95% intervals were
 1.000 (1.000-1.000) for out-of-fold ROC-AUC and
 0.027 (0.023-0.031) for Brier score. The curated stress genes alone
-separated the same groups almost as well (macro-F1 0.992, ROC-AUC 0.997). Validation under
+separated the same groups almost as well (macro-F1 0.992, ROC-AUC 0.997). In right-colon
+mucosa from GSE161023 (106 cancer and 7 cancer-free patients, matched collection
+assumed), the locked panel signal was not shown: ROC-AUC 0.476 (95% bootstrap interval 0.261-0.709).
+With so few controls this is inconclusive. Validation under
 matched acquisition protocols remains outstanding. The secondary Task C panel was FOXQ1, CEMIP, ETV4. Only
 CEMIP, ETV4 were represented on GPL96, so the external analysis
 used a separately labeled common-gene rank-transport refit, not direct transport

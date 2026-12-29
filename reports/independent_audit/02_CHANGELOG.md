@@ -30,6 +30,12 @@ because the new wording needed numbers from the new analyses.
 | A18 | Low | Broad exception, dead function and private path removed |
 | A17 | Low | **Closed without a change.** The owner decided to keep both arrays excluded (see 04) |
 
+## Added after the audit
+
+At the owner's request, an exploratory check of the locked Task B panel in GSE161023 was added, following
+the owner's written plan. It fits nothing, and it does not change the study hierarchy, endpoints, models or
+threshold. See `results/gse161023/README.md`.
+
 ## A19, found while fixing
 
 *Severity High, CONFIRMED.* `scripts/run_processed_matrix_pipeline.py` aggregated the deposited matrix with

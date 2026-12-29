@@ -42,6 +42,9 @@ these analyses. FOS is an immediate-early gene, VIP is expressed by enteric
 neurons, and stress or depth markers alone nearly matched the panel. Specimen
 handling and sampling depth are therefore sufficient explanations for most of
 the discrimination, although they do not exclude a field effect.
+In a small check where collection was assumed to match, the panel did not separate patients with
+and without cancer (ROC-AUC 0.476, 7 controls). This fits an acquisition
+explanation but does not prove one, because platform and patients also differed.
 Independent healthy and adjacent-normal cohorts processed under harmonized
 protocols are required before generalization can be claimed.
 

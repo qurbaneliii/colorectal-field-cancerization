@@ -44,7 +44,10 @@ retained direction and significance after composition-PC adjustment and
 CLC, DYNC1H1, FOS, VIP, SNORA12; FOS belongs to that stress set. The donor-bootstrap medians and 95% intervals were
 1.000 (1.000-1.000) for out-of-fold ROC-AUC and
 0.027 (0.023-0.031) for Brier score. The curated stress genes alone
-separated the same groups almost as well (macro-F1 0.992, ROC-AUC 0.997). Validation under
+separated the same groups almost as well (macro-F1 0.992, ROC-AUC 0.997). In right-colon
+mucosa from GSE161023 (106 cancer and 7 cancer-free patients, matched collection
+assumed), the locked panel signal was not shown: ROC-AUC 0.476 (95% bootstrap interval 0.261-0.709).
+With so few controls this is inconclusive. Validation under
 matched acquisition protocols remains outstanding. The secondary Task C panel was FOXQ1, CEMIP, ETV4. Only
 CEMIP, ETV4 were represented on GPL96, so the external analysis
 used a separately labeled common-gene rank-transport refit, not direct transport
@@ -190,6 +193,21 @@ to the composition model by ordinary least squares. For Task C, single genes wer
 ranked on GSE44076 and scored once on GSE41258. These analyses were exploratory,
 and no model or threshold was changed because of them. Array plates were read
 from the CEL headers.
+
+## Exploratory matched-collection check
+
+GSE161023 [19] contains Illumina HumanHT-12 v4 profiles of normal mucosa from patients with
+and without colorectal cancer. A written plan fixed the samples, score, statistic
+and decision rule after the GSE44076 results were known and, by the author's account,
+before any GSE161023 expression value was opened. It was not registered. Open details were fixed and hashed before the CRC
+comparison. Only right-colon samples with known cancer status were used, because a
+related preprint describes sampling by surgical stripping of resected specimens or by rectal
+biopsy [20]. Collection method is not recorded per sample, so matching is
+assumed. The score was the mean within-sample percentile rank of the locked panel
+genes, signed by their GSE44076 direction, with no refitting and no threshold.
+A signal required a stratified bootstrap interval above 0.5 and an ROC-AUC above the 95th
+percentile of 1,000 random panels. Tier 1 directions were compared with labels permuted within batch
+after adjustment for age, sex, and batch.
 
 ## Predictive modeling and internal validation
 
@@ -423,6 +441,18 @@ that best separated GSE44076 tumors from adjacent tissue, 3 reached at least the
 same external ROC-AUC. The others ranged down to
 0.696, so internal separation did not guarantee transfer.
 
+## Exploratory matched-collection check of Task B
+
+In GSE161023 right-colon mucosa, with matched collection assumed, the locked Task B
+panel signal was not shown. Between 106 patients with and 7 without colorectal cancer, ROC-AUC was
+0.476 (95% bootstrap interval 0.261-0.709), below the
+random-panel 95th percentile of 0.719. Without a 17-year-old control it was
+0.388 (95% bootstrap interval 0.220-0.575). The 24 stress genes gave
+0.652 (95% bootstrap interval 0.381-0.888). Of the Tier 1 genes, 69/107
+changed in the GSE44076 direction (one-sided permutation p=0.280).
+With 7 controls the check cannot exclude a moderate effect, so this result is neither
+validation nor evidence that a field effect is absent.
+
 # Discussion
 
 This analysis found consistent transcriptomic differences between surgical-margin
@@ -467,6 +497,9 @@ these analyses. FOS is an immediate-early gene, VIP is expressed by enteric
 neurons, and stress or depth markers alone nearly matched the panel. Specimen
 handling and sampling depth are therefore sufficient explanations for most of
 the discrimination, although they do not exclude a field effect.
+In a small check where collection was assumed to match, the panel did not separate patients with
+and without cancer (ROC-AUC 0.476, 7 controls). This fits an acquisition
+explanation but does not prove one, because platform and patients also differed.
 Independent healthy and adjacent-normal cohorts processed under harmonized
 protocols are required before generalization can be claimed.
 
@@ -506,7 +539,8 @@ prospective evaluation in the intended population.
 
 # Limitations
 
-This study is retrospective and uses two public microarray cohorts. Healthy and
+This study is retrospective and uses two public microarray cohorts, plus a third for one
+exploratory check. Healthy and
 cancer-bearing participants were not randomized or prospectively matched, so
 unmeasured demographic, clinical, anatomic, medication, and processing factors
 may remain. Recorded covariates were incomplete, particularly in GSE41258.
@@ -524,6 +558,8 @@ so the observed discrimination cannot establish a cancer-specific field effect.
 Genes that respond to handling and genes that mark deeper wall layers nearly
 reproduce the panel's performance. RNA extraction batch is unknown.
 See the independent audit for the external cohort-association sensitivity.
+The GSE161023 check had seven controls, who had surgery for unrecorded reasons, a different array
+platform, and no per-sample record of collection method. It is inconclusive.
 The permutation tests reuse splits and hyperparameters derived from the
 observed labels. Their p values describe conditional cohort diagnostics.
 
@@ -569,7 +605,9 @@ archives and generated intermediate matrices are intentionally excluded from
 Git. The historical TAR hashes and separately pinned current GEO archives are
 documented in the reproduction audit. The original historical archive bytes
 were unavailable, leaving historical byte identity unresolved. JGAD000785
-requires approved Type I data use and was not accessed for this study.
+requires approved Type I data use and was not accessed for this study. GSE161023, used
+for one exploratory check, is available at
+https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161023.
 
 # Author contributions
 
@@ -613,6 +651,8 @@ scientific Python ecosystem.
 16. Yu G, Wang LG, Han Y, He QY. clusterProfiler: an R package for comparing biological themes among gene clusters. OMICS. 2012;16(5):284-287. doi:10.1089/omi.2011.0118. PMID:22455463.
 17. Jassal B, Matthews L, Viteri G, et al. The Reactome pathway knowledgebase. Nucleic Acids Research. 2020;48(D1):D498-D503. doi:10.1093/nar/gkz1031. PMID:31691815.
 18. Tullai JW, Schaffer ME, Mullenbrock S, Sholder G, Kasif S, Cooper GM. Immediate-early and delayed primary response genes are distinct in function and genomic architecture. Journal of Biological Chemistry. 2007;282(33):23981-23995. doi:10.1074/jbc.M702044200. PMID:17575275.
+19. Vaughan-Shaw PG, Timofeeva M, Ooi LY, et al. Differential genetic influences over colorectal cancer risk and gene expression in large bowel mucosa. International Journal of Cancer. 2021;149(5):1100-1108. doi:10.1002/ijc.33616. PMID:33937989.
+20. Vaughan-Shaw P, Ooi L, Timofeeva M, et al. Factors influencing patterns of gene expression in large bowel mucosa. bioRxiv [preprint]. 2022. doi:10.1101/2022.08.30.505238.
 
 # Figure legends
 
@@ -719,7 +759,7 @@ Supplementary data include complete sample metadata; exclusion logs; CEL archive
 and platform audits; probe-to-gene mappings; full U0/U1/U2/QC and paired limma
 results; evidence tiers; composition and stress sensitivity; GO/Reactome and
 ranked enrichment outputs; feature stability; fold-level performance;
-acquisition-proxy and single-gene baselines; task-specific permutation tests; threshold provenance; external
+acquisition-proxy and single-gene baselines; the GSE161023 plan, scores and results; task-specific permutation tests; threshold provenance; external
 patient-tissue structure, predictions, and patient-cluster bootstrap intervals;
 model cards; and a SHA-256 artifact manifest. Fold assignments, internal
 out-of-fold predictions, fold-level hyperparameters, serialized models, and raw

@@ -31,6 +31,10 @@ group means are not interpreted as longitudinal progression.
   near-perfect internal score **cannot be read as evidence of field cancerization**.
   FOS is on the study's own handling-stress list. The stress genes alone reach macro-F1
   0.992, VIP alone 0.977, and bowel-wall depth markers 0.956.
+- Exploratory check in GSE161023 right-colon mucosa (106 cancer, 7 cancer-free patients,
+  matched collection assumed): the locked Task B panel signal was **not shown**, ROC AUC 0.476
+  (0.261-0.709). With seven controls this is inconclusive. See
+  [the result](results/gse161023/README.md).
 - Task B confounding challenge with the panel fixed after selection on all donors:
   macro-F1 0.977 after fold-local age/sex/location residualization and 0.850 after adding
   two composition PCs. Reselecting the panel in each residualized fold gives 0.843. The
@@ -138,6 +142,6 @@ active external reports with saved predictions.
 
 ## Data availability
 
-The raw and deposited expression inputs are public through NCBI GEO (GSE44076 and
-GSE41258). Large raw/intermediate matrices and fitted models are intentionally ignored by
+The raw and deposited expression inputs are public through NCBI GEO (GSE44076,
+GSE41258 and, for one exploratory check, GSE161023). Large raw/intermediate matrices and fitted models are intentionally ignored by
 Git; the checksum manifest and generation commands make their provenance auditable.
