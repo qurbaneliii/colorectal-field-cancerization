@@ -126,7 +126,8 @@ This detects tumour tissue. It is not early detection or field detection, and it
 
 - Nothing in the frozen code, settings or data changed after the freeze. All checks after it are labelled post hoc.
 - The protocol said sex would be a classifier baseline; it reached AUC 0.575.
-- GSE90627 fell below the 80% coverage limit for Tier 1 (71%) because its deposited matrix is filtered.
+- GSE90627 fell below the 80% coverage limit because its deposited matrix is filtered: Tier 1 71%, stress genes 75%,
+  five-gene panel 60%, depth genes 56%. Its stress adjustment is therefore less certain.
 - In the frozen `dataset_registry.csv`, links in rows that group several cohorts or name an arm do not open directly.
   `02_DATASET_REGISTRY.md` has working links.
 - Wiley and bioRxiv answer with a bot check, so the GSE161023 supplement could not be read. Its left colon stays blocked.

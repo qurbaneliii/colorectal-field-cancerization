@@ -108,7 +108,8 @@ Rscript R/05_functional_enrichment.R
 .\.venv-publication\Scripts\python -m pytest -q
 ```
 
-`make all` expresses the same full route on systems with GNU Make. `make smoke` runs a
+`make all` expresses the same full route on systems with GNU Make. `make phase-iv` downloads the
+second-stage inputs, checks them against the freeze and reruns that analysis; it needs `pip install -e .[phase-iv]`. `make smoke` runs a
 no-data grouped-CV smoke test. `make sensitivity-all` reproduces the explicitly labeled
 GEO-deposited-series-matrix sensitivity route.
 

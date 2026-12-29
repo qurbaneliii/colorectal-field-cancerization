@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -13,6 +14,23 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CODE = ROOT / "experiments/phase_iv"
 RESULTS = ROOT / "results/phase_iv"
+
+
+# `make all` rewrites these first-stage tables, so a fresh run may differ from the frozen bytes.
+REGENERATED = (
+    "data/metadata/GSE44076_probe_gene_mapping_raw_cel_rma.csv",
+    "results/tables/final_high_confidence_field_signature.csv",
+    "results/tables/supplementary_full_raw_cel_de_results.csv",
+    "results/tables/supplementary_sample_metadata.csv",
+)
+
+
+def frozen_content(name: str, digest: str, root: Path) -> bytes:
+    """Working-tree bytes, or the committed bytes of a table that the pipeline regenerated."""
+    content = (root / name).read_bytes()
+    if name in REGENERATED and hashlib.sha256(content).hexdigest() != digest:
+        content = subprocess.check_output(["git", "show", f"HEAD:{name}"], cwd=root)
+    return content
 
 
 @pytest.fixture(scope="module")
@@ -169,7 +187,8 @@ def test_nested_cv_is_at_chance_for_random_labels(modules, config):
 def test_freeze_still_matches_the_repository():
     freeze = json.loads((RESULTS / "FREEZE.json").read_text(encoding="utf-8"))
     for name, digest in freeze["repository_files"].items():
-        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name
+        content = frozen_content(name, digest, ROOT)
+        assert hashlib.sha256(content).hexdigest() == digest, name
 
 
 def test_distance_signature_is_not_scored_where_it_was_learnt():
@@ -272,3 +291,45 @@ def test_saved_patient_shifts_give_the_reported_adjustments():
         assert intercept == pytest.approx(row.adjusted, abs=1e-4)
         reported = table.loc[(row.comparison, "tumor_direction"), "mean_difference"]
         assert part["tumor_direction"].mean() == pytest.approx(reported, abs=1e-5)
+
+
+def test_freeze_check_tolerates_regenerated_tables_but_not_edited_code(tmp_path):
+    def git(*arguments):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com",
+                        "-c", "commit.gpgsign=false", *arguments], cwd=tmp_path, check=True)
+
+    table, code = REGENERATED[1], "experiments/phase_iv/core.py"
+    for name in (table, code):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_bytes(b"frozen")
+    git("init", "-q")
+    git("add", ".")
+    git("commit", "-q", "-m", "frozen")
+    digest = hashlib.sha256(b"frozen").hexdigest()
+    for name in (table, code):
+        (tmp_path / name).write_bytes(b"changed")
+    assert frozen_content(table, digest, tmp_path) == b"frozen"
+    assert frozen_content(code, digest, tmp_path) == b"changed"
+    git("commit", "-q", "-a", "-m", "changed")
+    assert frozen_content(table, digest, tmp_path) == b"changed"
+
+
+def test_main_figures_exist_have_legends_and_are_collected():
+    from scripts.collect_hosted_outputs import PUBLICATION_FIGURES
+
+    legends = (ROOT / "manuscript/figure_legends.md").read_text(encoding="utf-8")
+    figures = re.findall(r"File: `(\w+)`", legends)
+    assert len(figures) == 3 and set(figures) <= set(PUBLICATION_FIGURES)
+    for name in figures:
+        for suffix in ("png", "svg", "pdf"):
+            assert (ROOT / f"results/figures/{name}.{suffix}").stat().st_size > 1000
+
+
+def test_low_coverage_scores_are_disclosed():
+    table = pd.read_csv(RESULTS / "comparison_results.csv")
+    low = table[table["coverage"].lt(0.8)]
+    assert set(low["comparison"]) == {"near_vs_far_rectum"}
+    coverage = low.set_index("signature")["coverage"]
+    text = " ".join((ROOT / "manuscript/limitations.md").read_text(encoding="utf-8").split())
+    for signature in ("tier1_field", "stress_genes"):
+        assert f"{100 * coverage[signature]:.0f}% of the" in text

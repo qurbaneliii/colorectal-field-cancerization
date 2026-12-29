@@ -30,6 +30,9 @@ MAIN_TABLES = (
     "table_10_sensitivity_analyses.csv",
 )
 PUBLICATION_FIGURES = (
+    "confounding_internal_proxies",
+    "confounding_method_contrast",
+    "confounding_gradient_position",
     "study_objectives_and_dataset_roles",
     "sample_count_flowchart",
     "raw_array_qc_summary",

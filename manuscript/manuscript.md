@@ -427,8 +427,9 @@ two groups may have been enrolled at different times.
 GSE161023 does not record collection method per sample. Neoadjuvant treatment is not recorded for GSE90627.
 
 **The position analysis is post hoc.** It uses marker genes in place of recorded anatomy and assumes a
-linear relation. The deposited GSE90627 matrix is filtered: 86% of the tumor-direction genes and 71% of
-the Tier 1 genes were measured, the latter below our 80% limit.
+linear relation. The deposited GSE90627 matrix is filtered: 86% of the tumor-direction genes were measured, but only
+71% of the Tier 1 genes and 75% of the stress genes, both below our 80% limit. The Tier 1 result and the stress
+adjustment in that cohort are therefore less certain.
 
 **Marker sets are imperfect.** The stress and depth genes are curated lists and can also respond to biology. Bulk tissue
 mixes epithelial, stromal and immune cells, and adjustment by marker genes is approximate.
