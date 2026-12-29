@@ -17,6 +17,22 @@ from sklearn.metrics import (
 from sklearn.preprocessing import label_binarize
 
 
+# A binary contrast reports its case class as positive. Sorted label order is not a
+# substitute: "healthy" sorts after "adjacent_normal".
+CASE_CLASSES = ("primary_tumor", "tumor", "adjacent_normal")
+
+
+def positive_label(classes) -> str:
+    """Return the declared case class of a binary contrast."""
+    labels = [str(label) for label in classes]
+    if len(labels) != 2:
+        raise ValueError("A positive class is defined only for binary contrasts")
+    for case in CASE_CLASSES:
+        if case in labels:
+            return case
+    raise ValueError(f"No declared case class in {labels}; pass positive_class explicitly")
+
+
 def prediction_probabilities(model, x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     estimator = model.named_steps["model"]
     classes = np.asarray(estimator.classes_)
@@ -33,7 +49,10 @@ def classification_metrics(
     probability: np.ndarray,
     classes: np.ndarray,
     include_calibration: bool = False,
+    positive_class: str | None = None,
 ) -> dict[str, float]:
+    """Measure predictions. Binary threshold metrics describe the declared case class."""
+    classes = np.asarray(classes)
     probability = np.asarray(probability, dtype=float)
     probability = probability / probability.sum(axis=1, keepdims=True)
     log_probability = np.clip(probability, 1e-15, 1.0)
@@ -56,19 +75,23 @@ def classification_metrics(
         result[f"recall_{safe}"] = float(r)
         result[f"f1_{safe}"] = float(f)
     if len(classes) == 2:
-        positive = classes[1]
+        positive = positive_label(classes) if positive_class is None else positive_class
+        if positive not in classes:
+            raise ValueError(f"Positive class {positive!r} is not one of {classes.tolist()}")
+        column = int(np.flatnonzero(classes == positive)[0])
+        negative = classes[1 - column]
+        score = probability[:, column]
         binary = (y_true == positive).astype(int)
         result["roc_auc"] = (
-            roc_auc_score(binary, probability[:, 1]) if np.unique(binary).size == 2 else np.nan
+            roc_auc_score(binary, score) if np.unique(binary).size == 2 else np.nan
         )
         result["pr_auc"] = (
-            average_precision_score(binary, probability[:, 1])
+            average_precision_score(binary, score)
             if np.unique(binary).size == 2
             else np.nan
         )
-        result["brier_score"] = brier_score_loss(binary, probability[:, 1])
+        result["brier_score"] = brier_score_loss(binary, score)
         result["sensitivity"] = result[f"recall_{positive}"]
-        negative = classes[0]
         result["specificity"] = result[f"recall_{negative}"]
         negative_mask = y_pred == negative
         result["negative_predictive_value"] = (
@@ -79,7 +102,7 @@ def classification_metrics(
             float(np.mean(y_true[positive_mask] == positive)) if positive_mask.any() else np.nan
         )
         if include_calibration:
-            clipped = np.clip(probability[:, 1], 1e-6, 1 - 1e-6)
+            clipped = np.clip(score, 1e-6, 1 - 1e-6)
             try:
                 from sklearn.linear_model import LogisticRegression
 

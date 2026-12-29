@@ -23,6 +23,7 @@ from src.data.provenance import expression_path, result_root, source_files_sha25
 from src.modeling.evaluation import (
     classification_metrics,
     grouped_bootstrap_metrics,
+    positive_label,
     prediction_probabilities,
 )
 from src.modeling.nested_cv import modal_best_parameters
@@ -430,6 +431,9 @@ def main() -> None:
                             "n_train": len(train),
                             "n_test": len(test),
                             "analysis_provenance": provenance,
+                            "positive_class": (
+                                positive_label(classes) if len(classes) == 2 else None
+                            ),
                             **measured,
                         }
                     )
