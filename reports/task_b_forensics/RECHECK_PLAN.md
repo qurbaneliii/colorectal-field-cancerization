@@ -1,8 +1,10 @@
 # TASK-B-RECHECK-03 plan
 
-Written on 29 December 2026 before the recheck script was run. All underlying Task B performance values were
-already known, so nothing here is confirmatory. The run uses committed artifacts only and fits no
-new expression model.
+Written on 29 December 2026 before the recheck script was run. All underlying Task B performance
+values were already known, so nothing here is confirmatory. The label-convention problem (R6) and
+the registration blocks (R7) had been noticed while reading committed tables, and R9 while reading
+the figure data, before this plan was written. Those three items document a finding; they do not
+test a blind prediction. The run uses committed artifacts only and fits no new expression model.
 
 | ID | Question | Method | Decision rule fixed in advance |
 |---|---|---|---|
