@@ -22,6 +22,7 @@ WORKBOOK_SHA = "9533e980cc8d384f2a262e84878039acf4a30836a1f9e5748bea32a6e8b3e910
 DE = ROOT / "results/tables/supplementary_full_raw_cel_de_results.csv"
 FIELD = ROOT / "results/tables/table_4_high_confidence_field_signature.csv"
 PLAN = ROOT / "reports/task_b_forensics/HEADER_AND_DIRECTION_PLAN.md"
+AMENDMENT = PLAN.with_name("IKUTA_PLAN_AMENDMENT.md")
 MODEL = "U1_age_sex_adjusted"
 FIXED = ["CLC", "DYNC1H1", "FOS", "VIP", "SNORA12", "EGR1", "CCN1"]
 TABLES = {  # sheet position, comparison, required words in the sheet title, role
@@ -158,7 +159,7 @@ def run(workbook, out):
         script_sha256=file_sha256(Path(__file__)), workbook_sha256=WORKBOOK_SHA,
         workbook_source="EMBL-EBI BioStudies S-EPMC11546198, 12943_2024_2159_MOESM7_ESM.xlsx",
         findings=findings,
-        input_sha256={str(p.relative_to(ROOT)): file_sha256(p) for p in (DE, FIELD, PLAN)},
+        input_sha256={str(p.relative_to(ROOT)): file_sha256(p) for p in (DE, FIELD, PLAN, AMENDMENT)},
         output_sha256={p.name: file_sha256(p) for p in sorted(out.glob("*.csv"))})
     (out / "run.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
     for frame in (results.T, counts, hospital, pd.DataFrame(fixed).query("listed")):
