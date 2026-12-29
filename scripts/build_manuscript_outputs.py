@@ -158,6 +158,19 @@ a single normalization step. The cutoff was fixed using GSE44076."""
         f"{float(row.sign_consistency):.3f}"
         for row in task_c_signature.itertuples()
     )
+    transport_card = json.loads(
+        (ROOT / "models/task_c_cross_platform_transport_model_card.json").read_text(encoding="utf-8")
+    )
+    common_count = int(transport_card["common_gene_universe_count"])
+    tested_genes = int(de["tested_genes"].max())
+    strict_count = int(task_b_signature["strictly_stable_gene"].sum())
+    unstable = task_b_signature.loc[
+        ~task_b_signature["strictly_stable_gene"].astype(bool), "gene_symbol"
+    ].astype(str).tolist()
+    stability_sentence = (
+        f"{strict_count} of {len(task_b_genes)} panel genes met strict stability"
+        + (f"; {', '.join(unstable)} did not and is labeled exploratory." if unstable else ".")
+    )
     task_b_nested = compact.loc[
         compact["task"].eq("task_b_field_effect")
         & compact["panel_size"].eq("nested_selected_policy")
@@ -511,8 +524,7 @@ macro-F1 {interval(task_b_ci, 'f1_macro')},
 Brier score {interval(task_b_ci, 'brier_score')}, and log loss
 {interval(task_b_ci, 'log_loss')}. The group-level permutation p value was
 {float(permutations.loc[permutations['task'].eq('task_b_field_effect'), 'permutation_p_value'].iloc[0]):.4f}.
-Four panel genes met strict stability; {task_b_signature.loc[~task_b_signature['strictly_stable_gene'], 'gene_symbol'].iloc[0]}
-did not and is explicitly labeled exploratory.
+{stability_sentence}
 
 Task B remained strong after age/sex/location residualization (macro-F1
 {number(task_b_confounding.loc['age_sex_location_residualized', 'f1_macro'])}) and
@@ -541,7 +553,7 @@ The grouped GSE44076 rank-transport analysis, conditional on the full-developmen
 signature and hyperparameters, selected threshold
 {number(threshold_row['threshold'], 2)} with internal balanced accuracy
 {number(threshold_row['balanced_accuracy'])}; GSE41258 labels were not accessed.
-The common platform universe contained 12,039 genes, but only
+The common platform universe contained {common_count:,} genes, but only
 {', '.join(common_task_c)} of the three panel genes were present on GPL96.
 Accordingly, external results refer to the separately serialized two-gene
 transport refit.
@@ -771,7 +783,7 @@ gene-expression values with samples colored by audited tissue class. PCA was a
 diagnostic and not an exclusion criterion; no confidence intervals are shown.
 
 **Figure 6. Adjacent-normal versus healthy differential expression.** Volcano
-plots show U0 tissue-only and U1 age/sex-adjusted limma estimates for 18,490 genes
+plots show U0 tissue-only and U1 age/sex-adjusted limma estimates for {tested_genes:,} genes
 from 98 adjacent-normal and 50 healthy samples. Dashed lines mark BH FDR 0.05 and
 absolute log2 fold change 0.5; red points satisfy both. BH, Benjamini-Hochberg.
 
