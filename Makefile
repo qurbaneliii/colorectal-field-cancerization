@@ -4,7 +4,7 @@ RSCRIPT ?= Rscript
 # The aggregate targets share intermediate files between prerequisite stages.
 .NOTPARALLEL:
 
-.PHONY: help restore-r verify-env audit extract preprocess convert processed-matrix qc differential-expression sensitivity composition stress train compact-panel confounding permutation threshold validate enrichment figures tables manuscript quality test smoke full-data-test sensitivity-all all
+.PHONY: help restore-r verify-env audit extract preprocess convert processed-matrix qc differential-expression sensitivity composition stress train compact-panel acquisition confounding permutation threshold validate enrichment figures tables manuscript quality test smoke full-data-test sensitivity-all all
 
 help:
 	@echo "make all              Full raw-CEL publication pipeline"
@@ -56,6 +56,9 @@ train:
 compact-panel:
 	$(PYTHON) scripts/run_compact_panel_analysis.py --provenance raw_cel_rma
 
+acquisition:
+	$(PYTHON) scripts/run_acquisition_proxy_sensitivity.py
+
 confounding:
 	$(PYTHON) scripts/run_task_b_confounding_sensitivity.py
 
@@ -103,4 +106,4 @@ sensitivity-all: audit processed-matrix
 	$(PYTHON) scripts/build_manuscript_outputs.py
 	$(PYTHON) -m pytest -q
 
-all: audit extract preprocess convert differential-expression sensitivity composition stress train compact-panel enrichment confounding permutation threshold validate tables figures manuscript quality full-data-test
+all: audit extract preprocess convert differential-expression sensitivity composition stress train compact-panel acquisition enrichment confounding permutation threshold validate tables figures manuscript quality full-data-test

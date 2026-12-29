@@ -6,6 +6,12 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from scripts.run_acquisition_proxy_sensitivity import (
+    adjusted_effects,
+    marker_score,
+    rank_single_genes,
+    summarize,
+)
 from scripts.run_processed_matrix_pipeline import load_probe_mapping
 from src.modeling.evaluation import classification_metrics, positive_label
 
@@ -50,3 +56,27 @@ def test_a19_both_expression_routes_use_one_gene_annotation(tmp_path):
     )
     mapping = load_probe_mapping({}, tmp_path, "GSE44076")
     assert mapping["gene_symbol"].tolist() == ["CCN1"]
+
+
+def test_a01_marker_score_and_adjustment_recover_a_known_acquisition_effect():
+    rng = np.random.default_rng(0)
+    tissue = np.repeat([False, True], 40)
+    depth = tissue + rng.normal(scale=0.5, size=80)
+    values = rng.normal(scale=0.2, size=(3, 80))
+    values[0] += depth  # follows depth only
+    values[1] += 2.0 * tissue  # follows tissue only
+    expression = pd.DataFrame(values, index=["DEPTH", "TISSUE", "NULL"])
+    score = marker_score(expression, ["DEPTH", "NOT_MEASURED"])
+    assert score[tissue].mean() > score[~tissue].mean()
+    raw = adjusted_effects(expression, tissue, np.empty((80, 0)))
+    adjusted = adjusted_effects(expression, tissue, depth[:, None])
+    assert raw.loc["DEPTH", "fdr"] < 0.05 and abs(raw.loc["DEPTH", "effect"]) > 0.5
+    assert abs(adjusted.loc["DEPTH", "effect"]) < 0.3
+    assert adjusted.loc["TISSUE", "effect"] == pytest.approx(2.0, abs=0.3)
+
+
+def test_a09_single_gene_ranking_matches_roc_auc():
+    positive = np.array([True, True, False, False])
+    ranks = np.array([[4.0, 1.0], [3.0, 2.0], [2.0, 3.0], [1.0, 4.0]])
+    assert rank_single_genes(ranks, positive).tolist() == [1.0, 0.0]
+    assert summarize(positive, ranks[:, 0] / 5)["roc_auc"] == 1.0
