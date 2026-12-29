@@ -1,0 +1,33 @@
+{
+  "experiment": "IKUTA-DEG-03",
+  "commit": "161937862af5215a50a747fe1c34974230f628cf",
+  "script_sha256": "45d4e4e9a90b179f6b54a61769726eefdf73dcb129fcf160fed9540973fac7de",
+  "workbook_sha256": "9533e980cc8d384f2a262e84878039acf4a30836a1f9e5748bea32a6e8b3e910",
+  "workbook_source": "EMBL-EBI BioStudies S-EPMC11546198, 12943_2024_2159_MOESM7_ESM.xlsx",
+  "findings": {
+    "rank_intercept_crc_hospital": 3,
+    "advanced_vs_healthy_hospital_fisher_p": 0.0067826301902812035,
+    "median_age": {
+      "Healthy": 51.0,
+      "Low-grade adenoma": 61.0,
+      "T2–4 CRC": 39.5,
+      "Tis–T1 CRC": 59.0
+    },
+    "chemotherapy_before_sampling": {
+      "No": 78
+    }
+  },
+  "input_sha256": {
+    "results/tables/supplementary_full_raw_cel_de_results.csv": "cbfc125c5cb044e8b4fd45f748da867b0c4e5c58b60f141b288ed4c6ace705f7",
+    "results/tables/table_4_high_confidence_field_signature.csv": "bc0c3180beac33dbda383eceaaf773e1adaa573966b77024c0d4fea20fb542c9",
+    "reports/task_b_forensics/HEADER_AND_DIRECTION_PLAN.md": "e951cfbf8928a562fff1ec5416bed56bab975aff5bb98521c7d299e4d772fac7",
+    "reports/task_b_forensics/IKUTA_PLAN_AMENDMENT.md": "31642f2efe4525da67a93c1ba872acc3c17d933cb4f3b422399c369b8be4cae4"
+  },
+  "output_sha256": {
+    "direction_concordance.csv": "a1436b6bb88411cb73536f3e2ae801b33a41a797067d88b8b40b0dc4077057e7",
+    "eligible_donors_by_site.csv": "470c3a3e4ad354cfc8ba34faf6956f88fcefb7e4803dacf7efb4379a402d9a93",
+    "fixed_genes.csv": "2172df1f85e01627790013b34a2e2021451975b8570085ba948d7f8550d9a14d",
+    "hospital_by_diagnosis.csv": "0b3fc50db38867295d3261e3f4e1ae7be1082a2a82316012e9813753a2456271",
+    "primary_shared_genes.csv": "64095220a5e92ee667ee801013d88c2c83822667faae8cdada67cb8ace9c8099"
+  }
+}
