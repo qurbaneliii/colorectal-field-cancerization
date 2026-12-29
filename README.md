@@ -30,7 +30,8 @@ group means are not interpreted as longitudinal progression.
   remains outstanding.
 - Task B confounding challenge: macro-F1 was 0.977 after fold-local age/sex/location
   residualization and 0.850 after demographics plus two composition PCs learned
-  inside each outer-training fold (demographic-only baseline 0.626).
+  inside each outer-training fold (demographic-only baseline 0.626). The panel was
+  chosen on all donors, so these values are conditional on it and optimistic.
 - Secondary Task C compact panel: **FOXQ1, CEMIP, ETV4**. All three meet the strict
   stability rule; only **CEMIP** and **ETV4** are present on GPL96.
 - External Task C primary analysis: 233 canonical patient-tissue arrays from 190
@@ -148,7 +149,11 @@ A separate follow-up reproduced exact archived AUC and average precision, tested
 fold-local raw-CEL preprocessing and cross-fitted calibration, and re-evaluated
 the previously exposed GSE4107 sensitivity. Diagnosis and collection method were
 completely aliased in GSE44076. All 22 GSE4107 probabilities fell below the fixed
-0.50 cutoff. [Final research report](reports/task_b_forensics/FINAL_RESEARCH_REPORT.md) ·
+0.50 cutoff. A second audit rebuilt the results from raw CEL files, corrected the
+positive class used for threshold metrics, and found array plates balanced by class.
+Overfitting and normalisation do not explain the perfect score. Disease and
+collection effects remain inseparable.
+[Final report, version 2](reports/task_b_forensics/FINAL_RESEARCH_V2_REPORT.md) ·
 [Manuscript evidence](manuscript/task-b-forensics.md) ·
 [Runbook](reports/task_b_forensics/RUNBOOK.md)
 

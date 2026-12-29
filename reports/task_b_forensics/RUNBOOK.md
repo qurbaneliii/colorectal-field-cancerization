@@ -38,4 +38,25 @@ python experiments/task_b_forensics/figures.py /tmp/verified-task-b-figures
 python -m pytest -q -m 'not full_data'
 ```
 
+## Second audit, 29 December 2026
+
+The feature cache needs R 4.5.1 with affyio 1.78.0 and preprocessCore 1.70.0 (built with
+`--disable-threading`) from Bioconductor 3.21, and the SQLite file inside `pd.hg.u219_3.12.0.tar.gz`. A correct
+cache has `index.json` digest `a734fa0a…`. Building it took two minutes with four parallel `--sample` calls.
+
+```bash
+python experiments/development_pm/prepare.py GSE44076_RAW.tar pd.hg.u219.sqlite /tmp/pm
+python experiments/task_b_forensics/recheck.py /tmp/recheck
+python experiments/task_b_forensics/recover_hosted.py 16000344000.zip 16000094749.zip --out /tmp/archive
+python experiments/task_b_forensics/cel_headers.py GSE44076_RAW.tar /tmp/headers
+python experiments/task_b_forensics/overfit_routes.py /tmp/pm /tmp/gap
+python experiments/task_b_forensics/ikuta_public_tables.py 12943_2024_2159_MOESM7_ESM.xlsx /tmp/ikuta
+python -m pytest -q tests/test_prediction_integrity.py
+```
+
+The two bundles can be downloaded until 5 January 2027. After that the preserved Task B rows remain in
+`results/TASK-B-ARCHIVE-03`. The workbook is in EMBL-EBI BioStudies record S-EPMC11546198. Reading it needs
+`openpyxl` (3.1 was used), which is not in the lock file. Each script rejects an
+input whose digest differs from the pinned one.
+
 The figure generator checks stored run digests and reads the tracked experimental evidence. Replace mounted input paths with local verified copies. The tree at `61262fb` holds the preceding MIT-licensed integration evidence. The follow-up draft is stacked on it and contains no modifications to the original scientific snapshots.

@@ -7,3 +7,8 @@ GSE4107 cutoff fails,results/TASK-B-FIGURES-02/external_summary.json,supported,e
 Handling-associated score shifts across observed groups,results/HANDLE-B-02/handling_association.csv,exploratory,separate ex vivo perturbation
 FOS within-case spatial rank contrast,results/SPATIAL-B-02/spatial_contrasts.csv,exploratory,fixed-gene sensitivity; incomplete original panel
 Cancer-specific field molecular effect,reports/task_b_forensics/CONFOUNDING_IDENTIFIABILITY_REPORT.md,not identifiable,no crossed acquisition support
+Threshold metrics historically described healthy donors as positive,results/TASK-B-RECHECK-03/positive_class_audit.csv,confirmed,"AUC, macro-F1, balanced accuracy, Brier and log loss unaffected"
+Array plate and scan date do not explain the separation,results/CEL-HEADER-03/alias_diagnostics.csv,refuted under tested conditions,extraction and labelling batches unrecorded
+Overfitting within the cohort does not explain the separation,results/TASK-B-GAP-03/gap_summary.csv,refuted under tested conditions,native policy at ceiling; other cohorts untested
+The five-gene panel is specific to a cancer field,results/TASK-B-GAP-03/random_panel_summary.csv,not identifiable,random panels have median AUC 0.81
+GSE44076 directions persist when both groups are biopsied,results/IKUTA-DEG-03/direction_concordance.csv,"inconclusive, leaning against",thresholded lists; 14 patients; age and hospital differ

@@ -406,7 +406,8 @@ def main() -> None:
 Task B is the primary healthy-versus-adjacent endpoint. All molecular
 sensitivity analyses use the five-gene panel locked by grouped inner CV. The
     covariate residualizers are fitted on each outer-training fold and applied to
-    the held-out fold, preventing outcome or test-row leakage. The composition
+    the held-out fold. The panel itself was selected with all donors, so these
+    estimates are conditional on it and optimistic. The composition
     sensitivity standardizes the ten MCP-counter scores within each training fold,
     learns only {composition_components} principal components there, and applies
     that fixed transformation to the held-out fold before residualization. The

@@ -1,5 +1,7 @@
 # Publication readiness
 
+> Gate statuses were revised on 29 December 2026 in [FINAL_RESEARCH_V2_REPORT](FINAL_RESEARCH_V2_REPORT.md#gates). The overall verdict is unchanged.
+
 **Critical readiness status: blocked for a cancer-specific validation or a clinical biomarker manuscript.** Supported classification: **externally evaluated retrospective research model with severe transport limitations**, for the observed acquisition-defined endpoint. The project can support preparation of a methods-focused retrospective manuscript under that boundary. Human peer review and selected-journal checks remain outstanding. The previous [journal shortlist](../../manuscript/study-2026-12/journals.md) is a scoping aid and does not guarantee acceptance or quartile.
 
 | Acceptance gate | Status | Evidence |

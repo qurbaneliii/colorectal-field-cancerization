@@ -6,3 +6,6 @@ P3,sample-local PM percentile ranks,results/PAIR-PM-01/paired_development.csv,fr
 P4,deposited preprocessed expression,results/ai_audit/current_geo_task_b_raw_vs_deposited.csv,rounding-level agreement in selected sensitivity arms,legacy matrix sensitivity
 P5,shared four-gene deposited-expression panel,results/GSE4107-REPLAY-02/gse4107_transfer_metrics.csv,AUC 0.99167; balanced accuracy 0.50,exposed external association; full panel blocked
 P5 diagnostic,within-sample shared gene ranks,results/GSE4107-SHIFT-02/assay_rank_shift.csv,class-specific rank contrasts,descriptive platform and cohort comparison
+P1 isolated,training reference against all 148 Task B donors,results/TASK-B-GAP-03/route_comparison.csv,AUC 1.000 both; largest probability change 0.0009; no changed call,reference step only; tuning and classifier fixed
+P1 isolated,training reference against all 246 arrays,results/TASK-B-GAP-03/route_comparison.csv,AUC 1.000 both; largest probability change 0.088; no changed call,reference step only; tuning and classifier fixed
+P1 plate held out,training reference from two hybridisation plates,results/TASK-B-GAP-03/plate_heldout.csv,AUC 1.000 on each of three plates,same laboratory and week

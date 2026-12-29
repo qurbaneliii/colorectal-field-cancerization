@@ -28,6 +28,7 @@ differently. The share due to cancer cannot be determined from this cohort.
 | R1 | The locked cutoff fails in GSE4107 | CONFIRMED | AUC 0.992, but all 22 donors called healthy. The cohort was already exposed and shares the collection contrast |
 | R2 | Bytes behind the tracked figure digest | INCONCLUSIVE | Numbers match two hosted bundles. The file itself was not found in any Git object |
 | R3 | Performance under matched collection | BLOCKED | No accessible eligible cohort |
+| R4 | GSE44076 directions persist when both groups are biopsied | INCONCLUSIVE, leaning against | Ikuta tables: 69% agreement against 65% expected (P = 0.056). None of 101 field genes in the primary list |
 
 IDs were renumbered on 29 December: the former H09 (platform shift) and H12 (cutoff transport) are now R1, the
 former H10 is H11, H11 is H12, H13 is R2 and H14 is H13.

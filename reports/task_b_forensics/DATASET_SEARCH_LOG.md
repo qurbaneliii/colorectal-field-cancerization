@@ -8,5 +8,7 @@
 | 2026-12-06 | NCBI GEO and BioProject for GSE95132 donor definition, ACF, adjacent tissue | Five ACF/normal crypt pairs and ten CRC tumor/normal pairs. Preserve separate endpoints and tissue protocols. The present study reports eligibility only. [GEO](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE95132) |
 | 2026-12-06 | NBDC, JGA and source Methods for JGAD000785 | Type I, subsite eligibility and mature snoRNA assay unresolved. No eligible-donor count can be inferred from recruitment. [Protocol](../study_release/SAP.md) |
 | 2026-12-06 | Prior TCGA/GDC, GTEx, BioStudies and public single-cell candidate review | Different acquisition and consortium contexts. NAT-versus-healthy single-cell studies can support cell-type hypothesis generation. Donor-level pseudobulk and matched procurement must be independently verified. [Previous registry](../study_release/dataset_registry.csv) |
+| 2026-12-29 | NBDC pages, sharing guidelines, source paper and public supplement (EMBL-EBI BioStudies S-EPMC11546198) for JGAD000785 | Public tables give hospital, age, sex, stage and site per donor. Left colorectum 17 healthy and 53 CRC donors, sigmoid 7 and 28. Access stays controlled. [Assessment](IKUTA_ACCESS_AND_FEASIBILITY.md) |
 
-No new eligible untouched acquisition-matched Task B test cohort was confirmed.
+No new eligible untouched acquisition-matched Task B test cohort was confirmed. No new repository-wide search
+was made on 29 December.

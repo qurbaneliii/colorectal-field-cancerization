@@ -4,6 +4,12 @@ subtitle: Evidence addendum for a retrospective methods study
 date: 6 December 2026
 ---
 
+> **Addendum, 29 December 2026.** CEL headers show that hybridisation plates and scan dates are balanced by
+> class. Training and held-out performance differ little, and a joint quantile reference changes no
+> held-out call. Random five-gene panels have a median AUC of 0.81. Published endoscopic comparisons do not
+> clearly support the GSE44076 gene directions. The conclusions below stand. Details are in the
+> [version 2 report](../reports/task_b_forensics/FINAL_RESEARCH_V2_REPORT.md).
+
 ## Research question and prespecified decisions
 
 Can perfect discrimination of CRC-associated and healthy normal colorectal mucosa be independently recovered, and which inferences survive donor grouping, leakage-resistant preprocessing and transfer? The primary prediction hypothesis was that the archived 1.000 AUC and average precision are real properties of the stored held-out scores. Secondary hypotheses concerned joint normalization, procurement, handling, cell composition and cutoff transfer. GSE4107 labels were previously exposed to the project. Its reanalysis evaluates an existing sensitivity comparator. The handling and spatial analyses are exploratory. [Analysis plan](../reports/task_b_forensics/STATISTICAL_ANALYSIS_PLAN.md) · [Hypotheses](../reports/task_b_forensics/SCIENTIFIC_HYPOTHESES.md)

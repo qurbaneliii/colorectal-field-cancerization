@@ -10,7 +10,6 @@ import subprocess
 import sys
 
 import numpy as np
-from openpyxl import load_workbook
 import pandas as pd
 from scipy.stats import fisher_exact
 
@@ -122,6 +121,8 @@ def eligibility(book):
 def run(workbook, out):
     if file_sha256(workbook) != WORKBOOK_SHA:
         raise ValueError("The supplement differs from the pinned file")
+    from openpyxl import load_workbook  # optional: needed only for this run
+
     book = load_workbook(workbook, read_only=True)
     counts, hospital, findings = eligibility(book)
     de = pd.read_csv(DE).query("model == @MODEL and contrast == 'adjacent_vs_healthy'")

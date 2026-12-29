@@ -15,7 +15,7 @@ cancer-field genes.
 | Cell composition or sampling depth contributes | SUPPORTED | Ten cell-marker scores alone give AUC 0.986. Adjusting for them lowers the score to 0.887 | Marker scores are RNA proxies. Tissue depth is not recorded, and composition may also change with disease |
 | Array plate or scan batch | REFUTED UNDER TESTED CONDITIONS | – | Balanced across plates. AUC 1.000 within and across plates |
 | Overfitting or leakage inside the cohort | REFUTED UNDER TESTED CONDITIONS | – | See [the leakage audit](DATA_LEAKAGE_AUDIT.md) |
-| Field cancerization | NOT IDENTIFIABLE | The pattern is compatible with it | No control sampled the same way. No premalignant or time-ordered samples |
+| Field cancerization | NOT IDENTIFIABLE | The pattern is compatible with it | No control sampled the same way. No premalignant or time-ordered samples. The 101 field genes are absent from the main published comparison in which both groups were biopsied |
 | Reaction of nearby mucosa to an existing tumour | NOT IDENTIFIABLE | The source authors prefer this reading | Same alias |
 | Usefulness for screening or diagnosis | BLOCKED | – | No acquisition-matched cohort. At the locked cutoff GSE4107 had no positive calls |
 
@@ -28,7 +28,7 @@ describe general gene function. They do not explain the difference seen here.
 |---|---:|---:|---|---|
 | CLC | −3.69 | 15/15 | Galectin-10, abundant in eosinophils. A change in eosinophil content or tissue layer is plausible | NOT IDENTIFIABLE |
 | VIP | +4.50 | 14/15 | Neuropeptide of enteric nerves. Deeper surgical tissue would contain more nerve tissue | NOT IDENTIFIABLE |
-| FOS | +3.54 | 12/15 | Immediate-early gene induced within minutes by stress and manipulation | NOT IDENTIFIABLE, handling is a leading alternative |
+| FOS | +3.54 | 12/15 | Immediate-early gene induced within minutes by stress and manipulation. Listed as **lower** in patients (−5.10) in right-colon biopsies of the Ikuta study | NOT IDENTIFIABLE, handling is a leading alternative |
 | DYNC1H1 | +0.75 | 7/15 | Widely expressed motor protein. Small change, selected in half of the folds | NOT IDENTIFIABLE |
 | SNORA12 | −2.12 | 4/15 | Small nucleolar RNA. Array signal may reflect its host transcript or cross-hybridisation | INCONCLUSIVE, unstable and never selected by the corrected pipeline |
 
@@ -58,9 +58,13 @@ is 0.73 for the corrected policy and 0.65 after composition adjustment.
   no difference (P = 0.118). CLC could not be measured. All samples were surgical, so this shows
   variation inside patients, not a difference from healthy people.
 - **Endoscopic comparison (published summary data).** Ikuta et al. sampled both groups by endoscopy and
-  report 259 differentially expressed genes in left colorectal mucosa of T2–4 patients against controls. This
-  shows that a difference can exist without the surgery contrast. The authors state that they cannot tell
-  field change from reaction to the tumour. A direction check against GSE44076 is recorded separately.
+  report 259 differentially expressed genes in left colorectal mucosa of T2–4 patients against controls. So a
+  difference can exist without the surgery contrast, but it is not the GSE44076 difference: none of the 101
+  field genes is listed, and directions agree in 69% of shared genes against 65% expected (P = 0.056). FOS,
+  EGR1 and JUN have the opposite sign in the right colon. Status: INCONCLUSIVE, leaning against transport.
+  The groups differ in age and hospital, and only large effects were published
+  ([details](IKUTA_ACCESS_AND_FEASIBILITY.md)). The authors cannot tell field change from reaction to the
+  tumour.
 
 ## Not claimed
 

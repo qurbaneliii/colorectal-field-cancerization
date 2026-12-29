@@ -4,12 +4,14 @@ Checked on 29 December 2026 against the [dataset page](https://humandbs.dbcls.jp
 the [research page hum0430-v1](https://humandbs.dbcls.jp/en/hum0430-v1), the
 [NBDC sharing guidelines](https://humandbs.dbcls.jp/en/guidelines/data-sharing-guidelines) and the
 [source paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11546198/) (Ikuta et al., *Molecular Cancer* 2024).
-Nothing was applied for and no controlled file was requested or downloaded.
+The paper's public supplement, obtained from
+[EMBL-EBI BioStudies](https://www.ebi.ac.uk/biostudies/studies/S-EPMC11546198), was also analysed. Nothing was applied
+for and no controlled file was requested or downloaded.
 
 **Verdict.** This is the only reviewed cohort in which the healthy-versus-CRC-associated normal contrast
 can be compared under one collection procedure. It is legally accessible only through an approved
 institutional application. It cannot run the published five-gene model, and it is too small for a
-precise independent estimate.
+precise independent estimate. The public summary tables do not support the project's field genes.
 
 ## What the records say
 
@@ -23,16 +25,62 @@ precise independent estimate.
 | Collection | All specimens were endoscopic biopsies after the same bowel preparation, frozen on dry ice. CRC was untreated at biopsy |
 | Sites | Terminal ileum, right colon, left colorectum, and normal mucosa 1–2 cm from the tumour |
 | Controls | People who had a colonoscopy at one of two cancer-centre hospitals. The inclusion criteria required current, past or suspected colorectal disease, so they are not a population sample. The authors selected the 78 donors from 738 participants |
-| Not published per donor | Hospital, RNA extraction kit (two were used), library batch, distance for non-adjacent biopsies, and histology of each normal biopsy |
+| Public per donor (Tables S2 and S3) | Hospital, age, sex, stage, prior chemotherapy (none), biopsy sites and tumour site |
+| Not published | RNA extraction kit (two were used), library batch, distance for non-adjacent biopsies, and histology of each normal biopsy |
 
-The specimen counts are not independent observations. A Task B comparison has at most 17 healthy and
-55 CRC donors.
+The specimen counts are not independent observations.
+
+## Donors that could be used
+
+Donors with RNA-seq from normal mucosa, near-tumour biopsies excluded
+([counts](../../results/IKUTA-DEG-03/eligible_donors_by_site.csv)). The width is that of a 95% interval at a true
+AUC of 0.70. The project's target is 0.20.
+
+| Site | Healthy | CRC (all) | CRC with a known tumour elsewhere | Interval width |
+|---|---:|---:|---:|---:|
+| Any | 17 | 53 | – | 0.26 |
+| Left colorectum | 17 | 53 | 21 | 0.26 |
+| Right colon | 15 | 47 | 30 | 0.28 |
+| Terminal ileum | 16 | 44 | 43 | 0.28 |
+| Sigmoid only (earlier protocol) | **7** | 28 | 17 | **0.40** |
+
+The earlier protocol named one sigmoid biopsy per donor. With seven healthy donors that analysis would be
+uninformative. Left colorectum is the largest option, but it mixes descending colon, sigmoid and rectum.
+Choosing it would be a protocol change that must be made and dated before any access.
+
+Hospital is not an alias of diagnosis (rank 3 of 3), but it is unbalanced: 2 of 17 healthy donors came from
+the second hospital, against 9 of 14 patients with T2–4 cancer (Fisher P = 0.007). Those patients were also
+younger (median 39.5 against 51). The authors report no visible hospital separation in a principal
+component plot. Any analysis would still have to account for both.
+
+## Direction check against the published gene lists
+
+This used public tables only and followed [rules committed first](HEADER_AND_DIRECTION_PLAN.md). It is not
+validation.
+
+| Published comparison with healthy | Genes listed | Also in GSE44076 | Same direction | Expected by chance | P |
+|---|---:|---:|---:|---:|---:|
+| **T2–4, left colorectum (primary)** | 259 | 229 | 69% | 65% | 0.056 |
+| T2–4, right colon | 316 | 279 | 57% | 58% | 1.0 (Holm) |
+| T2–4, terminal ileum | 71 | 60 | 63% | 61% | 1.0 (Holm) |
+| Tis–T1, right colon | 9 | 5 | 4 of 5 | – | 1.0 (Holm) |
+| Tis–T1, left colorectum | 6 | 0 | – | – | – |
+
+- **None of the 101 high-confidence field genes is in the primary table**, and none of the five panel genes.
+- Three familiar immediate-early genes are listed for the right colon with the opposite sign. FOS is −5.10
+  there against +3.54 here, EGR1 is −4.22 against +3.52, and JUN is also reversed.
+- Early cancers show almost no difference from healthy donors (6 and 9 genes).
+
+**Reading.** Status: *INCONCLUSIVE*, leaning against transport. When both groups are biopsied, the GSE44076
+directions do not reappear clearly. This fits the view that much of the GSE44076 difference comes from
+collection. It does not prove it. The published lists keep only large effects, drop age-associated genes,
+rest on 14 patients, and differ in age, hospital and technology. A gene missing from a list may still differ.
 
 ## What the study can and cannot support
 
 | Question | Status | Reason |
 |---|---|---|
-| Contrast without the biopsy-versus-resection alias | Identifiable in principle | Both groups were biopsied. Hospital, batch, age, site and stage still need donor-level metadata and overlap checks |
+| Contrast without the biopsy-versus-resection alias | Identifiable in principle | Both groups were biopsied. Hospital is unbalanced but estimable. Library batch and extraction kit are unknown |
 | A cancer-specific causal field effect | Not identifiable | Cross-sectional design, hospital controls, and a tumour already present. The authors also state that field change cannot be told apart from reaction to the tumour |
 | Transport of the historical five-gene model | Blocked | SNORA12 is a small nucleolar RNA. The library enriches polyadenylated RNA and the paper analysed 17,038 protein-coding genes |
 | Transport of a gene set fixed in advance and measurable on both assays | Feasible after approval | Needs a rank-based score, ordered genes and a threshold locked before any label is joined |
@@ -40,10 +88,9 @@ The specimen counts are not independent observations. A Task B comparison has at
 | Independence from this project | Plausible, unverified | Japanese donors and a Spanish development cohort. The published gene lists would no longer be unseen once used here, and then may not choose genes for a test in the same donors |
 | Published differential-expression tables | Public | They allow direction checks only. They are not validation |
 
-**Precision.** With all 17 healthy and 55 CRC donors eligible, the Hanley–McNeil approximation gives a
-95% interval about 0.26 wide at a true AUC of 0.70. The project's target is 0.20. Eligibility at one site
-will lower the numbers further. The study can therefore show gross failure or gross success of transport
-but not a precise AUC. See [VALIDATION_PRECISION](../study_release/VALIDATION_PRECISION.md).
+**Precision.** Even the largest eligible set misses the target. The study could show gross failure or gross
+success of transport but not a precise AUC. See
+[VALIDATION_PRECISION](../study_release/VALIDATION_PRECISION.md).
 
 ## Conditions for access
 
@@ -106,14 +153,13 @@ are unknown and must not be guessed.
 
 ## Questions to settle before anyone applies
 
-1. Can NBDC or the data submitter confirm that hospital, batch, distance and histology are supplied? Without
-   hospital and batch, a new alias cannot be excluded.
-2. How many healthy donors have an eligible biopsy at the chosen site, and were healthy and CRC biopsies
-   processed in shared batches?
+1. Can NBDC or the data submitter confirm that library batch, extraction kit, distance and histology are
+   supplied, and that healthy and CRC biopsies shared batches? If not, a new alias cannot be excluded.
+2. Will the primary site change from sigmoid to left colorectum? Decide and record it first.
 3. Is an interval about 0.26 wide or wider worth the governance cost? The alternative is a new collaboration
    with larger control numbers.
 
 The earlier [analysis plan](../phase_iii/independent_validation/04_PRESPECIFIED_ANALYSIS_PLAN.md) and
 [eligibility rules](../phase_iii/independent_validation/02_JGAD000785_ELIGIBILITY.md) stay in force. Their
-primary analysis of the original five-gene panel is infeasible because SNORA12 cannot be measured. That
-is recorded as a negative finding, not replaced by an easier test.
+primary analysis is infeasible twice over: SNORA12 cannot be measured and only seven healthy donors have a
+sigmoid biopsy. These are recorded as negative findings, not replaced by an easier test.

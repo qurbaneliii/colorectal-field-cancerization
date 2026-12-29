@@ -1,5 +1,9 @@
 # Final Task B forensic research report
 
+> Superseded on 29 December 2026 by [FINAL_RESEARCH_V2_REPORT](FINAL_RESEARCH_V2_REPORT.md). Kept as a record.
+> Two statements below are corrected there: batch information does exist in the CEL files, and threshold
+> metrics in the older confounding tables described healthy donors.
+
 ROC-AUC and average precision of exactly 1.000 were properties of the reproduced grouped out-of-fold scores in GSE44076. Numerical agreement holds for every outer fold and for the donor average. The image is consistent with two exact hosted bundles, but its older source hash has not been recovered. There was no confirmed label, identity or plotting error in those bundles. The first replay detected a precision-contract issue in the audit itself, corrected by recognizing float32 output. Joint cohort RMA was confirmed as a transductive step.
 
 The main scientific explanation supported by the data is that the model separates the observed surgical CRC-associated and colonoscopic healthy cohorts, which differ completely in acquisition. High stress-only and composition-only discrimination, an independent handling score, and attenuation under composition residualization support plausible nuisance or mediation pathways. Which portion reflects cancer-specific biology is unidentifiable. No model adjustment can fill the missing crossed cells.
