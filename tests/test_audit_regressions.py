@@ -12,6 +12,7 @@ from scripts.run_acquisition_proxy_sensitivity import (
     rank_single_genes,
     summarize,
 )
+from scripts.run_data_audit import record_input_manifest
 from scripts.run_processed_matrix_pipeline import load_probe_mapping
 from src.modeling.evaluation import classification_metrics, positive_label
 
@@ -80,3 +81,14 @@ def test_a09_single_gene_ranking_matches_roc_auc():
     ranks = np.array([[4.0, 1.0], [3.0, 2.0], [2.0, 3.0], [1.0, 4.0]])
     assert rank_single_genes(ranks, positive).tolist() == [1.0, 0.0]
     assert summarize(positive, ranks[:, 0] / 5)["roc_auc"] == 1.0
+
+
+def test_a04_audit_never_overwrites_trusted_input_pins(tmp_path):
+    pins = pd.DataFrame({"filename": ["a.tar", "b.gz"], "sha256": ["old", "same"]})
+    pins.to_csv(tmp_path / "data_manifest.csv", index=False)
+    before = (tmp_path / "data_manifest.csv").read_bytes()
+    observed = pins.assign(sha256=["new", "same"])
+    assert record_input_manifest(observed, tmp_path) == ["a.tar"]
+    assert (tmp_path / "data_manifest.csv").read_bytes() == before
+    recorded = pd.read_csv(tmp_path / "data_manifest_observed.csv")
+    assert recorded["matches_pin"].tolist() == [False, True]
