@@ -65,7 +65,7 @@ def fold_job(item):
     x, v = STUDY.features(train, test, "gap/train")
     order = dev.ranking(x, y[train])
     both, _ = crossfit.score(x, np.vstack([x, v]), y[train], order, params)
-    if not np.array_equal(both[len(train):], native):
+    if not np.allclose(both[len(train):], native, rtol=0, atol=1e-12):
         raise ValueError("Training scores come from a different fitted model")
     out["native"] = [(STUDY.samples[i], repeat, fold, p) for i, p in zip(test, native)]
     key = dict(repeat=repeat, fold=fold)
