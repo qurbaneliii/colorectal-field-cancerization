@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from scripts.build_publication_tables import top_terms
 from scripts.convert_r_outputs import needs_conversion
 from scripts.run_acquisition_proxy_sensitivity import (
     adjusted_effects,
@@ -148,3 +149,15 @@ def test_a18_calibration_is_missing_only_for_a_single_class():
         mixed, classes[probability.argmax(axis=1)], probability, classes, include_calibration=True
     )
     assert np.isfinite(measured["calibration_slope"])
+
+
+def test_a14_pathway_overlap_ranks_across_sets_and_keeps_twenty():
+    frame = pd.DataFrame(
+        {
+            "analysis_set": ["up"] * 25 + ["down", "other"],
+            "Description": [f"up {i}" for i in range(25)] + ["best", "ignored"],
+            "adjusted_p_value": [0.01 + i / 1000 for i in range(25)] + [1e-9, 1e-12],
+        }
+    )
+    terms = top_terms(frame, ["up", "down"])
+    assert len(terms) == 20 and "best" in terms and "ignored" not in terms
