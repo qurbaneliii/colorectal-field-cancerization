@@ -1,0 +1,31 @@
+{
+  "experiment": "TASK-B-GAP-03",
+  "commit": "3600ea6e1cae5e2fb0f6b7033ad0b8ffa6636b6a",
+  "script_sha256": "2fff217e7f8f32d4626135125ee79ee88ead54b03cafb91f72bef67ba2c1a8a5",
+  "seed": 44076,
+  "pm_index_sha256": "a734fa0af873270839c398d8aac9a071731ff2e6b44b93b6f396521a91627574",
+  "largest_native_probability_difference": 1.1102230246251565e-16,
+  "reproduction_tolerance": 1e-06,
+  "largest_residualized_probability_difference": 2.220446049250313e-16,
+  "input_sha256": {
+    "data/metadata/gse44076_samples.csv": "ef866c70f52adcf094fa56f211fd5d80519aee05d72715b1e779233ad6231dd9",
+    "results/phase_iii/frozen_preprocessing/reference_boundaries.csv": "3596ec03c28e46ddb590860c109ed6b48d61a8f0d2646add648acf1e13cea3b2",
+    "data/reference/mcpcounter_genes_b6eac73e.tsv": "408f6c5d02c8f9bd2f1599c598367881853520934f8ce398a4886a8b296922bb",
+    "results/tables/preanalytical_stress_gene_audit.csv": "b1624d4b567015ddf05f755be7909088e31e804ee7203f6027b75ec945dc2e9d",
+    "results/NEST-CAL-B-02/predictions.csv": "8783d0ab07d333b71ecdd4aa607f71034b756e98b613a764ceeb8470428ef27d",
+    "results/DEV-PM-01/policies.csv": "38f1760d69b55545a447ccc4acaf644477897b9334411600f833d8b022a4edb1",
+    "results/CEL-HEADER-03/array_processing.csv": "46f717ab67ff2c7c0a270154dc20f37f47f30f8545b16c9a0d9ccba50feffd99",
+    "results/tables/table_4_high_confidence_field_signature.csv": "bc0c3180beac33dbda383eceaaf773e1adaa573966b77024c0d4fea20fb542c9",
+    "reports/task_b_forensics/OVERFIT_AND_ROUTE_PLAN.md": "1c484f1c56fda39a487610cb4f4d806eceab163a702b22398d76c098754ca7bc",
+    "results/DEV-PM-01/predictions.csv": "8132b91b78d0e1fbb83e42ef88a18bf5af25490afb79826996535fa61f5a0e3d"
+  },
+  "output_sha256": {
+    "fold_gap.csv": "20b1b714e9c61c6b0cf60806415c882f8cea1d847cbb6069340a66d8bb47d009",
+    "gap_summary.csv": "6bc75378c31cfbec137d784fadc6de29e473d59e9a3fbb82f3ec9f384c01bd2a",
+    "plate_heldout.csv": "e65cd01b3c8eb435d08b2d4254330767054cf107b7e7731c64e64f10fe6a7173",
+    "random_panel_summary.csv": "8d41d72b0d477d43200df24d1164219433d17f79187674876f908d4e207f348b",
+    "random_panels.csv": "42af3468c8c1b706ce6f2c6a4ffc370b674151daa9b96c357ce90e8f912123e8",
+    "route_comparison.csv": "e9365c2e2971eba926f743ecb53076545dadcfade32921117a04b28217dcab92",
+    "univariate_extent.csv": "b7238fbbfa7f4616ebd323aa6003d96de7c1c27e04786e8e0b71ee8709717088"
+  }
+}
