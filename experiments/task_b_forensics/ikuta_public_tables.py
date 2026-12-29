@@ -144,7 +144,7 @@ def run(workbook, out):
             fixed.append(dict(comparison=name, gene=g, listed=g in published.index,
                               ikuta_log2fc=published.get(g, np.nan), gse44076_log2fc=own.get(g, np.nan)))
     results = pd.DataFrame(results)
-    second = results.role.eq("secondary")
+    second = results.role.eq("secondary") & results.fisher_p.notna()
     results["fisher_p_holm"] = np.nan
     results.loc[second, "fisher_p_holm"] = holm(results.loc[second, "fisher_p"])
     out.mkdir(parents=True, exist_ok=False)

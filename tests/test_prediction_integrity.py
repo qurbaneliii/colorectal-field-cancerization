@@ -10,7 +10,13 @@ from sklearn.calibration import calibration_curve
 from sklearn.metrics import precision_recall_curve, roc_curve
 from sklearn.model_selection import StratifiedKFold
 
-from experiments.task_b_forensics import cel_headers, recheck, recover_hosted
+from experiments.task_b_forensics import (
+    cel_headers,
+    ikuta_public_tables,
+    overfit_routes,
+    recheck,
+    recover_hosted,
+)
 from experiments.task_b_forensics.replay import FIGURE, NEG, POS, TASK, audit
 from src.data.provenance import artifact_sha256, file_sha256
 from src.modeling.evaluation import classification_metrics, positive_label
@@ -237,7 +243,28 @@ def test_preserved_predictions_reproduce_the_figure_and_have_disjoint_donors():
 
 
 RUNS = {"TASK-B-RECHECK-03": recheck, "CEL-HEADER-03": cel_headers,
-        "TASK-B-ARCHIVE-03": recover_hosted}
+        "TASK-B-ARCHIVE-03": recover_hosted, "TASK-B-GAP-03": overfit_routes,
+        "IKUTA-DEG-03": ikuta_public_tables}
+
+
+def test_direction_table_counts_and_expected_agreement():
+    published = pd.Series(dict(a=2.0, b=-1.0, c=1.5, d=-3.0, absent=1.0))
+    own = pd.Series(dict(a=0.2, b=0.1, c=-0.4, d=-0.9, other=1.0))
+    row, shared = ikuta_public_tables.compare(published, own)
+    assert list(shared) == ["a", "b", "c", "d"]
+    assert [row[k] for k in ("up_up", "up_down", "down_up", "down_down")] == [1, 1, 1, 1]
+    assert row["concordance"] == row["expected_concordance"] == 0.5
+    assert list(ikuta_public_tables.holm([0.01, 0.04, 0.03])) == pytest.approx([0.03, 0.06, 0.06])
+
+
+def test_reproduction_gate_held_and_conclusions_follow_the_recorded_numbers():
+    root = ROOT / "results/TASK-B-GAP-03"
+    run = json.loads((root / "run.json").read_text())
+    assert run["largest_native_probability_difference"] <= run["reproduction_tolerance"]
+    assert not pd.read_csv(root / "gap_summary.csv").material_overfitting.any()
+    routes = pd.read_csv(root / "route_comparison.csv").set_index("route")
+    assert routes.changed_calls.eq(0).all()
+    assert pd.read_csv(root / "plate_heldout.csv").roc_auc.eq(1).all()
 
 
 @pytest.mark.parametrize("name", RUNS)
