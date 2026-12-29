@@ -138,3 +138,13 @@ def test_a07_exact_interval_keeps_width_for_perfect_calls():
     assert rows["adjacent_normal"]["ci_lower"] == pytest.approx(0.9631, abs=1e-3)
     with pytest.raises(ValueError, match="one sample per patient"):
         exact_intervals(pd.concat([frame, frame]))
+
+
+def test_a18_calibration_is_missing_only_for_a_single_class():
+    probability = np.array([[0.8, 0.2], [0.3, 0.7], [0.6, 0.4], [0.4, 0.6]])
+    classes = np.array(["adjacent_normal", "tumor"])
+    mixed = np.array(["adjacent_normal", "tumor", "tumor", "adjacent_normal"])
+    measured = classification_metrics(
+        mixed, classes[probability.argmax(axis=1)], probability, classes, include_calibration=True
+    )
+    assert np.isfinite(measured["calibration_slope"])

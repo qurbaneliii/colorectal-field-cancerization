@@ -59,7 +59,6 @@ def discover_rscript() -> str | None:
     candidates = [
         configured,
         shutil.which("Rscript"),
-        r"D:\R\R-4.5.1\bin\Rscript.exe",
     ]
     for candidate in candidates:
         if candidate and Path(candidate).is_file():

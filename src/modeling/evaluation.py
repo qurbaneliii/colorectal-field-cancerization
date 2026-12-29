@@ -5,6 +5,7 @@ import warnings
 import numpy as np
 import pandas as pd
 from scipy.special import logit
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     average_precision_score,
     balanced_accuracy_score,
@@ -103,17 +104,14 @@ def classification_metrics(
         )
         if include_calibration:
             clipped = np.clip(score, 1e-6, 1 - 1e-6)
-            try:
-                from sklearn.linear_model import LogisticRegression
-
+            result["calibration_intercept"] = np.nan
+            result["calibration_slope"] = np.nan
+            if len(np.unique(binary)) == 2:
                 calibration = LogisticRegression(
                     C=1e6, l1_ratio=0.0, solver="lbfgs", max_iter=5000
                 ).fit(logit(clipped).reshape(-1, 1), binary)
                 result["calibration_intercept"] = float(calibration.intercept_[0])
                 result["calibration_slope"] = float(calibration.coef_[0, 0])
-            except Exception:
-                result["calibration_intercept"] = np.nan
-                result["calibration_slope"] = np.nan
     else:
         binary = label_binarize(y_true, classes=classes)
         result["roc_auc_ovr_macro"] = (
@@ -189,42 +187,3 @@ def grouped_bootstrap_metrics(
             }
         )
     return rows
-
-
-def grouped_bootstrap_ci(
-    predictions: pd.DataFrame,
-    metric: str,
-    iterations: int,
-    seed: int,
-) -> dict[str, float]:
-    rng = np.random.default_rng(seed)
-    groups = predictions["patient_id"].astype(str).unique()
-    classes = np.array(sorted(predictions["y_true"].unique()))
-    probability_columns = [f"probability_{label}" for label in classes]
-    group_values = predictions["patient_id"].astype(str).to_numpy()
-    group_indices = {group: np.flatnonzero(group_values == group) for group in groups}
-    y_true = predictions["y_true"].to_numpy()
-    y_pred = predictions["y_pred"].to_numpy()
-    probabilities = predictions[probability_columns].to_numpy()
-    values = []
-    for _ in range(iterations):
-        sampled = rng.choice(groups, size=len(groups), replace=True)
-        sampled_indices = np.concatenate([group_indices[group] for group in sampled])
-        measured = classification_metrics(
-            y_true[sampled_indices],
-            y_pred[sampled_indices],
-            probabilities[sampled_indices],
-            classes,
-        )
-        if metric in measured and np.isfinite(measured[metric]):
-            values.append(measured[metric])
-    array = np.asarray(values)
-    return {
-        "metric": metric,
-        "mean": float(array.mean()),
-        "median": float(np.median(array)),
-        "standard_deviation": float(array.std(ddof=1)),
-        "ci_lower": float(np.quantile(array, 0.025)),
-        "ci_upper": float(np.quantile(array, 0.975)),
-        "bootstrap_iterations": int(len(array)),
-    }

@@ -51,30 +51,31 @@ remaining reproducibility blockers.
 
 ## Reproduce
 
-The supported interpreter versions are Python 3.12 and R 4.5.1. On Windows, invoke the
-installed R executable explicitly if `Rscript` is not on `PATH`.
+The supported interpreter versions are Python 3.12 and R 4.5.1. Put `Rscript` on
+`PATH`, or call the installed executable by its full path.
 
 ```powershell
 py -3.12 -m venv .venv-publication
 .\.venv-publication\Scripts\python -m pip install -r requirements-lock.txt
 .\.venv-publication\Scripts\python -m pip install --no-deps -e .
 
-D:\R\R-4.5.1\bin\Rscript.exe R/00_install_packages.R
-D:\R\R-4.5.1\bin\Rscript.exe R/verify_environment.R
+Rscript R/00_install_packages.R
+Rscript R/verify_environment.R
 .\.venv-publication\Scripts\python scripts/run_data_audit.py
-D:\R\R-4.5.1\bin\Rscript.exe R/01_extract_and_audit_cel.R
-D:\R\R-4.5.1\bin\Rscript.exe R/02_preprocess_gse44076.R
-D:\R\R-4.5.1\bin\Rscript.exe R/03_preprocess_gse41258.R
+Rscript R/01_extract_and_audit_cel.R
+Rscript R/02_preprocess_gse44076.R
+Rscript R/03_preprocess_gse41258.R
 .\.venv-publication\Scripts\python scripts/convert_r_outputs.py
-D:\R\R-4.5.1\bin\Rscript.exe R/04_differential_expression.R
+Rscript R/04_differential_expression.R
 .\.venv-publication\Scripts\python scripts/run_processed_matrix_pipeline.py
 .\.venv-publication\Scripts\python scripts/run_raw_vs_processed_sensitivity.py
 .\.venv-publication\Scripts\python scripts/run_covariate_sensitivity.py
-D:\R\R-4.5.1\bin\Rscript.exe R/06_tissue_composition_sensitivity.R
+Rscript R/06_tissue_composition_sensitivity.R
 .\.venv-publication\Scripts\python scripts/run_stress_gene_sensitivity.py
 .\.venv-publication\Scripts\python scripts/run_modeling.py --provenance raw_cel_rma
 .\.venv-publication\Scripts\python scripts/run_compact_panel_analysis.py --provenance raw_cel_rma
-D:\R\R-4.5.1\bin\Rscript.exe R/05_functional_enrichment.R
+.\.venv-publication\Scripts\python scripts/run_acquisition_proxy_sensitivity.py
+Rscript R/05_functional_enrichment.R
 .\.venv-publication\Scripts\python scripts/run_task_b_confounding_sensitivity.py
 .\.venv-publication\Scripts\python scripts/run_permutation_tests.py --provenance raw_cel_rma
 .\.venv-publication\Scripts\python scripts/select_task_c_threshold.py
