@@ -48,14 +48,15 @@ cache has `index.json` digest `a734fa0a…`. Building it took two minutes with f
 python experiments/development_pm/prepare.py GSE44076_RAW.tar pd.hg.u219.sqlite /tmp/pm
 python experiments/task_b_forensics/recheck.py /tmp/recheck
 python experiments/task_b_forensics/recover_hosted.py 16000344000.zip 16000094749.zip --out /tmp/archive
+python experiments/task_b_forensics/preserve_metrics.py 16000344000.zip 16000094749.zip --out /tmp/metrics
 python experiments/task_b_forensics/cel_headers.py GSE44076_RAW.tar /tmp/headers
 python experiments/task_b_forensics/overfit_routes.py /tmp/pm /tmp/gap
 python experiments/task_b_forensics/ikuta_public_tables.py 12943_2024_2159_MOESM7_ESM.xlsx /tmp/ikuta
 python -m pytest -q tests/test_prediction_integrity.py
 ```
 
-The two bundles can be downloaded until 5 January 2027. After that the preserved Task B rows remain in
-`results/TASK-B-ARCHIVE-03`. The workbook is in EMBL-EBI BioStudies record S-EPMC11546198. Reading it needs
+The two bundles can be downloaded until 5 January 2027. After that the preserved files remain in
+`results/TASK-B-ARCHIVE-03` and `results/HOSTED-METRICS-03`. The workbook is in EMBL-EBI BioStudies record S-EPMC11546198. Reading it needs
 `openpyxl` (3.1 was used), which is not in the lock file. Each script rejects an
 input whose digest differs from the pinned one.
 

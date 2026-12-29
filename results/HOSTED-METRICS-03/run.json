@@ -1,0 +1,68 @@
+{
+  "experiment": "HOSTED-METRICS-03",
+  "commit": "092e3ed337fe5530c08957ce35350ed037e1d40d",
+  "script_sha256": "15d0347c4455ad1db19702389f6d3c27fc8bdb627f3469d06e694561d97c63e7",
+  "bundles": {
+    "16000344000": {
+      "zip_sha256": "f16b862dbf442b3f8bfc1382de9bdadce3da163bf57e5a83b2c68df1623cab3b",
+      "analysis_commit": "7f4101a0e6b94e68ed2aa4f2f1a72ca45819a280"
+    },
+    "16000094749": {
+      "zip_sha256": "976850bba3cbe5a00cf9a80a9cbef31bcb2adca8605502572219a6f12d56bdbb",
+      "analysis_commit": "55215f1ceda2c7a4996e920b78f813422e39326f"
+    }
+  },
+  "original_sha256": {
+    "results/metrics/compact_panel_fold_metrics.csv": "736d608d1a8262c67676033e1555de05dbdb031d1cc54be008cb214b3393a853",
+    "results/metrics/compact_panel_predictions.csv": "c421ccad3bde96b541b57a42fabb026a5077ddbd620ac144ba41c3e0dd555318",
+    "results/metrics/elastic_net_fold_coefficients.csv": "dbab87c85748574ef1b9a0c833063cea3dbf5633b1c7dc79591aab17302f2be4",
+    "results/metrics/external_patient_cluster_bootstrap_ci.csv": "398f2ac86438ae8d95d76d43927495aa9c796dcd7364c7535d338d56aa09d12b",
+    "results/metrics/external_patient_tissue_metrics.csv": "ca5e8d27aab4896bdf6ea2f5ec0d100cab8a7cd9e4f072c93cd2426add0f3206",
+    "results/metrics/external_validation_bootstrap_ci.csv": "398f2ac86438ae8d95d76d43927495aa9c796dcd7364c7535d338d56aa09d12b",
+    "results/metrics/external_validation_metrics.csv": "ca5e8d27aab4896bdf6ea2f5ec0d100cab8a7cd9e4f072c93cd2426add0f3206",
+    "results/metrics/external_validation_predictions.csv": "875c3cdd814a0735d133a7251e65fd55a033cf2b6c67643826880084faf81db9",
+    "results/metrics/fold_assignments.csv": "98ae80ca3cd1e1fe75cea82b6f3df4f2938c774163b2e98a7de511717cf63273",
+    "results/metrics/group_preserving_permutation_tests.csv": "d57d7a9be5b9b00bc3bb6b876b61775e8ddf18f7f94fa6fe8a606fa84959d7b7",
+    "results/metrics/nested_cv_feature_selections.csv": "8bd3447a7f807ebfc1b2f33ba31d7add604786b9f1b93d8f57913a2db7bcc11b",
+    "results/metrics/nested_cv_hyperparameters.csv": "cd33255f6ad307d0265d31311962ba40563323364764460cf2c936da920577b8",
+    "results/metrics/nested_cv_metrics.csv": "596bc6de0e0d244ed36b7bfdf12627e06a12eb15a1ef7480f5e9638eed0a591f",
+    "results/metrics/nested_cv_predictions.csv": "718be89dbef6839a8719116eff277401ada575d30d00a421e0653aa10e5395b2",
+    "results/metrics/nested_panel_oof_bootstrap_ci.csv": "fa31a0e2e24107319639cb4e865eb75af481bb69acac04f7734f2dad1c2ca14c",
+    "results/metrics/nested_panel_outer_predictions.csv": "2baccfb91f9b06ad34ec3d5294692526a6302a4db6c65bd17a13982e699b5b6e",
+    "results/metrics/nested_panel_selection_decisions.csv": "11d8783566cb2c58743792744f170ceedda89aa9eb92575bc744892587fca73f",
+    "results/metrics/patient_group_bootstrap_confidence_intervals.csv": "2dd52514a26bf0c8cd1584d906e71c490d248e7e938ccd925f8eef15b8798a02",
+    "results/metrics/task_b_confounding_fold_metrics.csv": "7b5a920253b34a16ed2f6ab6977a6b3aa5153c1436b67b023eede17815937712",
+    "results/metrics/task_b_confounding_oof_predictions.csv": "5e529474915346915cd743d24dcaf5fda478e4fb6e3a17da0b44aaf8c6c41897",
+    "results/metrics/task_c_rank_transport_aggregated_oof.csv": "938c510c6ed6da17abda9ca051789e8d573f11b3d37a2d03c41aa4ddac954c5d",
+    "results/metrics/task_c_rank_transport_repeated_oof.csv": "95a3d951c6ce3be563497b744e99713180af6b3d1b7c90466f9133eb7fe77057"
+  },
+  "folds_with_disjoint_patients": 45,
+  "output_sha256": {
+    "compact_panel_fold_metrics.csv.gz": "9b0bffe7dc197472755eaa956d48d0d76c9e6f15a7040304889528154cae41ff",
+    "compact_panel_predictions.csv.gz": "249352e72eaf2c60c448e1eeb0165cca07f943e865e6f9c1d90d43f8f4750f81",
+    "elastic_net_fold_coefficients.csv.gz": "1a87adb0215507955980069a69c70aeb96985d99bff0794602db54c7553a5e2d",
+    "external_patient_cluster_bootstrap_ci.csv.gz": "385250f20c93cc5e7b2ceb4b574b92006e65e194dc22720996a7328d72b83807",
+    "external_patient_tissue_metrics.csv.gz": "aa997425d36b5eb8ac98c363c062557049c82c75c28059bab9dbd5901d9907bb",
+    "external_validation_bootstrap_ci.csv.gz": "385250f20c93cc5e7b2ceb4b574b92006e65e194dc22720996a7328d72b83807",
+    "external_validation_metrics.csv.gz": "aa997425d36b5eb8ac98c363c062557049c82c75c28059bab9dbd5901d9907bb",
+    "external_validation_predictions.csv.gz": "9bfa770dda16fb44ca3f3c3ba055e7e18aec823b2c4b1eae61190669ac87fd16",
+    "fold_assignments.csv.gz": "9c38db59f3fb748a7faa0b6dc1ebaac8e2b8f8bfb8d9564a150cb03aadd80420",
+    "generated-output-manifest-16000094749.json.gz": "2c5845502aa227cb5ca9222f3145a278c04fb0e5565786ab118fa6d19b8c0ef0",
+    "generated-output-manifest-16000344000.json.gz": "d2ed7ba157104b2acdeffaa223fb45ffcd8acb2f83b433e87a642f9bcea27a75",
+    "group_preserving_permutation_tests.csv.gz": "9420a5b42849d391a00748201bd719b15b62e9adc16eacc87f57096b5998ce8c",
+    "metric_reconciliation.csv": "bf167da66a363850e7a2bf4e97836fb3efcf2df5e9065daccb9425f912ae6b25",
+    "nested_cv_feature_selections.csv.gz": "1b7ad600f95736191913864e96f1f7b538483a5e77f6c9be0a5fe392173166e7",
+    "nested_cv_hyperparameters.csv.gz": "b057b48e6f106cafeefb9259d912069d27cd3ae87bb6ae9566a86bd9239953b4",
+    "nested_cv_metrics.csv.gz": "2723e5eefb5f02b2c747847310a632b2b8ef2152f25e639868e9f1796cbedc75",
+    "nested_cv_predictions.csv.gz": "ef0e2a34831c448c7d69c4c6798d3b38c2d1e7717c1f02706f4bd945468514b8",
+    "nested_panel_oof_bootstrap_ci.csv.gz": "5845ae468df585ff275841e5e4199ab5c516c3834fe2436324b53d4242a629cd",
+    "nested_panel_outer_predictions.csv.gz": "68fc96d057b2f6f2ac4789fcdb7391089c2b19569817e16ae22971fca7d0e799",
+    "nested_panel_selection_decisions.csv.gz": "84da30a82c1cb8dce856bc11fdfcb799a00414c9eb0a01f5dbb9be3fa6272fdc",
+    "patient_group_bootstrap_confidence_intervals.csv.gz": "94c79332988744ee25b2baf25c794546c41d549fc2d54e22a755e5e3315815f7",
+    "reconciliation_summary.csv": "ad0ade2cab26a167435ef0d87a0d0cfa8236ff38491df8113856a737c6656d99",
+    "task_b_confounding_fold_metrics.csv.gz": "a9a19d794f88e2afd8810455659d5040317a461cccba94c6385357cb3147a2df",
+    "task_b_confounding_oof_predictions.csv.gz": "ed227b94ec75931fb6ec8dde8330e9a2eb902ffd37cf5b697357a215f213d82f",
+    "task_c_rank_transport_aggregated_oof.csv.gz": "0cbb37b789fe3ec9d21a08141f0b265ee211a4c04143f2bd7189b897e6e8b560",
+    "task_c_rank_transport_repeated_oof.csv.gz": "651ebddf43b9b9ddb1b879ec9e3e4e3e2907e6a2dc25e72685e342631d5fc6cf"
+  }
+}

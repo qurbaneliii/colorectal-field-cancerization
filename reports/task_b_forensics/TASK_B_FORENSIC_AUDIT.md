@@ -26,7 +26,11 @@ from different commits hold byte-identical copies.
 | `task_b_confounding_oof_predictions.csv` | Scores for the six confounding scenarios |
 | `nested_cv_predictions.csv`, `nested_panel_selection_decisions.csv`, `elastic_net_fold_coefficients.csv`, `nested_cv_feature_selections.csv` | Full-gene model scores and training decisions |
 
-A test recomputes the headline metrics from these files and checks that every fold has disjoint donors.
+The complete hosted metric folder, including Tasks A and C and all candidate panel sizes, is kept
+compressed in [HOSTED-METRICS-03](../../results/HOSTED-METRICS-03/run.json). Each file still matches the digest
+sealed by its original run.
+
+A test recomputes the headline metrics from the Task B files and checks that every fold has disjoint donors.
 
 ## Recomputed metrics
 

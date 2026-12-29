@@ -18,3 +18,4 @@
 | D14 · 2026-12-29 | 4 | Correct the claim that model coefficients and fold changes differ in sign. | The archived model was written for the healthy class. All five signs agree once reoriented. |
 | D15 · 2026-12-29 | 5 | Use the public Ikuta tables for eligibility and one direction check. Keep them out of model choices. | No clear direction agreement, P = 0.056. The sigmoid protocol would have 7 healthy donors. Those gene lists are no longer unseen. |
 | D16 · 2026-12-29 | 5 | Draft the access text and submit nothing. | An eligible investigator, ethics decision and compliant storage are needed. |
+| D17 · 2026-12-29 | 1 | Keep every hosted metric file whole at the user's request, not only Task A and C rows. | Two Task B tables missed by D10 are now covered. Task A and C metrics reproduce, and patients are disjoint in all 45 folds. This does not change the interpretation of any task. |

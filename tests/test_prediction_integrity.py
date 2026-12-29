@@ -1,5 +1,7 @@
 """Failure modes that the archived-prediction auditor and metric code must reject."""
 
+import gzip
+import hashlib
 import json
 from pathlib import Path
 
@@ -14,6 +16,7 @@ from experiments.task_b_forensics import (
     cel_headers,
     ikuta_public_tables,
     overfit_routes,
+    preserve_metrics,
     recheck,
     recover_hosted,
 )
@@ -245,6 +248,37 @@ def test_preserved_predictions_reproduce_the_figure_and_have_disjoint_donors():
 RUNS = {"TASK-B-RECHECK-03": recheck, "CEL-HEADER-03": cel_headers,
         "TASK-B-ARCHIVE-03": recover_hosted, "TASK-B-GAP-03": overfit_routes,
         "IKUTA-DEG-03": ikuta_public_tables}
+
+
+def test_preserved_hosted_files_match_their_sealed_digests():
+    root = ROOT / "results/HOSTED-METRICS-03"
+    run = json.loads((root / "run.json").read_text())
+    assert run["script_sha256"] == file_sha256(Path(preserve_metrics.__file__))
+    assert run["output_sha256"] == {
+        p.name: file_sha256(p) for p in root.iterdir() if p.name != "run.json"}
+    for number, bundle in run["bundles"].items():
+        assert bundle["zip_sha256"] == preserve_metrics.BUNDLES[number]
+        manifest = json.loads(gzip.decompress(
+            (root / f"generated-output-manifest-{number}.json.gz").read_bytes()))
+        sealed = {r["path"]: r["sha256"] for r in manifest["artifacts"]}
+        expected = {p for p in sealed if p.startswith("results/metrics/") and p.endswith(".csv")}
+        assert set(run["original_sha256"]) == expected
+        for path in expected:
+            data = gzip.decompress((root / f"{Path(path).name}.gz").read_bytes())
+            assert hashlib.sha256(data).hexdigest() == sealed[path], path
+    assert pd.read_csv(root / "reconciliation_summary.csv").failures.eq(0).all()
+
+
+def test_three_class_metrics_match_the_project_definition():
+    rng = np.random.default_rng(5)
+    classes = np.array(preserve_metrics.CLASSES)
+    truth = np.repeat(classes, [12, 9, 15])
+    p = rng.dirichlet([1, 1, 1], len(truth)) * (1 + 1e-6)
+    call = classes[p.argmax(axis=1)]
+    mine = preserve_metrics.multiclass(truth, call, p)
+    project = classification_metrics(truth, call, p, classes)
+    for name, value in mine.items():
+        assert value == pytest.approx(project[name], abs=1e-12), name
 
 
 def test_direction_table_counts_and_expected_agreement():

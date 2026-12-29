@@ -18,3 +18,4 @@ DEV-PM-01 rerun,Byte-identical rebuild from raw CEL (4 of 4 tables),TESTED,repor
 ROBUST-B-02 rerun,Byte-identical rebuild from raw CEL (4 of 4 tables),TESTED,reports/task_b_forensics/RESEARCH_STATE.md
 SCAN-UPC,Established single-array normalisation,NOT RUN,reports/study_release/ASSAY_FEASIBILITY.md
 FULL-DATA-TESTS-03,28 tests that need joint-RMA outputs,NOT RUN,reports/task_b_forensics/RESEARCH_STATE.md
+HOSTED-METRICS-03,"All hosted metric files preserved; Tasks A and C recalculated, no new model fitted",TESTED,results/HOSTED-METRICS-03/run.json
