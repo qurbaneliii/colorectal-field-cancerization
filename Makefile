@@ -87,6 +87,7 @@ enrichment:
 
 figures: tables
 	$(PYTHON) scripts/build_publication_figures.py
+	$(PYTHON) scripts/build_confounding_figures.py
 
 tables:
 	$(PYTHON) scripts/build_publication_tables.py

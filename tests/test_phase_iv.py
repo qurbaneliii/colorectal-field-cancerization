@@ -1,6 +1,7 @@
 """Phase IV: eligibility gate, donor grouping, mapping, direction, leakage and saved results."""
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -229,3 +230,45 @@ def test_report_quotes_the_saved_numbers():
         assert f"{row.auc:.3f} ({row.auc_low:.3f}-{row.auc_high:.3f})" in report
     for row in pd.read_csv(RESULTS / "classifier_metrics.csv").itertuples():
         assert f"{row.test_auc:.3f} ({row.test_ci_low:.3f}-{row.test_ci_high:.3f})" in report
+
+
+def test_manuscript_reports_the_gradient_with_its_position_caveat():
+    raw = {n: (ROOT / f"manuscript/{n}.md").read_text(encoding="utf-8")
+           for n in ("abstract", "results", "conclusion", "manuscript")}
+    text = {name: " ".join(value.split()) for name, value in raw.items()}
+    held = pd.read_csv(RESULTS / "posthoc/position_adjusted.csv")
+    held = held[held["signature"].eq("tumor_direction")]
+    assert len(held) == 2
+    for row in held.itertuples():
+        quoted = f"{row.adjusted:+.3f} ({row.adjusted_ci_low:.3f} to {row.adjusted_ci_high:.3f}"
+        assert quoted in text["abstract"] and quoted in text["results"]
+    assert "removed the apparent replication" in text["conclusion"]
+    assert "neither establish nor exclude field cancerization" in text["abstract"]
+    table = pd.read_csv(RESULTS / "comparison_results.csv")
+    primary = table[table["primary_family"].fillna(False).astype(bool)]
+    assert raw["results"].count("| Not shown |") == (primary["p_holm"] >= 0.05).sum()
+    assert raw["results"].count("| **Supported** |") == (primary["p_holm"] < 0.05).sum()
+
+
+def test_manuscript_citations_are_numbered_in_order_of_use():
+    text = (ROOT / "manuscript/manuscript.md").read_text(encoding="utf-8")
+    body = text.replace((ROOT / "manuscript/references.md").read_text(encoding="utf-8"), "")
+    assert "[@" not in text
+    seen = []
+    for group in re.findall(r"\[(\d+(?:, \d+)*)\]", body):
+        seen += [n for n in map(int, group.split(", ")) if n not in seen]
+    listed = re.findall(r"^(\d+)\. ", (ROOT / "manuscript/references.md").read_text(encoding="utf-8"), re.M)
+    assert seen == list(map(int, listed)) == list(range(1, len(seen) + 1))
+
+
+def test_saved_patient_shifts_give_the_reported_adjustments():
+    shifts = pd.read_csv(RESULTS / "posthoc/paired_shifts.csv")
+    table = pd.read_csv(RESULTS / "comparison_results.csv").set_index(["comparison", "signature"])
+    adjusted = pd.read_csv(RESULTS / "posthoc/handling_adjusted.csv")
+    for row in adjusted.itertuples():
+        part = shifts[shifts["comparison"].eq(row.comparison)]
+        design = np.column_stack([np.ones(len(part)), part[row.adjusted_for.split(" + ")]])
+        intercept = np.linalg.lstsq(design, part["tumor_direction"], rcond=None)[0][0]
+        assert intercept == pytest.approx(row.adjusted, abs=1e-4)
+        reported = table.loc[(row.comparison, "tumor_direction"), "mean_difference"]
+        assert part["tumor_direction"].mean() == pytest.approx(reported, abs=1e-5)

@@ -14,6 +14,10 @@ macro-F1 0.992. It has no independent healthy-versus-adjacent validation. Task C
 its cross-platform evaluation shows strong discrimination with incomplete
 threshold and probability transport. No clinical-readiness claim is made.
 
+This report covers the first-stage GSE44076 analysis. The later tests in cohorts with matched
+collection, which now lead the manuscript, are in `reports/phase_iv/`. They found no eligible cohort for Task B
+and retired its five-gene panel as a predictor.
+
 ## Scientific objectives
 
 The primary objective is healthy versus adjacent-normal field cancerization.

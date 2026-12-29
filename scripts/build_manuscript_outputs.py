@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -47,13 +48,33 @@ def write(name: str, value: str) -> None:
     (MANUSCRIPT / name).write_text(value.strip() + "\n", encoding="utf-8")
 
 
+def number_citations(
+    sections: dict[str, str], order: list[str], references: dict[str, str]
+) -> dict[str, str]:
+    """Replace [@key] markers by numbers in order of first use and add the reference list."""
+    numbers: dict[str, int] = {}
+
+    def replace(match: re.Match) -> str:
+        keys = re.findall(r"@(\w+)", match.group(0))
+        cited = sorted(numbers.setdefault(key, len(numbers) + 1) for key in keys)
+        return f"[{', '.join(map(str, cited))}]"
+
+    numbered = {
+        name: re.sub(r"\[@[^\]]+\]", replace, sections[name])
+        for name in order if name != "references.md"
+    }
+    if set(numbers) != set(references):
+        raise ValueError(f"Unmatched citations: {sorted(set(numbers) ^ set(references))}")
+    listing = "\n".join(f"{numbers[key]}. {references[key]}" for key in numbers)
+    return {**numbered, "references.md": f"# References\n\n{listing}\n"}
+
+
 def main() -> None:
     os.chdir(ROOT)
     verify(ROOT)
     MANUSCRIPT.mkdir(exist_ok=True)
     REPORTS.mkdir(exist_ok=True)
 
-    cohort = read("table_1_cohort_characteristics.csv")
     qc = read("table_2_raw_cel_qc_summary.csv").set_index("accession")
     de = read("table_3_unadjusted_and_adjusted_de_summary.csv")
     high = read("final_high_confidence_field_signature.csv")
@@ -205,7 +226,86 @@ a single normalization step. The cutoff was fixed using GSE44076."""
         read("external_patient_tissue_structure.csv")["has_both_tissues"].sum()
     )
 
-    title_page = """# Transcriptomic field associations in colorectal cancer with patient-grouped validation
+    phase = ROOT / "results/phase_iv"
+    compared = read("comparison_results.csv", phase).set_index(["comparison", "signature"])
+    position = read("posthoc/position_adjusted.csv", phase).set_index(["comparison", "signature"])
+    handling = read("posthoc/handling_adjusted.csv", phase).set_index(["comparison", "adjusted_for"])
+    admixture = read("posthoc/tumour_admixture.csv", phase).set_index("part")
+    identity = read("posthoc/sample_identity.csv", phase).set_index("accession")
+    segments = read("posthoc/bowel_position.csv", phase).set_index(["accession", "signature"])
+    steps = read("posthoc/distance_steps.csv", phase)
+    steps = steps[steps["signature"].eq("tumor_direction")].set_index("step")
+    left_right = segments.loc[("GSE76987", "tumor_direction")]
+    concordance = read("genome_wide_concordance.csv", phase).set_index(["contrast", "compared_with"])
+    agreement = concordance.loc[("near_vs_far_rectum", "near_vs_far_crypts")]
+    classifiers = read("classifier_metrics.csv", phase).set_index("model")
+    chosen = classifiers.loc[classifiers["selected"]].iloc[0]
+    portable = read("task_c_portable_metrics.csv", phase).set_index("score").loc["tumor_direction"]
+
+    def score(comparison: str, signature: str) -> pd.Series:
+        return compared.loc[(comparison, signature)]
+
+    near = score("near_vs_far_crypts", "tumor_direction")
+    near_stress = score("near_vs_far_crypts", "stress_genes")
+    rectum = score("near_vs_far_rectum", "tumor_direction")
+    rectum_tier1 = score("near_vs_far_rectum", "tier1_field")
+    near_n, rectum_n = int(near["n_pairs"]), int(rectum["n_pairs"])
+    near_up = round(near["fraction_positive"] * near_n)
+    rectum_up = round(rectum["fraction_positive"] * rectum_n)
+    held_near = position.loc[("near_vs_far_crypts", "tumor_direction")]
+    held_rectum = position.loc[("near_vs_far_rectum", "tumor_direction")]
+    held_tier1 = position.loc[("near_vs_far_rectum", "tier1_field")]
+    both = "stress_genes + position_genes"
+    both_near = handling.loc[("near_vs_far_crypts", both)]
+    both_rectum = handling.loc[("near_vs_far_rectum", both)]
+
+    def pval(value: float) -> str:
+        return "<0.001" if value < 0.001 else number(value)
+
+    def ptext(value: float) -> str:
+        return f"P {pval(value)}" if value < 0.001 else f"P = {pval(value)}"
+
+    def signed(value: float) -> str:
+        return f"{float(value):+.3f}"
+
+    def percent(value: float) -> str:
+        return f"{100 * float(value):.0f}%"
+
+    def span(row: pd.Series, prefix: str) -> str:
+        low, high = row[f"{prefix}low"], row[f"{prefix}high"]
+        joiner = " to " if low < 0 or "adjusted" in prefix or pd.notna(row.get("n_pairs")) else "-"
+        return f"{number(low)}{joiner}{number(high)}"
+
+    def auc_span(comparison: str, signature: str) -> str:
+        row = score(comparison, signature)
+        return f"{number(row['auc'])}, 95% interval {span(row, 'ci_')}"
+
+    def counts(comparison: str, joiner: str = " / ") -> str:
+        row = score(comparison, "tier1_field")
+        return f"{int(row['n_case'])}{joiner}{int(row['n_control'])}"
+
+    def primary_table() -> list[tuple]:
+        labels = [
+            ("near_vs_far_crypts", "Next to tumor vs at least 20 cm, GSE97689"),
+            ("adenoma_adjacent_vs_healthy", "Adenoma-adjacent vs healthy, GSE315715"),
+            ("polyp_uninvolved_vs_healthy", "Polyp patients vs polyp-free, GSE76987"),
+            ("prior_crc_vs_healthy_pooled", "Previous CRC vs asymptomatic, GSE23194 and GSE23011"),
+        ]
+        rows = []
+        for comparison, label in labels:
+            for signature, name in (("tumor_direction", "Tumor direction"), ("tier1_field", "Tier 1")):
+                row = score(comparison, signature)
+                if pd.notna(row["n_pairs"]):
+                    size = f"{int(row['n_pairs'])} pairs"
+                    effect = f"Shift {signed(row['mean_difference'])} ({span(row, 'ci_')})"
+                else:
+                    size = counts(comparison)
+                    effect = f"ROC-AUC {number(row['auc'])} ({span(row, 'ci_')})"
+                verdict = "**Supported**" if row["p_holm"] < 0.05 else "Not shown"
+                rows.append((label, name, size, effect, row, verdict))
+        return rows
+
+    title_page = """# Collection method and bowel position confound transcriptomic evidence of field cancerization in colorectal mucosa: a reanalysis of public cohorts
 
 Qurbanəli Feyzullayev
 
@@ -215,122 +315,727 @@ Corresponding author: Qurbanəli Feyzullayev, qurbanelifeyzullayev@gmail.com
 
 Article type: Original research
 
-Running title: Colorectal transcriptomic field cancerization
+Running title: Confounding in colorectal field cancerization
 """
 
     abstract = f"""# Abstract
 
 ## Background
 
-Histologically non-neoplastic mucosa adjacent to colorectal cancer may differ
-from colon mucosa of cancer-free donors, but molecular field-effect studies are
-vulnerable to demographic imbalance, tissue-composition confounding, patient
-leakage, and overstatement of tumor-normal transfer as field validation.
+Normal-looking mucosa near a colorectal cancer is reported to carry a molecular "field" signal.
+Many public comparisons take cancer-patient mucosa from surgical specimens and healthy mucosa from
+colonoscopy biopsies, so disease and collection method cannot be told apart. We asked how much
+of the signal remains when collection method and bowel position are taken into account.
 
 ## Methods
 
-We reprocessed raw CEL files from GSE44076 ({int(cohort.loc[cohort['accession'].eq('GSE44076'), 'arrays'].sum())}
-arrays: 50 healthy, 98 adjacent-normal, and 98 paired tumor) by robust multi-array
-average and analyzed adjacent-normal versus healthy expression with unadjusted,
-age/sex-adjusted, and age/sex/location-adjusted limma models. Candidate genes were
-tiered by adjusted evidence, direction consistency, preprocessing concordance,
-quality-control sensitivity, demographic strata, and expression trajectory.
-MCP-counter and a curated immediate-early/stress set assessed microenvironmental
-and preanalytical sensitivity. Elastic Net panels were evaluated with three
-repeats of five-fold donor/patient-grouped nested cross-validation. A two-gene
-tumor-versus-adjacent transport refit and cutoff were locked using GSE44076 and
-evaluated on GSE41258 with patient-cluster bootstrap uncertainty.
+We reprocessed GSE44076 (50 healthy donors, 98 patients with paired adjacent mucosa and tumor) and
+measured how well collection-related genes alone separate healthy from adjacent mucosa. We then
+searched public archives for cohorts in which collection method could not explain the
+comparison. Two rank-based signatures were tested in four such comparisons: the GSE44076 field
+signature and a tumor-direction signature learned only from surgical samples. Code, inputs and
+eight primary tests were fixed before scoring, but the study was not preregistered and followed an
+earlier classification analysis of GSE44076.
 
 ## Results
 
-Age/sex adjustment identified {de_count('U1_age_sex_adjusted', 'adjacent_vs_healthy'):,}
-genes at Benjamini-Hochberg FDR <0.05 and absolute log2 fold change >=0.5;
-{len(high)} formed the high-confidence field signature and {len(provisional):,}
-were provisional. Of the high-confidence genes, {robust_count}/{len(high)}
-retained direction and significance after composition-PC adjustment and
-{stress_flagged} overlapped the curated stress set. The primary Task B panel was
-{', '.join(task_b_genes)}; {', '.join(panel_stress)} belongs to that stress set. The donor-bootstrap medians and 95% intervals were
-{interval(task_b_ci, 'roc_auc')} for out-of-fold ROC-AUC and
-{interval(task_b_ci, 'brier_score')} for Brier score. The curated stress genes alone
-separated the same groups almost as well ({proxy('handling_stress_genes')}). In right-colon
-mucosa from GSE161023 ({matched_panel['n_crc']} cancer and {matched_panel['n_control']} cancer-free patients, matched collection
-assumed), the locked panel signal was {matched_panel['verdict']}: ROC-AUC {auc_ci(matched_panel)}.
-With so few controls this is inconclusive. Validation under
-matched acquisition protocols remains outstanding. The secondary Task C panel was {', '.join(task_c_genes)}. Only
-{', '.join(common_task_c)} were represented on GPL96, so the external analysis
-used a separately labeled common-gene rank-transport refit, not direct transport
-of the exact serialized model. In {external_arrays} canonical patient-tissue
-arrays from {external_patients} patients, point estimates with 95% patient-cluster
-intervals were ROC-AUC {number(external_primary['roc_auc'])}
-({external_interval(external_ci, 'roc_auc')}), macro-F1 {number(external_primary['f1_macro'])}
-({external_interval(external_ci, 'f1_macro')}), and specificity
-{number(external_primary['specificity'])} ({external_interval(external_ci, 'specificity')})
-at the GSE44076-locked threshold.
+In GSE44076 a five-gene panel separated the groups almost perfectly, but {len(stress)} handling-stress genes
+did nearly as well (macro-F1 {number(proxies.loc['handling_stress_genes', 'f1_macro'])}). We found no open cohort comparing mucosa from patients with
+active cancer and healthy donors collected by the same recorded method. One of eight primary tests
+met the fixed criteria: mucosa next to the tumor was shifted toward the tumor profile compared with mucosa at least
+20 cm away in {near_up} of {near_n} patients (GSE97689; Holm-adjusted {ptext(near['p_holm'])}). The shift had the same
+direction in {rectum_up} of {rectum_n} rectal cancer patients (GSE90627), but near samples in both cohorts also expressed more lower-bowel genes. With
+position held constant the shift was {signed(held_near['adjusted'])} ({span(held_near, 'adjusted_ci_')}) in GSE97689 and
+{signed(held_rectum['adjusted'])} ({span(held_rectum, 'adjusted_ci_')}) in GSE90627. A classifier for a related adenoma/polyp endpoint fell from a
+cross-validated ROC-AUC of {number(chosen['cv_auc_mean'])} to {number(chosen['test_auc'])} ({span(chosen, 'test_ci_')}) in a new cohort.
 
 ## Conclusions
 
-The Task B panel discriminated the sampled GSE44076 mucosa cohorts. Healthy
-samples were colonoscopy biopsies and adjacent samples were surgical margins, so
-the result cannot be attributed to field cancerization. GSE41258 evaluates the separate Task C tumor-normal
-endpoint. These retrospective findings support biomarker discovery. Clinical
-utility and causal mechanisms remain unevaluated.
+Collection method and bowel position can each produce what looks like a field signal in public colorectal
+data. A gradient toward the tumor profile remained in one cohort after adjustment but was not
+independently confirmed. These data neither establish nor exclude field cancerization, and they do not
+support a mucosal test for cancer. Studies need the same collection method and matched bowel
+segments in both groups.
 """
 
     keywords = """# Keywords
 
-colorectal cancer; field cancerization; adjacent-normal mucosa; microarray;
-nested cross-validation; Elastic Net; tissue composition; external validation
+colorectal cancer; field cancerization; adjacent-normal mucosa; confounding; specimen
+collection; bowel segment; gene expression; reproducibility
 """
 
     introduction = """# Introduction
 
-Field cancerization describes molecular alteration extending beyond a visible
-neoplasm into apparently non-neoplastic tissue. Genomic and transcriptomic
-differences have been demonstrated in colorectal mucosa surrounding tumors
-[1], and GSE44076 was specifically generated to compare healthy-donor mucosa,
-tumor-adjacent mucosa, and matched colorectal tumors [2]. Tumor-adjacent normal
-tissue is therefore a biologically informative compartment rather than a
-universally exchangeable healthy control [3]. Pan-cancer analyses likewise show
-that adjacent tissue can contain inflammation, stromal response, and other
-signals distinct from both healthy tissue and tumor [4].
+Field cancerization describes molecular change that extends beyond a visible neoplasm into
+tissue that looks normal. Expression differences have been reported in colorectal mucosa around tumors
+[@hawthorn; @sanz; @guo], and across cancers tissue next to a tumor differs from both healthy
+tissue and tumor [@aran]. If the signal were specific to cancer, it could show how tumors
+arise and where risk persists.
 
-Three questions must remain separate. The primary biological and predictive
-question is whether healthy-donor mucosa differs from adjacent-normal mucosa
-(Task B). A supporting three-class analysis asks whether healthy, adjacent, and
-tumor tissue states can be discriminated (Task A), without interpreting group
-means as a longitudinal sequence. A secondary question asks whether a
-GSE44076-derived tumor-versus-adjacent classifier can transfer across Affymetrix
-platforms to GSE41258 tumor and normal-colon specimens (Task C). GSE41258 cannot
-independently validate healthy-versus-adjacent field cancerization because it
-does not contain the required healthy and adjacent-normal endpoint definition.
+The comparison is hard to make cleanly. Healthy mucosa is often taken by biopsy during colonoscopy.
+Mucosa from cancer patients is often cut from a surgical specimen, after anesthesia and a period
+without blood supply, and may include deeper layers of the bowel wall. If every case is surgical and
+every control is a biopsy, disease and collection method are the same variable, and no
+statistical adjustment can separate them. A study of 424 patients reported in a preprint that sampling method,
+sampling under anesthetic and bowel site all change expression in normal colorectal mucosa [@factors].
 
-Microarray biomarker discovery creates several opportunities for optimism:
-normalization may be dataset-specific, multiple samples from one patient may
-cross validation folds, feature and panel selection may use test outcomes, and
-thresholds may be tuned on external labels. Nested cross-validation is required
-when tuning is part of the model-building procedure [10], and grouped resampling
-is necessary when observations share a patient or donor [11]. This study was
-therefore designed around raw-data provenance, defined covariate and
-composition sensitivity, training-only transformations, grouped nested
-validation, task-specific permutation tests, and explicit separation of the
-primary model from the cross-platform transport refit.
+Bowel position is a second problem. The proximal and distal colon express different genes
+[@vaughan; @ikuta]. A sample taken beside a tumor and one taken far from it also come from different places along
+the bowel, so a gradient with distance from the tumor can partly be a gradient along the bowel.
 
-We aimed to identify candidate field-cancerization genes with graded evidence;
-quantify demographic, tissue-composition, stress, and QC sensitivity; derive an
-interpretable internally validated Task B classifier; and evaluate a distinct
-Task C tumor-normal signal across platforms while preserving honest boundaries
-on calibration, transport, and clinical readiness.
+GSE44076 is a widely available cohort with healthy, adjacent and tumor tissue [@sanz]. We first used it
+to build a classifier of healthy versus adjacent mucosa, which performed almost perfectly in
+internal validation. Every healthy sample was a colonoscopy biopsy and every adjacent sample a
+surgical margin. That result led to the question of this paper: how much of the reported field signal in normal
+colorectal mucosa remains when collection method and bowel position are taken into account?
+
+We address it in four steps. We quantify how far collection-related genes explain the GSE44076
+result. We search public archives for comparisons that collection method cannot explain. We test
+two fixed signatures in the cohorts that qualify. Finally, we examine bowel position, stress genes and
+stray tumor cells as explanations for what remains.
 """
 
     methods = f"""# Methods
 
-## Study design and datasets
+## Study design and order of events
+
+This is a retrospective secondary analysis of public, de-identified expression data. The work
+had two stages, and the order matters for interpretation.
+
+The first stage developed classifiers in GSE44076. Task B (healthy versus adjacent-normal) was the
+primary endpoint, Task C was secondary (tumor versus adjacent-normal) and a three-class Task A was
+supporting. This analysis was not preregistered. The near-perfect Task B result and its confounding were
+known before the second stage was designed.
+
+The second stage tested whether a field signal remains when collection method cannot explain it. Before
+any new cohort was compared between groups, the protocol, code, settings, sample lists and SHA-256
+hashes of all inputs were committed to the public repository. The analysis stops if any of them
+changes. This fixes the plan but is not independent registration. Checks added after
+the results were seen are called post hoc throughout.
+
+## GSE44076 and the first-stage analysis
+
+GSE44076 contains 246 HG-U219 arrays: mucosa from 50 healthy donors, and adjacent mucosa and
+tumor from 98 patients [@sanz]. Healthy samples were colonoscopy biopsies. Samples called adjacent came from surgical
+margins at least 10 cm from the tumor. Raw CEL files were processed by robust multi-array average [@rma]. Adjacent and
+healthy mucosa were compared with limma [@limma], adjusted for age and sex, with Benjamini-Hochberg control of the
+false discovery rate (FDR) [@bh]. Tier 1 field genes needed strong adjusted evidence and consistency across several
+sensitivity analyses. Elastic Net classifiers [@glmnet] were evaluated by donor-grouped nested cross-validation, with
+gene selection and tuning inside the training folds [@varma; @roberts], using scikit-learn [@sklearn]. Array normalization used the whole cohort.
+Full details are in the supplementary methods.
+
+To measure how much collection method could contribute, the same outer folds were used to classify
+healthy versus adjacent mucosa from {len(stress)} immediate-early and stress genes [@tullai], from 16 markers of smooth muscle and
+enteric nerve that indicate sampling depth, from single panel genes, and from 200 random five-gene panels.
+
+## Check of the locked panel in GSE161023
+
+GSE161023 contains array profiles of normal mucosa from patients with and without
+colorectal cancer [@vaughan]. The five-gene panel was scored without refitting in right-colon samples. The public
+record does not give the collection method for each sample, so matching was assumed. The non-cancer
+group is defined only by the absence of colorectal cancer and may include people with adenoma,
+other benign disease or previous cancer. Left-colon samples were not scored, for the same reason.
+
+## Search for eligible cohorts
+
+We searched GEO, ArrayExpress/BioStudies and ENA/SRA project records on 29 December 2026, using study descriptions and
+sample metadata only. Of 8,046 separate GEO records returned, 2,024 series designs were screened by
+script after filtering for human expression data. The ArrayExpress results of the broad query were screened only in part
+(1,500 of 4,401). Papers and sample records were read for the shortlist. The registry lists 39
+entries with their collection method, site, donors, overlap and reason for inclusion or exclusion.
+
+A comparison could support a claim only if cases and controls came from one study, the collection
+method was recorded and identical in both groups, no donor was in both groups unless the comparison was
+paired, and each group had at least four donors. Collection method was never inferred from group or
+bowel side. A paired comparison whose method was not stated could be scored but was labeled unverified. Two
+comparisons that fail the method rule were scored only to show what the confounding does (Table 1).
+
+## Signatures and scores
+
+Two signatures were tested.
+
+- **Tier 1 field signature:** the {len(high)} genes from GSE44076 adjacent versus healthy mucosa. Its source comparison is confounded by collection method.
+- **Tumor-direction signature:** the 100 most increased and 100 most decreased genes in GSE44076 tumor versus adjacent mucosa (FDR <0.05 and at least twofold change). Both groups were surgical, so a difference between surgery and biopsy cannot have created it.
+
+Each sample was scored on its own. Genes were ranked within the sample, and the score is the mean
+percentile of the signature genes, reversed for genes expected to decrease. Nothing was fitted to
+an external cohort. Genes were matched by Entrez identifier, and the brightest probe was used where several
+measured one gene. Coverage below 80% of a signature was flagged. The five-gene panel, the stress genes and the depth genes
+were scored in the same way as secondary results.
+
+## Primary tests
+
+The primary family was eight two-sided tests: two signatures in four comparisons, with Holm
+adjustment. The comparisons were mucosa next to the tumor versus at least 20 cm away in the
+same patient (GSE97689 [@hongcrypt]), adenoma-adjacent versus healthy colon mucosa (GSE315715 [@balounova]), uninvolved mucosa of polyp
+patients versus polyp-free controls (GSE76987 [@kanth]), and mucosa after curative resection of colorectal cancer versus
+asymptomatic controls (GSE23194 and GSE23011, combined within study). Only the first concerns mucosa from patients
+with active cancer.
+
+Unpaired comparisons used ROC-AUC, a donor bootstrap interval and label permutation. Paired
+comparisons used the mean within-patient difference, after averaging the two crypt fractions in GSE97689, with a patient bootstrap and sign-flip test
+(10,000 draws each). A result was called supported only if the adjusted P value was below 0.05, the direction was as
+expected, the interval excluded no effect and the value exceeded the 95th percentile of 1,000
+random signatures of the same size. Otherwise it was called not shown, which does not mean absent. GSE90627, with samples 1 cm and
+5 cm from a rectal tumor and at the proximal resection end [@guo], was secondary because the five-gene panel had
+already been scored in it.
+
+Genome-wide agreement between contrasts was measured by rank correlation with sign-flip or
+permutation nulls that keep gene correlation. Fifty Hallmark pathways [@hallmark] were tested with FDR control.
+
+## Post hoc checks of the within-patient gradient
+
+After the primary results were seen we examined other explanations. Genes that mark the lower
+bowel (HOXB13, HOXD8 to HOXD13 and PRAC1, where measured) gave each patient a near-minus-far difference in position. The
+tumor-direction difference was regressed on it, and the intercept estimates the shift expected with no
+difference in position. The same was done for the stress genes, and for both together. We also compared left and
+right colon in polyp-free people, compared successive distances in GSE90627, removed the tumor
+profile gene by gene to test for stray tumor cells, and checked sample identity with sex-linked genes.
+
+## Classifier for a related endpoint
+
+Because no cohort allowed a cancer-versus-healthy classifier, we tested whether cross-validated performance transfers for a
+different endpoint, mucosa from people with adenomas or polyps. Three models were
+trained in GSE76987 (15 versus 10 donors): ridge regression on Hallmark scores, Elastic Net on genes and a linear
+support vector machine on genes. The one with the highest mean ROC-AUC in 20 repeats of five-fold nested cross-validation was selected.
+GSE315715 colon samples (8 versus 10) were then scored once at the threshold fixed in training.
+
+## Tumor-detection benchmarks
+
+Tumor versus normal mucosa is a separate question and was kept as a technical benchmark. A two-gene
+model and threshold fixed in GSE44076 were evaluated in GSE41258 [@sheffer] ({external_arrays} arrays from {external_patients} patients). GSE41258 had been analyzed in an
+earlier version of this work, so this is not a first look. The tumor-direction score, with its
+threshold fixed in GSE44076, was applied to GSE106582, which had not been used before.
+
+## Reproducibility and reporting
+
+Software versions are locked, seeds and settings are in configuration files, and result values in the
+text are read from stored result tables when the manuscript is built. Search counts and
+cohort descriptions come from the registry. Reporting follows TRIPOD principles where they apply [@tripod].
+"""
+
+    table_one = f"""**Table 1. Cohorts used and how their samples were collected.**
+
+| Cohort | Comparison | Donors | Collection, cases / controls | Role |
+|---|---|---|---|---|
+| GSE44076 | CRC-adjacent vs healthy | 98 / 50 | Surgery / colonoscopy | First stage; confounded |
+| GSE161023, right colon | CRC vs no CRC | {matched_panel['n_crc']} / {matched_panel['n_control']} | Not recorded per sample | Exploratory check |
+| GSE97689 | Next to tumor vs at least 20 cm away | {near_n} pairs | Not stated; same patient | Primary |
+| GSE315715, adenoma arm | Adenoma-adjacent vs healthy | {counts('adenoma_adjacent_vs_healthy')} | Colonoscopy / colonoscopy | Primary; not cancer |
+| GSE76987, right colon | Polyp patients vs polyp-free | {counts('polyp_uninvolved_vs_healthy')} | Colonoscopy / colonoscopy | Primary; not cancer |
+| GSE23194 and GSE23011 | Previous CRC vs asymptomatic | {counts('prior_crc_vs_healthy_pooled')} | Endoscopy / endoscopy | Primary; after resection |
+| GSE90627 | 1 cm from tumor vs resection end | {rectum_n} pairs | Surgery / surgery | Secondary; used before |
+| GSE315715, CRC arm | CRC-adjacent vs healthy | {counts('crc_adjacent_vs_healthy_gse315715')} | Surgery / colonoscopy | Shows confounding only |
+| GSE20916 | CRC-patient normal vs healthy | {counts('crc_adjacent_vs_healthy_gse20916')} | Surgery / colonoscopy | Shows confounding only |
+| GSE41258 | Tumor vs normal colon | {external_patients} patients | Surgery / surgery | Tumor benchmark |
+| GSE106582 | Tumor vs mucosa | {int(portable['patients'])} patients | Surgery / surgery | Tumor benchmark |
+
+CRC, colorectal cancer."""
+
+    primary_rows = "\n".join(
+        f"| {label} | {signature_label} | {size} | {effect} | {pval(row['p_two_sided'])} | {pval(row['p_holm'])} | {verdict} |"
+        for label, signature_label, size, effect, row, verdict in primary_table()
+    )
+    table_two = f"""**Table 2. The eight primary tests.**
+
+| Comparison | Signature | Donors | Effect (95% interval) | P | Holm P | Result |
+|---|---|---|---|---|---|---|
+{primary_rows}
+
+Shift is the mean near-minus-far difference in percentile units from 0 to 1."""
+
+    model_labels = {
+        "linear_svm_genes": "Linear SVM, genes (selected)",
+        "elastic_net_genes": "Elastic Net, genes",
+        "ridge_hallmark": "Ridge, Hallmark scores",
+    }
+    model_rows = "\n".join(
+        f"| {model_labels[name]} | {number(row['cv_auc_mean'])} | {number(row['test_auc'])} "
+        f"({span(row, 'test_ci_')}) | {number(row['test_sensitivity'])} | {number(row['test_specificity'])} | {number(row['test_brier'])} |"
+        for name, row in classifiers.sort_values("cv_auc_mean", ascending=False).iterrows()
+    )
+    table_three = f"""**Table 3. Adenoma/polyp classifiers: training cohort versus new cohort.**
+
+| Model | Cross-validated ROC-AUC, GSE76987 | External ROC-AUC (95% interval), GSE315715 | Sensitivity | Specificity | Brier score |
+|---|---|---|---|---|---|
+{model_rows}
+| Age alone | - | {number(chosen['age_only_test_auc'])} | - | - | - |
+
+Only the selected model counts as the result. Predicting the prevalence for everyone gives a Brier score of {number(chosen['brier_of_prevalence'])}."""
+
+    results = f"""# Results
+
+## Disease and collection method are inseparable in GSE44076
+
+After adjustment for age and sex, {de_count('U1_age_sex_adjusted', 'adjacent_vs_healthy'):,} genes differed between adjacent and healthy
+mucosa, and {len(high)} met the Tier 1 criteria. The nested classification policy reached macro-F1
+{number(task_b_nested['outer_fold_macro_f1_mean'])}, with correct calls for {exact_text('task_b_field_effect', 'adjacent_normal')} of
+adjacent and {exact_text('task_b_field_effect', 'healthy')} of healthy samples. The final panel was {', '.join(task_b_genes)}.
+
+Genes related to collection did almost as well (Figure 1). The {len(stress)} stress genes alone gave {proxy('handling_stress_genes')};
+the 16 depth genes gave {proxy('sampling_depth_genes')}; and VIP, which enteric neurons express, gave
+{proxy('single_gene:VIP')} by itself. {', '.join(panel_stress)} belongs to that stress set and is one of the five panel genes. Random five-gene panels had
+a median macro-F1 of {number(proxies.loc[proxies.index.str.contains('median'), 'f1_macro'].iloc[0])}, and one in twenty reached {number(proxies.loc[proxies.index.str.contains('95th'), 'f1_macro'].iloc[0])}. Age, sex and location gave {number(task_b_confounding.loc['demographic_only', 'f1_macro'])}. The stress score
+was also higher in tumor, another surgical tissue, than in healthy mucosa (ROC-AUC {number(proxy_scores.loc['handling_stress', 'auc_tumor_vs_healthy'])}).
+
+Of the Tier 1 genes, {robust_count} of {len(high)} remained significant after adjustment for estimated cell composition, and {depth_retained} after
+depth markers were added. A panel chosen without stress or cell-type marker genes still gave macro-F1
+{number(ablations.loc['fold_selected_without_markers_or_stress', 'f1_macro'])}. Collection-related genes are therefore enough to separate the groups but not the only genes that do. Because every
+healthy sample was a biopsy and every adjacent sample was surgical, the separation
+cannot be attributed to field cancerization.
+
+In GSE161023 right-colon mucosa the panel signal was {matched_panel['verdict']}: ROC-AUC {auc_ci(matched_panel)} for {matched_panel['n_crc']} patients with
+and {matched_panel['n_control']} without colorectal cancer. With {matched_panel['n_control']} controls and an unverified collection method, this is
+neither validation nor evidence that a field effect is absent.
+
+## No open cohort allows the matched comparison
+
+None of the open cohorts we identified compared normal mucosa from patients with active colorectal cancer and from
+healthy donors collected by the same recorded method. GSE161023 may contain such samples, but its public record does not
+give collection method or detailed diagnosis for each sample. JGAD000785 has endoscopic biopsies from both
+groups [@ikuta], but access is controlled and we did not use it. We therefore trained no classifier of
+cancer-patient versus healthy mucosa in the second stage. Table 1 lists the cohorts used.
+
+{table_one}
+
+## Unmatched collection gives large and inconsistent differences
+
+In two further cohorts with surgical cases and colonoscopy controls, the same scores behaved erratically
+(Figure 2). In GSE315715 the stress genes separated {counts('crc_adjacent_vs_healthy_gse315715', ' cancer patients from ')} healthy donors
+completely (ROC-AUC {number(score('crc_adjacent_vs_healthy_gse315715', 'stress_genes')['auc'])}). The five-gene panel gave {number(score('crc_adjacent_vs_healthy_gse315715', 'historical_five_gene')['auc'])} there but {number(score('crc_adjacent_vs_healthy_gse20916', 'historical_five_gene')['auc'])} in GSE20916 [@skrzypczak].
+The tumor-direction signature was reversed in the first cohort ({number(score('crc_adjacent_vs_healthy_gse315715', 'tumor_direction')['auc'])}) and strongly positive in the second
+({number(score('crc_adjacent_vs_healthy_gse20916', 'tumor_direction')['auc'])}). In GSE315715 the 95th percentile for random sets of {len(stress)} genes was {number(score('crc_adjacent_vs_healthy_gse315715', 'stress_genes')['random_p95'])}, so a high value
+is weak evidence for any particular gene set. These groups are small and age also differed (ROC-AUC of age alone {number(score('crc_adjacent_vs_healthy_gse315715', 'stress_genes')['age_only_auc'])} and {number(score('crc_adjacent_vs_healthy_gse20916', 'stress_genes')['age_only_auc'])}).
+
+The stress genes are not a pure marker of surgery. They were also higher in adenoma-adjacent than in healthy mucosa
+when both were colonoscopy biopsies (ROC-AUC {auc_span('adenoma_adjacent_vs_healthy', 'stress_genes')}).
+
+## Seven of eight primary tests did not show a field signal
+
+{table_two}
+
+The Tier 1 field signature was not shown in any primary comparison (Table 2). Its highest value was in adenoma-adjacent mucosa, where
+age alone gave ROC-AUC {number(score('adenoma_adjacent_vs_healthy', 'tier1_field')['age_only_auc'])} and the age-adjusted difference had {ptext(score('adenoma_adjacent_vs_healthy', 'tier1_field')['age_adjusted_p'])}. With 8 to 16 donors per group
+these comparisons could reliably detect only large effects, so moderate ones remain possible.
+
+## Mucosa next to the tumor is shifted toward the tumor profile
+
+The tumor-direction signature was supported in GSE97689. The score was higher next to the tumor than at least 20 cm away in
+{near_up} of {near_n} patients (mean shift {signed(near['mean_difference'])}, 95% interval {span(near, 'ci_')}; Holm {ptext(near['p_holm'])}). The shift remained after adjustment for stromal, immune and crypt-base
+markers ({signed(near['composition_adjusted_effect'])}, {ptext(near['composition_adjusted_p'])}). In GSE90627 the shift from the resection end to 1 cm was {signed(rectum['mean_difference'])}
+({span(rectum, 'ci_')}) and was positive in {rectum_up} of {rectum_n} patients (Figure 3A). The Tier 1 signature did not shift clearly in GSE97689 but rose in GSE90627
+({signed(rectum_tier1['mean_difference'])}, P = {pval(rectum_tier1['p_two_sided'])}), where only {percent(rectum_tier1['coverage'])} of its genes were measured.
+
+Across {int(agreement['genes']):,} genes the two cohorts agreed on what changes near the tumor (rank correlation {number(agreement['spearman'], 2)}, {ptext(agreement['p_two_sided'])}).
+Of 50 Hallmark pathways, bile acid metabolism and Notch signaling were lower near the tumor in both
+cohorts at FDR <0.05.
+
+## Bowel position explains part of the gradient
+
+Lower-bowel genes were higher in the near samples of both cohorts (shift {signed(held_near['position_shift'])} in GSE97689 and
+{signed(held_rectum['position_shift'])} in GSE90627, both P <0.001). The near and far samples therefore differed in position along the
+bowel as well as in distance from the tumor. Patients with a larger position difference also had a larger tumor-direction shift (Figure 3B).
+
+With position held constant, the shift in GSE97689 fell from {signed(near['mean_difference'])} to {signed(held_near['adjusted'])} ({span(held_near, 'adjusted_ci_')}; {ptext(held_near['adjusted_p'])}). In GSE90627 it was
+{signed(held_rectum['adjusted'])} ({span(held_rectum, 'adjusted_ci_')}; {ptext(held_rectum['adjusted_p'])}), so the apparent replication disappeared.
+The Tier 1 shift in GSE90627 also disappeared ({signed(held_tier1['adjusted'])}; P = {pval(held_tier1['adjusted_p'])}). Almost every patient in GSE90627 had a large position
+difference, and that estimate relies on extrapolation.
+
+Stress genes were also higher near the tumor in GSE97689 ({signed(near_stress['mean_difference'])}, {ptext(near_stress['p_two_sided'])}). Adjusting for them alone reduced the shift only slightly in
+either cohort ({signed(handling.loc[('near_vs_far_crypts', 'stress_genes'), 'adjusted'])} and {signed(handling.loc[('near_vs_far_rectum', 'stress_genes'), 'adjusted'])}). Adjusting for stress and position together left {signed(both_near['adjusted'])}
+({span(both_near, 'adjusted_ci_')}; {ptext(both_near['adjusted_p'])}) in GSE97689 and {signed(both_rectum['adjusted'])} ({span(both_rectum, 'adjusted_ci_')}) in GSE90627 (Figure 3C).
+
+Other checks supported caution about position but did not point to sample errors or stray tumor cells as the
+main cause. In 10 polyp-free people the tumor-direction score was lower in the left than in the right colon in all 10
+({ptext(left_right['p_two_sided'])}), so normal segments differ in this score. In GSE90627 the score also rose
+from the resection end to 5 cm ({signed(steps.loc['n5 minus proximal', 'mean_difference'])}) and from 5 cm to 1 cm ({signed(steps.loc['n1 minus n5', 'mean_difference'])}), as either distance or position would predict. After the tumor profile was removed gene by gene, GSE90627 still correlated with GSE97689 ({number(admixture.loc['tumour profile removed', 'spearman_with_gse97689'], 2)}, {ptext(admixture.loc['tumour profile removed', 'p_two_sided'])}).
+Sex-linked genes were consistent within every patient in both cohorts.
+
+## High cross-validated performance did not transfer
+
+For the adenoma/polyp endpoint, the selected model had a cross-validated ROC-AUC of {number(chosen['cv_auc_mean'])} (permutation {ptext(chosen['cv_permutation_p'])})
+but only {number(chosen['test_auc'])} ({span(chosen, 'test_ci_')}) in the new cohort, where it called no case positive at its fixed threshold (Table 3).
+Ridge regression on pathway scores did better in the new cohort, but the selection rule had not chosen it. Preferring it now would
+mean choosing a model by its test result, so we treat it as a hypothesis.
+
+{table_three}
+
+## Tumor detection is a different and easier question
+
+Task C was secondary. In GSE41258 the locked two-gene model's ROC-AUC was {number(external_primary['roc_auc'])} ({external_interval(external_ci, 'roc_auc')}), with
+macro-F1 {number(external_primary['f1_macro'])}, balanced accuracy {number(external_primary['balanced_accuracy'])}, sensitivity {number(external_primary['sensitivity'])}
+and specificity {number(external_primary['specificity'])} at the GSE44076-locked threshold. In GSE106582 ({int(portable['tumor'])} tumor and
+{int(portable['normal'])} mucosa samples) the tumor-direction score gave ROC-AUC {number(portable['auc'])} ({span(portable, 'auc_')}), sensitivity {number(portable['sensitivity'])}
+and specificity {number(portable['specificity'])}. The score and cohort differ, so the second result does not improve on the first. Both show that tumor tissue is easy to
+recognize. Neither concerns normal-looking mucosa, and GSE41258 cannot
+independently validate healthy-versus-adjacent differences.
+"""
+
+    discussion = f"""# Discussion
+
+Two features of how tissue is collected can each produce an apparent field signal in public colorectal
+data. In GSE44076, collection method is identical to disease status, and stress genes alone nearly
+reproduced a classifier with almost perfect internal performance. In the within-patient comparisons, distance from the tumor is
+entangled with position along the bowel, and adjusting for position removed the signal in one of
+two cohorts. What remains is a gradient toward the tumor profile in GSE97689 that these checks did not explain and that no
+independent cohort confirms.
+
+## Relation to earlier work
+
+The confounding is not specific to one dataset. A study of early-onset colorectal cancer reported seven genes raised in patient
+mucosa, including FOS, FOSB, EGR1 and VIP [@hongearly]. FOS and VIP are also in our
+panel. In that dataset, GSE4107, the public record describes patient samples as surgical and control samples
+as colonoscopy biopsies. FOS and EGR1 respond within minutes to stimulation [@tullai], and VIP
+marks nerve tissue. Two independent studies with the same design can agree on
+the same genes because they share the same collection difference.
+
+This does not show that field effects are absent. A study that took endoscopic biopsies from both healthy people and patients
+reported expression differences in normal mucosa of patients with colorectal cancer [@ikuta]. Its design
+avoids the main problem described here. Its individual-level data are under controlled access, so we could not test our signatures in it.
+
+Single-cell data do not remove the problem by themselves. When healthy and tumor-adjacent cells are taken from separate
+studies, as in a recent comparison that combined several datasets [@raude], study, collection method and disease status can again coincide.
+
+## The within-patient gradient
+
+Comparing two samples from one patient removes differences between people, including age, sex and
+genotype. It does not remove differences between places. PRAC1 was the gene that differed most between proximal and distal mucosa
+in GSE161023 [@vaughan], and lower-bowel genes rose toward the tumor in both of our cohorts. For a
+rectal tumor this is expected, because the proximal resection end usually lies in the colon.
+
+The adjustment has limits in both directions. The marker genes measure position imperfectly, so
+some position effect may remain in GSE97689. If a tumor changed the marker genes themselves, the
+adjustment would remove real signal. In GSE90627 few patients had near and far samples from similar positions, so the
+estimate there is imprecise and does not show that the gradient is absent. The bowel segments in GSE97689 are not in the public
+record, and knowing them would resolve much of this uncertainty.
+
+The checks for stress genes and stray tumor cells do not explain the gradient alone. The combined
+adjustment left a small shift in GSE97689 with an interval close to zero. We regard it as a lead for a designed study,
+not as a demonstrated field effect.
+
+## Lessons for prediction studies
+
+Internal validation protects against overfitting to samples. It does not protect against a label that
+means something else. The GSE44076 classifier passed grouped nested cross-validation, permutation testing and
+bootstrap analysis because its label was collection method as much as disease. The adenoma/polyp
+classifier shows a second failure: ROC-AUC fell from {number(chosen['cv_auc_mean'])} to {number(chosen['test_auc'])} in a new cohort, and
+the interval includes no discrimination. Age alone reached {number(chosen['age_only_test_auc'])} there.
+
+Three inexpensive checks would expose many such problems. Authors can report collection method for each group,
+score stress and depth genes as a baseline, and compare results with random gene sets of the same
+size.
+
+## What a decisive study needs
+
+A convincing test needs healthy donors and patients with active, untreated cancer sampled by the same
+method in the same bowel segment, with collection-to-preservation time and distance from the tumor recorded.
+Within patients, near and far samples should come from the same segment, or
+healthy donors should be sampled at the same pairs of positions to measure the normal gradient. The number of healthy
+donors matters most: with 17 controls and 53 cases, the standard error of an ROC-AUC near 0.5 is about 0.08. Existing collections
+could contribute if per-sample collection method and diagnosis were released.
+"""
+
+    limitations = f"""# Limitations
+
+**The question changed after the first result.** This study began as a classifier study. The confounding question
+was posed after the near-perfect result was known, and no plan was registered. The second-stage protocol
+was fixed before scoring, but by the same author who knew the earlier results.
+
+**The primary tests cover related, not identical, questions.** Three of the four comparisons concern adenoma, polyps or
+previous cancer. None compares active cancer with healthy donors.
+
+**Groups are small.** Unpaired comparisons had 8 to 16 donors per group, and "not shown" must not be read as "absent".
+Age differed between groups in GSE315715 and was not available per sample in GSE76987, GSE23194 or GSE23011. Patient numbers in GSE76987 suggest that the
+two groups may have been enrolled at different times.
+
+**Key metadata are missing.** Collection method, bowel segment and treatment are not in the public record of GSE97689.
+GSE161023 does not record collection method per sample. Neoadjuvant treatment is not recorded for GSE90627.
+
+**The position analysis is post hoc.** It uses marker genes in place of recorded anatomy and assumes a
+linear relation. The deposited GSE90627 matrix is filtered: {percent(rectum['coverage'])} of the tumor-direction genes and {percent(rectum_tier1['coverage'])} of
+the Tier 1 genes were measured, the latter below our 80% limit.
+
+**Marker sets are imperfect.** The stress and depth genes are curated lists and can also respond to biology. Bulk tissue
+mixes epithelial, stromal and immune cells, and adjustment by marker genes is approximate.
+
+**The search may have missed studies.** Screening relied on repository descriptions, and part of the ArrayExpress result was not
+read.
+
+**The tumor benchmarks have their own limits.** GSE41258 lacks one panel gene, had been analyzed before, and showed
+low specificity at the fixed threshold. In GSE106582 the sex-linked genes did not fully match the recorded sex (ROC-AUC {number(identity.loc['GSE106582', 'auc_recorded_sex'])}), so a few records or samples may be wrong.
+
+The findings are cross-sectional. They do not establish causation, progression over time or clinical use.
+"""
+
+    conclusion = f"""# Conclusion
+
+Much of the apparent field signal in public colorectal data cannot be separated from how and where
+tissue was collected. No open cohort we found supports a matched comparison of active cancer with healthy mucosa,
+and the signature derived from the confounded comparison was not shown in any primary test. Mucosa next to the tumor was shifted toward the tumor profile in {near_up} of {near_n} patients, but bowel position
+explained part of this and removed the apparent replication. The data neither establish nor exclude field cancerization and do
+not support a diagnostic panel. Progress now depends on matched collection and recorded anatomy more than on
+better classifiers.
+"""
+
+    availability = """# Data and code availability
+
+All expression data are public in NCBI Gene Expression Omnibus (https://www.ncbi.nlm.nih.gov/geo/) under accessions GSE44076, GSE41258,
+GSE161023, GSE97689, GSE90627, GSE315715, GSE76987, GSE23194, GSE23011, GSE20916 and
+GSE106582. JGAD000785 requires an approved application and was not accessed. Hallmark gene sets are from
+MSigDB 7.5.1 (CC BY 4.0).
+
+Code, configuration, the cohort registry, the fixed protocol with its hashes, per-donor scores and result
+tables are available at https://github.com/qurbaneliii/colorectal-field-cancerization. Raw
+archives and large intermediate matrices are not stored in Git. The historical GSE44076 and GSE41258 archive files were
+no longer available, so byte identity with the first run could not be confirmed; the current
+archives are pinned separately in the reproduction audit.
+"""
+
+    author_contributions = """# Author contributions
+
+Qurbanəli Feyzullayev is the sole author. He conceived and designed the study,
+curated and processed the publicly available data, developed the analysis
+software, performed the analyses and validation, prepared the figures and
+tables, and wrote and revised the manuscript. He approved this version for
+public posting.
+"""
+    funding = """# Funding
+
+The author self-funded this study. No external funding was received.
+"""
+    conflicts = """# Conflicts of interest
+
+The author declares no competing interests.
+"""
+    acknowledgments = """# Acknowledgments
+
+The author thanks the patients and investigators behind the public datasets used here, and
+the maintainers of GEO, Bioconductor and the open-source scientific Python ecosystem.
+"""
+
+    references = {
+        "hawthorn": (
+            "Hawthorn L, Lan L, Mojica W. Evidence for field effect cancerization in colorectal cancer. Genomics. 2014;103(2-3):211-221. doi:10.1016/j.ygeno.2013.11.003. PMID:24316131."
+        ),
+        "sanz": (
+            "Sanz-Pamplona R, Berenguer A, Cordero D, et al. Aberrant gene expression in mucosa adjacent to tumor reveals a molecular crosstalk in colon cancer. Molecular Cancer. 2014;13:46. doi:10.1186/1476-4598-13-46. PMID:24597571."
+        ),
+        "sheffer": (
+            "Sheffer M, Bacolod MD, Zuk O, et al. Association of survival and disease progression with chromosomal instability: a genomic exploration of colorectal cancer. Proceedings of the National Academy of Sciences USA. 2009;106(17):7131-7136. doi:10.1073/pnas.0902232106. PMID:19359472."
+        ),
+        "aran": (
+            "Aran D, Camarda R, Odegaard J, et al. Comprehensive analysis of normal adjacent to tumor transcriptomes. Nature Communications. 2017;8:1077. doi:10.1038/s41467-017-01027-z. PMID:29057876."
+        ),
+        "rma": (
+            "Irizarry RA, Hobbs B, Collin F, et al. Exploration, normalization, and summaries of high density oligonucleotide array probe level data. Nucleic Acids Research. 2003;31(4):e15. doi:10.1093/nar/gng015. PMID:12582260."
+        ),
+        "limma": (
+            "Ritchie ME, Phipson B, Wu D, et al. limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Research. 2015;43(7):e47. doi:10.1093/nar/gkv007. PMID:25605792."
+        ),
+        "bh": (
+            "Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. Journal of the Royal Statistical Society Series B. 1995;57(1):289-300. doi:10.1111/j.2517-6161.1995.tb02031.x."
+        ),
+        "glmnet": (
+            "Friedman J, Hastie T, Tibshirani R. Regularization paths for generalized linear models via coordinate descent. Journal of Statistical Software. 2010;33(1):1-22. doi:10.18637/jss.v033.i01. PMID:20808728."
+        ),
+        "sklearn": (
+            "Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: machine learning in Python. Journal of Machine Learning Research. 2011;12:2825-2830."
+        ),
+        "varma": (
+            "Varma S, Simon R. Bias in error estimation when using cross-validation for model selection. BMC Bioinformatics. 2006;7:91. doi:10.1186/1471-2105-7-91. PMID:16504092."
+        ),
+        "roberts": (
+            "Roberts DR, Bahn V, Ciuti S, et al. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography. 2017;40(8):913-929. doi:10.1111/ecog.02881."
+        ),
+        "calibration": (
+            "Van Calster B, Nieboer D, Vergouwe Y, et al. A calibration hierarchy for risk models was defined: from utopia to empirical data. Journal of Clinical Epidemiology. 2016;74:167-176. doi:10.1016/j.jclinepi.2015.12.005. PMID:26772608."
+        ),
+        "tripod": (
+            "Collins GS, Reitsma JB, Altman DG, Moons KGM. Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis (TRIPOD): the TRIPOD statement. Annals of Internal Medicine. 2015;162(1):55-63. doi:10.7326/M14-0697. PMID:25560714."
+        ),
+        "aqm": (
+            "Kauffmann A, Gentleman R, Huber W. arrayQualityMetrics—a Bioconductor package for quality assessment of microarray data. Bioinformatics. 2009;25(3):415-416. doi:10.1093/bioinformatics/btn647. PMID:19106121."
+        ),
+        "mcp": (
+            "Becht E, Giraldo NA, Lacroix L, et al. Estimating the population abundance of tissue-infiltrating immune and stromal cell populations using gene expression. Genome Biology. 2016;17:218. doi:10.1186/s13059-016-1070-5. PMID:27765066."
+        ),
+        "clusterprofiler": (
+            "Yu G, Wang LG, Han Y, He QY. clusterProfiler: an R package for comparing biological themes among gene clusters. OMICS. 2012;16(5):284-287. doi:10.1089/omi.2011.0118. PMID:22455463."
+        ),
+        "reactome": (
+            "Jassal B, Matthews L, Viteri G, et al. The Reactome pathway knowledgebase. Nucleic Acids Research. 2020;48(D1):D498-D503. doi:10.1093/nar/gkz1031. PMID:31691815."
+        ),
+        "tullai": (
+            "Tullai JW, Schaffer ME, Mullenbrock S, Sholder G, Kasif S, Cooper GM. Immediate-early and delayed primary response genes are distinct in function and genomic architecture. Journal of Biological Chemistry. 2007;282(33):23981-23995. doi:10.1074/jbc.M702044200. PMID:17575275."
+        ),
+        "vaughan": (
+            "Vaughan-Shaw PG, Timofeeva M, Ooi LY, et al. Differential genetic influences over colorectal cancer risk and gene expression in large bowel mucosa. International Journal of Cancer. 2021;149(5):1100-1108. doi:10.1002/ijc.33616. PMID:33937989."
+        ),
+        "factors": (
+            "Vaughan-Shaw P, Ooi L, Timofeeva M, et al. Factors influencing patterns of gene expression in large bowel mucosa. bioRxiv [preprint]. 2022. doi:10.1101/2022.08.30.505238."
+        ),
+        "guo": (
+            "Guo H, Zeng W, Feng L, et al. Integrated transcriptomic analysis of distance-related field cancerization in rectal cancer patients. Oncotarget. 2017;8(37):61107-61117. doi:10.18632/oncotarget.17864. PMID:28977850."
+        ),
+        "hongcrypt": (
+            "Hong Y, Liew SC, Thean LF, Tang CL, Cheah PY. Human colorectal cancer initiation is bidirectional, and cell growth, metabolic genes and transporter genes are early drivers of tumorigenesis. Cancer Letters. 2018;431:213-218. doi:10.1016/j.canlet.2018.06.005. PMID:29885515."
+        ),
+        "hongearly": (
+            "Hong Y, Ho KS, Eu KW, Cheah PY. A susceptibility gene set for early onset colorectal cancer that integrates diverse signaling pathways: implication for tumorigenesis. Clinical Cancer Research. 2007;13(4):1107-1114. doi:10.1158/1078-0432.CCR-06-1633. PMID:17317818."
+        ),
+        "balounova": (
+            "Balounova K, Uttarilli A, Horak J, et al. CEMIP1 and TACSTD2 as circulating mRNA biomarkers for early detection and tumor burden assessment in colorectal neoplasia. Molecular Medicine. 2026;32(1):241. doi:10.1186/s10020-026-01537-x. PMID:42350952."
+        ),
+        "kanth": (
+            "Kanth P, Bronner MP, Boucher KM, et al. Gene signature in sessile serrated polyps identifies colon cancer subtype. Cancer Prevention Research. 2016;9(6):456-465. doi:10.1158/1940-6207.CAPR-15-0363. PMID:27026680."
+        ),
+        "skrzypczak": (
+            "Skrzypczak M, Goryca K, Rubel T, et al. Modeling oncogenic signaling in colon tumors by multidirectional analyses of microarray data directed for maximization of analytical reliability. PLoS ONE. 2010;5(10):e13091. doi:10.1371/journal.pone.0013091. PMID:20957034."
+        ),
+        "ikuta": (
+            "Ikuta S, Saito Y, Takata S, et al. Variability in non-tumor areas of colorectal cancer patients as revealed by endoscopic intestinal step biopsies. Molecular Cancer. 2024;23(1):249. doi:10.1186/s12943-024-02159-9. PMID:39511621."
+        ),
+        "raude": (
+            "Raude P, Batmaz OM, Sundaram SM, et al. Challenging the control through a single-cell perspective on normal adjacent tissue in colorectal cancer. iScience. 2026;29(6):115671. doi:10.1016/j.isci.2026.115671. PMID:42325264."
+        ),
+        "hallmark": (
+            "Liberzon A, Birger C, Thorvaldsdóttir H, et al. The Molecular Signatures Database hallmark gene set collection. Cell Systems. 2015;1(6):417-425. doi:10.1016/j.cels.2015.12.004. PMID:26771021."
+        ),
+    }
+
+    figure_legends = f"""# Figure legends
+
+**Figure 1. Collection-related genes nearly reproduce the classifier in GSE44076.** Macro-F1 for separating surgical-margin mucosa of
+98 cancer patients from colonoscopy biopsies of 50 healthy donors, using the same donor-grouped outer
+folds. The top row is the mean over outer folds of the nested selection policy; the other rows pool the held-out
+predictions. The axis starts at 0.5. File: `confounding_internal_proxies`.
+
+**Figure 2. Scores behave differently when collection method is matched.** ROC-AUC with 95% donor bootstrap intervals for four scores in five
+comparisons. Orange squares: all cases surgical and all controls from colonoscopy, so the value cannot be attributed to
+disease. Blue circles: same recorded method in both groups. The dashed line marks no discrimination.
+Numbers of cases and controls are given in the row labels. File: `confounding_method_contrast`.
+
+**Figure 3. The within-patient gradient and bowel position.** (A) Difference in tumor-direction score between mucosa near the
+tumor and far from it, one point per patient; bars show means. (B) The same difference against the difference in
+lower-bowel genes, with least-squares lines. (C) Mean shift before adjustment, and the expected shift when the
+near-far difference in stress genes, bowel position or both is zero, with 95% intervals. Near and far are next to the tumor and at least 20 cm away in
+GSE97689, and 1 cm away and the proximal resection end in GSE90627. Panels B and C are post hoc. File: `confounding_gradient_position`.
+
+## Supplementary figures
+
+**Figure S1. First-stage objectives and dataset roles.** GSE44076 (246 HG-U219 arrays;
+50 healthy, 98 adjacent-normal, 98 tumor) was used for first-stage Task B development,
+supporting Task A, and Task C development; GSE41258 supplies {external_arrays}
+eligible HG-U133A patient-tissue arrays for secondary tumor-normal evaluation.
+Arrows distinguish inference, internal validation, and external transfer; no
+error bars or statistical tests are used. Abbreviations: CV, cross-validation.
+
+**Figure S2. Sample inclusion flow.** Audited GEO arrays, tissue classes, paired
+structure, exclusions, and the {external_patients}-patient external estimand are
+shown. Counts follow CEL/metadata reconciliation; no inferential test or interval
+is displayed.
+
+**Figure S3. Raw-array quality control.** Cohort-wide boxplot, relative log
+expression, MA, PCA, correlation, clustering, arrayQualityMetrics, and GPL96 NUSE
+summaries are based on independently RMA-preprocessed CEL files. Samples required
+two severe independent custom failures for exclusion; PCA separation alone did
+not qualify. NUSE, normalized unscaled standard error; RLE, relative log expression.
+
+**Figure S4. Pre- and post-RMA signal distributions.** Semi-transparent density
+curves represent every array in GSE44076 (n=246) and GSE41258 (n=390), before and
+after cohort-specific RMA. Curves are descriptive; no hypothesis test or error
+bar is used. RMA, robust multi-array average.
+
+**Figure S5. PCA, correlation, and clustering.** Unsupervised views use RMA
+gene-expression values with samples colored by audited tissue class. PCA was a
+diagnostic and not an exclusion criterion; no confidence intervals are shown.
+
+**Figure S6. Adjacent-normal versus healthy differential expression.** Volcano
+plots show U0 tissue-only and U1 age/sex-adjusted limma estimates for {tested_genes:,} genes
+from 98 adjacent-normal and 50 healthy samples. Dashed lines mark BH FDR 0.05 and
+absolute log2 fold change 0.5; red points satisfy both. BH, Benjamini-Hochberg.
+
+**Figure S7. Unadjusted-adjusted concordance.** Each point is one gene; axes show
+U0 and U1 log2 fold changes from the same 148 GSE44076 samples. The diagonal is
+identity. The reported Pearson coefficient is descriptive; no error bars are used.
+
+**Figure S8. Paired tumor versus adjacent-normal differential expression.** limma
+patient fixed effects compare 98 complete pairs (196 arrays). Thresholds are BH
+FDR 0.05 and absolute log2 fold change 0.5; no longitudinal interpretation is made.
+
+**Figure S9. High-confidence field signature and gene distributions.** Heatmap
+and representative distributions use GSE44076 RMA expression across 50 healthy,
+98 adjacent-normal, and 98 tumor arrays. Tier 1 status comes from the configured
+multi-evidence rule, not clustering; group summaries are cross-sectional.
+
+**Figure S10. Tissue composition and evidence tiers.** MCP-counter 1.2.0 scores
+for eight immune and two stromal populations are compared between 50 healthy and
+98 adjacent-normal samples by the recorded two-group test with BH correction.
+Boxplots show medians and interquartile ranges; whiskers follow the standard
+1.5-IQR definition. Tier bars count genes after U0/U1/U2, QC, subgroup,
+preprocessing, trajectory, and composition checks.
+
+**Figure S11. Pathway enrichment.** Nonredundant GO Biological Process and
+Reactome terms are shown for high-confidence and composition-stratified field
+sets. Bar length is -log10 BH FDR. Over-representation used the tested mapped
+gene universe; ranked panels are explicitly labeled separately.
+
+**Figure S12. Supporting Task A validation.** Confusion counts are aggregated
+repeated OOF predictions from three repeats of five-fold donor/patient-grouped
+nested CV on 246 GSE44076 samples. Feature selection and tuning used the
+training partitions after cohort-wide RMA. Bootstrap intervals are reported in
+the text.
+
+**Figure S13. Primary Task B discrimination and calibration.** ROC, precision-
+recall, and calibration curves use aggregated repeated OOF predictions from 50
+healthy and 98 adjacent-normal samples under grouped nested CV. The positive
+class is adjacent-normal; confidence intervals use 1,000 donor/patient bootstrap
+replicates. PR, precision-recall; ROC, receiver operating characteristic.
+
+**Figure S14. Task B compact-panel selection.** Points show mean untouched
+outer-fold macro-F1 and bars show outer-fold standard deviation for candidate
+panel sizes. Panel size was selected only inside grouped inner CV using the
+configured performance and Brier-loss tolerances.
+
+**Figure S15. Secondary Task C discrimination, calibration, and compact-panel
+selection.** Repeated grouped nested CV compares 98 tumor and 98 paired
+adjacent-normal samples. ROC, PR, calibration, and panel-size curves were produced
+without external labels; intervals use patient bootstrap where reported.
+
+**Figure S16. Feature stability and threshold lock.** Feature frequency divides
+by all 15 repeat-fold opportunities; strict stability requires frequency >=0.65
+and sign consistency >=0.80. The threshold curve uses patient-aggregated repeated
+GSE44076 OOF rank probabilities and locks {number(threshold_row['threshold'], 2)};
+GSE41258 labels were unavailable to selection.
+
+**Figure S17. External tumor-normal evaluation.** ROC, PR, calibration, and
+confusion matrix use {external_arrays} canonical patient-tissue GSE41258 arrays
+from {external_patients} patients, within-sample percentile ranks, the
+GSE44076-locked threshold, and the two-gene common-platform transport refit.
+Intervals are 95% patient-cluster bootstrap intervals from 1,000 replicates.
+
+**Figure S18. External patient-structure and signature-intersection sensitivity.**
+The primary all-canonical-tissue estimand is contrasted with one-array-per-patient
+and threshold-0.5 sensitivities. The intersection identifies {', '.join(common_task_c)}
+as present on GPL96 and {task_c_genes[0]} as missing. No external result influenced
+gene, representation, panel-size, or threshold selection.
+"""
+
+    supplementary = f"""# Supplementary materials
+
+This supplement gives the full methods and results of the first-stage analysis. In it, "field"
+gene tiers are names for a surgical-versus-biopsy contrast and do not imply that a field effect was shown.
+Figures S1 to S18 accompany it.
+
+## Supplementary methods
+
+### Cohort definitions
 
 This retrospective secondary analysis used public Affymetrix data. GSE44076 on
 GPL13667 contained 246 audited arrays: 50 healthy-donor mucosa, 98
-adjacent-normal mucosa, and 98 tumors from the same 98 cancer patients [2].
+adjacent-normal mucosa, and 98 tumors from the same 98 cancer patients [@sanz].
 Healthy donors received unique donor IDs; paired tumor and adjacent samples
-shared patient IDs. GSE41258 on GPL96 contained 390 deposited arrays [3]. The
+shared patient IDs. GSE41258 on GPL96 contained 390 deposited arrays [@sheffer]. The
 external endpoint retained one canonical sample per patient and tissue after
 excluding non-primary lesions and designated technical replicates, yielding
 {external_arrays} arrays from {external_patients} patients ({int(external_primary['normal_colon_arrays'])}
@@ -338,34 +1043,34 @@ normal-colon and {int(external_primary['primary_tumor_arrays'])} primary-tumor
 arrays); {external_both} patients contributed both tissues. No cross-platform
 normalization or pooled fitting was performed.
 
-## Raw-data audit, preprocessing, and quality control
+### Raw-data audit, preprocessing, and quality control
 
 CEL membership was reconciled to GEO accessions and platform CDFs before
 analysis. GSE44076 was processed with the `oligo` route appropriate to HG-U219;
 GSE41258 used the `affy` route appropriate to HG-U133A. Each cohort was
 background corrected, quantile normalized, and summarized independently using
-robust multi-array average [5]. Probe sets were mapped to gene symbols using
+robust multi-array average [@rma]. Probe sets were mapped to gene symbols using
 platform-specific annotation; ambiguous mappings and collapse rules are retained
 in supplementary mapping tables.
 
 Quality assessment comprised pre/post-RMA all-array density distributions,
 boxplots, relative log expression, MA diagnostics, PCA, sample correlations,
 hierarchical clustering, robust sample median/IQR diagnostics, and executed
-arrayQualityMetrics reports [14]. For GPL96, probe-level models supplied NUSE;
+arrayQualityMetrics reports [@aqm]. For GPL96, probe-level models supplied NUSE;
 no surrogate NUSE was generated for the oligo platform. A sample could be
 excluded only after at least two independent severe custom technical failures;
 PCA separation alone was never sufficient. Borderline arrays remained in the
 primary analysis and were removed only in a labeled sensitivity analysis.
 
-## Differential expression and field-gene evidence
+### Differential expression and field-gene evidence
 
-Gene-wise linear models were fit with limma empirical Bayes moderation [6]. For
+Gene-wise linear models were fit with limma empirical Bayes moderation [@limma]. For
 adjacent-normal versus healthy tissue, U0 included tissue only, U1 included
 tissue, continuous age, and sex, and U2 additionally included left/right
 location. Stage was not added because it is structurally undefined for healthy
 donors. The paired tumor-versus-adjacent model used patient fixed effects and a
 tissue coefficient. All design matrices and coefficient names were audited for
-full rank. P values were adjusted by the Benjamini-Hochberg procedure [7]; the
+full rank. P values were adjusted by the Benjamini-Hochberg procedure [@bh]; the
 main reporting threshold was FDR <0.05 and absolute log2 fold change >=0.5.
 
 Tier 1 high-confidence field genes required strong U1 evidence (FDR <0.01 and
@@ -375,24 +1080,24 @@ robustness, consistent direction in adequately represented age/sex/location
 strata, and a field-compatible three-group trajectory. Tier 2 genes were labeled
 provisional. Model coefficients did not define biological evidence tiers.
 
-## Composition, stress, and enrichment sensitivity
+### Composition, stress, and enrichment sensitivity
 
 MCP-counter 1.2.0 estimated eight immune and two stromal population scores from
-human gene symbols [15]. The U3 sensitivity model added two composition principal
+human gene symbols [@mcp]. The U3 sensitivity model added two composition principal
 components learned from these scores. Genes retaining significance and direction
 were called composition robust; attenuation was reported rather than interpreted
 as proof of cell-intrinsic or cell-extrinsic causality. A 24-gene literature-based
-immediate-early/stress set [18] was audited against measured symbols and removed
+immediate-early/stress set [@tullai] was audited against measured symbols and removed
 in a sensitivity enrichment analysis.
 
-GO Biological Process and Reactome analyses used `clusterProfiler` [16] and the
-Reactome knowledgebase [17]. Over-representation analyses used the tested mapped
+GO Biological Process and Reactome analyses used `clusterProfiler` [@clusterprofiler] and the
+Reactome knowledgebase [@reactome]. Over-representation analyses used the tested mapped
 gene universe, direction-specific gene sets, and BH correction. Ranked analyses
 used signed limma statistics. Redundant GO terms were reduced by semantic
 similarity; every output records the set, direction, database, universe, and
 analysis type.
 
-## Post hoc acquisition-proxy analysis
+### Post hoc acquisition-proxy analysis
 
 After the primary results were known, we tested whether plausible markers of
 specimen collection carry the Task B signal. Fixed-feature logistic models used
@@ -405,26 +1110,26 @@ ranked on GSE44076 and scored once on GSE41258. These analyses were exploratory,
 and no model or threshold was changed because of them. Array plates were read
 from the CEL headers.
 
-## Exploratory matched-collection check
+### Exploratory matched-collection check
 
-GSE161023 [19] contains Illumina HumanHT-12 v4 profiles of normal mucosa from patients with
+GSE161023 [@vaughan] contains Illumina HumanHT-12 v4 profiles of normal mucosa from patients with
 and without colorectal cancer. A written plan fixed the samples, score, statistic
 and decision rule after the GSE44076 results were known and, by the author's account,
 before any GSE161023 expression value was opened. It was not registered. Open details were fixed and hashed before the CRC
 comparison. Only right-colon samples with known cancer status were used, because a
 related preprint describes sampling by surgical stripping of resected specimens or by rectal
-biopsy [20]. Collection method is not recorded per sample, so matching is
+biopsy [@factors]. Collection method is not recorded per sample, so matching is
 assumed. The score was the mean within-sample percentile rank of the locked panel
 genes, signed by their GSE44076 direction, with no refitting and no threshold.
 A signal required a stratified bootstrap interval above 0.5 and an ROC-AUC above the 95th
 percentile of 1,000 random panels. Tier 1 directions were compared with labels permuted within batch
 after adjustment for age, sex, and batch.
 
-## Predictive modeling and internal validation
+### Predictive modeling and internal validation
 
 Task B (healthy versus adjacent-normal) was the primary predictive endpoint;
 Task C (tumor versus adjacent-normal) was secondary; Task A was supporting.
-Elastic Net logistic regression [8] was designated as the primary interpretable model,
+Elastic Net logistic regression [@glmnet] was designated as the primary interpretable model,
 with calibrated linear SVM and random forest comparators. All scaling, variance
 filtering, univariate selection, residualization, hyperparameter tuning, feature
 ranking, and compact-panel selection occurred within training partitions for
@@ -445,7 +1150,7 @@ performance; patient/donor bootstrap intervals of sample-aggregated repeated OOF
 predictions describe a separate estimand. These intervals are conditional on the
 fitted predictions and have zero width when no error occurs, so exact binomial
 intervals are given for per-class recall. Calibration was assessed with curves,
-Brier score, log loss, intercept, and slope where estimable [12].
+Brier score, log loss, intercept, and slope where estimable [@calibration].
 
 Stability used all repeat-fold opportunities in its denominator. A gene was
 strictly stable only with selection frequency >=0.65 and sign consistency >=0.80;
@@ -456,7 +1161,7 @@ and Task C exchanged tumor/adjacent labels within patients. Each used 1,000
 permutations. The original-label split assignments and modal hyperparameters
 were held fixed. The resulting p values are conditional development diagnostics.
 
-## Locked Task C threshold and external evaluation
+### Locked Task C threshold and external evaluation
 
 The Task C panel and probability threshold were derived without GSE41258 labels.
 Within-sample percentile ranks were computed over the label-independent common
@@ -477,19 +1182,9 @@ rule were set after those results existed. The primary estimand used
 all canonical patient-tissue rows and patient-cluster bootstrap intervals (1,000
 replicates); one-array-per-patient and threshold 0.5 were sensitivities.
 
-## Reproducibility and reporting
+## Supplementary results
 
-Python and R dependencies were locked in `requirements-lock.txt`/`pyproject.toml`
-and `renv.lock`, respectively. Seeds, grids, thresholds, panel sizes, bootstrap
-counts, and permutation counts are centralized in `config/analysis.yaml`.
-Reporting follows TRIPOD principles where applicable [13], while recognizing
-that this is retrospective molecular biomarker discovery rather than a clinical
-prediction-model validation study.
-"""
-
-    results = f"""# Results
-
-## Cohort and raw-CEL audit
+### Cohort and raw-CEL audit
 
 All 246 expected GSE44076 CEL files were reconciled to 50 healthy donors and 98
 complete tumor-adjacent patient pairs. All 390 expected GSE41258 CEL files were
@@ -498,7 +1193,7 @@ reconciled to metadata and GPL96. The external primary analysis included
 patients; the patient identifier, tissue role, and exclusions remain available
 for every row.
 
-## Raw-array quality control
+### Raw-array quality control
 
 All-array pre/post-RMA densities replaced the previous single-array diagnostic.
 arrayQualityMetrics completed for both cohorts and produced
@@ -514,7 +1209,7 @@ from {de_count('U1_age_sex_adjusted', 'adjacent_vs_healthy'):,} to
 {de_count('U1_age_sex_adjusted_qc_sensitivity', 'adjacent_vs_healthy'):,}, with
 the full comparison in `results/tables/qc_exclusion_sensitivity.csv`.
 
-## Differential expression and covariate sensitivity
+### Differential expression and covariate sensitivity
 
 At FDR <0.05 and absolute log2 fold change >=0.5, U0 identified
 {de_count('U0_unadjusted', 'adjacent_vs_healthy'):,} adjacent-versus-healthy
@@ -530,7 +1225,7 @@ Evidence integration yielded {len(high)} Tier 1 high-confidence and
 gene-level table preserves adjusted estimates, subgroup direction, preprocessing
 agreement, QC sensitivity, trajectory, composition status, and evidence score.
 
-## Tissue composition and stress sensitivity
+### Tissue composition and stress sensitivity
 
 {robust_count}/{len(high)} ({100 * robust_count / len(high):.1f}%) high-confidence
 genes remained composition robust and {sensitive_count} were composition
@@ -553,7 +1248,7 @@ Array plate did not explain the contrast: {plates['plate_barcode'].nunique()} pl
 across tissue classes, and {int(signature_models.loc['age_sex_plate', 'high_confidence_retained'])}/{len(high)} genes were
 retained after plate adjustment.
 
-## Biological enrichment
+### Biological enrichment
 
 High-confidence upregulated genes were enriched for extracellular matrix
 organization, ECM degradation, proteoglycans, collagen degradation, and
@@ -565,7 +1260,7 @@ whereas provisional upregulated genes included angiogenesis and cell-substrate
 adhesion. The three-gene Task C panel produced exploratory hyaluronan-related
 terms; these small-set results are descriptive, not mechanistic evidence.
 
-## Internal predictive performance
+### Internal predictive performance
 
 Task A was supporting. The Elastic Net donor/patient-bootstrap median and
 interval were {interval(task_a_ci, 'f1_macro')} for aggregated OOF macro-F1 and
@@ -620,7 +1315,7 @@ intervals for aggregated OOF predictions were ROC-AUC
 Paired-permutation p=
 {float(permutations.loc[permutations['task'].eq('task_c_tumor_vs_adjacent'), 'permutation_p_value'].iloc[0]):.4f}.
 
-## Locked threshold and external evaluation
+### Locked threshold and external evaluation
 
 The grouped GSE44076 rank-transport analysis, conditional on the full-development
 signature and hyperparameters, selected threshold
@@ -653,7 +1348,7 @@ that best separated GSE44076 tumors from adjacent tissue, {better} reached at le
 same external ROC-AUC. The others ranged down to
 {number(single_genes['external_roc_auc'].min())}, so internal separation did not guarantee transfer.
 
-## Exploratory matched-collection check of Task B
+### Exploratory matched-collection check of Task B
 
 In GSE161023 right-colon mucosa, with matched collection assumed, the locked Task B
 panel signal was {matched_panel['verdict']}. Between {matched_panel['n_crc']} patients with and {matched_panel['n_control']} without colorectal cancer, ROC-AUC was
@@ -664,310 +1359,19 @@ random-panel 95th percentile of {number(matched_panel['random_p95'])}. Without a
 changed in the GSE44076 direction (one-sided permutation p={number(matched_tier1['p_one_sided'])}).
 With {matched_panel['n_control']} controls the check cannot exclude a moderate effect, so this result is neither
 validation nor evidence that a field effect is absent.
-"""
 
-    discussion = f"""# Discussion
-
-This analysis found consistent transcriptomic differences between surgical-margin
-mucosa from cancer patients and biopsy mucosa from cancer-free donors. Adjustment
-for recorded age and sex did not remove them: {de_count('U1_age_sex_adjusted', 'adjacent_vs_healthy'):,}
-genes remained after age/sex adjustment, effect estimates were highly concordant
-after adding tumor location, and {len(high)} genes met a deliberately stricter,
-multicomponent high-confidence definition. These are candidate field-associated
-genes, not proof that a tumor caused each alteration or that each alteration
-pre-dated cancer.
-
-The dominant enrichment pattern involved extracellular-matrix organization,
-collagen and proteoglycan turnover, stromal activation, vascular development,
-and angiogenic signaling. MCP-counter analysis materially qualifies that result:
-fibroblast and endothelial scores were elevated in adjacent tissue, and only
-{robust_count}/{len(high)} Tier 1 genes retained composition-adjusted support.
-Both robust and sensitive sets still showed ECM themes, suggesting that the
-bulk-tissue signal plausibly combines epithelial transcription with altered
-microenvironmental abundance or state. Bulk arrays cannot separate those
-components. The reduced Task B performance after composition-plus-demographic
-residualization reinforces this concern and makes the near-perfect unadjusted
-classification unsuitable as evidence of a clinically transportable epithelial
-biomarker.
-
-Metabolic attenuation was concentrated in the broader provisional tier,
-including fatty-acid and organic-acid catabolism, while strong Tier 1 evidence
-was more ECM-centered. This difference argues against treating every significant
-gene as equivalently robust. Immediate-early and stress-response genes were a
-small but visible part of the Tier 1 list. Removing the curated set left
-{len(stress_free)} genes and preserved the main ECM interpretation, but sample
-handling remains incompletely recorded and is a likely contributor.
-
-The Task B panel ({', '.join(task_b_genes)}) directly addresses the paper's
-healthy-versus-adjacent question. Grouped nested validation, training-only panel
-selection, calibration assessment, bootstrap uncertainty, and a group-level
-permutation null reduce common sources of leakage. Nonetheless, very high
-within-cohort performance can reflect cohort recruitment, demographics, tissue
-handling, anatomic sampling, and composition in addition to biological field
-effects. Residualization and matching address demographics only. Every healthy
-sample remains a biopsy and every adjacent sample remains surgical in each of
-these analyses. {', '.join(panel_stress)} is an immediate-early gene, VIP is expressed by enteric
-neurons, and stress or depth markers alone nearly matched the panel. Specimen
-handling and sampling depth are therefore sufficient explanations for most of
-the discrimination, although they do not exclude a field effect.
-In a small check where collection was assumed to match, the panel did not separate patients with
-and without cancer (ROC-AUC {number(matched_panel['auc'])}, {matched_panel['n_control']} controls). This fits an acquisition
-explanation but does not prove one, because platform and patients also differed.
-Independent healthy and adjacent-normal cohorts processed under harmonized
-protocols are required before generalization can be claimed.
-
-Task C answers a different question. Its tumor-versus-adjacent ranking
-transferred strongly to GSE41258 tumor versus normal-colon tissue, but FOXQ1 was
-absent on GPL96. The reported external evaluation therefore belongs to a
-two-gene rank-transport refit, not the exact three-gene primary artifact. The
-contrast between ROC-AUC {number(external_primary['roc_auc'])} and balanced
-accuracy {number(external_primary['balanced_accuracy'])} illustrates why
-threshold-free ranking and threshold-dependent classification must be reported
-together. Perfect sensitivity with limited specificity at the locked threshold,
-plus calibration intercept {number(external_primary['calibration_intercept'])}
-and slope {number(external_primary['calibration_slope'])}, indicates incomplete
-threshold and calibration transport despite strong discrimination.
+### Expression-route sensitivity
 
 {expression_sensitivity}
 
-The study's main contribution is methodological alignment: biological
-field genes, the primary Task B classifier, the supporting Task A model, and the
-secondary Task C transfer model are no longer conflated. Prospective translation
-would require independent field-effect cohorts, standardized sampling distance
-and processing, cell-resolved validation, assay conversion, prespecified locked
-models and thresholds, external calibration, clinical utility analysis, and
-prospective evaluation in the intended population.
-"""
-
-    limitations = """# Limitations
-
-This study is retrospective and uses two public microarray cohorts, plus a third for one
-exploratory check. Healthy and
-cancer-bearing participants were not randomized or prospectively matched, so
-unmeasured demographic, clinical, anatomic, medication, and processing factors
-may remain. Recorded covariates were incomplete, particularly in GSE41258.
-
-Bulk tissue conflates epithelial, stromal, endothelial, and immune signals.
-MCP-counter is a marker-based sensitivity method, not a cell-count gold standard,
-and composition-PC residualization may remove biologically meaningful field
-signals as well as confounding. The immediate-early/stress audit is limited by a
-curated gene list and incomplete preanalytical metadata.
-
-The primary Task B estimate comes from internal grouped validation. Controls
-were recruited during colonoscopy and cancer-associated mucosa came from
-surgical margins at least 10 cm from tumor. Class and acquisition are aliased,
-so the observed discrimination cannot establish a cancer-specific field effect.
-Genes that respond to handling and genes that mark deeper wall layers nearly
-reproduce the panel's performance. RNA extraction batch is unknown.
-See the independent audit for the external cohort-association sensitivity.
-The GSE161023 check had seven controls, who had surgery for unrecorded reasons, a different array
-platform, and no per-sample record of collection method. It is inconclusive.
-The permutation tests reuse splits and hyperparameters derived from the
-observed labels. Their p values describe conditional cohort diagnostics.
-
-Task C uses a different normal comparator in GSE41258 and one of three primary
-genes is absent on GPL96. Its two-gene transport refit is not the exact serialized
-primary model. Strong ROC-AUC coexists with imperfect locked-threshold specificity
-and calibration. Patient-cluster bootstrap accounts for repeated tissues but
-does not correct dataset shift.
-
-No analysis plan was registered. The external estimand, the threshold rule, and
-the Tier 1 rule replaced earlier versions after a first GSE41258 analysis, so the
-external evaluation is not a first look at that cohort.
-
-The models are retrospective biomarker-discovery tools. They have not undergone
-assay validation, decision-curve analysis, prospective calibration, clinical
-impact testing, regulatory review, or evaluation for individual patient care.
-No causal biological mechanism or longitudinal progression is inferred from
-the three cross-sectional tissue groups.
-"""
-
-    conclusion = """# Conclusion
-
-Raw-CEL reanalysis of GSE44076 identified tissue-group expression associations.
-A five-gene panel distinguished the sampled healthy and adjacent mucosa in
-internal grouped validation. Acquisition protocol and case status were aliased,
-so the study cannot isolate a cancer-specific field effect. Handling-stress genes
-alone separated the groups almost as well. Composition sensitivity implicates
-stromal and vascular context in the cohort association.
-A separate three-gene tumor-versus-adjacent model supported
-cross-platform tumor-normal ranking in GSE41258 through a clearly labeled
-two-gene transport refit, with incomplete threshold and calibration transport.
-The repository supports retrospective biomarker discovery and reproducibility
-assessment. Clinical validity and utility remain unevaluated.
-"""
-
-    availability = """# Data and code availability
-
-GSE44076 and GSE41258 expression data and metadata are publicly available from
-NCBI Gene Expression Omnibus at https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE44076
-and https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE41258. Analysis code,
-configuration, machine-readable provenance, result tables, model cards, and
-manuscript sources are available at
-https://github.com/qurbaneliii/colorectal-field-cancerization. Multi-gigabyte raw
-archives and generated intermediate matrices are intentionally excluded from
-Git. The historical TAR hashes and separately pinned current GEO archives are
-documented in the reproduction audit. The original historical archive bytes
-were unavailable, leaving historical byte identity unresolved. JGAD000785
-requires approved Type I data use and was not accessed for this study. GSE161023, used
-for one exploratory check, is available at
-https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161023.
-"""
-
-    author_contributions = """# Author contributions
-
-Qurbanəli Feyzullayev is the sole author. He conceived and designed the study,
-curated and processed the publicly available data, developed the analysis
-software, performed the analyses and validation, prepared the figures and
-tables, and wrote and revised the manuscript. He approved this version for
-public posting.
-"""
-    funding = """# Funding
-
-The author self-funded this study. No external funding was received.
-"""
-    conflicts = """# Conflicts of interest
-
-The author declares no competing interests.
-"""
-    acknowledgments = """# Acknowledgments
-
-The author thanks the investigators who generated and publicly deposited
-GSE44076 and GSE41258 and the maintainers of GEO, Bioconductor, and the open-source
-scientific Python ecosystem.
-"""
-
-    references = """# References
-
-1. Hawthorn L, Lan L, Mojica W. Evidence for field effect cancerization in colorectal cancer. Genomics. 2014;103(2-3):211-221. doi:10.1016/j.ygeno.2013.11.003. PMID:24316131.
-2. Sanz-Pamplona R, Berenguer A, Cordero D, et al. Aberrant gene expression in mucosa adjacent to tumor reveals a molecular crosstalk in colon cancer. Molecular Cancer. 2014;13:46. doi:10.1186/1476-4598-13-46. PMID:24597571.
-3. Sheffer M, Bacolod MD, Zuk O, et al. Association of survival and disease progression with chromosomal instability: a genomic exploration of colorectal cancer. Proceedings of the National Academy of Sciences USA. 2009;106(17):7131-7136. doi:10.1073/pnas.0902232106. PMID:19359472.
-4. Aran D, Camarda R, Odegaard J, et al. Comprehensive analysis of normal adjacent to tumor transcriptomes. Nature Communications. 2017;8:1077. doi:10.1038/s41467-017-01027-z. PMID:29057876.
-5. Irizarry RA, Hobbs B, Collin F, et al. Exploration, normalization, and summaries of high density oligonucleotide array probe level data. Nucleic Acids Research. 2003;31(4):e15. doi:10.1093/nar/gng015. PMID:12582260.
-6. Ritchie ME, Phipson B, Wu D, et al. limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Research. 2015;43(7):e47. doi:10.1093/nar/gkv007. PMID:25605792.
-7. Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. Journal of the Royal Statistical Society Series B. 1995;57(1):289-300. doi:10.1111/j.2517-6161.1995.tb02031.x.
-8. Friedman J, Hastie T, Tibshirani R. Regularization paths for generalized linear models via coordinate descent. Journal of Statistical Software. 2010;33(1):1-22. doi:10.18637/jss.v033.i01. PMID:20808728.
-9. Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: machine learning in Python. Journal of Machine Learning Research. 2011;12:2825-2830.
-10. Varma S, Simon R. Bias in error estimation when using cross-validation for model selection. BMC Bioinformatics. 2006;7:91. doi:10.1186/1471-2105-7-91. PMID:16504092.
-11. Roberts DR, Bahn V, Ciuti S, et al. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography. 2017;40(8):913-929. doi:10.1111/ecog.02881.
-12. Van Calster B, Nieboer D, Vergouwe Y, et al. A calibration hierarchy for risk models was defined: from utopia to empirical data. Journal of Clinical Epidemiology. 2016;74:167-176. doi:10.1016/j.jclinepi.2015.12.005. PMID:26772608.
-13. Collins GS, Reitsma JB, Altman DG, Moons KGM. Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis (TRIPOD): the TRIPOD statement. Annals of Internal Medicine. 2015;162(1):55-63. doi:10.7326/M14-0697. PMID:25560714.
-14. Kauffmann A, Gentleman R, Huber W. arrayQualityMetrics—a Bioconductor package for quality assessment of microarray data. Bioinformatics. 2009;25(3):415-416. doi:10.1093/bioinformatics/btn647. PMID:19106121.
-15. Becht E, Giraldo NA, Lacroix L, et al. Estimating the population abundance of tissue-infiltrating immune and stromal cell populations using gene expression. Genome Biology. 2016;17:218. doi:10.1186/s13059-016-1070-5. PMID:27765066.
-16. Yu G, Wang LG, Han Y, He QY. clusterProfiler: an R package for comparing biological themes among gene clusters. OMICS. 2012;16(5):284-287. doi:10.1089/omi.2011.0118. PMID:22455463.
-17. Jassal B, Matthews L, Viteri G, et al. The Reactome pathway knowledgebase. Nucleic Acids Research. 2020;48(D1):D498-D503. doi:10.1093/nar/gkz1031. PMID:31691815.
-18. Tullai JW, Schaffer ME, Mullenbrock S, Sholder G, Kasif S, Cooper GM. Immediate-early and delayed primary response genes are distinct in function and genomic architecture. Journal of Biological Chemistry. 2007;282(33):23981-23995. doi:10.1074/jbc.M702044200. PMID:17575275.
-19. Vaughan-Shaw PG, Timofeeva M, Ooi LY, et al. Differential genetic influences over colorectal cancer risk and gene expression in large bowel mucosa. International Journal of Cancer. 2021;149(5):1100-1108. doi:10.1002/ijc.33616. PMID:33937989.
-20. Vaughan-Shaw P, Ooi L, Timofeeva M, et al. Factors influencing patterns of gene expression in large bowel mucosa. bioRxiv [preprint]. 2022. doi:10.1101/2022.08.30.505238.
-"""
-
-    figure_legends = f"""# Figure legends
-
-**Figure 1. Study objectives and dataset roles.** GSE44076 (246 HG-U219 arrays;
-50 healthy, 98 adjacent-normal, 98 tumor) supports Task B field-effect discovery,
-supporting Task A, and Task C development; GSE41258 supplies {external_arrays}
-eligible HG-U133A patient-tissue arrays for secondary tumor-normal evaluation.
-Arrows distinguish inference, internal validation, and external transfer; no
-error bars or statistical tests are used. Abbreviations: CV, cross-validation.
-
-**Figure 2. Sample inclusion flow.** Audited GEO arrays, tissue classes, paired
-structure, exclusions, and the {external_patients}-patient external estimand are
-shown. Counts follow CEL/metadata reconciliation; no inferential test or interval
-is displayed.
-
-**Figure 3. Raw-array quality control.** Cohort-wide boxplot, relative log
-expression, MA, PCA, correlation, clustering, arrayQualityMetrics, and GPL96 NUSE
-summaries are based on independently RMA-preprocessed CEL files. Samples required
-two severe independent custom failures for exclusion; PCA separation alone did
-not qualify. NUSE, normalized unscaled standard error; RLE, relative log expression.
-
-**Figure 4. Pre- and post-RMA signal distributions.** Semi-transparent density
-curves represent every array in GSE44076 (n=246) and GSE41258 (n=390), before and
-after cohort-specific RMA. Curves are descriptive; no hypothesis test or error
-bar is used. RMA, robust multi-array average.
-
-**Figure 5. PCA, correlation, and clustering.** Unsupervised views use RMA
-gene-expression values with samples colored by audited tissue class. PCA was a
-diagnostic and not an exclusion criterion; no confidence intervals are shown.
-
-**Figure 6. Adjacent-normal versus healthy differential expression.** Volcano
-plots show U0 tissue-only and U1 age/sex-adjusted limma estimates for {tested_genes:,} genes
-from 98 adjacent-normal and 50 healthy samples. Dashed lines mark BH FDR 0.05 and
-absolute log2 fold change 0.5; red points satisfy both. BH, Benjamini-Hochberg.
-
-**Figure 7. Unadjusted-adjusted concordance.** Each point is one gene; axes show
-U0 and U1 log2 fold changes from the same 148 GSE44076 samples. The diagonal is
-identity. The reported Pearson coefficient is descriptive; no error bars are used.
-
-**Figure 8. Paired tumor versus adjacent-normal differential expression.** limma
-patient fixed effects compare 98 complete pairs (196 arrays). Thresholds are BH
-FDR 0.05 and absolute log2 fold change 0.5; no longitudinal interpretation is made.
-
-**Figure 9. High-confidence field signature and gene distributions.** Heatmap
-and representative distributions use GSE44076 RMA expression across 50 healthy,
-98 adjacent-normal, and 98 tumor arrays. Tier 1 status comes from the configured
-multi-evidence rule, not clustering; group summaries are cross-sectional.
-
-**Figure 10. Tissue composition and evidence tiers.** MCP-counter 1.2.0 scores
-for eight immune and two stromal populations are compared between 50 healthy and
-98 adjacent-normal samples by the recorded two-group test with BH correction.
-Boxplots show medians and interquartile ranges; whiskers follow the standard
-1.5-IQR definition. Tier bars count genes after U0/U1/U2, QC, subgroup,
-preprocessing, trajectory, and composition checks.
-
-**Figure 11. Pathway enrichment.** Nonredundant GO Biological Process and
-Reactome terms are shown for high-confidence and composition-stratified field
-sets. Bar length is -log10 BH FDR. Over-representation used the tested mapped
-gene universe; ranked panels are explicitly labeled separately.
-
-**Figure 12. Supporting Task A validation.** Confusion counts are aggregated
-repeated OOF predictions from three repeats of five-fold donor/patient-grouped
-nested CV on 246 GSE44076 samples. Feature selection and tuning used the
-training partitions after cohort-wide RMA. Bootstrap intervals are reported in
-the text.
-
-**Figure 13. Primary Task B discrimination and calibration.** ROC, precision-
-recall, and calibration curves use aggregated repeated OOF predictions from 50
-healthy and 98 adjacent-normal samples under grouped nested CV. The positive
-class is adjacent-normal; confidence intervals use 1,000 donor/patient bootstrap
-replicates. PR, precision-recall; ROC, receiver operating characteristic.
-
-**Figure 14. Task B compact-panel selection.** Points show mean untouched
-outer-fold macro-F1 and bars show outer-fold standard deviation for candidate
-panel sizes. Panel size was selected only inside grouped inner CV using the
-configured performance and Brier-loss tolerances.
-
-**Figure 15. Secondary Task C discrimination, calibration, and compact-panel
-selection.** Repeated grouped nested CV compares 98 tumor and 98 paired
-adjacent-normal samples. ROC, PR, calibration, and panel-size curves were produced
-without external labels; intervals use patient bootstrap where reported.
-
-**Figure 16. Feature stability and threshold lock.** Feature frequency divides
-by all 15 repeat-fold opportunities; strict stability requires frequency >=0.65
-and sign consistency >=0.80. The threshold curve uses patient-aggregated repeated
-GSE44076 OOF rank probabilities and locks {number(threshold_row['threshold'], 2)};
-GSE41258 labels were unavailable to selection.
-
-**Figure 17. External tumor-normal evaluation.** ROC, PR, calibration, and
-confusion matrix use {external_arrays} canonical patient-tissue GSE41258 arrays
-from {external_patients} patients, within-sample percentile ranks, the
-GSE44076-locked threshold, and the two-gene common-platform transport refit.
-Intervals are 95% patient-cluster bootstrap intervals from 1,000 replicates.
-
-**Figure 18. External patient-structure and signature-intersection sensitivity.**
-The primary all-canonical-tissue estimand is contrasted with one-array-per-patient
-and threshold-0.5 sensitivities. The intersection identifies {', '.join(common_task_c)}
-as present on GPL96 and {task_c_genes[0]} as missing. No external result influenced
-gene, representation, panel-size, or threshold selection.
-"""
-
-    supplementary = """# Supplementary materials
+## Supplementary files
 
 Supplementary data include complete sample metadata; exclusion logs; CEL archive
 and platform audits; probe-to-gene mappings; full U0/U1/U2/QC and paired limma
 results; evidence tiers; composition and stress sensitivity; GO/Reactome and
 ranked enrichment outputs; feature stability; fold-level performance;
-acquisition-proxy and single-gene baselines; the GSE161023 plan, scores and results; task-specific permutation tests; threshold provenance; external
+acquisition-proxy and single-gene baselines; the GSE161023 plan, scores and results;
+the second-stage cohort registry, protocol, per-donor scores, comparison tables and post hoc checks; task-specific permutation tests; threshold provenance; external
 patient-tissue structure, predictions, and patient-cluster bootstrap intervals;
 model cards; and a SHA-256 artifact manifest. Fold assignments, internal
 out-of-fold predictions, fold-level hyperparameters, serialized models, and raw
@@ -989,12 +1393,9 @@ and intermediate matrices are not committed. The documented workflow recreates t
         "funding.md": funding,
         "conflicts_of_interest.md": conflicts,
         "acknowledgments.md": acknowledgments,
-        "references.md": references,
         "figure_legends.md": figure_legends,
         "supplementary_materials.md": supplementary,
     }
-    for filename, value in sections.items():
-        write(filename, value)
     combined_order = [
         "title_page.md",
         "abstract.md",
@@ -1014,6 +1415,9 @@ and intermediate matrices are not committed. The documented workflow recreates t
         "figure_legends.md",
         "supplementary_materials.md",
     ]
+    numbered = number_citations(sections, combined_order, references)
+    for filename, value in numbered.items():
+        write(filename, value)
     write(
         "manuscript.md",
         "\n\n".join((MANUSCRIPT / name).read_text(encoding="utf-8").strip() for name in combined_order),
@@ -1076,6 +1480,10 @@ collection method are the same variable and the {len(stress)} stress genes alone
 macro-F1 {number(proxies.loc['handling_stress_genes', 'f1_macro'])}. It has no independent healthy-versus-adjacent validation. Task C is a separate tumor-transition model:
 its cross-platform evaluation shows strong discrimination with incomplete
 threshold and probability transport. No clinical-readiness claim is made.
+
+This report covers the first-stage GSE44076 analysis. The later tests in cohorts with matched
+collection, which now lead the manuscript, are in `reports/phase_iv/`. They found no eligible cohort for Task B
+and retired its five-gene panel as a predictor.
 
 ## Scientific objectives
 
@@ -1357,13 +1765,13 @@ executed, inspected, non-empty artifact; code presence alone is insufficient.
 | A. Data integrity | PASS | Metadata/CEL audit, 246 GSE44076 arrays, 390 GSE41258 arrays, 98 complete pairs, canonical external patient-tissue table | None |
 | B. Raw-array QC | PASS | All-array densities, custom diagnostics, two arrayQualityMetrics reports, GPL96 NUSE, exclusion sensitivity | None |
 | C. Differential expression | PASS | Full-rank U0/U1/U2 and patient-fixed-effect limma outputs with BH FDR and provenance | None |
-| D. Confounding and biology | PARTIAL | Demographic, subgroup, MCP-counter, stress, QC, preprocessing, trajectory, and tier-specific enrichment sensitivities | Collection method is aliased with Task B class, and stress or depth markers nearly match the panel. No analysis of this cohort can resolve this |
+| D. Confounding and biology | PARTIAL | Second-stage tests in matched-collection and within-patient cohorts (`reports/phase_iv/`); demographic, subgroup, MCP-counter, stress, QC, preprocessing, trajectory, and tier-specific enrichment sensitivities | Collection method is aliased with Task B class, and stress or depth markers nearly match the panel. No analysis of this cohort can resolve this. The within-patient gradient is partly bowel position |
 | E. Modeling and external boundaries | PASS | Grouped nested selection; Task B primary; Task C secondary; locked GSE44076 threshold; exact model versus transport-refit distinction | Independent Task B cohort remains unavailable |
 | F. Uncertainty | PASS | Separate fold and aggregated-OOF estimands, 1,000 group bootstraps, task-specific 1,000-permutation tests, calibration | Prospective uncertainty remains unavailable |
 | G. Reproducibility | PARTIAL | Locked Python/R files and a checksummed result inventory | See the [raw-CEL audit](ai_audit/15_raw_reproduction_continuation.md) for current input and execution evidence. Historical TAR identity remains unresolved. |
-| H. Manuscript content | PASS | Complete scientific sections, references, legends, ten tables and figure renderings | Submission metadata is tracked separately |
+| H. Manuscript content | PASS | Complete sections built around confounding, 3 main tables, 3 main figures, 18 supplementary figure sets, numbered references | Submission metadata is tracked separately |
 | I. Authorship and declarations | PARTIAL | The manuscript records the sole author, independent affiliation, correspondence, author contributions, funding, and competing interests | The author must confirm these fields and add an ethics statement for the reuse of public data |
-| J. Independent Task B validation | BLOCKED | GSE44076 case status is aliased with acquisition protocol | Obtain approved Type I JGAD000785 access and verify cohort eligibility, sampling distance, and sites |
+| J. Independent Task B validation | BLOCKED | GSE44076 case status is aliased with acquisition protocol. The cohort registry lists no eligible open cohort | Obtain approved Type I JGAD000785 access and verify cohort eligibility, sampling distance, and sites |
 
 Overall decision is **partial publication readiness**. Review the raw-CEL
 audit for the run-specific gates and historical archive identity.

@@ -46,11 +46,14 @@ Checks made **after** seeing the results (`results/phase_iv/posthoc/`):
 
   | Cohort | Tumour-direction shift, adjusted (95% interval) | P |
   |---|---|---|
-  | GSE97689 | +0.022 (0.007 to 0.038) | 0.006 |
+  | GSE97689 | +0.023 (0.007 to 0.038) | 0.006 |
   | GSE90627 | -0.022 (-0.056 to 0.013) | 0.21 |
 
   In GSE90627 almost every patient has a large position difference, so that adjustment extrapolates and is imprecise.
   The marker genes measure position imperfectly, so the GSE97689 estimate may still contain some of it.
+- **Handling.** Stress genes also rise next to the tumour (GSE97689 +0.023, P = 0.001). Adjusting for them alone leaves the
+  tumour-direction shift at +0.029 and +0.028. Adjusting for stress and position together leaves +0.020 (0.002 to 0.037,
+  P = 0.027) in GSE97689 and -0.022 (-0.056 to 0.011) in GSE90627. This check was added while writing the manuscript.
 - **Normal bowel varies too.** In 10 polyp-free people the tumour-direction score was lower in the left than the right colon
   in all 10. Any site mismatch can therefore move this score.
 - **Beyond 1 cm.** In GSE90627 the score also differs between 5 cm and the resection end (+0.015, P = 0.004).
@@ -69,7 +72,7 @@ The same scores, in comparisons where every case is surgical and every control i
 | Score | GSE315715 CRC arm (6 / 10) | GSE20916 (16 / 7) | GSE315715 adenoma arm, method matched (8 / 10) |
 |---|---|---|---|
 | Handling-stress genes | **1.000** | 0.830 | 0.825 |
-| Historical five-gene panel | 0.933 | 0.491 | 0.788 |
+| Historical five-gene panel | 0.933 | 0.491 | 0.787 |
 | Tumour direction | 0.167 | 0.911 | 0.738 |
 
 A high AUC in this setting says nothing about disease. The authors behind GSE161023 independently report that sampling

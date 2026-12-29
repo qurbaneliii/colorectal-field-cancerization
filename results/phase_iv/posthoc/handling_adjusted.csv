@@ -1,0 +1,5 @@
+comparison,adjusted_for,n_pairs,unadjusted,adjusted,adjusted_ci_low,adjusted_ci_high,adjusted_p
+near_vs_far_crypts,stress_genes,23,0.0329895,0.0293721,0.0162046,0.0425396,0.000141179
+near_vs_far_crypts,stress_genes + position_genes,23,0.0329895,0.0195006,0.00247797,0.0365231,0.0268285
+near_vs_far_rectum,stress_genes,32,0.0351226,0.0283126,0.0120147,0.0446105,0.00130036
+near_vs_far_rectum,stress_genes + position_genes,32,0.0351226,-0.0224289,-0.0560775,0.0112197,0.183287

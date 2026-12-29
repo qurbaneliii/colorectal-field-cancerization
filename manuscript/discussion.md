@@ -1,83 +1,62 @@
 # Discussion
 
-This analysis found consistent transcriptomic differences between surgical-margin
-mucosa from cancer patients and biopsy mucosa from cancer-free donors. Adjustment
-for recorded age and sex did not remove them: 1,580
-genes remained after age/sex adjustment, effect estimates were highly concordant
-after adding tumor location, and 107 genes met a deliberately stricter,
-multicomponent high-confidence definition. These are candidate field-associated
-genes, not proof that a tumor caused each alteration or that each alteration
-pre-dated cancer.
+Two features of how tissue is collected can each produce an apparent field signal in public colorectal
+data. In GSE44076, collection method is identical to disease status, and stress genes alone nearly
+reproduced a classifier with almost perfect internal performance. In the within-patient comparisons, distance from the tumor is
+entangled with position along the bowel, and adjusting for position removed the signal in one of
+two cohorts. What remains is a gradient toward the tumor profile in GSE97689 that these checks did not explain and that no
+independent cohort confirms.
 
-The dominant enrichment pattern involved extracellular-matrix organization,
-collagen and proteoglycan turnover, stromal activation, vascular development,
-and angiogenic signaling. MCP-counter analysis materially qualifies that result:
-fibroblast and endothelial scores were elevated in adjacent tissue, and only
-77/107 Tier 1 genes retained composition-adjusted support.
-Both robust and sensitive sets still showed ECM themes, suggesting that the
-bulk-tissue signal plausibly combines epithelial transcription with altered
-microenvironmental abundance or state. Bulk arrays cannot separate those
-components. The reduced Task B performance after composition-plus-demographic
-residualization reinforces this concern and makes the near-perfect unadjusted
-classification unsuitable as evidence of a clinically transportable epithelial
-biomarker.
+## Relation to earlier work
 
-Metabolic attenuation was concentrated in the broader provisional tier,
-including fatty-acid and organic-acid catabolism, while strong Tier 1 evidence
-was more ECM-centered. This difference argues against treating every significant
-gene as equivalently robust. Immediate-early and stress-response genes were a
-small but visible part of the Tier 1 list. Removing the curated set left
-104 genes and preserved the main ECM interpretation, but sample
-handling remains incompletely recorded and is a likely contributor.
+The confounding is not specific to one dataset. A study of early-onset colorectal cancer reported seven genes raised in patient
+mucosa, including FOS, FOSB, EGR1 and VIP [23]. FOS and VIP are also in our
+panel. In that dataset, GSE4107, the public record describes patient samples as surgical and control samples
+as colonoscopy biopsies. FOS and EGR1 respond within minutes to stimulation [15], and VIP
+marks nerve tissue. Two independent studies with the same design can agree on
+the same genes because they share the same collection difference.
 
-The Task B panel (CLC, DYNC1H1, FOS, VIP, SNORA12) directly addresses the paper's
-healthy-versus-adjacent question. Grouped nested validation, training-only panel
-selection, calibration assessment, bootstrap uncertainty, and a group-level
-permutation null reduce common sources of leakage. Nonetheless, very high
-within-cohort performance can reflect cohort recruitment, demographics, tissue
-handling, anatomic sampling, and composition in addition to biological field
-effects. Residualization and matching address demographics only. Every healthy
-sample remains a biopsy and every adjacent sample remains surgical in each of
-these analyses. FOS is an immediate-early gene, VIP is expressed by enteric
-neurons, and stress or depth markers alone nearly matched the panel. Specimen
-handling and sampling depth are therefore sufficient explanations for most of
-the discrimination, although they do not exclude a field effect.
-In a small check where collection was assumed to match, the panel did not separate patients with
-and without cancer (ROC-AUC 0.476, 7 controls). This fits an acquisition
-explanation but does not prove one, because platform and patients also differed.
-Independent healthy and adjacent-normal cohorts processed under harmonized
-protocols are required before generalization can be claimed.
+This does not show that field effects are absent. A study that took endoscopic biopsies from both healthy people and patients
+reported expression differences in normal mucosa of patients with colorectal cancer [7]. Its design
+avoids the main problem described here. Its individual-level data are under controlled access, so we could not test our signatures in it.
 
-Task C answers a different question. Its tumor-versus-adjacent ranking
-transferred strongly to GSE41258 tumor versus normal-colon tissue, but FOXQ1 was
-absent on GPL96. The reported external evaluation therefore belongs to a
-two-gene rank-transport refit, not the exact three-gene primary artifact. The
-contrast between ROC-AUC 0.983 and balanced
-accuracy 0.779 illustrates why
-threshold-free ranking and threshold-dependent classification must be reported
-together. Perfect sensitivity with limited specificity at the locked threshold,
-plus calibration intercept -2.066
-and slope 2.620, indicates incomplete
-threshold and calibration transport despite strong discrimination.
+Single-cell data do not remove the problem by themselves. When healthy and tumor-adjacent cells are taken from separate
+studies, as in a recent comparison that combined several datasets [24], study, collection method and disease status can again coincide.
 
-In the separately pinned current-GEO expression sensitivity, the same
-panel, probe mapping and evaluation patients were used for both expression
-routes. At the common 0.41 cutoff, specificity
-was 0.558 with raw-CEL RMA and
-0.942 with GEO-deposited expression.
-ROC-AUC was 0.983 and
-0.986, respectively. The calibration intercept
-and slope were -2.066 and
-2.620 for raw RMA, and
-1.372 and
-1.420 for deposited expression.
-The comparison changes the expression route in both cohorts and cannot isolate
-a single normalization step. The cutoff was fixed using GSE44076.
+## The within-patient gradient
 
-The study's main contribution is methodological alignment: biological
-field genes, the primary Task B classifier, the supporting Task A model, and the
-secondary Task C transfer model are no longer conflated. Prospective translation
-would require independent field-effect cohorts, standardized sampling distance
-and processing, cell-resolved validation, assay conversion, prespecified locked
-models and thresholds, external calibration, clinical utility analysis, and
-prospective evaluation in the intended population.
+Comparing two samples from one patient removes differences between people, including age, sex and
+genotype. It does not remove differences between places. PRAC1 was the gene that differed most between proximal and distal mucosa
+in GSE161023 [6], and lower-bowel genes rose toward the tumor in both of our cohorts. For a
+rectal tumor this is expected, because the proximal resection end usually lies in the colon.
+
+The adjustment has limits in both directions. The marker genes measure position imperfectly, so
+some position effect may remain in GSE97689. If a tumor changed the marker genes themselves, the
+adjustment would remove real signal. In GSE90627 few patients had near and far samples from similar positions, so the
+estimate there is imprecise and does not show that the gradient is absent. The bowel segments in GSE97689 are not in the public
+record, and knowing them would resolve much of this uncertainty.
+
+The checks for stress genes and stray tumor cells do not explain the gradient alone. The combined
+adjustment left a small shift in GSE97689 with an interval close to zero. We regard it as a lead for a designed study,
+not as a demonstrated field effect.
+
+## Lessons for prediction studies
+
+Internal validation protects against overfitting to samples. It does not protect against a label that
+means something else. The GSE44076 classifier passed grouped nested cross-validation, permutation testing and
+bootstrap analysis because its label was collection method as much as disease. The adenoma/polyp
+classifier shows a second failure: ROC-AUC fell from 0.860 to 0.613 in a new cohort, and
+the interval includes no discrimination. Age alone reached 0.806 there.
+
+Three inexpensive checks would expose many such problems. Authors can report collection method for each group,
+score stress and depth genes as a baseline, and compare results with random gene sets of the same
+size.
+
+## What a decisive study needs
+
+A convincing test needs healthy donors and patients with active, untreated cancer sampled by the same
+method in the same bowel segment, with collection-to-preservation time and distance from the tumor recorded.
+Within patients, near and far samples should come from the same segment, or
+healthy donors should be sampled at the same pairs of positions to measure the normal gradient. The number of healthy
+donors matters most: with 17 controls and 53 cases, the standard error of an ROC-AUC near 0.5 is about 0.08. Existing collections
+could contribute if per-sample collection method and diagnosis were released.

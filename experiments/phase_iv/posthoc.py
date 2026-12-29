@@ -7,6 +7,8 @@ Usage: python experiments/phase_iv/posthoc.py CACHE_DIR
 4. Tumour admixture: what is left after removing the tumour profile gene by gene?
 5. Position within patients: near samples lie further down the bowel (posterior HOX genes rise).
    What is left when that difference is zero?
+6. Handling: what is left when the near-far difference in stress genes is zero, alone and with
+   position? Added while the manuscript was written.
 """
 from __future__ import annotations
 
@@ -122,6 +124,40 @@ def position_adjusted(data: Data, signatures: dict, config: dict) -> pd.DataFram
     return pd.DataFrame(rows)
 
 
+def paired_shifts(data: Data, signatures: dict, config: dict) -> pd.DataFrame:
+    """Each patient's near-minus-far difference in every score and in the lower-bowel genes."""
+    lookup = data.reference.reset_index().drop_duplicates("gene_symbol")
+    lookup = lookup.set_index("gene_symbol")["entrez_id"]
+    parts = []
+    for name in ("near_vs_far_crypts", "near_vs_far_rectum"):
+        spec = config["comparisons"][name]
+        table = donor_table(*data.groups(spec))
+        ranks = core.percentile(data.expression(spec["accession"]))
+        markers = [g for g in DISTAL_GENES if g in lookup.index and lookup[g] in ranks.index]
+        values = {"position_genes": paired_differences(ranks.loc[lookup[markers]].mean(), table)}
+        for label, score in scores(data, spec["accession"], signatures).items():
+            values[label] = paired_differences(score, table)
+        frame = pd.DataFrame(values).rename_axis("patient").reset_index()
+        parts.append(frame.assign(comparison=name))
+    return pd.concat(parts, ignore_index=True)
+
+
+def handling_adjusted(shifts: pd.DataFrame) -> pd.DataFrame:
+    """Expected tumour-direction shift with no difference in stress genes, then also in position."""
+    rows = []
+    for name, table in shifts.groupby("comparison"):
+        for covariates in (["stress_genes"], ["stress_genes", "position_genes"]):
+            design = np.column_stack([np.ones(len(table)), table[covariates]])
+            fit = core.least_squares(table["tumor_direction"].to_numpy(), design)
+            rows.append({
+                "comparison": name, "adjusted_for": " + ".join(covariates),
+                "n_pairs": len(table), "unadjusted": float(table["tumor_direction"].mean()),
+                "adjusted": fit["estimate"][0], "adjusted_ci_low": fit["ci_low"][0],
+                "adjusted_ci_high": fit["ci_high"][0], "adjusted_p": fit["p"][0],
+            })
+    return pd.DataFrame(rows)
+
+
 def admixture(data: Data, config: dict) -> pd.DataFrame:
     """If 1 cm mucosa were far mucosa plus a few tumour cells, its shift would point along the
     tumour profile. The part of the shift that does not is compared with GSE97689."""
@@ -169,11 +205,14 @@ def main(cache: Path) -> None:
     learnt = learnt[learnt["signature"].eq("distance_from_gse97689")]
     signatures["distance_from_gse97689"] = learnt.set_index("entrez_id")["direction"].astype(float)
     TARGET.mkdir(parents=True, exist_ok=True)
+    shifts = paired_shifts(
+        data, {**signatures, "stress_genes": frozen["stress_genes"][0]}, config)
     for name, table in (
         ("sample_identity", identity(data)), ("bowel_position", position(data, signatures, config)),
         ("distance_steps", distance_steps(data, signatures, config)),
         ("tumour_admixture", admixture(data, config)),
         ("position_adjusted", position_adjusted(data, signatures, config)),
+        ("paired_shifts", shifts), ("handling_adjusted", handling_adjusted(shifts)),
     ):
         table.to_csv(TARGET / f"{name}.csv", index=False, float_format="%.6g")
 
