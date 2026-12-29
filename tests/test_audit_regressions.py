@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 
+import os
+
 import numpy as np
 import pandas as pd
 import pytest
 
+from scripts.convert_r_outputs import needs_conversion
 from scripts.run_acquisition_proxy_sensitivity import (
     adjusted_effects,
     marker_score,
@@ -92,3 +95,15 @@ def test_a04_audit_never_overwrites_trusted_input_pins(tmp_path):
     assert (tmp_path / "data_manifest.csv").read_bytes() == before
     recorded = pd.read_csv(tmp_path / "data_manifest_observed.csv")
     assert recorded["matches_pin"].tolist() == [False, True]
+
+
+def test_a05_newer_r_output_replaces_a_stale_parquet(tmp_path):
+    parquet, fallback = tmp_path / "x.parquet", tmp_path / "x.csv.gz"
+    parquet.touch()
+    assert not needs_conversion(parquet, fallback)
+    fallback.touch()
+    os.utime(parquet, (100, 100))
+    os.utime(fallback, (200, 200))
+    assert needs_conversion(parquet, fallback)
+    os.utime(parquet, (300, 300))
+    assert not needs_conversion(parquet, fallback)
