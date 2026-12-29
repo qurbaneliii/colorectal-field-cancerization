@@ -200,6 +200,7 @@ The text above is kept as first written, before any code changed. These points c
 | A01 | The stress-only classifier has ROC AUC 0.998 in the earlier audit and 0.997 here. A panel reselected **without** stress or marker genes still reaches macro-F1 1.000. Stress genes are sufficient for the separation and not necessary |
 | A06 | 0.843 comes from reselecting the panel inside each fold after residualization, with stress and marker genes removed |
 | A08 | With 107 genes the counts are 77, 66 and 62 |
+| A17 | The owner decided to keep both arrays excluded. No result changes |
 | A14 | Fixed by using twenty terms, not by changing the text to five |
 | A15 | The P value over all three tissues is 0.999. The 0.96 above compares healthy with adjacent |
 | Leakage | 100 label shuffles with tuning repeated gave a mean macro-F1 of 0.492 (maximum 0.625) |

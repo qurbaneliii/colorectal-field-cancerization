@@ -28,7 +28,7 @@ because the new wording needed numbers from the new analyses.
 | A15 | Low | Array plate read from CEL headers, tabulated and tested |
 | A16 | Low | Supplement lists only committed files |
 | A18 | Low | Broad exception, dead function and private path removed |
-| A17 | Low | **Not changed.** Needs the owner's decision (see 04) |
+| A17 | Low | **Closed without a change.** The owner decided to keep both arrays excluded (see 04) |
 
 ## A19, found while fixing
 

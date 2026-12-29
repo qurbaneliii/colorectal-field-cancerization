@@ -20,7 +20,8 @@ Code cannot repair any of these.
 
 1. **A17, re-hybridised arrays.** The authors of GSE41258 approve GSM1012495 and GSM1012653, but the
    `_ez` rule drops them and their originals. Including them adds one correct tumor call and one
-   false positive (specificity 29/53 against 29/52). This changes the endpoint set, so it was left alone.
+   false positive (specificity 29/53 against 29/52). **Decided 2026-12-29: the owner keeps both arrays
+   excluded.** The external cohort stays at 233 arrays, and specificity stays at 29/52.
 2. **Title and framing.** The title still says "field associations". Consider naming the collection
    difference in the title or the first line of the abstract.
 3. **Author, funding and conflict fields** were not edited. Please confirm them.
