@@ -10,7 +10,7 @@ from sklearn.calibration import calibration_curve
 from sklearn.metrics import precision_recall_curve, roc_curve
 from sklearn.model_selection import StratifiedKFold
 
-from experiments.task_b_forensics import recheck
+from experiments.task_b_forensics import cel_headers, recheck, recover_hosted
 from experiments.task_b_forensics.replay import FIGURE, NEG, POS, TASK, audit
 from src.data.provenance import artifact_sha256, file_sha256
 from src.modeling.evaluation import classification_metrics, positive_label
@@ -188,12 +188,68 @@ def test_positive_class_must_be_declared():
         positive_label(["a", "b"])
 
 
-def test_recheck_run_is_current_and_reconciled():
-    root = ROOT / "results/TASK-B-RECHECK-03"
+def test_command_console_header_values():
+    def field(name, raw, mime):
+        return (len(name).to_bytes(4, "big") + name.encode("utf-16-be")
+                + len(raw).to_bytes(4, "big") + raw
+                + len(mime).to_bytes(4, "big") + mime.encode("utf-16-be"))
+
+    data = b"\x3b\x01" + field("scan", "2010-08-04T02:15:22Z".encode("utf-16-be"), "text/plain")
+    data += field("well", b"A01\0\0", "text/ascii")
+    data += field("count", (7).to_bytes(4, "big") + bytes(12), "text/x-calvin-integer-32")
+    assert cel_headers.header_value(data, "scan") == "2010-08-04T02:15:22Z"
+    assert cel_headers.header_value(data, "well") == "A01"
+    assert cel_headers.header_value(data, "count") == "7"
+    assert cel_headers.header_value(data, "absent") is None
+
+
+@pytest.mark.parametrize(("plates", "mixed", "estimable"), [
+    (["p", "q", "p", "q"], 2, True), (["p", "p", "q", "q"], 0, False)])
+def test_alias_separates_balanced_from_confounded_processing(plates, mixed, estimable):
+    frame = pd.DataFrame(dict(plate=plates, tissue_class=["healthy"] * 2 + ["adjacent_normal"] * 2))
+    result, _, _ = cel_headers.alias(frame, "plate")
+    assert result["groups_with_both_classes"] == mixed
+    assert result["class_estimable_given_group"] is estimable
+
+
+def test_hosted_bundle_must_match_its_published_digest(tmp_path):
+    altered = tmp_path / "bundle.zip"
+    altered.write_bytes(b"not the published artifact")
+    with pytest.raises(ValueError, match="Unknown or altered"):
+        recover_hosted.load(altered)
+
+
+def test_preserved_predictions_reproduce_the_figure_and_have_disjoint_donors():
+    root = ROOT / "results/TASK-B-ARCHIVE-03"
+    scores = pd.read_csv(root / "nested_panel_outer_predictions.csv")
+    folds = pd.read_csv(root / "fold_assignments.csv")
+    assert len(scores) == 444 and scores.patient_id.nunique() == 148
+    for key, part in folds.groupby(["repeat", "outer_fold"]):
+        train, test = (set(part.loc[part.split.eq(s), "patient_id"]) for s in ("train", "test"))
+        held = scores[scores[["repeat", "outer_fold"]].eq(key).all(axis=1)]
+        assert not train & test and set(held.patient_id) == test
+    donor = recover_hosted.donor_means(scores, [])
+    case = donor.y_true.eq("adjacent_normal").to_numpy()
+    value = recheck.recompute(case, donor.score, donor.score >= 0.5)
+    assert value["roc_auc"] == value["average_precision"] == 1
+    assert value["brier"] == pytest.approx(0.02684, abs=5e-6)
+    assert value["log_loss"] == pytest.approx(0.16476, abs=5e-6)
+
+
+RUNS = {"TASK-B-RECHECK-03": recheck, "CEL-HEADER-03": cel_headers,
+        "TASK-B-ARCHIVE-03": recover_hosted}
+
+
+@pytest.mark.parametrize("name", RUNS)
+def test_recorded_run_is_current(name):
+    root = ROOT / "results" / name
     run = json.loads((root / "run.json").read_text())
-    assert run["findings"]["reconciliation"]["failures"] == 0
-    assert run["script_sha256"] == file_sha256(Path(recheck.__file__))
-    for name, digest in run["input_sha256"].items():
-        assert file_sha256(ROOT / name) == digest, name
-    for name, digest in run["output_sha256"].items():
-        assert file_sha256(root / name) == digest, name
+    if name == "TASK-B-RECHECK-03":
+        assert run["findings"]["reconciliation"]["failures"] == 0
+    assert run["script_sha256"] == file_sha256(Path(RUNS[name].__file__))
+    for source, digest in run.get("input_sha256", {}).items():
+        if source != "GSE44076_RAW.tar":  # the archive is pinned but not tracked
+            assert file_sha256(ROOT / source) == digest, source
+    assert set(run["output_sha256"]) == {p.name for p in root.glob("*.csv")}
+    for output, digest in run["output_sha256"].items():
+        assert file_sha256(root / output) == digest, output

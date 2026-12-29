@@ -98,7 +98,9 @@ def run(archives, out):
                                                     ("log_loss", "log_loss")])))
     # Does held-out loss exceed the inner-validation loss of the panel each fold selected?
     chosen = pd.read_csv(io.BytesIO(first["nested_panel_selection_decisions.csv"]))
-    chosen = chosen[chosen.task.eq(TASK) & chosen.selected].copy()
+    chosen = chosen[chosen.task.eq(TASK) & chosen.selected
+                    & chosen.repeat.astype(str).str.isdigit()].astype(
+        {"repeat": int, "outer_fold": int})  # the final refit has no outer fold
     outer = pd.read_csv(io.BytesIO(first["nested_panel_outer_predictions.csv"]))
     outer = outer[outer.task.eq(TASK)]
     outer = outer.assign(loss=-np.log(outer.probability_adjacent_normal.where(
