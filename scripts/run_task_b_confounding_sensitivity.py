@@ -420,6 +420,12 @@ one-to-one, without-replacement same-sex matching within a
 - Custom-QC exclusion sensitivity: {len(qc_metadata)} samples; reselected panel
   ({qc_size} genes): {', '.join(qc_genes)}
 - Independent Task B validation: unavailable
+- Positive class for sensitivity, specificity, predictive values and PR-AUC:
+  adjacent-normal
+- The panel was selected on all 148 donors, so fixed-panel scores are conditional
+  on that selection
+- No scenario here addresses collection method: every healthy sample is a
+  colonoscopy biopsy and every adjacent sample is a surgical margin
 - Interpretation: internally validated association model; not clinically ready
 
 ## Aggregated repeated OOF estimates
