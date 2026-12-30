@@ -23,7 +23,7 @@ The executed primary route is:
 - 1,000-iteration permutation tests of a fixed-setting Elastic Net and, for Tasks B and C, of the
   [whole nested panel policy](results/nested_permutation/README.md), and grouped bootstrap intervals.
 
-This is retrospective biomarker discovery, not a clinical-readiness claim. Three tissue
+This is a retrospective reanalysis of public cohorts, not a clinical-readiness claim. Three tissue
 group means are not interpreted as longitudinal progression.
 
 ## Executed result snapshot
