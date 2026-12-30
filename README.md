@@ -37,7 +37,8 @@ group means are not interpreted as longitudinal progression.
   the curated immediate-early/stress set.
 - Primary Task B compact panel: **CLC, DYNC1H1, FOS, VIP, SNORA12**. Every healthy
   sample is a colonoscopy biopsy and every adjacent sample a surgical margin, so the
-  near-perfect internal score **cannot be read as evidence of field cancerization**.
+  near-perfect internal score (macro-F1 1.000, but 0.850 for the fixed panel after composition and
+  demographic adjustment) **cannot be read as evidence of field cancerization**.
   FOS is on the study's own handling-stress list. The stress genes alone reach macro-F1
   0.992, VIP alone 0.977, and bowel-wall depth markers 0.956.
 - Exploratory check in GSE161023 right-colon mucosa (106 cancer, 7 cancer-free patients,

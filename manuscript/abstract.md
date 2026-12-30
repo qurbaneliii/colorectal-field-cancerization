@@ -19,7 +19,8 @@ earlier classification analysis of GSE44076.
 
 ## Results
 
-In GSE44076 a five-gene panel separated the groups almost perfectly, but 24 handling-stress genes
+In GSE44076 a five-gene panel separated the groups almost perfectly (macro-F1 1.000, or 0.850
+after adjustment for cell composition and demographics), but 24 handling-stress genes
 did nearly as well (macro-F1 0.992). We found no open cohort comparing mucosa from patients with
 active cancer and healthy donors collected by the same recorded method. One of eight primary tests
 met the fixed criteria: mucosa next to the tumor was shifted toward the tumor profile compared with mucosa at least

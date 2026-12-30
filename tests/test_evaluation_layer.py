@@ -12,7 +12,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from scripts.build_manuscript_outputs import interval
+from scripts.run_compact_panel_analysis import average_repeated_predictions, exact_intervals
 from scripts.run_nested_permutation_test import nested_policy_score, summarize
+from scripts.run_task_b_confounding_sensitivity import add_adjusted_headline
 from src.modeling.evaluation import class_probability, classification_metrics, positive_label
 from src.modeling.external_validation import locked_binary_predictions
 from src.modeling.nested_cv import run_nested_cv
@@ -208,3 +211,47 @@ def test_d2_nested_permutation_repeats_tuning_and_panel_selection():
         for i in range(12)
     ]
     assert np.mean(null) == pytest.approx(0.5, abs=0.1)
+
+
+# ---- D3: perfect scores keep an honest interval ----
+def test_d3_exact_intervals_count_each_donor_once(root: Path):
+    predictions = archived(root, "nested_panel_outer_predictions")
+    repeated = predictions[predictions["task"].eq("task_b_field_effect")]
+    assert len(repeated) == 3 * 148
+    with pytest.raises(ValueError, match="one sample per patient"):
+        exact_intervals(repeated)
+    rows = {r["tissue_class"]: r for r in exact_intervals(average_repeated_predictions(repeated))}
+    expected = {"healthy": (50, 50, 0.025 ** (1 / 50)), "adjacent_normal": (98, 98, 0.025 ** (1 / 98))}
+    for label, (correct, donors, lower) in expected.items():
+        row = rows[label]
+        assert (row["correct"], row["patients"], row["ci_upper"]) == (correct, donors, 1.0)
+        assert row["ci_lower"] == pytest.approx(lower)  # closed form when no error occurs
+    assert round(rows["healthy"]["ci_lower"], 3) == 0.929
+    assert round(rows["adjacent_normal"]["ci_lower"], 3) == 0.963
+
+
+def test_d3_an_interval_without_width_cannot_be_published(root: Path):
+    frame = pd.DataFrame({"metric": ["roc_auc"], "median": [1.0], "ci_lower": [1.0], "ci_upper": [1.0]})
+    with pytest.raises(ValueError, match="no width"):
+        interval(frame, "roc_auc")
+    documents = [root / "README.md", root / "reports/final_analysis_report.md",
+                 *(root / "manuscript").glob("*.md")]
+    for path in documents:
+        assert "1.000 (1.000-1.000)" not in path.read_text(encoding="utf-8"), path.name
+
+
+def test_d3_headline_task_b_score_is_shown_with_the_adjusted_score(root: Path):
+    table = pd.read_csv(root / "results/tables/task_b_confounding_sensitivity.csv")
+    adjusted = table.set_index("scenario").loc["composition_and_demographic_residualized", "f1_macro"]
+    assert f"{adjusted:.3f}" == "0.850"
+    text = (root / "manuscript/manuscript.md").read_text(encoding="utf-8")
+    main, supplement = text.split("# Supplementary", 1)
+    for part in (section(main, "## Disease and collection method are inseparable in GSE44076"),
+                 section(main, "# Abstract"), section("\n" + supplement, "### Internal predictive performance")):
+        assert "1.000" in part and "0.850" in part
+    scope = "do not cover confounding by collection method or transport to a new cohort"
+    assert main.count(scope) == 1 and supplement.count(scope) == 1
+    report = "- Mean nested-policy outer-fold macro-F1: 1.0000\n- next\n"
+    once = add_adjusted_headline(report, adjusted)
+    assert once.splitlines()[1].endswith("macro-F1: 0.8497")
+    assert add_adjusted_headline(once, adjusted) == once

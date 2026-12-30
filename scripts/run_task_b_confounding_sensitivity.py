@@ -206,6 +206,17 @@ def average_predictions(frame: pd.DataFrame) -> pd.DataFrame:
     return averaged
 
 
+def add_adjusted_headline(report: str, adjusted_macro_f1: float) -> str:
+    """Put the adjusted score directly below the headline score of the panel report."""
+    prefix = "- Fixed panel after composition and demographic adjustment, macro-F1: "
+    lines = [line for line in report.splitlines() if not line.startswith(prefix)]
+    headline = [i for i, line in enumerate(lines) if "nested-policy outer-fold macro-F1:" in line]
+    if len(headline) != 1:
+        raise ValueError("The panel report must contain one headline macro-F1")
+    lines.insert(headline[0] + 1, f"{prefix}{adjusted_macro_f1:.4f}")
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     os.chdir(ROOT)
     config = yaml.safe_load((ROOT / "config/analysis.yaml").read_text(encoding="utf-8"))
@@ -441,6 +452,11 @@ inner-CV panel selection after omitting the borderline array; it is reported as
 a sensitivity panel and never replaces the primary model.
 """
     (reports / "task_b_confounding_sensitivity.md").write_text(report, encoding="utf-8")
+    panel_report = reports / "task_b_field_effect_model_report.md"
+    adjusted = summary.set_index("scenario").loc["composition_and_demographic_residualized", "f1_macro"]
+    panel_report.write_text(
+        add_adjusted_headline(panel_report.read_text(encoding="utf-8"), adjusted), encoding="utf-8"
+    )
     print(summary.to_json(orient="records", indent=2))
 
 

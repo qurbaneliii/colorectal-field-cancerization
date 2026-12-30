@@ -36,6 +36,8 @@ def number(value: object, digits: int = 3) -> str:
 
 def interval(frame: pd.DataFrame, metric: str) -> str:
     row = frame.loc[frame["metric"].eq(metric)].iloc[0]
+    if row["ci_lower"] == row["ci_upper"]:
+        raise ValueError(f"The {metric} bootstrap has no width; report counts and exact intervals")
     return f"{number(row['median'])} ({number(row['ci_lower'])}-{number(row['ci_upper'])})"
 
 
@@ -212,6 +214,12 @@ a single normalization step. The cutoff was fixed using GSE44076."""
             f"(exact 95% CI {number(row['ci_lower'])}-{number(row['ci_upper'])})"
         )
 
+    adjusted = task_b_confounding.loc["composition_and_demographic_residualized"]
+    interval_scope = (
+        "These intervals treat the fitted models as fixed. They do not cover confounding by "
+        "collection method or transport to a new cohort."
+    )
+
     depth_retained = int(
         signature_models.loc["age_sex_composition_depth", "high_confidence_retained"]
     )
@@ -352,7 +360,8 @@ earlier classification analysis of GSE44076.
 
 ## Results
 
-In GSE44076 a five-gene panel separated the groups almost perfectly, but {len(stress)} handling-stress genes
+In GSE44076 a five-gene panel separated the groups almost perfectly (macro-F1 {number(task_b_nested['outer_fold_macro_f1_mean'])}, or {number(adjusted['f1_macro'])}
+after adjustment for cell composition and demographics), but {len(stress)} handling-stress genes
 did nearly as well (macro-F1 {number(proxies.loc['handling_stress_genes', 'f1_macro'])}). We found no open cohort comparing mucosa from patients with
 active cancer and healthy donors collected by the same recorded method. One of eight primary tests
 met the fixed criteria: mucosa next to the tumor was shifted toward the tumor profile compared with mucosa at least
@@ -588,7 +597,8 @@ Only the selected model counts as the result. Predicting the prevalence for ever
 After adjustment for age and sex, {de_count('U1_age_sex_adjusted', 'adjacent_vs_healthy'):,} genes differed between adjacent and healthy
 mucosa, and {len(high)} met the Tier 1 criteria. The nested classification policy reached macro-F1
 {number(task_b_nested['outer_fold_macro_f1_mean'])}, with correct calls for {exact_text('task_b_field_effect', 'adjacent_normal')} of
-adjacent and {exact_text('task_b_field_effect', 'healthy')} of healthy samples. The final panel was {', '.join(task_b_genes)}.
+adjacent and {exact_text('task_b_field_effect', 'healthy')} of healthy samples. {interval_scope} With the final
+panel held fixed, macro-F1 fell to {number(adjusted['f1_macro'])} after adjustment for estimated cell composition, age, sex and location. The final panel was {', '.join(task_b_genes)}.
 
 Genes related to collection did almost as well (Figure 1). The {len(stress)} stress genes alone gave {proxy('handling_stress_genes')};
 the 16 depth genes gave {proxy('sampling_depth_genes')}; and VIP, which enteric neurons express, gave
@@ -1165,8 +1175,9 @@ the configured macro-F1 tolerance, balanced-accuracy floor, and Brier-loss limit
 was selected. Outer-fold means and variability describe model-building-policy
 performance; patient/donor bootstrap intervals of sample-aggregated repeated OOF
 predictions describe a separate estimand. These intervals are conditional on the
-fitted predictions and have zero width when no error occurs, so exact binomial
-intervals are given for per-class recall. Calibration was assessed with curves,
+fitted models. They have no width when no error occurs, so counts with exact
+Clopper-Pearson 95% intervals are given for per-class recall, with each donor counted once.
+No interval covers confounding or transport to a new cohort. Calibration was assessed with curves,
 Brier score, log loss, intercept, and slope where estimable [@calibration].
 
 Stability used all repeat-fold opportunities in its denominator. A gene was
@@ -1290,12 +1301,14 @@ Task B was primary. The nested panel policy selected a median of
 {int(task_b_nested['effective_gene_count_median'])} genes and produced mean
 outer-fold macro-F1 {number(task_b_nested['outer_fold_macro_f1_mean'])} (fold SD
 {number(task_b_nested['outer_fold_macro_f1_sd'])}). The final panel was
-{', '.join(task_b_genes)}. Donor-bootstrap medians and intervals for aggregated
-repeated OOF predictions were ROC-AUC {interval(task_b_ci, 'roc_auc')},
-macro-F1 {interval(task_b_ci, 'f1_macro')},
-Brier score {interval(task_b_ci, 'brier_score')}, and log loss
-{interval(task_b_ci, 'log_loss')}. Correct calls were {exact_text('task_b_field_effect', 'adjacent_normal')}
-for adjacent-normal and {exact_text('task_b_field_effect', 'healthy')} for healthy samples.
+{', '.join(task_b_genes)}. After averaging the three repeats, so that each donor counts once, correct
+calls were {exact_text('task_b_field_effect', 'adjacent_normal')} for adjacent-normal and
+{exact_text('task_b_field_effect', 'healthy')} for healthy samples. ROC-AUC was also
+{number(task_b_ci.set_index('metric').loc['roc_auc', 'median'])}. No bootstrap interval is given for these values, because resampling
+error-free predictions cannot show any variation. Donor-bootstrap medians and
+intervals were {interval(task_b_ci, 'brier_score')} for the Brier score and
+{interval(task_b_ci, 'log_loss')} for log loss. {interval_scope}
+With the final panel held fixed, macro-F1 was {number(adjusted['f1_macro'])} after composition and demographic adjustment.
 {stability_sentence}
 
 Simple acquisition proxies performed almost as well as the panel. The stress genes
@@ -1328,7 +1341,8 @@ macro-F1 was {number(task_c_nested['outer_fold_macro_f1_mean'])} (fold SD
 {number(task_c_nested['outer_fold_macro_f1_sd'])}). The final panel was
 {', '.join(task_c_genes)}. {task_c_stability}. Patient-bootstrap medians and
 intervals for aggregated OOF predictions were ROC-AUC
-{interval(task_c_ci, 'roc_auc')} and Brier score {interval(task_c_ci, 'brier_score')}.
+{interval(task_c_ci, 'roc_auc')} and Brier score {interval(task_c_ci, 'brier_score')}. Correct calls were
+{exact_text('task_c_tumor_vs_adjacent', 'tumor')} for tumor and {exact_text('task_c_tumor_vs_adjacent', 'adjacent_normal')} for adjacent-normal samples.
 
 ### Label permutation of a fixed-setting Elastic Net
 
@@ -1502,8 +1516,8 @@ subgroups preserves most of the field signal. Composition adjustment retains
 {robust_count}/{len(high)} high-confidence genes, showing that the result is not
 wholly explained by estimated cell mixture while also preventing a purely
 epithelial interpretation. Task B separates the groups internally, but class and
-collection method are the same variable and the {len(stress)} stress genes alone reach
-macro-F1 {number(proxies.loc['handling_stress_genes', 'f1_macro'])}. It has no independent healthy-versus-adjacent validation. Task C is a separate tumor-transition model:
+collection method are the same variable, the {len(stress)} stress genes alone reach
+macro-F1 {number(proxies.loc['handling_stress_genes', 'f1_macro'])}, and the fixed panel falls to {number(adjusted['f1_macro'])} after composition and demographic adjustment. It has no independent healthy-versus-adjacent validation. Task C is a separate tumor-transition model:
 its cross-platform evaluation shows strong discrimination with incomplete
 threshold and probability transport. No clinical-readiness claim is made.
 
@@ -1632,9 +1646,10 @@ It is not the study's primary endpoint.
 Task B is the primary predictive endpoint. Grouped repeated nested CV keeps all
 feature filtering, selection, scaling, hyperparameter search, calibration, and
 panel-size choice within the relevant training boundary. The nested-policy mean
-outer-fold macro-F1 was {number(task_b_nested['outer_fold_macro_f1_mean'])}.
-The donor-bootstrap median and interval for aggregated OOF ROC-AUC were
-{interval(task_b_ci, 'roc_auc')}. Near-perfect
+outer-fold macro-F1 was {number(task_b_nested['outer_fold_macro_f1_mean'])}, against
+{number(adjusted['f1_macro'])} for the fixed panel after composition and demographic adjustment.
+Correct calls, counting each donor once, were {exact_text('task_b_field_effect', 'adjacent_normal')} for
+adjacent-normal and {exact_text('task_b_field_effect', 'healthy')} for healthy samples. Near-perfect
 performance is treated as a reason for additional confounding scrutiny, not as
 proof that confounding is absent.
 
@@ -1730,8 +1745,9 @@ tuning, ranking and panel-size selection is specified in the
 
 Mean outer-fold scores, repeat variability, aggregated repeated OOF scores,
 group-bootstrap intervals, and external patient-cluster intervals are distinct
-estimands. The Task B donor-bootstrap median and interval for aggregated OOF
-macro-F1 were {interval(task_b_ci, 'f1_macro')}. External ROC-AUC was
+estimands. A bootstrap of the error-free Task B predictions has no width and is not
+reported; exact per-class intervals are given instead. {interval_scope}
+External ROC-AUC was
 {number(external_primary['roc_auc'])} ({external_interval(external_ci, 'roc_auc')})
 and macro-F1 was {number(external_primary['f1_macro'])}
 ({external_interval(external_ci, 'f1_macro')}).

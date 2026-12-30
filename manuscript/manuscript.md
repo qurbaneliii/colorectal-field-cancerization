@@ -31,7 +31,8 @@ earlier classification analysis of GSE44076.
 
 ## Results
 
-In GSE44076 a five-gene panel separated the groups almost perfectly, but 24 handling-stress genes
+In GSE44076 a five-gene panel separated the groups almost perfectly (macro-F1 1.000, or 0.850
+after adjustment for cell composition and demographics), but 24 handling-stress genes
 did nearly as well (macro-F1 0.992). We found no open cohort comparing mucosa from patients with
 active cancer and healthy donors collected by the same recorded method. One of eight primary tests
 met the fixed criteria: mucosa next to the tumor was shifted toward the tumor profile compared with mucosa at least
@@ -214,7 +215,8 @@ cohort descriptions come from the registry. Reporting follows TRIPOD principles 
 After adjustment for age and sex, 1,580 genes differed between adjacent and healthy
 mucosa, and 107 met the Tier 1 criteria. The nested classification policy reached macro-F1
 1.000, with correct calls for 98/98 (exact 95% CI 0.963-1.000) of
-adjacent and 50/50 (exact 95% CI 0.929-1.000) of healthy samples. The final panel was CLC, DYNC1H1, FOS, VIP, SNORA12.
+adjacent and 50/50 (exact 95% CI 0.929-1.000) of healthy samples. These intervals treat the fitted models as fixed. They do not cover confounding by collection method or transport to a new cohort. With the final
+panel held fixed, macro-F1 fell to 0.850 after adjustment for estimated cell composition, age, sex and location. The final panel was CLC, DYNC1H1, FOS, VIP, SNORA12.
 
 Genes related to collection did almost as well (Figure 1). The 24 stress genes alone gave macro-F1 0.992, ROC-AUC 0.997;
 the 16 depth genes gave macro-F1 0.956, ROC-AUC 0.993; and VIP, which enteric neurons express, gave
@@ -777,8 +779,9 @@ the configured macro-F1 tolerance, balanced-accuracy floor, and Brier-loss limit
 was selected. Outer-fold means and variability describe model-building-policy
 performance; patient/donor bootstrap intervals of sample-aggregated repeated OOF
 predictions describe a separate estimand. These intervals are conditional on the
-fitted predictions and have zero width when no error occurs, so exact binomial
-intervals are given for per-class recall. Calibration was assessed with curves,
+fitted models. They have no width when no error occurs, so counts with exact
+Clopper-Pearson 95% intervals are given for per-class recall, with each donor counted once.
+No interval covers confounding or transport to a new cohort. Calibration was assessed with curves,
 Brier score, log loss, intercept, and slope where estimable [29].
 
 Stability used all repeat-fold opportunities in its denominator. A gene was
@@ -902,12 +905,14 @@ Task B was primary. The nested panel policy selected a median of
 5 genes and produced mean
 outer-fold macro-F1 1.000 (fold SD
 0.000). The final panel was
-CLC, DYNC1H1, FOS, VIP, SNORA12. Donor-bootstrap medians and intervals for aggregated
-repeated OOF predictions were ROC-AUC 1.000 (1.000-1.000),
-macro-F1 1.000 (1.000-1.000),
-Brier score 0.027 (0.023-0.031), and log loss
-0.164 (0.153-0.178). Correct calls were 98/98 (exact 95% CI 0.963-1.000)
-for adjacent-normal and 50/50 (exact 95% CI 0.929-1.000) for healthy samples.
+CLC, DYNC1H1, FOS, VIP, SNORA12. After averaging the three repeats, so that each donor counts once, correct
+calls were 98/98 (exact 95% CI 0.963-1.000) for adjacent-normal and
+50/50 (exact 95% CI 0.929-1.000) for healthy samples. ROC-AUC was also
+1.000. No bootstrap interval is given for these values, because resampling
+error-free predictions cannot show any variation. Donor-bootstrap medians and
+intervals were 0.027 (0.023-0.031) for the Brier score and
+0.164 (0.153-0.178) for log loss. These intervals treat the fitted models as fixed. They do not cover confounding by collection method or transport to a new cohort.
+With the final panel held fixed, macro-F1 was 0.850 after composition and demographic adjustment.
 4 of 5 panel genes met strict stability; SNORA12 did not and is labeled exploratory.
 
 Simple acquisition proxies performed almost as well as the panel. The stress genes
@@ -940,7 +945,8 @@ macro-F1 was 0.990 (fold SD
 0.016). The final panel was
 FOXQ1, CEMIP, ETV4. FOXQ1: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000; CEMIP: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000; ETV4: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000. Patient-bootstrap medians and
 intervals for aggregated OOF predictions were ROC-AUC
-0.991 (0.963-1.000) and Brier score 0.021 (0.014-0.033).
+0.991 (0.963-1.000) and Brier score 0.021 (0.014-0.033). Correct calls were
+97/98 (exact 95% CI 0.944-1.000) for tumor and 98/98 (exact 95% CI 0.963-1.000) for adjacent-normal samples.
 
 ### Label permutation of a fixed-setting Elastic Net
 

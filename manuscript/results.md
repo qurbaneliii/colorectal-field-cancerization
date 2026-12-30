@@ -5,7 +5,8 @@
 After adjustment for age and sex, 1,580 genes differed between adjacent and healthy
 mucosa, and 107 met the Tier 1 criteria. The nested classification policy reached macro-F1
 1.000, with correct calls for 98/98 (exact 95% CI 0.963-1.000) of
-adjacent and 50/50 (exact 95% CI 0.929-1.000) of healthy samples. The final panel was CLC, DYNC1H1, FOS, VIP, SNORA12.
+adjacent and 50/50 (exact 95% CI 0.929-1.000) of healthy samples. These intervals treat the fitted models as fixed. They do not cover confounding by collection method or transport to a new cohort. With the final
+panel held fixed, macro-F1 fell to 0.850 after adjustment for estimated cell composition, age, sex and location. The final panel was CLC, DYNC1H1, FOS, VIP, SNORA12.
 
 Genes related to collection did almost as well (Figure 1). The 24 stress genes alone gave macro-F1 0.992, ROC-AUC 0.997;
 the 16 depth genes gave macro-F1 0.956, ROC-AUC 0.993; and VIP, which enteric neurons express, gave
