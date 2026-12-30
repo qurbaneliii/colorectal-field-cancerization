@@ -8,6 +8,13 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def needs_conversion(parquet: Path, fallback: Path) -> bool:
+    """R writes one format per run, so the newer file is the current matrix."""
+    if not parquet.exists():
+        return True
+    return fallback.exists() and fallback.stat().st_mtime_ns > parquet.stat().st_mtime_ns
+
+
 def main() -> None:
     converted = []
     for accession in ("GSE44076", "GSE41258"):
@@ -18,7 +25,7 @@ def main() -> None:
                 / f"{accession}_{level}_expression_raw_cel_rma.parquet"
             )
             fallback = parquet.with_suffix(".csv.gz")
-            if parquet.exists():
+            if not needs_conversion(parquet, fallback):
                 continue
             if not fallback.exists():
                 raise FileNotFoundError(

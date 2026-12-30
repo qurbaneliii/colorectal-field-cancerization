@@ -291,6 +291,14 @@ def sensitivity_table() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def top_terms(enrichment: pd.DataFrame, analysis_sets: list[str], count: int = 20) -> set[str]:
+    """Names of the most significant distinct terms across the given analysis sets."""
+    chosen = enrichment[
+        enrichment["analysis_set"].isin(analysis_sets) & enrichment["adjusted_p_value"].lt(0.05)
+    ].sort_values("adjusted_p_value", kind="stable")
+    return set(chosen["Description"].dropna().drop_duplicates().head(count))
+
+
 def finalize_qc_exclusion_sensitivity() -> None:
     qc = read("qc_exclusion_sensitivity.csv")
     task_b = read("task_b_confounding_sensitivity.csv").set_index("scenario")
@@ -298,19 +306,10 @@ def finalize_qc_exclusion_sensitivity() -> None:
     excluded = task_b.loc["borderline_sample_excluded_fixed_panel"]
     genes = read("qc_exclusion_model_gene_comparison.csv")
     shared = genes["primary_panel"] & genes["qc_excluded_reselected_panel"]
-    enrichment = read("enrichment_top_terms_by_analysis_set.csv")
-    primary_terms = set(
-        enrichment.loc[
-            enrichment["analysis_set"].eq("adjacent_vs_healthy_u1"), "Description"
-        ].dropna().head(20)
-    )
-    sensitivity_terms = set(
-        enrichment.loc[
-            enrichment["analysis_set"].isin(
-                ["qc_excluded_field_up", "qc_excluded_field_down"]
-            ),
-            "Description",
-        ].dropna().head(20)
+    enrichment = read("supplementary_enrichment_results.csv")
+    primary_terms = top_terms(enrichment, ["adjacent_vs_healthy_u1"])
+    sensitivity_terms = top_terms(
+        enrichment, ["qc_excluded_field_up", "qc_excluded_field_down"]
     )
     additions = pd.DataFrame(
         [
@@ -362,7 +361,7 @@ def finalize_qc_exclusion_sensitivity() -> None:
     ].iloc[0]
     report = f"""# QC exclusion sensitivity
 
-No GSE44076 array met the prespecified custom-QC exclusion rule of at least two
+No GSE44076 array met the configured custom-QC exclusion rule of at least two
 independent severe technical failures. `{borderline}` had one severe custom
 IQR flag and was retained in the primary analysis; the sensitivity analysis
 excluded it. arrayQualityMetrics flags remained review signals and did not

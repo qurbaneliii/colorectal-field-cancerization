@@ -1,0 +1,17 @@
+platform,gene_symbol,unique_probesets,entrez_ids,annotation_source
+GSE44076,CLC,1,1178,repository raw CEL mapping
+GSE44076,DYNC1H1,4,1778,repository raw CEL mapping
+GSE44076,FOS,4,2353,repository raw CEL mapping
+GSE44076,VIP,2,7432,repository raw CEL mapping
+GSE44076,SNORA12,1,677800,repository raw CEL mapping
+GSE44076,FOXQ1,2,94234,repository raw CEL mapping
+GSE44076,CEMIP,2,57214,repository raw CEL mapping
+GSE44076,ETV4,2,2118,repository raw CEL mapping
+GSE41258,CLC,1,1178,repository raw CEL mapping
+GSE41258,DYNC1H1,1,1778,repository raw CEL mapping
+GSE41258,FOS,1,2353,repository raw CEL mapping
+GSE41258,VIP,1,7432,repository raw CEL mapping
+GSE41258,SNORA12,0,,repository raw CEL mapping
+GSE41258,FOXQ1,0,,repository raw CEL mapping
+GSE41258,CEMIP,1,57214,repository raw CEL mapping
+GSE41258,ETV4,1,2118,repository raw CEL mapping

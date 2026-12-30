@@ -1,0 +1,6 @@
+comparison,role,listed_genes,shared_genes,up_up,up_down,down_up,down_down,concordance,expected_concordance,fisher_p,field_signature_listed,field_signature_same_sign,fisher_p_holm
+"T2-4 CRC, left colorectum",primary,259,229,14,17,54,144,0.6899563318777293,0.6480807002154803,0.05630016750338042,0,0,
+"Tis-T1 CRC, left colorectum",secondary,6,0,0,0,0,0,,,,0,0,
+"T2-4 CRC, right colon",secondary,316,279,23,54,65,137,0.5734767025089605,0.582700633342326,0.7740861669410994,1,0,1.0
+"Tis-T1 CRC, right colon",secondary,9,5,1,1,0,3,0.8,0.56,0.4000000000000001,0,0,1.0
+"T2-4 CRC, terminal ileum",secondary,71,60,5,9,13,33,0.6333333333333333,0.6066666666666666,0.7404218952108361,0,0,1.0

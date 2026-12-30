@@ -45,6 +45,7 @@ FOXQ1,False,True,False,True,False,2,task_a_predictive;task_c_predictive
 GAL,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 GBA3,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 GPR34,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
+GUCY1B1,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 HIGD1A,False,True,False,False,True,2,task_a_predictive;leading_edge_enrichment
 HPGD,False,True,False,False,True,2,task_a_predictive;leading_edge_enrichment
 HTRA1,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
@@ -62,6 +63,7 @@ LY96,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 MB,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 MESP1,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 MMP2,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
+MTCL1,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 MXRA5,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 NDRG1,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 NIPSNAP3A,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
@@ -70,6 +72,7 @@ NNMT,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 NR4A1,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 NR4A2,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 OTOP2,False,True,False,False,True,2,task_a_predictive;leading_edge_enrichment
+PALM2AKAP2,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 PANK3,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 PRRX1,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
 PXDN,True,False,False,False,True,2,high_confidence_field;leading_edge_enrichment
@@ -663,6 +666,7 @@ AVEN,False,False,False,False,True,1,leading_edge_enrichment
 AVIL,False,False,False,False,True,1,leading_edge_enrichment
 AVP,False,False,False,False,True,1,leading_edge_enrichment
 AVPI1,False,False,False,False,True,1,leading_edge_enrichment
+AXDND1,True,False,False,False,False,1,high_confidence_field
 AXIN1,False,False,False,False,True,1,leading_edge_enrichment
 AXIN2,False,False,False,False,True,1,leading_edge_enrichment
 AXL,False,False,False,False,True,1,leading_edge_enrichment
@@ -2711,7 +2715,6 @@ GUCA2A,False,True,False,False,False,1,task_a_predictive
 GUCA2B,False,True,False,False,False,1,task_a_predictive
 GUCD1,False,False,False,False,True,1,leading_edge_enrichment
 GUCY1A1,False,False,False,False,True,1,leading_edge_enrichment
-GUCY1B1,False,False,False,False,True,1,leading_edge_enrichment
 GUCY2D,False,False,False,False,True,1,leading_edge_enrichment
 GUCY2F,False,False,False,False,True,1,leading_edge_enrichment
 GUK1,False,False,False,False,True,1,leading_edge_enrichment
@@ -3947,7 +3950,6 @@ MTARC2,False,False,False,False,True,1,leading_edge_enrichment
 MTBP,False,False,False,False,True,1,leading_edge_enrichment
 MTCH1,False,False,False,False,True,1,leading_edge_enrichment
 MTCH2,False,False,False,False,True,1,leading_edge_enrichment
-MTCL1,False,False,False,False,True,1,leading_edge_enrichment
 MTCL2,False,False,False,False,True,1,leading_edge_enrichment
 MTERF1,False,False,False,False,True,1,leading_edge_enrichment
 MTERF3,False,False,False,False,True,1,leading_edge_enrichment
@@ -4428,6 +4430,7 @@ NUSAP1,False,False,False,False,True,1,leading_edge_enrichment
 NUTF2,False,False,False,False,True,1,leading_edge_enrichment
 NXF1,False,False,False,False,True,1,leading_edge_enrichment
 NXNL2,False,False,False,False,True,1,leading_edge_enrichment
+NXPE2,True,False,False,False,False,1,high_confidence_field
 NXT1,False,False,False,False,True,1,leading_edge_enrichment
 NXT2,False,False,False,False,True,1,leading_edge_enrichment
 NYAP1,False,False,False,False,True,1,leading_edge_enrichment
@@ -4773,7 +4776,6 @@ PAK2,False,False,False,False,True,1,leading_edge_enrichment
 PAK3,False,False,False,False,True,1,leading_edge_enrichment
 PALB2,False,False,False,False,True,1,leading_edge_enrichment
 PALLD,False,False,False,False,True,1,leading_edge_enrichment
-PALM2AKAP2,False,False,False,False,True,1,leading_edge_enrichment
 PALMD,False,False,False,False,True,1,leading_edge_enrichment
 PALS1,False,False,False,False,True,1,leading_edge_enrichment
 PAN2,False,False,False,False,True,1,leading_edge_enrichment
@@ -5877,6 +5879,7 @@ RSPO1,False,False,False,False,True,1,leading_edge_enrichment
 RSPO2,False,False,False,False,True,1,leading_edge_enrichment
 RSPO3,False,False,False,False,True,1,leading_edge_enrichment
 RSRC1,False,False,False,False,True,1,leading_edge_enrichment
+RSRP1,True,False,False,False,False,1,high_confidence_field
 RTBDN,False,False,False,False,True,1,leading_edge_enrichment
 RTEL1,False,False,False,False,True,1,leading_edge_enrichment
 RTF1,False,False,False,False,True,1,leading_edge_enrichment

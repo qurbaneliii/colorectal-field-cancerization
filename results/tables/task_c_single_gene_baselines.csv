@@ -1,0 +1,11 @@
+development_rank,gene_symbol,direction,development_roc_auc,external_roc_auc,selection_data,analysis_provenance
+1,PACC1,up_in_tumor,0.9995835068721366,0.6956013599660008,GSE44076 only,raw_cel_rma
+2,NKRF,up_in_tumor,0.999271137026239,0.922014449638759,GSE44076 only,raw_cel_rma
+3,PPP2R3A,down_in_tumor,0.9989587671803415,0.9478325541861453,GSE44076 only,raw_cel_rma
+4,WNT2,up_in_tumor,0.9987505206164098,0.936995325116872,GSE44076 only,raw_cel_rma
+5,CEMIP,up_in_tumor,0.9986463973344439,0.9699320016999575,GSE44076 only,raw_cel_rma
+6,SMYD2,up_in_tumor,0.998594335693461,0.8398321291967702,GSE44076 only,raw_cel_rma
+7,ENC1,up_in_tumor,0.9983340274885465,0.9830535486612835,GSE44076 only,raw_cel_rma
+8,CDH3,up_in_tumor,0.9982299042065806,0.9839566510837229,GSE44076 only,raw_cel_rma
+9,PPM1H,up_in_tumor,0.9982299042065806,0.9538886527836805,GSE44076 only,raw_cel_rma
+10,UGP2,down_in_tumor,0.9980216576426489,0.9892690182745432,GSE44076 only,raw_cel_rma

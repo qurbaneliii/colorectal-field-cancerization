@@ -1,38 +1,29 @@
 # Introduction
 
-Field cancerization describes molecular alteration extending beyond a visible
-neoplasm into apparently non-neoplastic tissue. Genomic and transcriptomic
-differences have been demonstrated in colorectal mucosa surrounding tumors
-[1], and GSE44076 was specifically generated to compare healthy-donor mucosa,
-tumor-adjacent mucosa, and matched colorectal tumors [2]. Tumor-adjacent normal
-tissue is therefore a biologically informative compartment rather than a
-universally exchangeable healthy control [3]. Pan-cancer analyses likewise show
-that adjacent tissue can contain inflammation, stromal response, and other
-signals distinct from both healthy tissue and tumor [4].
+Field cancerization describes molecular change that extends beyond a visible neoplasm into
+tissue that looks normal. Expression differences have been reported in colorectal mucosa around tumors
+[1, 2, 3], and across cancers tissue next to a tumor differs from both healthy
+tissue and tumor [4]. If the signal were specific to cancer, it could show how tumors
+arise and where risk persists.
 
-Three questions must remain separate. The primary biological and predictive
-question is whether healthy-donor mucosa differs from adjacent-normal mucosa
-(Task B). A supporting three-class analysis asks whether healthy, adjacent, and
-tumor tissue states can be discriminated (Task A), without interpreting group
-means as a longitudinal sequence. A secondary question asks whether a
-GSE44076-derived tumor-versus-adjacent classifier can transfer across Affymetrix
-platforms to GSE41258 tumor and normal-colon specimens (Task C). GSE41258 cannot
-independently validate healthy-versus-adjacent field cancerization because it
-does not contain the required healthy and adjacent-normal endpoint definition.
+The comparison is hard to make cleanly. Healthy mucosa is often taken by biopsy during colonoscopy.
+Mucosa from cancer patients is often cut from a surgical specimen, after anesthesia and a period
+without blood supply, and may include deeper layers of the bowel wall. If every case is surgical and
+every control is a biopsy, disease and collection method are the same variable, and no
+statistical adjustment can separate them. A study of 424 patients reported in a preprint that sampling method,
+sampling under anesthetic and bowel site all change expression in normal colorectal mucosa [5].
 
-Microarray biomarker discovery creates several opportunities for optimism:
-normalization may be dataset-specific, multiple samples from one patient may
-cross validation folds, feature and panel selection may use test outcomes, and
-thresholds may be tuned on external labels. Nested cross-validation is required
-when tuning is part of the model-building procedure [10], and grouped resampling
-is necessary when observations share a patient or donor [11]. This study was
-therefore designed around raw-data provenance, prespecified covariate and
-composition sensitivity, training-only transformations, grouped nested
-validation, task-specific permutation tests, and explicit separation of the
-primary model from the cross-platform transport refit.
+Bowel position is a second problem. The proximal and distal colon express different genes
+[6, 7]. A sample taken beside a tumor and one taken far from it also come from different places along
+the bowel, so a gradient with distance from the tumor can partly be a gradient along the bowel.
 
-We aimed to identify candidate field-cancerization genes with graded evidence;
-quantify demographic, tissue-composition, stress, and QC sensitivity; derive an
-interpretable internally validated Task B classifier; and evaluate a distinct
-Task C tumor-normal signal across platforms while preserving honest boundaries
-on calibration, transport, and clinical readiness.
+GSE44076 is a widely available cohort with healthy, adjacent and tumor tissue [2]. We first used it
+to build a classifier of healthy versus adjacent mucosa, which performed almost perfectly in
+internal validation. Every healthy sample was a colonoscopy biopsy and every adjacent sample a
+surgical margin. That result led to the question of this paper: how much of the reported field signal in normal
+colorectal mucosa remains when collection method and bowel position are taken into account?
+
+We address it in four steps. We quantify how far collection-related genes explain the GSE44076
+result. We search public archives for comparisons that collection method cannot explain. We test
+two fixed signatures in the cohorts that qualify. Finally, we examine bowel position, stress genes and
+stray tumor cells as explanations for what remains.

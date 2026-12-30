@@ -1,0 +1,6 @@
+scenario,true_biology,true_acquisition,true_interaction,acquisition_flip_probability,min_design_rank,identifiable,naive_mean_difference,adjusted_mean_coefficient
+biology_only,1,0,0.0,0.5,3,True,1.008503603215439,1.0086376575084475
+acquisition_only,0,1,0.0,0.5,3,True,-0.012993776762919648,-0.014018564268222544
+partial,1,1,0.0,0.15,3,True,1.6874397379038324,0.9814313282259863
+complete,1,1,0.0,0.0,2,False,2.011012749479501,
+interaction,1,1,0.5,0.15,4,True,2.125890205017171,1.016482341641375

@@ -1,0 +1,4 @@
+variable,groups,groups_with_both_classes,columns,rank,class_estimable_given_group,controls_in_mixed_groups,cases_in_mixed_groups
+plate_barcode,3,3,4,4,True,50,98
+hyb_date,2,2,3,3,True,50,98
+scan_date,2,2,3,3,True,50,98

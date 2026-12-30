@@ -1,0 +1,51 @@
+{
+  "annotation": "hgu133acdf 2.18.0; unique manufacturer mapping",
+  "cdf_sha256": "3b2bdb336b43bab4f11a6a054616511809d87b791638bb4da133a197afde5190",
+  "chip": "HG-U133A",
+  "classes": [
+    "normal_colon",
+    "primary_tumor"
+  ],
+  "cutoff": 0.41,
+  "cutoff_provenance": "historical reference threshold; no L2 threshold optimization",
+  "development_cache_contract": {
+    "design": "509ad38eba47a07fe4ffea9593fc533551d63ea6c5ac07054721493417010662",
+    "loader": "c7b08c8cfca6bacb44d0281a0830bad30e6b2f90d56f90426fadf83c2ac2e69f",
+    "mapping": "cf7fa37fd4e8a41c1b7228ccf4a7d265a796b27306cc581bcd7fe11fff515c24",
+    "native_lock": "c220080aaeb4cce28f0b15d1ff61f456d600376d3ff97ce35206d4d95efab8e7",
+    "python_lock": "a0de6dafc8b45589d24bd8e22ec947ec5b3f74ccd87ab3875bcf1e21573e70ed",
+    "r_code": "b873beedd4cfca796eab5035e95d051873b6f9d7fa85730bfea783609a66d5ae"
+  },
+  "endpoint": "primary_tumor_vs_normal_colon",
+  "environment": {
+    "R": "4.5.1",
+    "affyio": "1.78.0",
+    "preprocessCore": "1.70.0",
+    "python": "3.12.14"
+  },
+  "evaluation_accession": "GSE41258",
+  "files": {
+    "design.bin": "db9f12e9abbae834844f5a8ff06dea6b506dd0793f6133610f9ca7eeaa7cf6fb",
+    "extract_pm.R": "9a9083eb9037955379234282046665b7415fe7d5d4abe162aeb46ed3331c057e",
+    "mapping.csv": "0e53d9fbc19b3ff35765b85a6b03a2b529e801afab030589258d2dc02c0d52ab",
+    "probes.txt": "81109bc5abfd92e9ea5c85116874fe1ccfe3ee24ce6f8f17c68a751fb4014263",
+    "rank_universe.json": "ad8fe45156fcb3601172608372c576ca9668aca6c055b4ff624fb2e93fdcd194",
+    "reference.json": "0c86ece1ebc88f01627851732ba66650ebbcc1295f279c3e1e35399b05691461",
+    "training.json": "9d2970e77a0b644030cb01603be8ac3dce9ad9c5d6065c89fc28651bd73a622e",
+    "weights.json": "4b88f062601e885032318df964893b2c38993b04d4dd181f77ef0e26188781ef"
+  },
+  "input_sha256": {
+    "GSE44076_probe_gene_mapping_raw_cel_rma.csv": "cf7fa37fd4e8a41c1b7228ccf4a7d265a796b27306cc581bcd7fe11fff515c24",
+    "gse44076_samples.csv": "ef866c70f52adcf094fa56f211fd5d80519aee05d72715b1e779233ad6231dd9",
+    "index.json": "faab286c22ca24aee075a6f4ba963af547eedf1dcdac05f2da10b645ee9452ca",
+    "renv.lock": "c220080aaeb4cce28f0b15d1ff61f456d600376d3ff97ce35206d4d95efab8e7",
+    "requirements-lock.txt": "a0de6dafc8b45589d24bd8e22ec947ec5b3f74ccd87ab3875bcf1e21573e70ed"
+  },
+  "model_id": "C2-PM-L2-01",
+  "platform": "GPL96",
+  "qc": "pinned CEL; platform and PM dimensions; finite intensity and positive corrected PM",
+  "revision": "e60eba1ea6e092b3334c8237e9ffd7622966d1f4",
+  "schema": 1,
+  "training_accession": "GSE44076",
+  "transform": "RMA background, median PM percentile, frozen quantiles, shared-gene rank"
+}

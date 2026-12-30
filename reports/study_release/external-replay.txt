@@ -1,0 +1,1 @@
+Verified 12 metrics and counts, 233 decisions and all linked input digests

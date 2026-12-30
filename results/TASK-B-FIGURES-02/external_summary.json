@@ -1,0 +1,46 @@
+{
+  "n": 22,
+  "case_count": 12,
+  "roc_auc": 0.9916666666666667,
+  "average_precision": 0.9935897435897437,
+  "trapezoidal_pr_auc": 0.9933226495726498,
+  "balanced_accuracy": 0.5,
+  "macro_f1": 0.3125,
+  "mcc": 0.0,
+  "sensitivity": 0.0,
+  "specificity": 1.0,
+  "tn": 10,
+  "fp": 0,
+  "fn": 12,
+  "tp": 0,
+  "brier": 0.5421633429334509,
+  "log_loss": 3.537790923650688,
+  "calibration_in_large": 8.312010470831899,
+  "calibration_intercept": 22.433310438501106,
+  "calibration_slope": 2.709800232781522,
+  "calibration_status": "estimated",
+  "score_ranges": {
+    "adjacent_normal": {
+      "min": 0.0001954571552456,
+      "median": 0.0014017553580010999,
+      "max": 0.0119745471065336
+    },
+    "healthy": {
+      "min": 2.36026027021774e-05,
+      "median": 5.951511874519033e-05,
+      "max": 0.0004078234112746
+    }
+  },
+  "development_resubstitution_score_ranges": {
+    "adjacent_normal": {
+      "min": 0.7173217346652707,
+      "median": 0.8935958085947207,
+      "max": 0.9646230010295525
+    },
+    "healthy": {
+      "min": 0.0159569670412794,
+      "median": 0.08738013194324895,
+      "max": 0.4015515690636002
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "experiment": "TASK-B-RECHECK-03",
+  "commit": "966a5884870faf6004db09b656d2d38fe368ac7b",
+  "script_sha256": "5792d1f9ff4d70b8288d25da3eb8fd17e31203540a7d107fa3752172a7cba012",
+  "plan_sha256": "a237bd558a19360eacabeed781615be445733a21098d91483919b31f4a19077f",
+  "findings": {
+    "exact_limits_if_error_free": {
+      "sensitivity_98_of_98": [
+        0.9630580129648071,
+        1.0
+      ],
+      "specificity_50_of_50": [
+        0.9288782635358024,
+        1.0
+      ]
+    },
+    "registration_order": {
+      "donors": 148,
+      "unique_codes": 148,
+      "case_range": [
+        2001,
+        2100
+      ],
+      "control_range": [
+        2101,
+        2150
+      ],
+      "auc_of_code_alone": 1.0,
+      "design_columns": [
+        "intercept",
+        "crc_status",
+        "registration_block"
+      ],
+      "design_rank": 2,
+      "mod_23_check_letter": true,
+      "status": "administrative identifier; not an observed batch or date"
+    },
+    "figure_curve_information": {
+      "arbitrary_separated_scores_reproduce_pr_curve": true,
+      "source_identifying_panel": "calibration"
+    },
+    "reconciliation": {
+      "comparisons": 2719,
+      "failures": 0,
+      "largest_difference": 2.4424906541753444e-15
+    }
+  },
+  "input_sha256": {
+    "data/metadata/GSE44076_probe_gene_mapping_raw_cel_rma.csv": "cf7fa37fd4e8a41c1b7228ccf4a7d265a796b27306cc581bcd7fe11fff515c24",
+    "data/metadata/gse44076_samples.csv": "ef866c70f52adcf094fa56f211fd5d80519aee05d72715b1e779233ad6231dd9",
+    "results/DEV-PM-01/fold_metrics.csv": "5f0cfe765ccbe7b8e3f36e30b95e46e9825e99e789f5019598e8d9909c4bde0b",
+    "results/DEV-PM-01/policies.csv": "38f1760d69b55545a447ccc4acaf644477897b9334411600f833d8b022a4edb1",
+    "results/DEV-PM-01/predictions.csv": "8132b91b78d0e1fbb83e42ef88a18bf5af25490afb79826996535fa61f5a0e3d",
+    "results/GSE4107-REPLAY-02/gse4107_transfer_metrics.csv": "679ac311c57b9842c007379877aaefbef8a592281d5fd8f87fa3f77edae6e027",
+    "results/HANDLE-B-02/handling_scores.csv": "9975c8798a501e87848b8805d5ad75fe679a8ed6ac1cacd1260e1aea86ab6aa1",
+    "results/NEST-CAL-B-02/donor_means.csv": "698add57dba973f6ce7597ce3ce49d52c945cfb9af0b07c07a3079aff981d682",
+    "results/NEST-CAL-B-02/fold_metrics.csv": "3fdeb1993b01348daa2dba948c23592168ba4ea73152daf96b317e84bbb5955c",
+    "results/NEST-CAL-B-02/models.csv": "94638b05b10d63bcac3dc3b21c624b591a283fb61ee2f5902e09b924ca3c9a69",
+    "results/NEST-CAL-B-02/predictions.csv": "8783d0ab07d333b71ecdd4aa607f71034b756e98b613a764ceeb8470428ef27d",
+    "results/NEST-CAL-B-02/summary.csv": "50be09246bd9c1a5dbe617f86025688fc98e8742ee1563cf241bf29d97350e95",
+    "results/ai_audit/current_geo_task_b_ablations.csv": "be5777d7b293e19b4847fc81def04a4c289d51b340173a318aefa30ec3c8645b",
+    "results/ai_audit/gse4107_transfer_metrics.csv": "e9bdba47cafea7528319612adccd5f3bccec893e164c61526fffd17fb02cc66e",
+    "results/ai_audit/task_b_development_ablations.csv": "657a780fd647e647d41c4d139f9d701209a03606831e3b353fee21a3857fb0b8",
+    "results/figures/internal_validation_figure_data.json": "6c65ac7d6cd45e8d37e41fafcadfff7c13394b07f8551b3918dfb11b8176cdd7",
+    "results/metrics/compact_panel_fold_metrics.csv": "9b0059ce1b07709255065f2357e980dde13cd1d5e0e9754ba33423df30730903",
+    "results/metrics/nested_cv_metrics.csv": "d483041aeeed56e757903aa39659bfbaa2ec1c2cf469f911ba197a03e7625298",
+    "results/tables/GSE44076_raw_cel_pca_scores.csv": "70882339da6876d82b4a5942e25676889e5c87a71444b5c57673609fd01e11ee",
+    "results/tables/GSE44076_raw_cel_qc_diagnostics.csv": "f958b2bc967b76c17300f51b78ffa1027ec1848de600bb47ceaca0a6229599e9",
+    "results/tables/supplementary_fold_metrics.csv": "d483041aeeed56e757903aa39659bfbaa2ec1c2cf469f911ba197a03e7625298",
+    "results/tables/supplementary_full_raw_cel_de_results.csv": "cbfc125c5cb044e8b4fd45f748da867b0c4e5c58b60f141b288ed4c6ace705f7",
+    "results/tables/task_b_confounding_sensitivity.csv": "c8c8f3287297faa257b2a5ab3d6fd1e4b612d791c7896e157cda4e1d252d4781",
+    "results/tables/task_b_final_signature.csv": "309fbccfaab60e8aa777e5fdc1e9eea1df91e3d00d487d4ce812ca6dc23c37d8"
+  },
+  "output_sha256": {
+    "confounding_metrics_restated.csv": "597132b36af9099f19bc904895c0602d60900f7c45c445700db8253babc1cd47",
+    "donor_influence.csv": "2a115f0431b2ca56b073c0f0d474801c56742bd073ca00efc5d0dcefaed7ced0",
+    "feature_stability.csv": "4a515a0fda4849f726e68fa851059b4de03ec1a517f9c01b5a00ab51e6a3ae17",
+    "inner_outer_gap.csv": "5c84cbadd0ff62de7ce45b5040316243eb3cb4d74fe4c055c205440e3b38e53d",
+    "metric_reconciliation.csv": "2760b08cb0e703300ec0c63ff9fc631ea52162b4bd9b9d59ea48b6325c40e1ae",
+    "metrics_by_level.csv": "6caa3fa5442142dec41f94ee38d26dc01284e5efa783a6ba45af3b306bbf8a1d",
+    "panel_direction.csv": "d541320927314a34ae82731ceb1e211535db9fed96bde4d7454fc1e4752cdb83",
+    "positive_class_audit.csv": "d256c6b0f6aa40fe006fe47bd5388045af819d867d70955156f120d275180181",
+    "registration_drift.csv": "caf91db82883af2b77ae9f3e33455f3201875ee80c164fc3c926934cd9242714"
+  }
+}

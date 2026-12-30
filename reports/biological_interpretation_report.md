@@ -3,8 +3,8 @@
 ## Evidence boundary
 
 The primary biological contrast is adjacent-normal mucosa from cancer patients
-versus colon mucosa from cancer-free donors. It produced 101 Tier 1 and
-1,370 provisional candidate field-associated genes after separate
+versus colon mucosa from cancer-free donors. It produced 107 Tier 1 and
+1,547 provisional candidate field-associated genes after separate
 assessment of adjustment, sample consistency, preprocessing, QC, subgroup, and
 trajectory evidence. These associations do not establish causation.
 
@@ -21,11 +21,11 @@ trajectory evidence. These associations do not establish causation.
 - Metabolism: fatty-acid, carboxylic-acid, and small-molecule catabolism are
   concentrated in the provisional downregulated tier and are less robust than
   the main ECM signal.
-- Composition: 74/101 Tier 1 genes retain U3 support;
-  27 attenuate, so the field signature should not be described as
+- Composition: 77/107 Tier 1 genes retain U3 support;
+  30 attenuate, so the field signature should not be described as
   purely epithelial.
 - Immediate-early/stress response: 3 Tier 1 genes overlap the
-  curated set and 98 remain after removal; the dominant ECM themes
+  curated set and 104 remain after removal; the dominant ECM themes
   persist, but preanalytical contribution cannot be excluded.
 - Predictive versus biological genes: the Task B and Task C panels optimize
   training-only prediction under nested CV and are not substitutes for the

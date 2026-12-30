@@ -1,12 +1,8 @@
 # Conclusion
 
-Raw-CEL reanalysis of GSE44076 identified tissue-group expression associations.
-A five-gene panel distinguished the sampled healthy and adjacent mucosa in
-internal grouped validation. Acquisition protocol and case status were aliased,
-so the study cannot isolate a cancer-specific field effect. Composition
-sensitivity implicates stromal and vascular context in the cohort association.
-A separate three-gene tumor-versus-adjacent model supported
-cross-platform tumor-normal ranking in GSE41258 through a clearly labeled
-two-gene transport refit, with incomplete threshold and calibration transport.
-The repository supports retrospective biomarker discovery and reproducibility
-assessment. Clinical validity and utility remain unevaluated.
+Much of the apparent field signal in public colorectal data cannot be separated from how and where
+tissue was collected. No open cohort we found supports a matched comparison of active cancer with healthy mucosa,
+and the signature derived from the confounded comparison was not shown in any primary test. Mucosa next to the tumor was shifted toward the tumor profile in 22 of 23 patients, but bowel position
+explained part of this and removed the apparent replication. The data neither establish nor exclude field cancerization and do
+not support a diagnostic panel. Progress now depends on matched collection and recorded anatomy more than on
+better classifiers.

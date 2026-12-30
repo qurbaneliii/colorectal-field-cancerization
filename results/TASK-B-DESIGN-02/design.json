@@ -1,0 +1,31 @@
+{
+  "tissue_counts": {
+    "adjacent_normal": 98,
+    "healthy": 50,
+    "tumor": 98
+  },
+  "complete_pairs": 98,
+  "task_b_donors": 148,
+  "columns": [
+    "intercept",
+    "crc_status",
+    "resection"
+  ],
+  "rank": 2,
+  "singular_values": [
+    17.682070234566375,
+    5.598606274767141,
+    2.3010221978241253e-15
+  ],
+  "condition_number": "infinite (exact alias)",
+  "null_vector": [
+    0,
+    1,
+    -1
+  ],
+  "max_abs_null_projection": 0.0,
+  "covariate_adjusted_columns": 6,
+  "covariate_adjusted_rank": 5,
+  "demographic_strata_with_both_labels": 15,
+  "acquisition_strata_with_both_labels": 0
+}

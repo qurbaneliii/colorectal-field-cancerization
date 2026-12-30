@@ -2,51 +2,37 @@
 
 ## Background
 
-Histologically non-neoplastic mucosa adjacent to colorectal cancer may differ
-from colon mucosa of cancer-free donors, but molecular field-effect studies are
-vulnerable to demographic imbalance, tissue-composition confounding, patient
-leakage, and overstatement of tumor-normal transfer as field validation.
+Normal-looking mucosa near a colorectal cancer is reported to carry a molecular "field" signal.
+Many public comparisons take cancer-patient mucosa from surgical specimens and healthy mucosa from
+colonoscopy biopsies, so disease and collection method cannot be told apart. We asked how much
+of the signal remains when collection method and bowel position are taken into account.
 
 ## Methods
 
-We reprocessed raw CEL files from GSE44076 (246
-arrays: 50 healthy, 98 adjacent-normal, and 98 paired tumor) by robust multi-array
-average and analyzed adjacent-normal versus healthy expression with unadjusted,
-age/sex-adjusted, and age/sex/location-adjusted limma models. Candidate genes were
-tiered by adjusted evidence, direction consistency, preprocessing concordance,
-quality-control sensitivity, demographic strata, and expression trajectory.
-MCP-counter and a curated immediate-early/stress set assessed microenvironmental
-and preanalytical sensitivity. Elastic Net panels were evaluated with three
-repeats of five-fold donor/patient-grouped nested cross-validation. A two-gene
-tumor-versus-adjacent transport refit and cutoff were locked using GSE44076 and
-evaluated on GSE41258 with patient-cluster bootstrap uncertainty.
+We reprocessed GSE44076 (50 healthy donors, 98 patients with paired adjacent mucosa and tumor) and
+measured how well collection-related genes alone separate healthy from adjacent mucosa. We then
+searched public archives for cohorts in which collection method could not explain the
+comparison. Two rank-based signatures were tested in four such comparisons: the GSE44076 field
+signature and a tumor-direction signature learned only from surgical samples. Code, inputs and
+eight primary tests were fixed before scoring, but the study was not preregistered and followed an
+earlier classification analysis of GSE44076.
 
 ## Results
 
-Age/sex adjustment identified 1,580
-genes at Benjamini-Hochberg FDR <0.05 and absolute log2 fold change >=0.5;
-101 formed the high-confidence field signature and 1,370
-were provisional. Of the high-confidence genes, 74/101
-retained direction and significance after composition-PC adjustment and
-3 overlapped the curated stress set. The primary Task B panel was
-CLC, DYNC1H1, FOS, VIP, SNORA12. The donor-bootstrap medians and 95% intervals were
-1.000 (1.000-1.000) for out-of-fold ROC-AUC and
-0.027 (0.023-0.031) for Brier score. Validation under matched acquisition
-protocols remains outstanding. The secondary Task C panel was FOXQ1, CEMIP, ETV4. Only
-CEMIP, ETV4 were represented on GPL96, so the external analysis
-used a separately labeled common-gene rank-transport refit, not direct transport
-of the exact serialized model. In 233 canonical patient-tissue
-arrays from 190 patients, point estimates with 95% patient-cluster
-intervals were ROC-AUC 0.983
-(0.957–1.000), macro-F1 0.828
-(0.755–0.889), and specificity
-0.558 (0.417–0.692)
-at the GSE44076-locked threshold.
+In GSE44076 a five-gene panel separated the groups almost perfectly, but 24 handling-stress genes
+did nearly as well (macro-F1 0.992). We found no open cohort comparing mucosa from patients with
+active cancer and healthy donors collected by the same recorded method. One of eight primary tests
+met the fixed criteria: mucosa next to the tumor was shifted toward the tumor profile compared with mucosa at least
+20 cm away in 22 of 23 patients (GSE97689; Holm-adjusted P <0.001). The shift had the same
+direction in 27 of 32 rectal cancer patients (GSE90627), but near samples in both cohorts also expressed more lower-bowel genes. With
+position held constant the shift was +0.023 (0.007 to 0.038) in GSE97689 and
+-0.022 (-0.056 to 0.013) in GSE90627. A classifier for a related adenoma/polyp endpoint fell from a
+cross-validated ROC-AUC of 0.860 to 0.613 (0.312-0.887) in a new cohort.
 
 ## Conclusions
 
-The Task B panel discriminated the sampled GSE44076 mucosa cohorts. The
-acquisition protocol was aliased with case status, leaving the cancer-specific
-contribution unresolved. GSE41258 evaluates the separate Task C tumor-normal
-endpoint. These retrospective findings support biomarker discovery. Clinical
-utility and causal mechanisms remain unevaluated.
+Collection method and bowel position can each produce what looks like a field signal in public colorectal
+data. A gradient toward the tumor profile remained in one cohort after adjustment but was not
+independently confirmed. These data neither establish nor exclude field cancerization, and they do not
+support a mucosal test for cancer. Studies need the same collection method and matched bowel
+segments in both groups.

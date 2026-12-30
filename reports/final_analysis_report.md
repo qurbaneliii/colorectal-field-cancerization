@@ -2,16 +2,21 @@
 
 ## Executive summary
 
-GSE44076 supports reproducible transcriptomic differences between cancer-free
-healthy colon and tumor-adjacent histologically normal mucosa. Adjustment for
+GSE44076 shows consistent transcriptomic differences between colonoscopy
+biopsies of cancer-free colon and surgical samples of tumor-adjacent mucosa. Adjustment for
 age, sex, location, preprocessing, one-sample QC sensitivity, and demographic
 subgroups preserves most of the field signal. Composition adjustment retains
-74/101 high-confidence genes, showing that the result is not
+77/107 high-confidence genes, showing that the result is not
 wholly explained by estimated cell mixture while also preventing a purely
-epithelial interpretation. Task B is internally strong but has no independent
-healthy-versus-adjacent validation. Task C is a separate tumor-transition model:
+epithelial interpretation. Task B separates the groups internally, but class and
+collection method are the same variable and the 24 stress genes alone reach
+macro-F1 0.992. It has no independent healthy-versus-adjacent validation. Task C is a separate tumor-transition model:
 its cross-platform evaluation shows strong discrimination with incomplete
 threshold and probability transport. No clinical-readiness claim is made.
+
+This report covers the first-stage GSE44076 analysis. The later tests in cohorts with matched
+collection, which now lead the manuscript, are in `reports/phase_iv/`. They found no eligible cohort for Task B
+and retired its five-gene panel as a predictor.
 
 ## Scientific objectives
 
@@ -52,7 +57,7 @@ never jointly normalized.
 All-array pre/post-RMA densities, RLE, MA diagnostics, PCA, correlations,
 hierarchical clustering, sample medians/IQRs, and non-finite checks were
 executed. `arrayQualityMetrics` completed for both cohorts and affyPLM NUSE was
-used only for GPL96. No GSE44076 array met the prespecified requirement of at
+used only for GPL96. No GSE44076 array met the configured requirement of at
 least two independent severe technical failures; biological PCA separation was
 not an exclusion criterion.
 
@@ -86,8 +91,8 @@ direction agreement, and significance retention are exported separately.
 
 ## Field-gene evidence tiers
 
-Prespecified evidence integration produced 101 high-confidence and
-1,370 provisional field-associated genes. The broad exploratory
+Evidence integration produced 107 high-confidence and
+1,547 provisional field-associated genes. The broad exploratory
 screen is explicitly separate. Tiering uses adjusted statistical evidence,
 effect size, sample-direction consistency, subgroup agreement, raw-versus-
 deposited concordance, QC sensitivity, and trajectory; ML importance alone does
@@ -98,7 +103,7 @@ not define biological significance.
 MCP-counter 1.2.0 was run on the independently normalized gene matrix using a
 pinned human marker definition. Endothelial and fibroblast scores were higher
 in adjacent-normal tissue, while several immune scores were lower. U3 adjusts
-for age, sex, and two composition PCs; 74/101 Tier 1 genes
+for age, sex, and two composition PCs; 77/107 Tier 1 genes
 retained FDR, effect-size, and direction support. Task B composition sensitivity
 also derives two PCs strictly within each outer-training fold. Because these
 scores come from the same bulk expression data, this is an overadjustment-prone
@@ -107,7 +112,7 @@ sensitivity rather than causal cell-mixture decomposition.
 ## Stress-response sensitivity
 
 3 high-confidence genes overlap the curated immediate-early/
-stress list, and 98 high-confidence genes remain after flagging
+stress list, and 104 high-confidence genes remain after flagging
 them out. Genes were not automatically removed. Pathway summaries without the
 flagged set preserve the dominant field themes, although preanalytical stress
 cannot be excluded from this retrospective dataset.
@@ -149,7 +154,9 @@ after fold-local demographic residualization and
 0.850
 after demographics plus two fold-local composition PCs. The age/sex-matched
 subset achieved 1.000.
-These fixed-panel sensitivities characterize robustness; the unbiased primary
+Reselecting the panel inside each residualized fold gave 0.843.
+Stress genes alone gave 0.992 and depth markers 0.956. The fixed-panel
+sensitivities are conditional on a panel chosen from all donors; the primary
 performance estimate remains the nested-policy outer result.
 
 ## Task B final signature
@@ -176,7 +183,7 @@ imputed.
 ## Threshold locking
 
 The transport threshold 0.41 maximized the
-prespecified balanced-accuracy criterion on patient-aggregated repeated grouped
+configured balanced-accuracy criterion on patient-aggregated repeated grouped
 GSE44076 OOF rank probabilities. Ties were resolved toward 0.5 and then the
 lower threshold. GSE41258 labels were never accessed for this choice; 0.5 is
 reported only as a sensitivity.
@@ -237,10 +244,10 @@ and macro-F1 was 0.828
 
 For adjacent versus healthy, raw-CEL and deposited-matrix log2 fold changes had
 Pearson correlation
-0.998,
+1.000,
 sign agreement
-0.994,
-and 1466
+0.997,
+and 1655
 overlapping significant genes. Raw-CEL analysis remains primary; the deposited
 matrix is a sensitivity, not a substitute provenance route.
 
@@ -272,7 +279,7 @@ compared explicitly rather than conflated.
 The study is retrospective and single-cohort for Task B. Healthy and adjacent
 samples differ demographically, bulk expression is composition-sensitive, and
 processing metadata are incomplete. Acquisition-matched field-effect validation
-remains outstanding. GPL96 lacks one Task C gene, and external threshold and
+remains outstanding: a check in GSE161023 with seven controls was inconclusive. GPL96 lacks one Task C gene, and external threshold and
 calibration transport are imperfect. Prospective clinical utility remains
 unevaluated. The
 [raw-CEL audit](ai_audit/15_raw_reproduction_continuation.md) records archive
@@ -280,10 +287,11 @@ identities, execution evidence and remaining reproducibility gates.
 
 ## Final scientific conclusions
 
-The primary field-effect evidence is strong within GSE44076 and survives several
-technical and demographic checks, but its marked composition sensitivity and
-lack of independent Task B validation require a cohort-specific, noncausal
-interpretation. Task B supports retrospective within-cohort research.
+The healthy-versus-adjacent difference is strong within GSE44076 and survives
+several technical and demographic checks. It cannot be attributed to field
+cancerization, because collection method is aliased with class and handling or
+depth markers nearly reproduce the classifier. Composition sensitivity and the
+lack of independent validation add to this. Task B supports retrospective within-cohort research.
 Task C supplies strong cross-platform ranking evidence but only moderate
 threshold/probability transport. Publication readiness also depends on the
 reproducibility gates and manuscript metadata tracked in the acceptance report.

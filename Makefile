@@ -4,7 +4,7 @@ RSCRIPT ?= Rscript
 # The aggregate targets share intermediate files between prerequisite stages.
 .NOTPARALLEL:
 
-.PHONY: help restore-r verify-env audit extract preprocess convert processed-matrix qc differential-expression sensitivity composition stress train compact-panel confounding permutation threshold validate enrichment figures tables manuscript quality test smoke full-data-test sensitivity-all all
+.PHONY: help restore-r verify-env audit extract preprocess convert processed-matrix qc differential-expression sensitivity composition stress train compact-panel acquisition matched-collection phase-iv confounding permutation threshold validate enrichment figures tables manuscript quality test smoke full-data-test sensitivity-all all
 
 help:
 	@echo "make all              Full raw-CEL publication pipeline"
@@ -24,6 +24,7 @@ audit:
 
 extract:
 	$(RSCRIPT) R/01_extract_and_audit_cel.R
+	$(PYTHON) scripts/extract_gse44076_plates.py
 
 preprocess:
 	$(RSCRIPT) R/02_preprocess_gse44076.R
@@ -56,6 +57,19 @@ train:
 compact-panel:
 	$(PYTHON) scripts/run_compact_panel_analysis.py --provenance raw_cel_rma
 
+acquisition:
+	$(PYTHON) scripts/run_acquisition_proxy_sensitivity.py
+
+# Exploratory and outside "make all": downloads 155 MB from GEO on first use.
+matched-collection:
+	$(PYTHON) experiments/gse161023/run_analysis.py data/interim/gse161023
+
+phase-iv:
+	$(PYTHON) experiments/phase_iv/download.py data/interim/phase_iv
+	$(PYTHON) experiments/phase_iv/run_analysis.py data/interim/phase_iv
+	$(PYTHON) experiments/phase_iv/posthoc.py data/interim/phase_iv
+	$(PYTHON) experiments/phase_iv/baseline_audit.py
+
 confounding:
 	$(PYTHON) scripts/run_task_b_confounding_sensitivity.py
 
@@ -73,6 +87,7 @@ enrichment:
 
 figures: tables
 	$(PYTHON) scripts/build_publication_figures.py
+	$(PYTHON) scripts/build_confounding_figures.py
 
 tables:
 	$(PYTHON) scripts/build_publication_tables.py
@@ -103,4 +118,4 @@ sensitivity-all: audit processed-matrix
 	$(PYTHON) scripts/build_manuscript_outputs.py
 	$(PYTHON) -m pytest -q
 
-all: audit extract preprocess convert differential-expression sensitivity composition stress train compact-panel enrichment confounding permutation threshold validate tables figures manuscript quality full-data-test
+all: $(shell cat config/raw_stages.txt)

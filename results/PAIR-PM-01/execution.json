@@ -1,0 +1,11 @@
+{
+  "experiment": "PAIR-PM-01",
+  "scope": "same-cohort conditional paired donor bootstrap on repeated-mean predictions",
+  "revision": "02fbae9447182122d1840477a1dce4d5b2d9a074",
+  "inputs": {
+    "repeat_mean.csv": "2d666bb64c10ba6906dd7ac6ac48be64fd1d40434a4797ebf1de95ac7c221656",
+    "gse44076_samples.csv": "ef866c70f52adcf094fa56f211fd5d80519aee05d72715b1e779233ad6231dd9"
+  },
+  "output_sha256": "b60a546ba8c610d7027e65fc37875c0c43a57378d56da775f9bb31fe561279fb",
+  "seed": 44076
+}

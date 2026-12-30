@@ -1,0 +1,5 @@
+method,donors,rows_per_donor,donors_wrong_in_any_repeat,donors_wrong_in_every_repeat,smallest_case_score,largest_control_score,auc_all,auc_without_ten_smallest_margins
+cohort_rma_qc_only_0.5,148,3,24,19,0.0010269829556399,0.7193160972480849,0.9055102040816326,0.9770833333333333
+crossfit_platt_0.5,148,3,1,0,0.6332337147907989,0.42622411299254437,1.0,1.0
+native_0.5,148,3,1,1,0.2820544955245719,0.1454121834653865,1.0,1.0
+native_crossfit_threshold,148,3,1,1,0.2820544955245719,0.1454121834653865,1.0,1.0

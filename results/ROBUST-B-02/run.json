@@ -1,0 +1,16 @@
+{
+  "experiment": "ROBUST-B-02",
+  "commit": "7920395c206c5037224dd6c12267c5dd4f5b7be5",
+  "input_sha256": {
+    "STATISTICAL_ANALYSIS_PLAN.md": "1fa925651a293276d7af647c8c92324b1c9cd3a06065c14d8027002c778ae66e",
+    "index.json": "a734fa0af873270839c398d8aac9a071731ff2e6b44b93b6f396521a91627574",
+    "reference_boundaries.csv": "3596ec03c28e46ddb590860c109ed6b48d61a8f0d2646add648acf1e13cea3b2",
+    "EXPLORATORY_ADDITIONS.md": "0ee4847d01450ef19f95b3c74632d2371f502a8f37ea5f52aaff37257a727a1f"
+  },
+  "output_sha256": {
+    "learning_curve.csv": "443d3db2c903bec30228cf445c7eda8fde30ea32a4a2092dc54c38103299708c",
+    "learning_predictions.csv": "24008da3755b5fd505473810b768ba143deb667c0a44a4f20d698bee17ec124d",
+    "negative_control.csv": "9fc8db75c499bdd8ea4ba4cdd0c1982e48ea3d3ae9d07900e744f94024da97e4",
+    "synthetic_identification.csv": "dd654ba35daed5f7c5f3ba9dfdce24e07c2301780cece1bb4bc9760ad2643275"
+  }
+}

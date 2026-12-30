@@ -1,0 +1,4 @@
+model,chosen_c,features,train_case,train_control,cv_auc_mean,cv_auc_of_mean_prediction,cv_ci_low,cv_ci_high,test_case,test_control,test_auc,test_ci_low,test_ci_high,test_p,test_average_precision,test_prevalence,locked_threshold,test_sensitivity,test_specificity,test_balanced_accuracy,test_brier,brier_of_prevalence,test_mean_probability,selected,cv_permutation_p,age_only_test_auc,sex_only_test_auc
+ridge_hallmark,0.01,50,15,10,0.742333,0.726667,0.506667,0.906667,8,10,0.9125,0.7375,1,0.00239976,0.886594,0.444444,0.812248,0.375,1,0.6875,0.245412,0.246914,0.649714,False,,0.80625,0.575
+elastic_net_genes,0.1,14634,15,10,0.831667,0.853333,0.673333,0.98,8,10,0.5,0.225,0.775,1,0.445753,0.444444,0.0994015,0,1,0.5,0.246695,0.246914,0.449223,False,,0.80625,0.575
+linear_svm_genes,0.1,14634,15,10,0.859667,0.873333,0.713333,0.986667,8,10,0.6125,0.312188,0.8875,0.455854,0.688402,0.444444,0.224579,0,1,0.5,0.251273,0.246914,0.452017,True,0.00995025,0.80625,0.575

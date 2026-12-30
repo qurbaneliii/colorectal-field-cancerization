@@ -20,6 +20,7 @@ from src.data.provenance import expression_path, result_root
 from src.modeling.evaluation import (
     classification_metrics,
     grouped_bootstrap_metrics,
+    positive_label,
     prediction_probabilities,
 )
 from src.modeling.pipelines import build_pipeline
@@ -329,6 +330,7 @@ def main() -> None:
                 "n_samples": len(averaged),
                 "n_patients": averaged["patient_id"].nunique(),
                 "panel_genes_locked": scenario != "demographic_only",
+                "positive_class": positive_label(classes),
                 **measured,
             }
         )
@@ -404,7 +406,8 @@ def main() -> None:
 Task B is the primary healthy-versus-adjacent endpoint. All molecular
 sensitivity analyses use the five-gene panel locked by grouped inner CV. The
     covariate residualizers are fitted on each outer-training fold and applied to
-    the held-out fold, preventing outcome or test-row leakage. The composition
+    the held-out fold. The panel itself was selected with all donors, so these
+    estimates are conditional on it and optimistic. The composition
     sensitivity standardizes the ten MCP-counter scores within each training fold,
     learns only {composition_components} principal components there, and applies
     that fixed transformation to the held-out fold before residualization. The
@@ -418,6 +421,12 @@ one-to-one, without-replacement same-sex matching within a
 - Custom-QC exclusion sensitivity: {len(qc_metadata)} samples; reselected panel
   ({qc_size} genes): {', '.join(qc_genes)}
 - Independent Task B validation: unavailable
+- Positive class for sensitivity, specificity, predictive values and PR-AUC:
+  adjacent-normal
+- The panel was selected on all 148 donors, so fixed-panel scores are conditional
+  on that selection
+- No scenario here addresses collection method: every healthy sample is a
+  colonoscopy biopsy and every adjacent sample is a surgical margin
 - Interpretation: internally validated association model; not clinically ready
 
 ## Aggregated repeated OOF estimates

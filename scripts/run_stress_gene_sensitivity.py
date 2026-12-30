@@ -54,7 +54,7 @@ def main() -> None:
     high_stress = high[high["gene_symbol"].isin(stress)]
     report = f"""# Preanalytical stress and immediate-early sensitivity
 
-The prespecified flag set contains {len(curated)} immediate-early, AP-1,
+The curated flag set contains {len(curated)} immediate-early, AP-1,
 feedback, and acute-response genes documented from the curated immediate-early
 response analysis of Tullai et al. (Journal of Biological Chemistry 2007;
 282:23981-23995; DOI: 10.1074/jbc.M702044200). The set is versioned at

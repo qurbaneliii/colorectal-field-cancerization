@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import json
+import shutil
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -10,7 +13,15 @@ from scripts import run_development_audit as development
 from scripts import verify_external_results
 from scripts.run_data_audit import write_covariate_audit
 from scripts.select_task_c_threshold import threshold_grid
-from scripts.verify_external_results import read_components, verify
+from scripts.verify_external_results import (
+    ARTIFACTS,
+    EXECUTION_ONLY,
+    INTERVALS,
+    LOCK,
+    SNAPSHOT_LOCK,
+    read_components,
+    verify,
+)
 from src.data import metadata
 from src.data.expression import read_geo_series_matrix
 from src.data.provenance import artifact_sha256
@@ -22,10 +33,43 @@ def test_active_external_snapshot_replays_saved_predictions(root):
     assert verify(root)["locked_threshold"] == pytest.approx(0.41)
 
 
-def test_external_snapshot_rejects_a_different_execution_lock(root, monkeypatch):
-    monkeypatch.setattr(verify_external_results, "SNAPSHOT_LOCK", "pyproject.toml")
+def external_evidence_copy(root: Path, target: Path, mode: str) -> Path:
+    """Copy the external evidence in the given mode, whichever mode the repository is in."""
+    report = json.loads((root / verify_external_results.REPORT).read_text(encoding="utf-8"))
+    digests = report["evidence"]["sha256"]
+    names = (set(ARTIFACTS.values()) | set(digests)) - EXECUTION_ONLY
+    names |= {
+        INTERVALS, LOCK, SNAPSHOT_LOCK, "reports/external_validation_report.md",
+        "data/metadata/gse41258_samples.csv", "results/tables/table_6_external_validation.csv",
+        "results/tables/table_9_external_validation.csv",
+    }
+    for name in names:
+        (target / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / name, target / name)
+    report["evidence"]["mode"] = mode
+    if mode == "model_execution":
+        for name in EXECUTION_ONLY:
+            (target / name).parent.mkdir(parents=True, exist_ok=True)
+            (target / name).write_bytes(b"stand-in for a matrix or model")
+            digests[name] = artifact_sha256(target / name)
+    ran_with = SNAPSHOT_LOCK if mode == "model_execution_snapshot" else LOCK
+    digests[LOCK] = artifact_sha256(target / ran_with)
+    (target / verify_external_results.REPORT).write_text(json.dumps(report), encoding="utf-8")
+    return target
+
+
+@pytest.mark.parametrize(
+    ("mode", "checked", "ignored"),
+    [("model_execution_snapshot", SNAPSHOT_LOCK, LOCK), ("model_execution", LOCK, SNAPSHOT_LOCK)],
+)
+def test_external_evidence_rejects_a_different_execution_lock(root, tmp_path, mode, checked, ignored):
+    """A snapshot is bound to the lock it ran with; a fresh run is bound to the current lock."""
+    copy = external_evidence_copy(root, tmp_path, mode)
+    (copy / ignored).write_text("changed\n", encoding="utf-8")
+    assert verify(copy)["locked_threshold"] == pytest.approx(0.41)
+    (copy / checked).write_text("changed\n", encoding="utf-8")
     with pytest.raises(ValueError, match="hash mismatch for requirements-lock.txt"):
-        verify(root)
+        verify(copy)
 
 
 def test_manuscript_and_primary_figure_use_current_external_evidence(root):

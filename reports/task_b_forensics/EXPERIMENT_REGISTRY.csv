@@ -1,0 +1,21 @@
+id,evaluation,status,artifact
+TASK-B-REPLAY-02,Pinned archive forensic replay,TESTED,results/TASK-B-REPLAY-02/hosted_summary.json
+TASK-B-DESIGN-02,Rank and overlap diagnostic,TESTED,results/TASK-B-DESIGN-02/design.json
+NEST-CAL-B-02,Real fully nested grouped calibration,TESTED,results/NEST-CAL-B-02/run.json
+HANDLE-B-02,Independent paired handling signature,TESTED,results/HANDLE-B-02/run.json
+SPATIAL-B-02,Paired surgical spatial exploration,TESTED,results/SPATIAL-B-02/run.json
+GSE4107-REPLAY-02,"Fixed retrospective, exposed external sensitivity",TESTED,results/GSE4107-REPLAY-02/run.json
+GSE4107-SHIFT-02,Descriptive external probability-scale investigation,TESTED,results/GSE4107-SHIFT-02/run.json
+ROBUST-B-02,"Negative control, learning curve and simulation",TESTED,results/ROBUST-B-02/run.json
+TASK-B-MATCHED,Truly independent acquisition-matched CRC effect,BLOCKED,reports/task_b_forensics/EXTERNAL_VALIDATION_REPORT.md
+TASK-B-RECHECK-03,"Independent recalculation of stored metrics, donor influence, stability and class convention",TESTED,results/TASK-B-RECHECK-03/run.json
+TASK-B-ARCHIVE-03,Task B predictions preserved from expiring artifacts and affected metrics restated,TESTED,results/TASK-B-ARCHIVE-03/run.json
+CEL-HEADER-03,"Plate, hybridisation and scan fields from CEL headers against class",TESTED,results/CEL-HEADER-03/run.json
+TASK-B-GAP-03,"Training optimism, plate held out, joint normalisation and random panels",TESTED,results/TASK-B-GAP-03/run.json
+IKUTA-DEG-03,Eligible donors and gene directions from public Ikuta tables; summary evidence only,TESTED,results/IKUTA-DEG-03/run.json
+NEST-CAL-B-02 rerun,Byte-identical rebuild from raw CEL (8 of 8 tables),TESTED,reports/task_b_forensics/RESEARCH_STATE.md
+DEV-PM-01 rerun,Byte-identical rebuild from raw CEL (4 of 4 tables),TESTED,reports/task_b_forensics/RESEARCH_STATE.md
+ROBUST-B-02 rerun,Byte-identical rebuild from raw CEL (4 of 4 tables),TESTED,reports/task_b_forensics/RESEARCH_STATE.md
+SCAN-UPC,Established single-array normalisation,NOT RUN,reports/study_release/ASSAY_FEASIBILITY.md
+FULL-DATA-TESTS-03,28 tests that need joint-RMA outputs,NOT RUN,reports/task_b_forensics/RESEARCH_STATE.md
+HOSTED-METRICS-03,"All hosted metric files preserved; Tasks A and C recalculated, no new model fitted",TESTED,results/HOSTED-METRICS-03/run.json

@@ -1,0 +1,5 @@
+dataset,tissue_class,acquisition,location,batch,arrays
+GSE44076,adjacent_normal,surgical resection,Left,,60
+GSE44076,adjacent_normal,surgical resection,Right,,38
+GSE44076,healthy,colonoscopy,Left,,23
+GSE44076,healthy,colonoscopy,Right,,27

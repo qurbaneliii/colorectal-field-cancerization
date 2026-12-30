@@ -1,0 +1,565 @@
+accession,geo_accession,donor,group,subgroup,site,fraction,distance_cm,procurement,procurement_source,age,sex,platform,column
+GSE315715,GSM9435610,Tumor_01,tumor,,colon,,,surgical_resection,"Paper PMC13813600, Sample collection",86,F,GPL24676,GSM9435610_Tumor_01
+GSE315715,GSM9435611,Tumor_02,tumor,,rectum,,,surgical_resection,"Paper PMC13813600, Sample collection",65,M,GPL24676,GSM9435611_Tumor_02
+GSE315715,GSM9435612,Tumor_04,tumor,,colon,,,surgical_resection,"Paper PMC13813600, Sample collection",77,F,GPL24676,GSM9435612_Tumor_04
+GSE315715,GSM9435613,Tumor_05,tumor,,colon,,,surgical_resection,"Paper PMC13813600, Sample collection",39,F,GPL24676,GSM9435613_Tumor_05
+GSE315715,GSM9435614,Tumor_06,tumor,,colon,,,surgical_resection,"Paper PMC13813600, Sample collection",76,M,GPL24676,GSM9435614_Tumor_06
+GSE315715,GSM9435615,Tumor_09,tumor,,colon,,,surgical_resection,"Paper PMC13813600, Sample collection",73,M,GPL24676,GSM9435615_Tumor_09
+GSE315715,GSM9435616,Tumor_10,tumor,,colon,,,surgical_resection,"Paper PMC13813600, Sample collection",82,M,GPL24676,GSM9435616_Tumor_10
+GSE315715,GSM9435617,Tumor_01,crc_adjacent,,colon,,5,surgical_resection,"Paper PMC13813600, Sample collection",86,F,GPL24676,GSM9435617_TumorMucosa_01
+GSE315715,GSM9435618,Tumor_02,crc_adjacent,,rectum,,5,surgical_resection,"Paper PMC13813600, Sample collection",65,M,GPL24676,GSM9435618_TumorMucosa_02
+GSE315715,GSM9435619,Tumor_04,crc_adjacent,,colon,,5,surgical_resection,"Paper PMC13813600, Sample collection",77,F,GPL24676,GSM9435619_TumorMucosa_04
+GSE315715,GSM9435620,Tumor_05,crc_adjacent,,colon,,5,surgical_resection,"Paper PMC13813600, Sample collection",39,F,GPL24676,GSM9435620_TumorMucosa_05
+GSE315715,GSM9435621,Tumor_06,crc_adjacent,,colon,,5,surgical_resection,"Paper PMC13813600, Sample collection",76,M,GPL24676,GSM9435621_TumorMucosa_06
+GSE315715,GSM9435622,Tumor_09,crc_adjacent,,colon,,5,surgical_resection,"Paper PMC13813600, Sample collection",73,M,GPL24676,GSM9435622_TumorMucosa_09
+GSE315715,GSM9435623,Tumor_10,crc_adjacent,,colon,,5,surgical_resection,"Paper PMC13813600, Sample collection",82,M,GPL24676,GSM9435623_TumorMucosa_10
+GSE315715,GSM9435624,Adenoma_90,adenoma,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",60,M,GPL24676,GSM9435624_Adenoma_90
+GSE315715,GSM9435625,Adenoma_97,adenoma,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",64,M,GPL24676,GSM9435625_Adenoma_97
+GSE315715,GSM9435626,Adenoma_79,adenoma,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",61,M,GPL24676,GSM9435626_Adenoma_79
+GSE315715,GSM9435627,Adenoma_65,adenoma,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",56,M,GPL24676,GSM9435627_Adenoma_65
+GSE315715,GSM9435628,Adenoma_63,adenoma,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",50,F,GPL24676,GSM9435628_Adenoma_63
+GSE315715,GSM9435629,Adenoma_47,adenoma,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",63,M,GPL24676,GSM9435629_Adenoma_47
+GSE315715,GSM9435630,Adenoma_45,adenoma,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",58,M,GPL24676,GSM9435630_Adenoma_45
+GSE315715,GSM9435631,Adenoma_28,adenoma,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",69,F,GPL24676,GSM9435631_Adenoma_28
+GSE315715,GSM9435632,Adenoma_88,adenoma,,rectum,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",70,M,GPL24676,GSM9435632_Adenoma_88
+GSE315715,GSM9435633,Adenoma_96,adenoma,,rectum,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",61,M,GPL24676,GSM9435633_Adenoma_96
+GSE315715,GSM9435634,Adenoma_76,adenoma,,rectum,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",60,M,GPL24676,GSM9435634_Adenoma_76
+GSE315715,GSM9435635,Adenoma_54,adenoma,,rectum,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",60,M,GPL24676,GSM9435635_Adenoma_54
+GSE315715,GSM9435636,Adenoma_39,adenoma,,rectum,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",52,M,GPL24676,GSM9435636_Adenoma_39
+GSE315715,GSM9435637,Adenoma_37,adenoma,,rectum,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",53,M,GPL24676,GSM9435637_Adenoma_37
+GSE315715,GSM9435638,Adenoma_13,adenoma,,rectum,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",61,M,GPL24676,GSM9435638_Adenoma_13
+GSE315715,GSM9435639,Adenoma_09,adenoma,,rectum,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",56,F,GPL24676,GSM9435639_Adenoma_09
+GSE315715,GSM9435640,Adenoma_90,adenoma_adjacent,,colon,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",60,M,GPL24676,GSM9435640_AdenomaMucosa_90
+GSE315715,GSM9435641,Adenoma_97,adenoma_adjacent,,colon,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",64,M,GPL24676,GSM9435641_AdenomaMucosa_97
+GSE315715,GSM9435642,Adenoma_79,adenoma_adjacent,,colon,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",61,M,GPL24676,GSM9435642_AdenomaMucosa_79
+GSE315715,GSM9435643,Adenoma_65,adenoma_adjacent,,colon,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",56,M,GPL24676,GSM9435643_AdenomaMucosa_65
+GSE315715,GSM9435644,Adenoma_63,adenoma_adjacent,,colon,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",50,F,GPL24676,GSM9435644_AdenomaMucosa_63
+GSE315715,GSM9435645,Adenoma_47,adenoma_adjacent,,colon,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",63,M,GPL24676,GSM9435645_AdenomaMucosa_47
+GSE315715,GSM9435646,Adenoma_45,adenoma_adjacent,,colon,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",58,M,GPL24676,GSM9435646_AdenomaMucosa_45
+GSE315715,GSM9435647,Adenoma_28,adenoma_adjacent,,colon,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",69,F,GPL24676,GSM9435647_AdenomaMucosa_28
+GSE315715,GSM9435648,Adenoma_88,adenoma_adjacent,,rectum,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",70,M,GPL24676,GSM9435648_AdenomaMucosa_88
+GSE315715,GSM9435649,Adenoma_96,adenoma_adjacent,,rectum,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",61,M,GPL24676,GSM9435649_AdenomaMucosa_96
+GSE315715,GSM9435650,Adenoma_76,adenoma_adjacent,,rectum,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",60,M,GPL24676,GSM9435650_AdenomaMucosa_76
+GSE315715,GSM9435651,Adenoma_54,adenoma_adjacent,,rectum,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",60,M,GPL24676,GSM9435651_AdenomaMucosa_54
+GSE315715,GSM9435652,Adenoma_39,adenoma_adjacent,,rectum,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",52,M,GPL24676,GSM9435652_AdenomaMucosa_39
+GSE315715,GSM9435653,Adenoma_37,adenoma_adjacent,,rectum,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",53,M,GPL24676,GSM9435653_AdenomaMucosa_37
+GSE315715,GSM9435654,Adenoma_13,adenoma_adjacent,,rectum,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",61,M,GPL24676,GSM9435654_AdenomaMucosa_13
+GSE315715,GSM9435655,Adenoma_09,adenoma_adjacent,,rectum,,5,endoscopic_biopsy,"Paper PMC13813600, Sample collection",56,F,GPL24676,GSM9435655_AdenomaMucosa_09
+GSE315715,GSM9435656,Control_02,healthy,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",55,M,GPL24676,GSM9435656_Control_02
+GSE315715,GSM9435657,Control_03,healthy,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",56,F,GPL24676,GSM9435657_Control_03
+GSE315715,GSM9435658,Control_04,healthy,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",40,M,GPL24676,GSM9435658_Control_04
+GSE315715,GSM9435659,Control_05,healthy,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",55,F,GPL24676,GSM9435659_Control_05
+GSE315715,GSM9435660,Control_06,healthy,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",57,F,GPL24676,GSM9435660_Control_06
+GSE315715,GSM9435661,Control_07,healthy,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",44,M,GPL24676,GSM9435661_Control_07
+GSE315715,GSM9435662,Control_08,healthy,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",50,M,GPL24676,GSM9435662_Control_08
+GSE315715,GSM9435663,Control_09,healthy,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",61,M,GPL24676,GSM9435663_Control_09
+GSE315715,GSM9435664,Control_10,healthy,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",61,F,GPL24676,GSM9435664_Control_10
+GSE315715,GSM9435665,Control_003,healthy,,colon,,,endoscopic_biopsy,"Paper PMC13813600, Sample collection",50,M,GPL24676,GSM9435665_Control_003
+GSE76987,GSM2042103,P76,polyp_uninvolved,Sporadic,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-1
+GSE76987,GSM2042104,P101,polyp_uninvolved,Sporadic,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-2
+GSE76987,GSM2042105,P102,polyp_uninvolved,Sporadic,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-3
+GSE76987,GSM2042106,P103,polyp_uninvolved,Sporadic,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-4
+GSE76987,GSM2042107,P104,polyp_uninvolved,Sporadic,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-5
+GSE76987,GSM2042108,P109,polyp_uninvolved,Sporadic,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-6
+GSE76987,GSM2042109,P111,polyp_uninvolved,Sporadic,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-7
+GSE76987,GSM2042110,P200,polyp_uninvolved,Sporadic,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-8
+GSE76987,GSM2042111,P203,polyp_uninvolved,Sporadic,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-9
+GSE76987,GSM2042112,P144,polyp_uninvolved,Sporadic,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-10
+GSE76987,GSM2042113,P14,polyp_uninvolved,Serrated Polyposis,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-11
+GSE76987,GSM2042114,P11,polyp_uninvolved,Serrated Polyposis,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-12
+GSE76987,GSM2042115,P13,polyp_uninvolved,Serrated Polyposis,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-13
+GSE76987,GSM2042116,P15,polyp_uninvolved,Serrated Polyposis,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-14
+GSE76987,GSM2042117,P17,polyp_uninvolved,Serrated Polyposis,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UR-15
+GSE76987,GSM2042118,P18,polyp_uninvolved,Serrated Polyposis,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UL-1
+GSE76987,GSM2042119,P100,polyp_uninvolved,Sporadic,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UL-2
+GSE76987,GSM2042120,P111,polyp_uninvolved,Sporadic,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UL-3
+GSE76987,GSM2042121,P105,polyp_uninvolved,Sporadic,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UL-4
+GSE76987,GSM2042122,P133,polyp_uninvolved,Sporadic,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UL-5
+GSE76987,GSM2042123,P144,polyp_uninvolved,Sporadic,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,UL-6
+GSE76987,GSM2042124,P71,healthy,Control,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CR-1
+GSE76987,GSM2042125,P72,healthy,Control,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CR-2
+GSE76987,GSM2042126,P74,healthy,Control,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CR-3
+GSE76987,GSM2042127,P81,healthy,Control,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CR-4
+GSE76987,GSM2042128,P84,healthy,Control,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CR-5
+GSE76987,GSM2042129,P85,healthy,Control,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CR-6
+GSE76987,GSM2042130,P86,healthy,Control,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CR-7
+GSE76987,GSM2042131,P87,healthy,Control,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CR-8
+GSE76987,GSM2042132,P88,healthy,Control,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CR-9
+GSE76987,GSM2042133,P89,healthy,Control,right,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CR-10
+GSE76987,GSM2042134,P71,healthy,Control,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CL-1
+GSE76987,GSM2042135,P72,healthy,Control,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CL-2
+GSE76987,GSM2042136,P74,healthy,Control,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CL-3
+GSE76987,GSM2042137,P81,healthy,Control,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CL-4
+GSE76987,GSM2042138,P84,healthy,Control,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CL-5
+GSE76987,GSM2042139,P85,healthy,Control,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CL-6
+GSE76987,GSM2042140,P86,healthy,Control,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CL-7
+GSE76987,GSM2042141,P87,healthy,Control,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CL-8
+GSE76987,GSM2042142,P88,healthy,Control,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CL-9
+GSE76987,GSM2042143,P89,healthy,Control,left,,,endoscopic_biopsy,"Paper PMC4941619, Methods",,,GPL11154,CL-10
+GSE23194,GSM570810,NOR24,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570810
+GSE23194,GSM570811,NOR27,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570811
+GSE23194,GSM570812,NOR28,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570812
+GSE23194,GSM570813,NOR29,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570813
+GSE23194,GSM570814,NORA,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570814
+GSE23194,GSM570815,NORI,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570815
+GSE23194,GSM570816,NORB,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570816
+GSE23194,GSM570817,NORC,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570817
+GSE23194,GSM570818,NORE,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570818
+GSE23194,GSM570819,NORM,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570819
+GSE23194,GSM570820,NORL,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570820
+GSE23194,GSM570821,MCRC4,prior_crc,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570821
+GSE23194,GSM570822,MCRC7,prior_crc,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570822
+GSE23194,GSM570823,MCRC12,prior_crc,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570823
+GSE23194,GSM570824,MCRC17,prior_crc,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570824
+GSE23194,GSM570825,NOR26,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570825
+GSE23194,GSM570826,MCRC33,prior_crc,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL570,GSM570826
+GSE23011,GSM567762,HNORPC30,lynch_carrier,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL6883,GSM567762
+GSE23011,GSM567763,HNORPC31,lynch_carrier,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL6883,GSM567763
+GSE23011,GSM567764,HNORPC22,lynch_carrier,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL6883,GSM567764
+GSE23011,GSM567765,HNORPC23,lynch_carrier,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL6883,GSM567765
+GSE23011,GSM567766,M-CRC38,prior_crc,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL6883,GSM567766
+GSE23011,GSM567767,M-CRC49,prior_crc,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL6883,GSM567767
+GSE23011,GSM567768,M-CRC50,prior_crc,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL6883,GSM567768
+GSE23011,GSM567769,M-CRC9,prior_crc,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL6883,GSM567769
+GSE23011,GSM567770,NOR10,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL6883,GSM567770
+GSE23011,GSM567771,NOR11,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL6883,GSM567771
+GSE23011,GSM567772,NOR13,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL6883,GSM567772
+GSE23011,GSM567773,NOR6,healthy,,unverified,,,endoscopic_biopsy,GEO series summary: endoscopic biopsies,,F,GPL6883,GSM567773
+GSE97689,GSM2575473,PX1,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575473
+GSE97689,GSM2575474,PX1,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575474
+GSE97689,GSM2575475,PX1,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575475
+GSE97689,GSM2575476,PX1,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575476
+GSE97689,GSM2575477,PX2,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575477
+GSE97689,GSM2575478,PX2,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575478
+GSE97689,GSM2575479,PX2,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575479
+GSE97689,GSM2575480,PX2,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575480
+GSE97689,GSM2575481,PX3,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575481
+GSE97689,GSM2575482,PX3,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575482
+GSE97689,GSM2575483,PX3,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575483
+GSE97689,GSM2575484,PX3,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575484
+GSE97689,GSM2575485,PX4,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575485
+GSE97689,GSM2575486,PX4,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575486
+GSE97689,GSM2575487,PX4,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575487
+GSE97689,GSM2575488,PX4,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575488
+GSE97689,GSM2575489,PX5,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575489
+GSE97689,GSM2575490,PX5,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575490
+GSE97689,GSM2575491,PX5,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575491
+GSE97689,GSM2575492,PX5,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575492
+GSE97689,GSM2575493,PX6,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575493
+GSE97689,GSM2575494,PX6,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575494
+GSE97689,GSM2575495,PX6,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575495
+GSE97689,GSM2575496,PX6,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575496
+GSE97689,GSM2575497,PX7,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575497
+GSE97689,GSM2575498,PX7,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575498
+GSE97689,GSM2575499,PX7,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575499
+GSE97689,GSM2575500,PX7,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575500
+GSE97689,GSM2575501,PX8,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575501
+GSE97689,GSM2575502,PX8,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575502
+GSE97689,GSM2575503,PX8,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575503
+GSE97689,GSM2575504,PX8,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575504
+GSE97689,GSM2575505,PX9,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575505
+GSE97689,GSM2575506,PX9,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575506
+GSE97689,GSM2575507,PX9,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575507
+GSE97689,GSM2575508,PX9,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575508
+GSE97689,GSM2575509,PX10,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575509
+GSE97689,GSM2575510,PX10,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575510
+GSE97689,GSM2575511,PX10,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575511
+GSE97689,GSM2575512,PX10,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575512
+GSE97689,GSM2575513,PX11,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575513
+GSE97689,GSM2575514,PX11,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575514
+GSE97689,GSM2575515,PX11,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575515
+GSE97689,GSM2575516,PX11,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575516
+GSE97689,GSM2575517,PX12,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575517
+GSE97689,GSM2575518,PX12,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575518
+GSE97689,GSM2575519,PX12,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575519
+GSE97689,GSM2575520,PX12,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575520
+GSE97689,GSM2575521,PX13,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575521
+GSE97689,GSM2575522,PX13,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575522
+GSE97689,GSM2575523,PX13,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575523
+GSE97689,GSM2575524,PX13,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575524
+GSE97689,GSM2575525,PX14,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575525
+GSE97689,GSM2575526,PX14,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575526
+GSE97689,GSM2575527,PX14,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575527
+GSE97689,GSM2575528,PX14,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575528
+GSE97689,GSM2575529,PX15,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575529
+GSE97689,GSM2575530,PX15,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575530
+GSE97689,GSM2575531,PX15,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575531
+GSE97689,GSM2575532,PX15,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575532
+GSE97689,GSM2575533,PX16,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575533
+GSE97689,GSM2575534,PX16,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575534
+GSE97689,GSM2575535,PX16,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575535
+GSE97689,GSM2575536,PX16,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575536
+GSE97689,GSM2575537,PX17,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575537
+GSE97689,GSM2575538,PX17,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575538
+GSE97689,GSM2575539,PX17,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575539
+GSE97689,GSM2575540,PX17,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575540
+GSE97689,GSM2575541,PX18,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575541
+GSE97689,GSM2575542,PX18,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575542
+GSE97689,GSM2575543,PX18,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575543
+GSE97689,GSM2575544,PX18,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575544
+GSE97689,GSM2575545,PX19,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575545
+GSE97689,GSM2575546,PX19,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575546
+GSE97689,GSM2575547,PX19,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575547
+GSE97689,GSM2575548,PX19,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575548
+GSE97689,GSM2575549,PX20,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575549
+GSE97689,GSM2575550,PX20,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575550
+GSE97689,GSM2575551,PX20,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575551
+GSE97689,GSM2575552,PX20,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575552
+GSE97689,GSM2575553,PX21,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575553
+GSE97689,GSM2575554,PX21,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575554
+GSE97689,GSM2575555,PX21,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575555
+GSE97689,GSM2575556,PX21,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575556
+GSE97689,GSM2575557,PX22,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575557
+GSE97689,GSM2575558,PX22,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575558
+GSE97689,GSM2575559,PX22,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575559
+GSE97689,GSM2575560,PX22,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575560
+GSE97689,GSM2575561,PX23,far,,unverified,top,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575561
+GSE97689,GSM2575562,PX23,far,,unverified,bottom,>=20,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575562
+GSE97689,GSM2575563,PX23,near,,unverified,top,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575563
+GSE97689,GSM2575564,PX23,near,,unverified,bottom,adjacent,unverified,Not stated in GEO or the abstract (PMID 29885515); paper is paywalled,,,GPL6244,GSM2575564
+GSE90627,GSM2409506,R1,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",55,female,GPL17077,GSM2409506
+GSE90627,GSM2409507,R2,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",50,female,GPL17077,GSM2409507
+GSE90627,GSM2409508,R3,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",64,male,GPL17077,GSM2409508
+GSE90627,GSM2409509,R4,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",67,male,GPL17077,GSM2409509
+GSE90627,GSM2409510,R5,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",59,male,GPL17077,GSM2409510
+GSE90627,GSM2409511,R6,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",48,male,GPL17077,GSM2409511
+GSE90627,GSM2409512,R7,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",47,male,GPL17077,GSM2409512
+GSE90627,GSM2409513,R8,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",60,female,GPL17077,GSM2409513
+GSE90627,GSM2409514,R9,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",43,male,GPL17077,GSM2409514
+GSE90627,GSM2409515,R10,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",62,male,GPL17077,GSM2409515
+GSE90627,GSM2409516,R11,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",39,female,GPL17077,GSM2409516
+GSE90627,GSM2409517,R12,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",68,female,GPL17077,GSM2409517
+GSE90627,GSM2409518,R13,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",71,male,GPL17077,GSM2409518
+GSE90627,GSM2409519,R14,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",68,male,GPL17077,GSM2409519
+GSE90627,GSM2409520,R15,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",50,male,GPL17077,GSM2409520
+GSE90627,GSM2409521,R16,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",79,male,GPL17077,GSM2409521
+GSE90627,GSM2409522,R17,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",47,male,GPL17077,GSM2409522
+GSE90627,GSM2409523,R18,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",66,female,GPL17077,GSM2409523
+GSE90627,GSM2409524,R19,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",76,male,GPL17077,GSM2409524
+GSE90627,GSM2409525,R20,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",59,female,GPL17077,GSM2409525
+GSE90627,GSM2409526,R21,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",43,male,GPL17077,GSM2409526
+GSE90627,GSM2409527,R22,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",69,female,GPL17077,GSM2409527
+GSE90627,GSM2409528,R23,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",46,female,GPL17077,GSM2409528
+GSE90627,GSM2409529,R24,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",74,male,GPL17077,GSM2409529
+GSE90627,GSM2409530,R25,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",56,male,GPL17077,GSM2409530
+GSE90627,GSM2409531,R26,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",74,female,GPL17077,GSM2409531
+GSE90627,GSM2409532,R27,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",27,female,GPL17077,GSM2409532
+GSE90627,GSM2409533,R28,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",63,male,GPL17077,GSM2409533
+GSE90627,GSM2409534,R29,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",63,female,GPL17077,GSM2409534
+GSE90627,GSM2409535,R30,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",41,female,GPL17077,GSM2409535
+GSE90627,GSM2409536,R31,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",70,male,GPL17077,GSM2409536
+GSE90627,GSM2409537,R32,proximal,,rectum,,resection_end,surgical_resection,"Paper PMC5617410, Methods",70,male,GPL17077,GSM2409537
+GSE90627,GSM2409538,R1,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",55,female,GPL17077,GSM2409538
+GSE90627,GSM2409539,R2,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",50,female,GPL17077,GSM2409539
+GSE90627,GSM2409540,R3,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",64,male,GPL17077,GSM2409540
+GSE90627,GSM2409541,R4,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",67,male,GPL17077,GSM2409541
+GSE90627,GSM2409542,R5,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",59,male,GPL17077,GSM2409542
+GSE90627,GSM2409543,R6,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",48,male,GPL17077,GSM2409543
+GSE90627,GSM2409544,R7,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",47,male,GPL17077,GSM2409544
+GSE90627,GSM2409545,R8,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",60,female,GPL17077,GSM2409545
+GSE90627,GSM2409546,R9,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",43,male,GPL17077,GSM2409546
+GSE90627,GSM2409547,R10,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",62,male,GPL17077,GSM2409547
+GSE90627,GSM2409548,R11,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",39,female,GPL17077,GSM2409548
+GSE90627,GSM2409549,R12,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",68,female,GPL17077,GSM2409549
+GSE90627,GSM2409550,R13,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",71,male,GPL17077,GSM2409550
+GSE90627,GSM2409551,R14,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",68,male,GPL17077,GSM2409551
+GSE90627,GSM2409552,R15,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",50,male,GPL17077,GSM2409552
+GSE90627,GSM2409553,R16,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",79,male,GPL17077,GSM2409553
+GSE90627,GSM2409554,R17,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",47,male,GPL17077,GSM2409554
+GSE90627,GSM2409555,R18,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",66,female,GPL17077,GSM2409555
+GSE90627,GSM2409556,R19,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",76,male,GPL17077,GSM2409556
+GSE90627,GSM2409557,R20,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",59,female,GPL17077,GSM2409557
+GSE90627,GSM2409558,R21,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",43,male,GPL17077,GSM2409558
+GSE90627,GSM2409559,R22,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",69,female,GPL17077,GSM2409559
+GSE90627,GSM2409560,R23,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",46,female,GPL17077,GSM2409560
+GSE90627,GSM2409561,R24,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",74,male,GPL17077,GSM2409561
+GSE90627,GSM2409562,R25,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",56,male,GPL17077,GSM2409562
+GSE90627,GSM2409563,R26,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",74,female,GPL17077,GSM2409563
+GSE90627,GSM2409564,R27,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",27,female,GPL17077,GSM2409564
+GSE90627,GSM2409565,R28,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",63,male,GPL17077,GSM2409565
+GSE90627,GSM2409566,R29,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",63,female,GPL17077,GSM2409566
+GSE90627,GSM2409567,R30,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",41,female,GPL17077,GSM2409567
+GSE90627,GSM2409568,R31,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",70,male,GPL17077,GSM2409568
+GSE90627,GSM2409569,R32,n5,,rectum,,5,surgical_resection,"Paper PMC5617410, Methods",70,male,GPL17077,GSM2409569
+GSE90627,GSM2409570,R1,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",55,female,GPL17077,GSM2409570
+GSE90627,GSM2409571,R2,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",50,female,GPL17077,GSM2409571
+GSE90627,GSM2409572,R3,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",64,male,GPL17077,GSM2409572
+GSE90627,GSM2409573,R4,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",67,male,GPL17077,GSM2409573
+GSE90627,GSM2409574,R5,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",59,male,GPL17077,GSM2409574
+GSE90627,GSM2409575,R6,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",48,male,GPL17077,GSM2409575
+GSE90627,GSM2409576,R7,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",47,male,GPL17077,GSM2409576
+GSE90627,GSM2409577,R8,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",60,female,GPL17077,GSM2409577
+GSE90627,GSM2409578,R9,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",43,male,GPL17077,GSM2409578
+GSE90627,GSM2409579,R10,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",62,male,GPL17077,GSM2409579
+GSE90627,GSM2409580,R11,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",39,female,GPL17077,GSM2409580
+GSE90627,GSM2409581,R12,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",68,female,GPL17077,GSM2409581
+GSE90627,GSM2409582,R13,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",71,male,GPL17077,GSM2409582
+GSE90627,GSM2409583,R14,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",68,male,GPL17077,GSM2409583
+GSE90627,GSM2409584,R15,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",50,male,GPL17077,GSM2409584
+GSE90627,GSM2409585,R16,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",79,male,GPL17077,GSM2409585
+GSE90627,GSM2409586,R17,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",47,male,GPL17077,GSM2409586
+GSE90627,GSM2409587,R18,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",66,female,GPL17077,GSM2409587
+GSE90627,GSM2409588,R19,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",76,male,GPL17077,GSM2409588
+GSE90627,GSM2409589,R20,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",59,female,GPL17077,GSM2409589
+GSE90627,GSM2409590,R21,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",43,male,GPL17077,GSM2409590
+GSE90627,GSM2409591,R22,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",69,female,GPL17077,GSM2409591
+GSE90627,GSM2409592,R23,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",46,female,GPL17077,GSM2409592
+GSE90627,GSM2409593,R24,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",74,male,GPL17077,GSM2409593
+GSE90627,GSM2409594,R25,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",56,male,GPL17077,GSM2409594
+GSE90627,GSM2409595,R26,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",74,female,GPL17077,GSM2409595
+GSE90627,GSM2409596,R27,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",27,female,GPL17077,GSM2409596
+GSE90627,GSM2409597,R28,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",63,male,GPL17077,GSM2409597
+GSE90627,GSM2409598,R29,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",63,female,GPL17077,GSM2409598
+GSE90627,GSM2409599,R30,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",41,female,GPL17077,GSM2409599
+GSE90627,GSM2409600,R31,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",70,male,GPL17077,GSM2409600
+GSE90627,GSM2409601,R32,n1,,rectum,,1,surgical_resection,"Paper PMC5617410, Methods",70,male,GPL17077,GSM2409601
+GSE90627,GSM2409602,R1,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",55,female,GPL17077,GSM2409602
+GSE90627,GSM2409603,R2,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",50,female,GPL17077,GSM2409603
+GSE90627,GSM2409604,R3,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",64,male,GPL17077,GSM2409604
+GSE90627,GSM2409605,R4,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",67,male,GPL17077,GSM2409605
+GSE90627,GSM2409606,R5,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",59,male,GPL17077,GSM2409606
+GSE90627,GSM2409607,R6,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",48,male,GPL17077,GSM2409607
+GSE90627,GSM2409608,R7,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",47,male,GPL17077,GSM2409608
+GSE90627,GSM2409609,R8,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",60,female,GPL17077,GSM2409609
+GSE90627,GSM2409610,R9,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",43,male,GPL17077,GSM2409610
+GSE90627,GSM2409611,R10,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",62,male,GPL17077,GSM2409611
+GSE90627,GSM2409612,R11,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",39,female,GPL17077,GSM2409612
+GSE90627,GSM2409613,R12,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",68,female,GPL17077,GSM2409613
+GSE90627,GSM2409614,R13,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",71,male,GPL17077,GSM2409614
+GSE90627,GSM2409615,R14,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",68,male,GPL17077,GSM2409615
+GSE90627,GSM2409616,R15,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",50,male,GPL17077,GSM2409616
+GSE90627,GSM2409617,R16,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",79,male,GPL17077,GSM2409617
+GSE90627,GSM2409618,R17,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",47,male,GPL17077,GSM2409618
+GSE90627,GSM2409619,R18,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",66,female,GPL17077,GSM2409619
+GSE90627,GSM2409620,R19,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",76,male,GPL17077,GSM2409620
+GSE90627,GSM2409621,R20,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",59,female,GPL17077,GSM2409621
+GSE90627,GSM2409622,R21,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",43,male,GPL17077,GSM2409622
+GSE90627,GSM2409623,R22,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",69,female,GPL17077,GSM2409623
+GSE90627,GSM2409624,R23,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",46,female,GPL17077,GSM2409624
+GSE90627,GSM2409625,R24,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",74,male,GPL17077,GSM2409625
+GSE90627,GSM2409626,R25,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",56,male,GPL17077,GSM2409626
+GSE90627,GSM2409627,R26,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",74,female,GPL17077,GSM2409627
+GSE90627,GSM2409628,R27,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",27,female,GPL17077,GSM2409628
+GSE90627,GSM2409629,R28,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",63,male,GPL17077,GSM2409629
+GSE90627,GSM2409630,R29,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",63,female,GPL17077,GSM2409630
+GSE90627,GSM2409631,R30,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",41,female,GPL17077,GSM2409631
+GSE90627,GSM2409632,R31,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",70,male,GPL17077,GSM2409632
+GSE90627,GSM2409633,R32,tumor,,rectum,,0,surgical_resection,"Paper PMC5617410, Methods",70,male,GPL17077,GSM2409633
+GSE20916,GSM523282,female_64_sigmoid_surgery,crc_adjacent,,sigmoid,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",64,female,GPL570,GSM523282
+GSE20916,GSM523286,female_50_sigmoid_colonoscopy,healthy,,sigmoid,,,endoscopic_biopsy,"GEO protocol field and paper PMC2948500, Methods",50,female,GPL570,GSM523286
+GSE20916,GSM523289,male_74_ascending_surgery,crc_adjacent,,ascending,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",74,male,GPL570,GSM523289
+GSE20916,GSM523290,female_55_caecum_colonoscopy,healthy,,caecum,,,endoscopic_biopsy,"GEO protocol field and paper PMC2948500, Methods",55,female,GPL570,GSM523290
+GSE20916,GSM523291,male_55_rectum_surgery,crc_adjacent,,rectum,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",55,male,GPL570,GSM523291
+GSE20916,GSM523297,male_69_sigmoid_surgery,crc_adjacent,,sigmoid,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",69,male,GPL570,GSM523297
+GSE20916,GSM523299,female_62_ascending_colonoscopy,healthy,,ascending,,,endoscopic_biopsy,"GEO protocol field and paper PMC2948500, Methods",62,female,GPL570,GSM523299
+GSE20916,GSM523304,male_59_rectum_surgery,crc_adjacent,,rectum,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",59,male,GPL570,GSM523304
+GSE20916,GSM523310,female_61_sigmoid_surgery,crc_adjacent,,sigmoid,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",61,female,GPL570,GSM523310
+GSE20916,GSM523311,female_61_sigmoid_surgery,crc_adjacent,,sigmoid,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",61,female,GPL570,GSM523311
+GSE20916,GSM523314,male_62_transverse_colonoscopy,healthy,,transverse,,,endoscopic_biopsy,"GEO protocol field and paper PMC2948500, Methods",62,male,GPL570,GSM523314
+GSE20916,GSM523324,female_62_sigmoid_surgery,crc_adjacent,,sigmoid,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",62,female,GPL570,GSM523324
+GSE20916,GSM523330,female_65_ascending_surgery,crc_adjacent,,ascending,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",65,female,GPL570,GSM523330
+GSE20916,GSM523338,female_71_rectum_surgery,crc_adjacent,,rectum,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",71,female,GPL570,GSM523338
+GSE20916,GSM523343,female_38_sigmoid_surgery,crc_adjacent,,sigmoid,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",38,female,GPL570,GSM523343
+GSE20916,GSM523349,male_78_rectum_surgery,crc_adjacent,,rectum,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",78,male,GPL570,GSM523349
+GSE20916,GSM523358,female_66_descending_surgery,crc_adjacent,,descending,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",66,female,GPL570,GSM523358
+GSE20916,GSM523360,female_50_rectum_colonoscopy,healthy,,rectum,,,endoscopic_biopsy,"GEO protocol field and paper PMC2948500, Methods",50,female,GPL570,GSM523360
+GSE20916,GSM523364,female_69_sigmoid_surgery,crc_adjacent,,sigmoid,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",69,female,GPL570,GSM523364
+GSE20916,GSM523365,female_51_rectum_surgery,crc_adjacent,,rectum,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",51,female,GPL570,GSM523365
+GSE20916,GSM523369,male_57_transverse_colonoscopy,healthy,,transverse,,,endoscopic_biopsy,"GEO protocol field and paper PMC2948500, Methods",57,male,GPL570,GSM523369
+GSE20916,GSM523373,female_54_sigmoid_colonoscopy,healthy,,sigmoid,,,endoscopic_biopsy,"GEO protocol field and paper PMC2948500, Methods",54,female,GPL570,GSM523373
+GSE20916,GSM523377,female_65_rectum_surgery,crc_adjacent,,rectum,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",65,female,GPL570,GSM523377
+GSE20916,GSM523382,male_77_caecum_surgery,crc_adjacent,,caecum,,,surgical_resection,"GEO protocol field and paper PMC2948500, Methods",77,male,GPL570,GSM523382
+GSE106582,GSM2843099,400072,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,76,M,GPL10558,GSM2843099
+GSE106582,GSM2843100,400072,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,76,M,GPL10558,GSM2843100
+GSE106582,GSM2843101,400152,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,34,M,GPL10558,GSM2843101
+GSE106582,GSM2843102,400152,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,34,M,GPL10558,GSM2843102
+GSE106582,GSM2843103,400200,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,53,M,GPL10558,GSM2843103
+GSE106582,GSM2843104,400216,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,56,M,GPL10558,GSM2843104
+GSE106582,GSM2843105,400216,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,56,M,GPL10558,GSM2843105
+GSE106582,GSM2843106,400240,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,62,M,GPL10558,GSM2843106
+GSE106582,GSM2843107,400240,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,62,M,GPL10558,GSM2843107
+GSE106582,GSM2843108,400264,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,65,M,GPL10558,GSM2843108
+GSE106582,GSM2843109,400280,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,48,M,GPL10558,GSM2843109
+GSE106582,GSM2843110,400288,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,69,M,GPL10558,GSM2843110
+GSE106582,GSM2843111,400288,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,69,M,GPL10558,GSM2843111
+GSE106582,GSM2843112,400296,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,73,F,GPL10558,GSM2843112
+GSE106582,GSM2843113,400408,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,77,F,GPL10558,GSM2843113
+GSE106582,GSM2843114,400408,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,77,F,GPL10558,GSM2843114
+GSE106582,GSM2843115,400448,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,52,M,GPL10558,GSM2843115
+GSE106582,GSM2843116,400456,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,53,M,GPL10558,GSM2843116
+GSE106582,GSM2843117,400488,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,78,F,GPL10558,GSM2843117
+GSE106582,GSM2843118,400600,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,55,M,GPL10558,GSM2843118
+GSE106582,GSM2843119,400688,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,42,F,GPL10558,GSM2843119
+GSE106582,GSM2843120,400688,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,42,F,GPL10558,GSM2843120
+GSE106582,GSM2843121,400704,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,57,M,GPL10558,GSM2843121
+GSE106582,GSM2843122,400704,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,57,M,GPL10558,GSM2843122
+GSE106582,GSM2843123,400712,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,43,M,GPL10558,GSM2843123
+GSE106582,GSM2843124,400728,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,59,M,GPL10558,GSM2843124
+GSE106582,GSM2843125,400728,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,59,M,GPL10558,GSM2843125
+GSE106582,GSM2843126,400872,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,74,M,GPL10558,GSM2843126
+GSE106582,GSM2843127,400896,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,69,M,GPL10558,GSM2843127
+GSE106582,GSM2843128,400896,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,69,M,GPL10558,GSM2843128
+GSE106582,GSM2843129,400992,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,52,M,GPL10558,GSM2843129
+GSE106582,GSM2843130,400992,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,52,M,GPL10558,GSM2843130
+GSE106582,GSM2843131,401000,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,59,M,GPL10558,GSM2843131
+GSE106582,GSM2843132,401000,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,59,M,GPL10558,GSM2843132
+GSE106582,GSM2843133,401088,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,56,M,GPL10558,GSM2843133
+GSE106582,GSM2843134,401120,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,65,M,GPL10558,GSM2843134
+GSE106582,GSM2843135,401144,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,75,M,GPL10558,GSM2843135
+GSE106582,GSM2843136,401144,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,75,M,GPL10558,GSM2843136
+GSE106582,GSM2843137,401176,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,70,M,GPL10558,GSM2843137
+GSE106582,GSM2843138,401200,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,65,F,GPL10558,GSM2843138
+GSE106582,GSM2843139,401248,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,72,F,GPL10558,GSM2843139
+GSE106582,GSM2843140,401248,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,72,F,GPL10558,GSM2843140
+GSE106582,GSM2843141,401288,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,70,M,GPL10558,GSM2843141
+GSE106582,GSM2843142,401304,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,67,F,GPL10558,GSM2843142
+GSE106582,GSM2843143,401320,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,48,M,GPL10558,GSM2843143
+GSE106582,GSM2843144,401352,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,51,M,GPL10558,GSM2843144
+GSE106582,GSM2843145,401368,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,27,M,GPL10558,GSM2843145
+GSE106582,GSM2843146,401368,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,27,M,GPL10558,GSM2843146
+GSE106582,GSM2843147,401424,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,76,F,GPL10558,GSM2843147
+GSE106582,GSM2843148,401424,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,76,F,GPL10558,GSM2843148
+GSE106582,GSM2843149,401464,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,59,M,GPL10558,GSM2843149
+GSE106582,GSM2843150,401464,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,59,M,GPL10558,GSM2843150
+GSE106582,GSM2843151,401504,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,86,M,GPL10558,GSM2843151
+GSE106582,GSM2843152,401624,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,66,M,GPL10558,GSM2843152
+GSE106582,GSM2843153,401624,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,66,M,GPL10558,GSM2843153
+GSE106582,GSM2843154,401648,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,51,M,GPL10558,GSM2843154
+GSE106582,GSM2843155,401648,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,51,M,GPL10558,GSM2843155
+GSE106582,GSM2843156,401664,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,58,F,GPL10558,GSM2843156
+GSE106582,GSM2843157,401664,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,58,F,GPL10558,GSM2843157
+GSE106582,GSM2843158,401696,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,79,F,GPL10558,GSM2843158
+GSE106582,GSM2843159,401696,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,79,F,GPL10558,GSM2843159
+GSE106582,GSM2843160,401728,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,58,M,GPL10558,GSM2843160
+GSE106582,GSM2843161,401728,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,58,M,GPL10558,GSM2843161
+GSE106582,GSM2843162,401816,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,69,M,GPL10558,GSM2843162
+GSE106582,GSM2843163,401816,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,69,M,GPL10558,GSM2843163
+GSE106582,GSM2843164,401848,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,62,F,GPL10558,GSM2843164
+GSE106582,GSM2843165,401864,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,68,M,GPL10558,GSM2843165
+GSE106582,GSM2843166,401864,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,68,M,GPL10558,GSM2843166
+GSE106582,GSM2843167,401896,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,56,M,GPL10558,GSM2843167
+GSE106582,GSM2843168,401976,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,74,M,GPL10558,GSM2843168
+GSE106582,GSM2843169,401976,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,74,M,GPL10558,GSM2843169
+GSE106582,GSM2843170,401984,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,46,F,GPL10558,GSM2843170
+GSE106582,GSM2843171,401984,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,46,F,GPL10558,GSM2843171
+GSE106582,GSM2843172,402016,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,43,F,GPL10558,GSM2843172
+GSE106582,GSM2843173,402048,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,76,M,GPL10558,GSM2843173
+GSE106582,GSM2843174,402048,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,76,M,GPL10558,GSM2843174
+GSE106582,GSM2843175,402096,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,70,M,GPL10558,GSM2843175
+GSE106582,GSM2843176,402096,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,70,M,GPL10558,GSM2843176
+GSE106582,GSM2843177,402152,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,84,M,GPL10558,GSM2843177
+GSE106582,GSM2843178,402168,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,60,F,GPL10558,GSM2843178
+GSE106582,GSM2843179,402200,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,35,F,GPL10558,GSM2843179
+GSE106582,GSM2843180,402200,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,35,F,GPL10558,GSM2843180
+GSE106582,GSM2843181,402216,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,61,F,GPL10558,GSM2843181
+GSE106582,GSM2843182,402232,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,60,M,GPL10558,GSM2843182
+GSE106582,GSM2843183,402240,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,50,F,GPL10558,GSM2843183
+GSE106582,GSM2843184,402256,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,76,M,GPL10558,GSM2843184
+GSE106582,GSM2843185,402256,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,76,M,GPL10558,GSM2843185
+GSE106582,GSM2843186,402264,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,79,M,GPL10558,GSM2843186
+GSE106582,GSM2843187,402296,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,68,M,GPL10558,GSM2843187
+GSE106582,GSM2843188,402376,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,45,F,GPL10558,GSM2843188
+GSE106582,GSM2843189,402384,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,64,M,GPL10558,GSM2843189
+GSE106582,GSM2843190,402392,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,55,F,GPL10558,GSM2843190
+GSE106582,GSM2843191,402400,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,38,M,GPL10558,GSM2843191
+GSE106582,GSM2843192,402400,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,38,M,GPL10558,GSM2843192
+GSE106582,GSM2843193,402408,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,72,M,GPL10558,GSM2843193
+GSE106582,GSM2843194,402408,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,72,M,GPL10558,GSM2843194
+GSE106582,GSM2843195,402424,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,78,M,GPL10558,GSM2843195
+GSE106582,GSM2843196,402432,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,66,M,GPL10558,GSM2843196
+GSE106582,GSM2843197,402440,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,75,M,GPL10558,GSM2843197
+GSE106582,GSM2843198,402440,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,75,M,GPL10558,GSM2843198
+GSE106582,GSM2843199,402512,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,63,M,GPL10558,GSM2843199
+GSE106582,GSM2843200,402512,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,63,M,GPL10558,GSM2843200
+GSE106582,GSM2843201,402536,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,79,F,GPL10558,GSM2843201
+GSE106582,GSM2843202,402536,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,79,F,GPL10558,GSM2843202
+GSE106582,GSM2843203,402576,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,42,F,GPL10558,GSM2843203
+GSE106582,GSM2843204,402608,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,71,M,GPL10558,GSM2843204
+GSE106582,GSM2843205,402648,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,76,M,GPL10558,GSM2843205
+GSE106582,GSM2843206,402648,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,76,M,GPL10558,GSM2843206
+GSE106582,GSM2843207,402672,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,78,M,GPL10558,GSM2843207
+GSE106582,GSM2843208,402672,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,78,M,GPL10558,GSM2843208
+GSE106582,GSM2843209,402744,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,60,F,GPL10558,GSM2843209
+GSE106582,GSM2843210,402760,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,76,F,GPL10558,GSM2843210
+GSE106582,GSM2843211,402760,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,76,F,GPL10558,GSM2843211
+GSE106582,GSM2843212,402768,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,61,F,GPL10558,GSM2843212
+GSE106582,GSM2843213,402800,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,85,F,GPL10558,GSM2843213
+GSE106582,GSM2843214,402800,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,85,F,GPL10558,GSM2843214
+GSE106582,GSM2843215,402872,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,72,F,GPL10558,GSM2843215
+GSE106582,GSM2843216,402880,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,72,M,GPL10558,GSM2843216
+GSE106582,GSM2843217,402968,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,66,M,GPL10558,GSM2843217
+GSE106582,GSM2843218,402992,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,81,M,GPL10558,GSM2843218
+GSE106582,GSM2843219,402992,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,81,M,GPL10558,GSM2843219
+GSE106582,GSM2843220,403032,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,87,M,GPL10558,GSM2843220
+GSE106582,GSM2843221,403056,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,73,M,GPL10558,GSM2843221
+GSE106582,GSM2843222,403064,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,61,M,GPL10558,GSM2843222
+GSE106582,GSM2843223,403064,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,61,M,GPL10558,GSM2843223
+GSE106582,GSM2843224,403080,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,84,M,GPL10558,GSM2843224
+GSE106582,GSM2843225,403080,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,84,M,GPL10558,GSM2843225
+GSE106582,GSM2843226,403176,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,41,M,GPL10558,GSM2843226
+GSE106582,GSM2843227,403176,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,41,M,GPL10558,GSM2843227
+GSE106582,GSM2843228,403320,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,68,F,GPL10558,GSM2843228
+GSE106582,GSM2843229,403320,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,68,F,GPL10558,GSM2843229
+GSE106582,GSM2843230,403368,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,53,F,GPL10558,GSM2843230
+GSE106582,GSM2843231,403368,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,53,F,GPL10558,GSM2843231
+GSE106582,GSM2843232,403392,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,82,F,GPL10558,GSM2843232
+GSE106582,GSM2843233,403416,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,72,M,GPL10558,GSM2843233
+GSE106582,GSM2843234,403432,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,53,M,GPL10558,GSM2843234
+GSE106582,GSM2843235,403456,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,73,F,GPL10558,GSM2843235
+GSE106582,GSM2843236,403664,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,63,M,GPL10558,GSM2843236
+GSE106582,GSM2843237,403672,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,75,M,GPL10558,GSM2843237
+GSE106582,GSM2843238,403704,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,76,F,GPL10558,GSM2843238
+GSE106582,GSM2843239,403744,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,22,M,GPL10558,GSM2843239
+GSE106582,GSM2843240,403752,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,64,M,GPL10558,GSM2843240
+GSE106582,GSM2843241,403752,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,64,M,GPL10558,GSM2843241
+GSE106582,GSM2843242,403800,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,68,M,GPL10558,GSM2843242
+GSE106582,GSM2843243,403840,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,71,F,GPL10558,GSM2843243
+GSE106582,GSM2843244,403840,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,71,F,GPL10558,GSM2843244
+GSE106582,GSM2843245,403848,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,56,F,GPL10558,GSM2843245
+GSE106582,GSM2843246,403848,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,56,F,GPL10558,GSM2843246
+GSE106582,GSM2843247,403888,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,54,M,GPL10558,GSM2843247
+GSE106582,GSM2843248,403888,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,54,M,GPL10558,GSM2843248
+GSE106582,GSM2843249,403928,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,58,M,GPL10558,GSM2843249
+GSE106582,GSM2843250,403944,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,52,F,GPL10558,GSM2843250
+GSE106582,GSM2843251,403968,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,59,M,GPL10558,GSM2843251
+GSE106582,GSM2843252,403968,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,59,M,GPL10558,GSM2843252
+GSE106582,GSM2843253,403976,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,70,F,GPL10558,GSM2843253
+GSE106582,GSM2843254,403976,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,70,F,GPL10558,GSM2843254
+GSE106582,GSM2843255,404056,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,46,M,GPL10558,GSM2843255
+GSE106582,GSM2843256,404056,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,46,M,GPL10558,GSM2843256
+GSE106582,GSM2843257,404088,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,55,M,GPL10558,GSM2843257
+GSE106582,GSM2843258,404088,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,55,M,GPL10558,GSM2843258
+GSE106582,GSM2843259,404096,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,57,M,GPL10558,GSM2843259
+GSE106582,GSM2843260,404096,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,57,M,GPL10558,GSM2843260
+GSE106582,GSM2843261,404200,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,62,M,GPL10558,GSM2843261
+GSE106582,GSM2843262,404200,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,62,M,GPL10558,GSM2843262
+GSE106582,GSM2843263,404208,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,63,M,GPL10558,GSM2843263
+GSE106582,GSM2843264,404208,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,63,M,GPL10558,GSM2843264
+GSE106582,GSM2843265,404264,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,63,F,GPL10558,GSM2843265
+GSE106582,GSM2843266,404264,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,63,F,GPL10558,GSM2843266
+GSE106582,GSM2843267,404280,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,81,M,GPL10558,GSM2843267
+GSE106582,GSM2843268,404280,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,81,M,GPL10558,GSM2843268
+GSE106582,GSM2843269,404296,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,54,F,GPL10558,GSM2843269
+GSE106582,GSM2843270,404296,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,54,F,GPL10558,GSM2843270
+GSE106582,GSM2843271,404304,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,60,F,GPL10558,GSM2843271
+GSE106582,GSM2843272,404304,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,60,F,GPL10558,GSM2843272
+GSE106582,GSM2843273,404312,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,61,F,GPL10558,GSM2843273
+GSE106582,GSM2843274,404312,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,61,F,GPL10558,GSM2843274
+GSE106582,GSM2843275,404328,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,61,M,GPL10558,GSM2843275
+GSE106582,GSM2843276,404328,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,61,M,GPL10558,GSM2843276
+GSE106582,GSM2843277,404336,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,73,F,GPL10558,GSM2843277
+GSE106582,GSM2843278,404344,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,59,M,GPL10558,GSM2843278
+GSE106582,GSM2843279,404344,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,59,M,GPL10558,GSM2843279
+GSE106582,GSM2843280,404352,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,70,M,GPL10558,GSM2843280
+GSE106582,GSM2843281,404352,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,70,M,GPL10558,GSM2843281
+GSE106582,GSM2843282,404360,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,73,M,GPL10558,GSM2843282
+GSE106582,GSM2843283,404360,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,73,M,GPL10558,GSM2843283
+GSE106582,GSM2843284,404368,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,74,F,GPL10558,GSM2843284
+GSE106582,GSM2843285,404456,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,80,M,GPL10558,GSM2843285
+GSE106582,GSM2843286,404456,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,80,M,GPL10558,GSM2843286
+GSE106582,GSM2843287,404480,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,59,M,GPL10558,GSM2843287
+GSE106582,GSM2843288,404656,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,64,M,GPL10558,GSM2843288
+GSE106582,GSM2843289,404656,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,64,M,GPL10558,GSM2843289
+GSE106582,GSM2843290,404768,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,34,M,GPL10558,GSM2843290
+GSE106582,GSM2843291,404848,tumor,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,82,M,GPL10558,GSM2843291
+GSE106582,GSM2843292,404848,crc_normal,,unverified,,,surgical_resection,GEO extraction protocol: patients undergoing surgery,82,M,GPL10558,GSM2843292

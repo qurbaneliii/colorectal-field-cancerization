@@ -1,0 +1,15 @@
+{
+  "experiment": "GSE4107-SHIFT-02",
+  "commit": "6af3c64ba41eb8cef1c25b1e675505521ac0d30c",
+  "input_sha256": {
+    "STATISTICAL_ANALYSIS_PLAN.md": "1fa925651a293276d7af647c8c92324b1c9cd3a06065c14d8027002c778ae66e",
+    "gse4107_refit_development_ranks.csv": "b90ac9eae3b2a251bab101cc0703231127bc3d8892356c65db3abda917348a97",
+    "gse4107_refit_development_scores.csv": "8f7698b40957bff8be9824f8ae1a83fbc4c5a386f5cdbe7c9580570e81407cc2",
+    "gse4107_unlabelled_ranks.csv": "eb5ef97a114e44e6fa99c3f4c16c95c6dd939532a845e01d9e790ecf7b9678dd",
+    "gse4107_evaluation_predictions.csv": "805ccf60990cba1b78592d8fefac1ef306ca1fb8a352242a8a907d57a52ba706"
+  },
+  "output_sha256": {
+    "assay_rank_shift.csv": "b4ed8b37be5fde45cfbcdd17b5a945c5da254eeeeb39fa4ad26b3be375b9fe64",
+    "calibration_interval.csv": "125160f7368abde27fc8a4e1a2c6e6c17683fe1e28427cd8c25ebcbc963bd463"
+  }
+}

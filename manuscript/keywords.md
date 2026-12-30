@@ -1,4 +1,4 @@
 # Keywords
 
-colorectal cancer; field cancerization; adjacent-normal mucosa; microarray;
-nested cross-validation; Elastic Net; tissue composition; external validation
+colorectal cancer; field cancerization; adjacent-normal mucosa; confounding; specimen
+collection; bowel segment; gene expression; reproducibility

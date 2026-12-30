@@ -7,7 +7,11 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import GridSearchCV
 
-from src.modeling.evaluation import classification_metrics, prediction_probabilities
+from src.modeling.evaluation import (
+    classification_metrics,
+    positive_label,
+    prediction_probabilities,
+)
 from src.modeling.pipelines import build_pipeline, parameter_grid, selected_feature_names
 from src.modeling.splitters import stratified_group_splits
 
@@ -85,6 +89,7 @@ def run_nested_cv(
                         "n_test": len(test_idx),
                         "best_inner_f1_macro": grid.best_score_,
                         "best_parameters": json.dumps(grid.best_params_, sort_keys=True),
+                        "positive_class": positive_label(classes) if len(classes) == 2 else None,
                         **metrics,
                     }
                 )
