@@ -4,6 +4,8 @@ import subprocess
 from pathlib import Path
 
 import pandas as pd
+import pytest
+import yaml
 
 import scripts.build_manuscript_outputs as builder
 
@@ -57,3 +59,22 @@ def test_confounding_report_states_one_positive_class(root: Path):
     for row in table.itertuples():
         line = next(x for x in text.splitlines() if x.startswith(f"| {row.scenario} "))
         assert f"{row.sensitivity:.6g}" in line and f"{row.specificity:.6g}" in line
+
+
+@pytest.mark.parametrize(("failures", "code", "calls"), [(0, 0, 1), (2, 0, 3), (3, 1, 3)])
+def test_hosted_r_restore_retries_then_fails(root: Path, tmp_path, failures, code, calls):
+    """One dropped CRAN download once ended the full raw-data run."""
+    workflow = yaml.safe_load((root / ".github/workflows/full-data.yml").read_text(encoding="utf-8"))
+    script = next(step["run"] for step in workflow["jobs"]["hosted-reproduction"]["steps"]
+                  if step.get("name") == "Restore locked scientific dependencies")
+    start = script.index("for attempt in")
+    loop = script[start:script.index("done\n", start) + len("done\n")]
+    assert "renv::restore" in loop and script.count("renv::restore") == 1
+    log = tmp_path / "calls"
+    stub = tmp_path / "Rscript"
+    stub.write_text(f'#!/bin/bash\necho x >> "{log}"\n[[ $(wc -l < "{log}") -gt {failures} ]]\n')
+    stub.chmod(0o755)
+    result = subprocess.run(["bash", "-e", "-c", loop], capture_output=True, env={
+        **os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "RESTORE_RETRY_SECONDS": "0"})
+    assert result.returncode == code
+    assert len(log.read_text().splitlines()) == calls

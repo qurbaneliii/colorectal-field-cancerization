@@ -146,7 +146,12 @@ jobs:
           cd "$RUNNER_TEMP/raw-analysis"
           # The pipeline supports gzip CSV plus Python conversion when optional R Arrow is absent.
           # Install the pinned MCPcounter tarball directly to avoid renv's duplicate staging path.
-          Rscript -e 'renv::restore(exclude=c("arrow", "MCPcounter"), transactional=FALSE, prompt=FALSE)'
+          # Installed packages are kept, so a retry fetches only what a slow mirror dropped.
+          for attempt in 1 2 3; do
+            if Rscript -e 'renv::restore(exclude=c("arrow", "MCPcounter"), transactional=FALSE, prompt=FALSE)'; then break; fi
+            if [[ $attempt == 3 ]]; then echo "R package restore failed three times" >&2; exit 1; fi
+            sleep "${RESTORE_RETRY_SECONDS:-30}"
+          done
           r_library=$(Rscript -e 'cat(renv::paths$library(), "\n", sep="")' | tail -n 1)
           # Replace the threaded cache link with the same locked source built for serial execution.
           read -r bioc preprocess_version < <(python -c 'import json; lock = json.load(open("renv.lock")); print(lock["Bioconductor"]["Version"], lock["Packages"]["preprocessCore"]["Version"])')
