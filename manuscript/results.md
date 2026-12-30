@@ -36,15 +36,15 @@ contrast identified 4,502
 genes. These contrasts describe cross-sectional group differences and paired
 tumor differences; they do not establish temporal progression.
 
-Evidence integration yielded 101 Tier 1 high-confidence and
-1,370 Tier 2 provisional field-associated genes. The complete
+Evidence integration yielded 107 Tier 1 high-confidence and
+1,547 Tier 2 provisional field-associated genes. The complete
 gene-level table preserves adjusted estimates, subgroup direction, preprocessing
 agreement, QC sensitivity, trajectory, composition status, and evidence score.
 
 ## Tissue composition and stress sensitivity
 
-74/101 (73.3%) high-confidence
-genes remained composition robust and 27 were composition
+77/107 (72.0%) high-confidence
+genes remained composition robust and 30 were composition
 sensitive. MCP-counter scores differed most strongly for fibroblasts
 (adjusted adjacent-minus-healthy 1.376)
 and endothelial cells (0.360),
@@ -52,9 +52,17 @@ with BH FDR values 4.93e-22
 and 2.83e-25.
 This attenuation indicates substantial microenvironmental contribution but does
 not distinguish altered cell abundance from altered expression within cells.
-The curated set contained 24 genes, 22
-were measured, and 3 overlapped Tier 1; 98 Tier 1
-genes remained after removal.
+The curated set contained 24 genes, 24
+were measured, and 3 overlapped Tier 1; 104 Tier 1
+genes remained after removal. A further 14 were in Tier 2,
+including FOS.
+
+MCP-counter does not measure smooth muscle or enteric nerve. Adding scores for
+both to the age, sex, and composition model left 66/107 Tier 1 genes
+significant in the same direction, and adding the stress score left 62/107.
+Array plate did not explain the contrast: 3 plates were balanced
+across tissue classes, and 107/107 genes were
+retained after plate adjustment.
 
 ## Biological enrichment
 
@@ -84,12 +92,24 @@ CLC, DYNC1H1, FOS, VIP, SNORA12. Donor-bootstrap medians and intervals for aggre
 repeated OOF predictions were ROC-AUC 1.000 (1.000-1.000),
 macro-F1 1.000 (1.000-1.000),
 Brier score 0.027 (0.023-0.031), and log loss
-0.164 (0.153-0.178). The group-level permutation p value was
+0.164 (0.153-0.178). Correct calls were 98/98 (exact 95% CI 0.963-1.000)
+for adjacent-normal and 50/50 (exact 95% CI 0.929-1.000) for healthy samples. The group-level permutation p value was
 0.0010.
-Four panel genes met strict stability; SNORA12
-did not and is explicitly labeled exploratory.
+4 of 5 panel genes met strict stability; SNORA12 did not and is labeled exploratory.
 
-Task B remained strong after age/sex/location residualization (macro-F1
+Simple acquisition proxies performed almost as well as the panel. The stress genes
+alone gave macro-F1 0.992, ROC-AUC 0.997; depth markers gave
+macro-F1 0.956, ROC-AUC 0.993; VIP alone gave macro-F1 0.977, ROC-AUC 0.998; and FOS
+alone gave macro-F1 0.955, ROC-AUC 0.986. Random five-gene panels had a median macro-F1 of
+0.756. The stress score was also higher in tumor than in healthy
+mucosa (ROC-AUC 0.927), which is expected if it follows surgery.
+A panel reselected in each fold without stress or MCP-counter marker genes still
+gave macro-F1 1.000. These genes are therefore sufficient
+for discrimination but not necessary.
+
+The following sensitivities used the final panel, which was selected on all 148
+donors, and are conditional on that selection. Task B remained strong after
+age/sex/location residualization (macro-F1
 0.977) and
 in the age/sex-matched subset (1.000).
 The demographics-only model reached macro-F1
@@ -97,6 +117,7 @@ The demographics-only model reached macro-F1
 composition-plus-demographic residualization reduced macro-F1 to
 0.850
 (ROC-AUC 0.939),
+or 0.843 when the panel was reselected inside each residualized fold,
 which is a central limitation and is consistent with a substantial stromal or
 immune contribution to the classifier signal.
 
@@ -136,5 +157,21 @@ intercept was -2.066 and slope was
 2.620. Thus ranking remained strong,
 but the locked threshold produced incomplete specificity and non-ideal
 calibration transport. Threshold 0.5 and one-array-per-patient results remain
-labeled sensitivities rather than replacements for the prespecified primary
-estimand.
+labeled sensitivities rather than replacements for the primary estimand.
+
+The two-gene model showed no clear advantage over single genes. Of the ten genes
+that best separated GSE44076 tumors from adjacent tissue, 3 reached at least the
+same external ROC-AUC. The others ranged down to
+0.696, so internal separation did not guarantee transfer.
+
+## Exploratory matched-collection check of Task B
+
+In GSE161023 right-colon mucosa, with matched collection assumed, the locked Task B
+panel signal was not shown. Between 106 patients with and 7 without colorectal cancer, ROC-AUC was
+0.476 (95% bootstrap interval 0.261-0.709), below the
+random-panel 95th percentile of 0.719. Without a 17-year-old control it was
+0.388 (95% bootstrap interval 0.220-0.575). The 24 stress genes gave
+0.652 (95% bootstrap interval 0.381-0.888). Of the Tier 1 genes, 69/107
+changed in the GSE44076 direction (one-sided permutation p=0.280).
+With 7 controls the check cannot exclude a moderate effect, so this result is neither
+validation nor evidence that a field effect is absent.

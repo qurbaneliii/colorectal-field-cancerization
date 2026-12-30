@@ -59,12 +59,30 @@ def discover_rscript() -> str | None:
     candidates = [
         configured,
         shutil.which("Rscript"),
-        r"D:\R\R-4.5.1\bin\Rscript.exe",
     ]
     for candidate in candidates:
         if candidate and Path(candidate).is_file():
             return str(Path(candidate).resolve())
     return None
+
+
+def record_input_manifest(observed: pd.DataFrame, metadata_root: Path) -> list[str]:
+    """Write observed input hashes and return files that differ from the trusted pins.
+
+    data_manifest.csv is the pin that input staging verifies against. Rewriting it from the
+    files on disk would make any substituted archive pass its own checksum.
+    """
+    pins_path = metadata_root / "data_manifest.csv"
+    if not pins_path.exists():
+        observed.to_csv(pins_path, index=False)
+    pins = pd.read_csv(pins_path).set_index("filename")["sha256"]
+    recorded = observed.assign(pinned_sha256=observed["filename"].map(pins))
+    recorded["matches_pin"] = recorded["sha256"].eq(recorded["pinned_sha256"])
+    recorded.to_csv(metadata_root / "data_manifest_observed.csv", index=False)
+    changed = recorded.loc[~recorded["matches_pin"], "filename"].tolist()
+    if changed:
+        print(f"WARNING: inputs differ from data_manifest.csv pins: {', '.join(changed)}")
+    return changed
 
 
 def write_covariate_audit(paths: dict, primary: pd.DataFrame, external: pd.DataFrame) -> None:
@@ -204,7 +222,7 @@ def main() -> None:
                     }
                 )
     manifest = pd.DataFrame(manifest_rows).sort_values(["accession", "filename"])
-    manifest.to_csv(ROOT / paths["metadata"] / "data_manifest.csv", index=False)
+    record_input_manifest(manifest, ROOT / paths["metadata"])
 
     primary, pairs = build_gse44076_metadata(p_matrix, p_tar)
     external = build_gse41258_metadata(

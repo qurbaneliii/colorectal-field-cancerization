@@ -227,7 +227,7 @@ report <- c(
   sprintf("PC1 and PC2 explained %.1f%% and %.1f%% of standardized score variance.",
           100 * variance[[1]], 100 * variance[[2]]),
   paste("The composition-adjusted sensitivity model included tissue, age, sex,",
-        "and only these two prespecified composition PCs."),
+        "and only these two composition PCs."),
   sprintf("Of %d high-confidence field genes, %d (%.1f%%) retained FDR < 0.05,",
           nrow(high_table), sum(high_table$composition_robust, na.rm = TRUE),
           100 * mean(high_table$composition_robust, na.rm = TRUE)),

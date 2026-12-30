@@ -26,7 +26,7 @@ cross validation folds, feature and panel selection may use test outcomes, and
 thresholds may be tuned on external labels. Nested cross-validation is required
 when tuning is part of the model-building procedure [10], and grouped resampling
 is necessary when observations share a patient or donor [11]. This study was
-therefore designed around raw-data provenance, prespecified covariate and
+therefore designed around raw-data provenance, defined covariate and
 composition sensitivity, training-only transformations, grouped nested
 validation, task-specific permutation tests, and explicit separation of the
 primary model from the cross-platform transport refit.

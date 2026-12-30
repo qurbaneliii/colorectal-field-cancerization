@@ -68,11 +68,39 @@ used signed limma statistics. Redundant GO terms were reduced by semantic
 similarity; every output records the set, direction, database, universe, and
 analysis type.
 
+## Post hoc acquisition-proxy analysis
+
+After the primary results were known, we tested whether plausible markers of
+specimen collection carry the Task B signal. Fixed-feature logistic models used
+the same grouped outer splits. Predictors were the 24 stress genes, 16 smooth-muscle
+and enteric-neural markers of bowel-wall depth, each panel gene alone, and 200
+random panels of equal size. Marker scores were also compared with tumor, which is
+a surgical specimen. Tier 1 genes were re-tested after adding depth and stress scores
+to the composition model by ordinary least squares. For Task C, single genes were
+ranked on GSE44076 and scored once on GSE41258. These analyses were exploratory,
+and no model or threshold was changed because of them. Array plates were read
+from the CEL headers.
+
+## Exploratory matched-collection check
+
+GSE161023 [19] contains Illumina HumanHT-12 v4 profiles of normal mucosa from patients with
+and without colorectal cancer. A written plan fixed the samples, score, statistic
+and decision rule after the GSE44076 results were known and, by the author's account,
+before any GSE161023 expression value was opened. It was not registered. Open details were fixed and hashed before the CRC
+comparison. Only right-colon samples with known cancer status were used, because a
+related preprint describes sampling by surgical stripping of resected specimens or by rectal
+biopsy [20]. Collection method is not recorded per sample, so matching is
+assumed. The score was the mean within-sample percentile rank of the locked panel
+genes, signed by their GSE44076 direction, with no refitting and no threshold.
+A signal required a stratified bootstrap interval above 0.5 and an ROC-AUC above the 95th
+percentile of 1,000 random panels. Tier 1 directions were compared with labels permuted within batch
+after adjustment for age, sex, and batch.
+
 ## Predictive modeling and internal validation
 
 Task B (healthy versus adjacent-normal) was the primary predictive endpoint;
 Task C (tumor versus adjacent-normal) was secondary; Task A was supporting.
-Elastic Net logistic regression [8] was prespecified as the interpretable model,
+Elastic Net logistic regression [8] was designated as the primary interpretable model,
 with calibrated linear SVM and random forest comparators. All scaling, variance
 filtering, univariate selection, residualization, hyperparameter tuning, feature
 ranking, and compact-panel selection occurred within training partitions for
@@ -90,7 +118,9 @@ cross-validation selected hyperparameters and panel size from candidates 3, 5,
 the configured macro-F1 tolerance, balanced-accuracy floor, and Brier-loss limit
 was selected. Outer-fold means and variability describe model-building-policy
 performance; patient/donor bootstrap intervals of sample-aggregated repeated OOF
-predictions describe a separate estimand. Calibration was assessed with curves,
+predictions describe a separate estimand. These intervals are conditional on the
+fitted predictions and have zero width when no error occurs, so exact binomial
+intervals are given for per-class recall. Calibration was assessed with curves,
 Brier score, log loss, intercept, and slope where estimable [12].
 
 Stability used all repeat-fold opportunities in its denominator. A gene was
@@ -114,8 +144,12 @@ resolved toward 0.5 and then the lower threshold. Because FOXQ1 was
 absent from GPL96, the exact three-gene serialized primary model was not directly
 transportable. A distinct two-gene refit using CEMIP, ETV4 and
 GSE44076 outcomes was serialized and labeled as a transport refit. External
-labels were used for evaluation of the locked model and threshold. The cohort
-had already been analyzed in prior repository work. The primary estimand used
+labels were used for evaluation of the locked model and threshold.
+
+This analysis was not preregistered. GSE41258 had already been analyzed in an
+earlier version of this work, with one array per patient and a threshold of 0.5.
+The current external estimand, threshold rule, panel-size candidates, and Tier 1
+rule were set after those results existed. The primary estimand used
 all canonical patient-tissue rows and patient-cluster bootstrap intervals (1,000
 replicates); one-array-per-patient and threshold 0.5 were sensitivities.
 

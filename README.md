@@ -23,21 +23,31 @@ group means are not interpreted as longitudinal progression.
 - GSE41258: 390 HG-U133A arrays audited; 233 tumor/normal arrays from 190 patients are
   eligible for external validation.
 - Raw RMA assertions: 49,386 GSE44076 and 22,283 GSE41258 probe sets.
-- High-confidence field signature: **101 genes**; 74 retain
-  composition-adjusted support and 3 overlap the curated immediate-early/stress set.
-- Primary Task B compact panel: **CLC, DYNC1H1, FOS, VIP, SNORA12**. The primary
-  raw-CEL estimate is internal. Validation under matched acquisition protocols
-  remains outstanding.
-- Task B confounding challenge: macro-F1 was 0.977 after fold-local age/sex/location
-  residualization and 0.850 after demographics plus two composition PCs learned
-  inside each outer-training fold (demographic-only baseline 0.626).
+- High-confidence field signature: **107 genes**; 77 retain composition-adjusted support,
+  66 after also adjusting for muscle and nerve markers of sampling depth, and 3 overlap
+  the curated immediate-early/stress set.
+- Primary Task B compact panel: **CLC, DYNC1H1, FOS, VIP, SNORA12**. Every healthy
+  sample is a colonoscopy biopsy and every adjacent sample a surgical margin, so the
+  near-perfect internal score **cannot be read as evidence of field cancerization**.
+  FOS is on the study's own handling-stress list. The stress genes alone reach macro-F1
+  0.992, VIP alone 0.977, and bowel-wall depth markers 0.956.
+- Exploratory check in GSE161023 right-colon mucosa (106 cancer, 7 cancer-free patients,
+  matched collection assumed): the locked Task B panel signal was **not shown**, ROC AUC 0.476
+  (0.261-0.709). With seven controls this is inconclusive. See
+  [the result](results/gse161023/README.md).
+- Task B confounding challenge with the panel fixed after selection on all donors:
+  macro-F1 0.977 after fold-local age/sex/location residualization and 0.850 after adding
+  two composition PCs. Reselecting the panel in each residualized fold gives 0.843. The
+  demographic-only baseline is 0.626.
 - Secondary Task C compact panel: **FOXQ1, CEMIP, ETV4**. All three meet the strict
   stability rule; only **CEMIP** and **ETV4** are present on GPL96.
 - External Task C primary analysis: 233 canonical patient-tissue arrays from 190
   patients; patient-clustered ROC AUC 0.9829 and macro-F1 0.8282 at the
-  GSE44076-locked threshold of 0.41. The two-gene transport refit is distinct from the
+  GSE44076-locked threshold of 0.41, where specificity is only 0.558. Several single genes
+  chosen on GSE44076 reach a similar ROC AUC. The two-gene transport refit is distinct from the
   exact three-gene primary model.
-- Reproduction and scientific readiness are documented in the independent audit.
+- The [independent audit](reports/independent_audit/01_AUDIT_REPORT.md) lists defects,
+  fixes, limitations and the verdict on each claim.
 
 See [the final readiness report](reports/publication_readiness_final.md),
 [the manuscript](manuscript/manuscript.md), and
@@ -51,30 +61,32 @@ remaining reproducibility blockers.
 
 ## Reproduce
 
-The supported interpreter versions are Python 3.12 and R 4.5.1. On Windows, invoke the
-installed R executable explicitly if `Rscript` is not on `PATH`.
+The supported interpreter versions are Python 3.12 and R 4.5.1. Put `Rscript` on
+`PATH`, or call the installed executable by its full path.
 
 ```powershell
 py -3.12 -m venv .venv-publication
 .\.venv-publication\Scripts\python -m pip install -r requirements-lock.txt
 .\.venv-publication\Scripts\python -m pip install --no-deps -e .
 
-D:\R\R-4.5.1\bin\Rscript.exe R/00_install_packages.R
-D:\R\R-4.5.1\bin\Rscript.exe R/verify_environment.R
+Rscript R/00_install_packages.R
+Rscript R/verify_environment.R
 .\.venv-publication\Scripts\python scripts/run_data_audit.py
-D:\R\R-4.5.1\bin\Rscript.exe R/01_extract_and_audit_cel.R
-D:\R\R-4.5.1\bin\Rscript.exe R/02_preprocess_gse44076.R
-D:\R\R-4.5.1\bin\Rscript.exe R/03_preprocess_gse41258.R
+Rscript R/01_extract_and_audit_cel.R
+.\.venv-publication\Scripts\python scripts/extract_gse44076_plates.py
+Rscript R/02_preprocess_gse44076.R
+Rscript R/03_preprocess_gse41258.R
 .\.venv-publication\Scripts\python scripts/convert_r_outputs.py
-D:\R\R-4.5.1\bin\Rscript.exe R/04_differential_expression.R
+Rscript R/04_differential_expression.R
 .\.venv-publication\Scripts\python scripts/run_processed_matrix_pipeline.py
 .\.venv-publication\Scripts\python scripts/run_raw_vs_processed_sensitivity.py
 .\.venv-publication\Scripts\python scripts/run_covariate_sensitivity.py
-D:\R\R-4.5.1\bin\Rscript.exe R/06_tissue_composition_sensitivity.R
+Rscript R/06_tissue_composition_sensitivity.R
 .\.venv-publication\Scripts\python scripts/run_stress_gene_sensitivity.py
 .\.venv-publication\Scripts\python scripts/run_modeling.py --provenance raw_cel_rma
 .\.venv-publication\Scripts\python scripts/run_compact_panel_analysis.py --provenance raw_cel_rma
-D:\R\R-4.5.1\bin\Rscript.exe R/05_functional_enrichment.R
+.\.venv-publication\Scripts\python scripts/run_acquisition_proxy_sensitivity.py
+Rscript R/05_functional_enrichment.R
 .\.venv-publication\Scripts\python scripts/run_task_b_confounding_sensitivity.py
 .\.venv-publication\Scripts\python scripts/run_permutation_tests.py --provenance raw_cel_rma
 .\.venv-publication\Scripts\python scripts/select_task_c_threshold.py
@@ -130,6 +142,6 @@ active external reports with saved predictions.
 
 ## Data availability
 
-The raw and deposited expression inputs are public through NCBI GEO (GSE44076 and
-GSE41258). Large raw/intermediate matrices and fitted models are intentionally ignored by
+The raw and deposited expression inputs are public through NCBI GEO (GSE44076,
+GSE41258 and, for one exploratory check, GSE161023). Large raw/intermediate matrices and fitted models are intentionally ignored by
 Git; the checksum manifest and generation commands make their provenance auditable.

@@ -1,7 +1,7 @@
 {
   "model_version": "2.0.0",
   "task": "task_b_field_effect",
-  "repository_commit": "d0cce43469bb4dce48f4236ec279c1e7c226c4d8",
+  "repository_commit": "ee7aaa71f7637f9dd575cec8558f48a34673f22f",
   "training_accession": "GSE44076",
   "training_representation": "raw_cel_rma",
   "training_sample_ids": [
@@ -337,14 +337,15 @@
     "src/modeling/splitters.py",
     "src/modeling/stability.py"
   ],
-  "analysis_source_sha256": "b200e335a5fd125e6990d34886fb2f6568e349f3e97448ee217c83a2269d678e",
+  "analysis_source_sha256": "14a0a5dcdc52ee6a05d57c856c50ad2c637ab36b58b656c8ede19f83d0987be4",
   "software_versions": {
-    "python": "3.12.14",
+    "python": "3.12.3",
     "scikit_learn": "1.8.0",
     "pandas": "3.0.3",
     "numpy": "2.4.4"
   },
   "intended_use": "Internally validated retrospective field-effect biomarker discovery.",
   "validation_boundary": "Internally validated only; no independent healthy-versus-adjacent cohort.",
+  "acquisition_confounding": "Every healthy training sample is a colonoscopy biopsy and every adjacent-normal sample is a surgical margin. The class cannot be separated from the collection method, so the score must not be read as a cancer-specific field effect.",
   "clinical_readiness": "not clinically ready"
 }

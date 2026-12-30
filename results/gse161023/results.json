@@ -1,0 +1,129 @@
+{
+ "primary": {
+  "measurable": [
+   "CLC",
+   "DYNC1H1",
+   "FOS",
+   "VIP",
+   "SNORA12"
+  ],
+  "absent": [],
+  "n_crc": 106,
+  "n_control": 7,
+  "auc": 0.4757412398921833,
+  "ci_low": 0.26142183288409704,
+  "ci_high": 0.7089285714285712,
+  "random_median": 0.5148247978436657,
+  "random_p95": 0.718530997304582,
+  "fraction_random_at_or_above": 0.607,
+  "verdict": "not shown"
+ },
+ "stress": {
+  "measurable": [
+   "FOS",
+   "FOSB",
+   "FOSL1",
+   "FOSL2",
+   "JUN",
+   "JUNB",
+   "JUND",
+   "EGR1",
+   "EGR2",
+   "EGR3",
+   "ATF3",
+   "NR4A1",
+   "NR4A2",
+   "NR4A3",
+   "DUSP1",
+   "DUSP2",
+   "DUSP5",
+   "DUSP6",
+   "IER2",
+   "IER3",
+   "ZFP36",
+   "BTG2",
+   "CCN1",
+   "CCN2"
+  ],
+  "absent": [],
+  "n_crc": 106,
+  "n_control": 7,
+  "auc": 0.6522911051212938,
+  "ci_low": 0.38136792452830187,
+  "ci_high": 0.8881401617250674,
+  "random_median": 0.5336927223719676,
+  "random_p95": 0.7223719676549866,
+  "fraction_random_at_or_above": 0.184
+ },
+ "primary_without_17_year_old": {
+  "measurable": [
+   "CLC",
+   "DYNC1H1",
+   "FOS",
+   "VIP",
+   "SNORA12"
+  ],
+  "absent": [],
+  "n_crc": 106,
+  "n_control": 6,
+  "auc": 0.38836477987421386,
+  "ci_low": 0.2200864779874214,
+  "ci_high": 0.5754716981132075,
+  "random_median": 0.5031446540880503,
+  "random_p95": 0.7123427672955974,
+  "fraction_random_at_or_above": 0.821
+ },
+ "panel_genes": [
+  {
+   "gene": "CLC",
+   "probe": "ILMN_1654875",
+   "direction_gse44076": -1.0,
+   "auc_in_expected_direction": 0.36792452830188677,
+   "mean_percentile": 0.648716719474309
+  },
+  {
+   "gene": "DYNC1H1",
+   "probe": "ILMN_1780302",
+   "direction_gse44076": 1.0,
+   "auc_in_expected_direction": 0.7169811320754716,
+   "mean_percentile": 0.9063089600897813
+  },
+  {
+   "gene": "FOS",
+   "probe": "ILMN_1669523",
+   "direction_gse44076": 1.0,
+   "auc_in_expected_direction": 0.633423180592992,
+   "mean_percentile": 0.9751466869724427
+  },
+  {
+   "gene": "VIP",
+   "probe": "ILMN_1794638",
+   "direction_gse44076": 1.0,
+   "auc_in_expected_direction": 0.431266846361186,
+   "mean_percentile": 0.9201511571003272
+  },
+  {
+   "gene": "SNORA12",
+   "probe": "ILMN_3238435",
+   "direction_gse44076": -1.0,
+   "auc_in_expected_direction": 0.6172506738544474,
+   "mean_percentile": 0.6513205565084963
+  }
+ ],
+ "tier1_direction": {
+  "measurable": 107,
+  "absent": [],
+  "same_direction": 69,
+  "fraction": 0.6448598130841121,
+  "null_median": 0.5420560747663551,
+  "null_p95": 0.7663551401869159,
+  "p_one_sided": 0.27972027972027974
+ },
+ "checks": {
+  "matched_genes": 17758,
+  "sex_gate_auc": {
+   "XIST": 1.0,
+   "RPS4Y1": 0.0
+  }
+ }
+}

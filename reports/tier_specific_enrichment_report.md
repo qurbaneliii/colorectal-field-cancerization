@@ -8,13 +8,13 @@ All terms are associations and may reflect tissue composition; they are not evid
 
 ```
                    analysis_set input_symbols mapped_entrez minimum_required
-       high_confidence_field_up            68            68               10
-     high_confidence_field_down            33            33               10
-           provisional_field_up           846           846               10
-         provisional_field_down           524           524               10
-       composition_robust_field            74            74               10
-    composition_sensitive_field            27            27               10
- high_confidence_without_stress            98            98               10
+       high_confidence_field_up            71            71               10
+     high_confidence_field_down            36            36               10
+           provisional_field_up           929           929               10
+         provisional_field_down           618           618               10
+       composition_robust_field            77            77               10
+    composition_sensitive_field            30            30               10
+ high_confidence_without_stress           104           104               10
             task_b_locked_panel             5             5                2
             task_c_locked_panel             3             3                2
            qc_excluded_field_up           989           989               10
@@ -66,10 +66,10 @@ All terms are associations and may reflect tissue composition; they are not evid
          provisional_field_down       GO
          provisional_field_down       GO
          provisional_field_down       GO
-         provisional_field_down Reactome
+         provisional_field_down       GO
+           provisional_field_up       GO
+           provisional_field_up       GO
            provisional_field_up Reactome
-           provisional_field_up       GO
-           provisional_field_up       GO
            provisional_field_up       GO
            provisional_field_up       GO
          qc_excluded_field_down       GO
@@ -118,16 +118,16 @@ All terms are associations and may reflect tissue composition; they are not evid
                                                                                      Degradation of the extracellular matrix
  Regulation of Insulin-like Growth Factor (IGF) transport and uptake by Insulin-like Growth Factor Binding Proteins (IGFBPs)
                                                                                                         Collagen degradation
-                                                                                                fatty acid metabolic process
                                                                                            carboxylic acid catabolic process
-                                                                                            small molecule catabolic process
                                                                                                   cellular catabolic process
-                                                                                                       Fatty acid metabolism
-                                                                                           Extracellular matrix organization
-                                                                                           extracellular matrix organization
+                                                                                            small molecule catabolic process
+                                                                                                fatty acid metabolic process
+                                                                                                     lipid catabolic process
                                                                                                   regulation of angiogenesis
+                                                                                           extracellular matrix organization
+                                                                                           Extracellular matrix organization
                                                                                                      cell-substrate adhesion
-                                                                                                 muscle cell differentiation
+                                                                   regulation of cellular response to growth factor stimulus
                                                                                            carboxylic acid catabolic process
                                                                                                   cellular catabolic process
                                                                                                 fatty acid metabolic process
@@ -159,31 +159,31 @@ All terms are associations and may reflect tissue composition; they are not evid
      9.365179e-05
      1.544872e-04
      1.035213e-02
-     1.762065e-06
-     2.936679e-04
-     2.294260e-03
-     6.944797e-03
-     6.944797e-03
-     2.454691e-12
-     1.920492e-09
-     2.463086e-09
-     3.961293e-06
-     1.859102e-05
-     3.245094e-11
-     1.664386e-09
-     3.242942e-08
-     1.366882e-07
-     1.078166e-04
-     9.306468e-08
-     9.306468e-08
-     1.048307e-07
-     1.048307e-07
-     8.239588e-06
-     2.150465e-15
-     3.428516e-15
-     3.428516e-15
-     4.460379e-13
-     1.556780e-12
+     3.083578e-06
+     3.847071e-04
+     2.991288e-03
+     8.525393e-03
+     8.525393e-03
+     3.745859e-12
+     2.494624e-09
+     3.051806e-09
+     4.766109e-06
+     2.185311e-05
+     4.476297e-11
+     1.991229e-09
+     3.932961e-08
+     1.628566e-07
+     1.200348e-04
+     1.743057e-07
+     3.768643e-07
+     3.768643e-07
+     3.880467e-07
+     2.512486e-05
+     5.024767e-16
+     1.262560e-15
+     5.381520e-15
+     1.982031e-13
+     8.312796e-13
      3.706851e-07
      6.773725e-07
      7.011292e-07
@@ -205,3 +205,4 @@ All terms are associations and may reflect tissue composition; they are not evid
      6.792308e-09
      6.792308e-09
 ```
+

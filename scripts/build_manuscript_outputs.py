@@ -1,11 +1,8 @@
 from __future__ import annotations
 
-import hashlib
 import json
 import os
-import subprocess
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -14,6 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts.build_artifact_manifest import (
+    MANIFEST,
+    RUN_INVENTORY,
+    artifact_manifest,
+    run_inventory,
+)
 from scripts.verify_external_results import verify
 
 TABLES = ROOT / "results/tables"
@@ -44,33 +47,6 @@ def write(name: str, value: str) -> None:
     (MANUSCRIPT / name).write_text(value.strip() + "\n", encoding="utf-8")
 
 
-def artifact_manifest(commit: str) -> pd.DataFrame:
-    rows: list[dict[str, object]] = []
-    created = datetime.now(timezone.utc).isoformat()
-    for base in (
-        ROOT / "results",
-        REPORTS,
-        MANUSCRIPT,
-        ROOT / "data/metadata",
-        ROOT / "models",
-    ):
-        for path in sorted(base.rglob("*")):
-            if not path.is_file() or path == REPORTS / "result_artifact_manifest.csv":
-                continue
-            relative = path.relative_to(ROOT).as_posix()
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            rows.append(
-                {
-                    "path": relative,
-                    "size_bytes": path.stat().st_size,
-                    "sha256": digest,
-                    "observed_at_utc": created,
-                    "inventory_head_commit": commit,
-                }
-            )
-    return pd.DataFrame(rows)
-
-
 def main() -> None:
     os.chdir(ROOT)
     verify(ROOT)
@@ -88,6 +64,19 @@ def main() -> None:
     compact = read("nested_compact_panel_summary.csv")
     permutations = read("group_preserving_permutation_tests.csv", METRICS)
     task_b_confounding = read("task_b_confounding_sensitivity.csv").set_index("scenario")
+    ablations = read("current_geo_task_b_ablations.csv", ROOT / "results/ai_audit").set_index(
+        "scenario"
+    )
+    proxies = read("task_b_acquisition_proxy_baselines.csv").set_index("predictor")
+    proxy_scores = read("acquisition_proxy_scores_by_tissue.csv").set_index("marker_set")
+    signature_models = read("field_signature_acquisition_sensitivity.csv").set_index("model")
+    single_genes = read("task_c_single_gene_baselines.csv")
+    exact = read("nested_panel_exact_recall_intervals.csv").set_index(["task", "tissue_class"])
+    plates = read("gse44076_array_plates.csv", ROOT / "data/metadata")
+    transport_card = json.loads(
+        (ROOT / "models/task_c_cross_platform_transport_model_card.json").read_text(encoding="utf-8")
+    )
+    common_count = int(transport_card["common_gene_universe_count"])
     threshold = read("task_c_primary_threshold_selection.csv")
     threshold_row = threshold.loc[threshold["selected"]].iloc[0]
     external = read("external_validation_metrics.csv", METRICS)
@@ -142,6 +131,15 @@ a single normalization step. The cutoff was fixed using GSE44076."""
     )
     external_structure = read("external_patient_tissue_structure.csv")
     permutation_by_task = permutations.set_index("task")
+    matched = json.loads((ROOT / "results/gse161023/results.json").read_text(encoding="utf-8"))
+    matched_panel, matched_tier1 = matched["primary"], matched["tier1_direction"]
+    matched_adults = matched["primary_without_17_year_old"]
+
+    def auc_ci(row: dict) -> str:
+        return (
+            f"{number(row['auc'])} (95% bootstrap interval "
+            f"{number(row['ci_low'])}-{number(row['ci_high'])})"
+        )
 
     def de_count(model: str, comparison: str) -> int:
         row = de.loc[de["model"].eq(model) & de["comparison"].eq(comparison)].iloc[0]
@@ -158,6 +156,38 @@ a single normalization step. The cutoff was fixed using GSE44076."""
         f"{float(row.sign_consistency):.3f}"
         for row in task_c_signature.itertuples()
     )
+    tested_genes = int(de["tested_genes"].max())
+    strict_count = int(task_b_signature["strictly_stable_gene"].sum())
+    unstable = task_b_signature.loc[
+        ~task_b_signature["strictly_stable_gene"].astype(bool), "gene_symbol"
+    ].astype(str).tolist()
+    stability_sentence = (
+        f"{strict_count} of {len(task_b_genes)} panel genes met strict stability"
+        + (f"; {', '.join(unstable)} did not and is labeled exploratory." if unstable else ".")
+    )
+    stress_genes = set(stress["gene_symbol"])
+    panel_stress = [gene for gene in task_b_genes if gene in stress_genes]
+    stress_tier2 = sorted(stress_genes & set(provisional["gene_symbol"]))
+
+    def proxy(name: str) -> str:
+        row = proxies.loc[name]
+        return f"macro-F1 {number(row['f1_macro'])}, ROC-AUC {number(row['roc_auc'])}"
+
+    def exact_text(task: str, label: str) -> str:
+        row = exact.loc[(task, label)]
+        return (
+            f"{int(row['correct'])}/{int(row['patients'])} "
+            f"(exact 95% CI {number(row['ci_lower'])}-{number(row['ci_upper'])})"
+        )
+
+    depth_retained = int(
+        signature_models.loc["age_sex_composition_depth", "high_confidence_retained"]
+    )
+    handling_retained = int(
+        signature_models.loc["age_sex_composition_depth_stress", "high_confidence_retained"]
+    )
+    better = int(single_genes["external_roc_auc"].ge(external_primary["roc_auc"]).sum())
+
     task_b_nested = compact.loc[
         compact["task"].eq("task_b_field_effect")
         & compact["panel_size"].eq("nested_selected_policy")
@@ -219,10 +249,14 @@ genes at Benjamini-Hochberg FDR <0.05 and absolute log2 fold change >=0.5;
 were provisional. Of the high-confidence genes, {robust_count}/{len(high)}
 retained direction and significance after composition-PC adjustment and
 {stress_flagged} overlapped the curated stress set. The primary Task B panel was
-{', '.join(task_b_genes)}. The donor-bootstrap medians and 95% intervals were
+{', '.join(task_b_genes)}; {', '.join(panel_stress)} belongs to that stress set. The donor-bootstrap medians and 95% intervals were
 {interval(task_b_ci, 'roc_auc')} for out-of-fold ROC-AUC and
-{interval(task_b_ci, 'brier_score')} for Brier score. Validation under matched acquisition
-protocols remains outstanding. The secondary Task C panel was {', '.join(task_c_genes)}. Only
+{interval(task_b_ci, 'brier_score')} for Brier score. The curated stress genes alone
+separated the same groups almost as well ({proxy('handling_stress_genes')}). In right-colon
+mucosa from GSE161023 ({matched_panel['n_crc']} cancer and {matched_panel['n_control']} cancer-free patients, matched collection
+assumed), the locked panel signal was {matched_panel['verdict']}: ROC-AUC {auc_ci(matched_panel)}.
+With so few controls this is inconclusive. Validation under
+matched acquisition protocols remains outstanding. The secondary Task C panel was {', '.join(task_c_genes)}. Only
 {', '.join(common_task_c)} were represented on GPL96, so the external analysis
 used a separately labeled common-gene rank-transport refit, not direct transport
 of the exact serialized model. In {external_arrays} canonical patient-tissue
@@ -235,9 +269,9 @@ at the GSE44076-locked threshold.
 
 ## Conclusions
 
-The Task B panel discriminated the sampled GSE44076 mucosa cohorts. The
-acquisition protocol was aliased with case status, leaving the cancer-specific
-contribution unresolved. GSE41258 evaluates the separate Task C tumor-normal
+The Task B panel discriminated the sampled GSE44076 mucosa cohorts. Healthy
+samples were colonoscopy biopsies and adjacent samples were surgical margins, so
+the result cannot be attributed to field cancerization. GSE41258 evaluates the separate Task C tumor-normal
 endpoint. These retrospective findings support biomarker discovery. Clinical
 utility and causal mechanisms remain unevaluated.
 """
@@ -276,7 +310,7 @@ cross validation folds, feature and panel selection may use test outcomes, and
 thresholds may be tuned on external labels. Nested cross-validation is required
 when tuning is part of the model-building procedure [10], and grouped resampling
 is necessary when observations share a patient or donor [11]. This study was
-therefore designed around raw-data provenance, prespecified covariate and
+therefore designed around raw-data provenance, defined covariate and
 composition sensitivity, training-only transformations, grouped nested
 validation, task-specific permutation tests, and explicit separation of the
 primary model from the cross-platform transport refit.
@@ -358,11 +392,39 @@ used signed limma statistics. Redundant GO terms were reduced by semantic
 similarity; every output records the set, direction, database, universe, and
 analysis type.
 
+## Post hoc acquisition-proxy analysis
+
+After the primary results were known, we tested whether plausible markers of
+specimen collection carry the Task B signal. Fixed-feature logistic models used
+the same grouped outer splits. Predictors were the 24 stress genes, 16 smooth-muscle
+and enteric-neural markers of bowel-wall depth, each panel gene alone, and 200
+random panels of equal size. Marker scores were also compared with tumor, which is
+a surgical specimen. Tier 1 genes were re-tested after adding depth and stress scores
+to the composition model by ordinary least squares. For Task C, single genes were
+ranked on GSE44076 and scored once on GSE41258. These analyses were exploratory,
+and no model or threshold was changed because of them. Array plates were read
+from the CEL headers.
+
+## Exploratory matched-collection check
+
+GSE161023 [19] contains Illumina HumanHT-12 v4 profiles of normal mucosa from patients with
+and without colorectal cancer. A written plan fixed the samples, score, statistic
+and decision rule after the GSE44076 results were known and, by the author's account,
+before any GSE161023 expression value was opened. It was not registered. Open details were fixed and hashed before the CRC
+comparison. Only right-colon samples with known cancer status were used, because a
+related preprint describes sampling by surgical stripping of resected specimens or by rectal
+biopsy [20]. Collection method is not recorded per sample, so matching is
+assumed. The score was the mean within-sample percentile rank of the locked panel
+genes, signed by their GSE44076 direction, with no refitting and no threshold.
+A signal required a stratified bootstrap interval above 0.5 and an ROC-AUC above the 95th
+percentile of 1,000 random panels. Tier 1 directions were compared with labels permuted within batch
+after adjustment for age, sex, and batch.
+
 ## Predictive modeling and internal validation
 
 Task B (healthy versus adjacent-normal) was the primary predictive endpoint;
 Task C (tumor versus adjacent-normal) was secondary; Task A was supporting.
-Elastic Net logistic regression [8] was prespecified as the interpretable model,
+Elastic Net logistic regression [8] was designated as the primary interpretable model,
 with calibrated linear SVM and random forest comparators. All scaling, variance
 filtering, univariate selection, residualization, hyperparameter tuning, feature
 ranking, and compact-panel selection occurred within training partitions for
@@ -380,7 +442,9 @@ cross-validation selected hyperparameters and panel size from candidates 3, 5,
 the configured macro-F1 tolerance, balanced-accuracy floor, and Brier-loss limit
 was selected. Outer-fold means and variability describe model-building-policy
 performance; patient/donor bootstrap intervals of sample-aggregated repeated OOF
-predictions describe a separate estimand. Calibration was assessed with curves,
+predictions describe a separate estimand. These intervals are conditional on the
+fitted predictions and have zero width when no error occurs, so exact binomial
+intervals are given for per-class recall. Calibration was assessed with curves,
 Brier score, log loss, intercept, and slope where estimable [12].
 
 Stability used all repeat-fold opportunities in its denominator. A gene was
@@ -404,8 +468,12 @@ resolved toward 0.5 and then the lower threshold. Because {task_c_genes[0]} was
 absent from GPL96, the exact three-gene serialized primary model was not directly
 transportable. A distinct two-gene refit using {', '.join(common_task_c)} and
 GSE44076 outcomes was serialized and labeled as a transport refit. External
-labels were used for evaluation of the locked model and threshold. The cohort
-had already been analyzed in prior repository work. The primary estimand used
+labels were used for evaluation of the locked model and threshold.
+
+This analysis was not preregistered. GSE41258 had already been analyzed in an
+earlier version of this work, with one array per patient and a threshold of 0.5.
+The current external estimand, threshold rule, panel-size candidates, and Tier 1
+rule were set after those results existed. The primary estimand used
 all canonical patient-tissue rows and patient-cluster bootstrap intervals (1,000
 replicates); one-array-per-patient and threshold 0.5 were sensitivities.
 
@@ -475,7 +543,15 @@ This attenuation indicates substantial microenvironmental contribution but does
 not distinguish altered cell abundance from altered expression within cells.
 The curated set contained {len(stress)} genes, {int(stress['present_in_tested_matrix'].sum())}
 were measured, and {stress_flagged} overlapped Tier 1; {len(stress_free)} Tier 1
-genes remained after removal.
+genes remained after removal. A further {len(stress_tier2)} were in Tier 2,
+including {', '.join(gene for gene in panel_stress if gene in stress_tier2) or 'no panel gene'}.
+
+MCP-counter does not measure smooth muscle or enteric nerve. Adding scores for
+both to the age, sex, and composition model left {depth_retained}/{len(high)} Tier 1 genes
+significant in the same direction, and adding the stress score left {handling_retained}/{len(high)}.
+Array plate did not explain the contrast: {plates['plate_barcode'].nunique()} plates were balanced
+across tissue classes, and {int(signature_models.loc['age_sex_plate', 'high_confidence_retained'])}/{len(high)} genes were
+retained after plate adjustment.
 
 ## Biological enrichment
 
@@ -505,12 +581,24 @@ outer-fold macro-F1 {number(task_b_nested['outer_fold_macro_f1_mean'])} (fold SD
 repeated OOF predictions were ROC-AUC {interval(task_b_ci, 'roc_auc')},
 macro-F1 {interval(task_b_ci, 'f1_macro')},
 Brier score {interval(task_b_ci, 'brier_score')}, and log loss
-{interval(task_b_ci, 'log_loss')}. The group-level permutation p value was
+{interval(task_b_ci, 'log_loss')}. Correct calls were {exact_text('task_b_field_effect', 'adjacent_normal')}
+for adjacent-normal and {exact_text('task_b_field_effect', 'healthy')} for healthy samples. The group-level permutation p value was
 {float(permutations.loc[permutations['task'].eq('task_b_field_effect'), 'permutation_p_value'].iloc[0]):.4f}.
-Four panel genes met strict stability; {task_b_signature.loc[~task_b_signature['strictly_stable_gene'], 'gene_symbol'].iloc[0]}
-did not and is explicitly labeled exploratory.
+{stability_sentence}
 
-Task B remained strong after age/sex/location residualization (macro-F1
+Simple acquisition proxies performed almost as well as the panel. The stress genes
+alone gave {proxy('handling_stress_genes')}; depth markers gave
+{proxy('sampling_depth_genes')}; VIP alone gave {proxy('single_gene:VIP')}; and FOS
+alone gave {proxy('single_gene:FOS')}. Random five-gene panels had a median macro-F1 of
+{number(proxies.loc[proxies.index.str.contains('median'), 'f1_macro'].iloc[0])}. The stress score was also higher in tumor than in healthy
+mucosa (ROC-AUC {number(proxy_scores.loc['handling_stress', 'auc_tumor_vs_healthy'])}), which is expected if it follows surgery.
+A panel reselected in each fold without stress or MCP-counter marker genes still
+gave macro-F1 {number(ablations.loc['fold_selected_without_markers_or_stress', 'f1_macro'])}. These genes are therefore sufficient
+for discrimination but not necessary.
+
+The following sensitivities used the final panel, which was selected on all 148
+donors, and are conditional on that selection. Task B remained strong after
+age/sex/location residualization (macro-F1
 {number(task_b_confounding.loc['age_sex_location_residualized', 'f1_macro'])}) and
 in the age/sex-matched subset ({number(task_b_confounding.loc['age_sex_matched_fixed_panel', 'f1_macro'])}).
 The demographics-only model reached macro-F1
@@ -518,6 +606,7 @@ The demographics-only model reached macro-F1
 composition-plus-demographic residualization reduced macro-F1 to
 {number(task_b_confounding.loc['composition_and_demographic_residualized', 'f1_macro'])}
 (ROC-AUC {number(task_b_confounding.loc['composition_and_demographic_residualized', 'roc_auc'])}),
+or {number(ablations.loc['fold_selected_residualized', 'f1_macro'])} when the panel was reselected inside each residualized fold,
 which is a central limitation and is consistent with a substantial stromal or
 immune contribution to the classifier signal.
 
@@ -537,7 +626,7 @@ The grouped GSE44076 rank-transport analysis, conditional on the full-developmen
 signature and hyperparameters, selected threshold
 {number(threshold_row['threshold'], 2)} with internal balanced accuracy
 {number(threshold_row['balanced_accuracy'])}; GSE41258 labels were not accessed.
-The common platform universe contained 12,039 genes, but only
+The common platform universe contained {common_count:,} genes, but only
 {', '.join(common_task_c)} of the three panel genes were present on GPL96.
 Accordingly, external results refer to the separately serialized two-gene
 transport refit.
@@ -557,15 +646,31 @@ intercept was {number(external_primary['calibration_intercept'])} and slope was
 {number(external_primary['calibration_slope'])}. Thus ranking remained strong,
 but the locked threshold produced incomplete specificity and non-ideal
 calibration transport. Threshold 0.5 and one-array-per-patient results remain
-labeled sensitivities rather than replacements for the prespecified primary
-estimand.
+labeled sensitivities rather than replacements for the primary estimand.
+
+The two-gene model showed no clear advantage over single genes. Of the ten genes
+that best separated GSE44076 tumors from adjacent tissue, {better} reached at least the
+same external ROC-AUC. The others ranged down to
+{number(single_genes['external_roc_auc'].min())}, so internal separation did not guarantee transfer.
+
+## Exploratory matched-collection check of Task B
+
+In GSE161023 right-colon mucosa, with matched collection assumed, the locked Task B
+panel signal was {matched_panel['verdict']}. Between {matched_panel['n_crc']} patients with and {matched_panel['n_control']} without colorectal cancer, ROC-AUC was
+{auc_ci(matched_panel)}, below the
+random-panel 95th percentile of {number(matched_panel['random_p95'])}. Without a 17-year-old control it was
+{auc_ci(matched_adults)}. The 24 stress genes gave
+{auc_ci(matched['stress'])}. Of the Tier 1 genes, {matched_tier1['same_direction']}/{matched_tier1['measurable']}
+changed in the GSE44076 direction (one-sided permutation p={number(matched_tier1['p_one_sided'])}).
+With {matched_panel['n_control']} controls the check cannot exclude a moderate effect, so this result is neither
+validation nor evidence that a field effect is absent.
 """
 
     discussion = f"""# Discussion
 
-This analysis supports reproducible transcriptomic differences between
-adjacent-normal colorectal mucosa and mucosa from cancer-free donors. The signal
-was not an artifact of the unadjusted contrast: {de_count('U1_age_sex_adjusted', 'adjacent_vs_healthy'):,}
+This analysis found consistent transcriptomic differences between surgical-margin
+mucosa from cancer patients and biopsy mucosa from cancer-free donors. Adjustment
+for recorded age and sex did not remove them: {de_count('U1_age_sex_adjusted', 'adjacent_vs_healthy'):,}
 genes remained after age/sex adjustment, effect estimates were highly concordant
 after adding tumor location, and {len(high)} genes met a deliberately stricter,
 multicomponent high-confidence definition. These are candidate field-associated
@@ -591,7 +696,7 @@ was more ECM-centered. This difference argues against treating every significant
 gene as equivalently robust. Immediate-early and stress-response genes were a
 small but visible part of the Tier 1 list. Removing the curated set left
 {len(stress_free)} genes and preserved the main ECM interpretation, but sample
-handling remains incompletely recorded and cannot be ruled out as a contributor.
+handling remains incompletely recorded and is a likely contributor.
 
 The Task B panel ({', '.join(task_b_genes)}) directly addresses the paper's
 healthy-versus-adjacent question. Grouped nested validation, training-only panel
@@ -599,7 +704,15 @@ selection, calibration assessment, bootstrap uncertainty, and a group-level
 permutation null reduce common sources of leakage. Nonetheless, very high
 within-cohort performance can reflect cohort recruitment, demographics, tissue
 handling, anatomic sampling, and composition in addition to biological field
-effects. Residualization and matching support—but cannot prove—robustness.
+effects. Residualization and matching address demographics only. Every healthy
+sample remains a biopsy and every adjacent sample remains surgical in each of
+these analyses. {', '.join(panel_stress)} is an immediate-early gene, VIP is expressed by enteric
+neurons, and stress or depth markers alone nearly matched the panel. Specimen
+handling and sampling depth are therefore sufficient explanations for most of
+the discrimination, although they do not exclude a field effect.
+In a small check where collection was assumed to match, the panel did not separate patients with
+and without cancer (ROC-AUC {number(matched_panel['auc'])}, {matched_panel['n_control']} controls). This fits an acquisition
+explanation but does not prove one, because platform and patients also differed.
 Independent healthy and adjacent-normal cohorts processed under harmonized
 protocols are required before generalization can be claimed.
 
@@ -617,7 +730,7 @@ threshold and calibration transport despite strong discrimination.
 
 {expression_sensitivity}
 
-The study's strongest contribution is methodological alignment: biological
+The study's main contribution is methodological alignment: biological
 field genes, the primary Task B classifier, the supporting Task A model, and the
 secondary Task C transfer model are no longer conflated. Prospective translation
 would require independent field-effect cohorts, standardized sampling distance
@@ -628,7 +741,8 @@ prospective evaluation in the intended population.
 
     limitations = """# Limitations
 
-This study is retrospective and uses two public microarray cohorts. Healthy and
+This study is retrospective and uses two public microarray cohorts, plus a third for one
+exploratory check. Healthy and
 cancer-bearing participants were not randomized or prospectively matched, so
 unmeasured demographic, clinical, anatomic, medication, and processing factors
 may remain. Recorded covariates were incomplete, particularly in GSE41258.
@@ -643,7 +757,11 @@ The primary Task B estimate comes from internal grouped validation. Controls
 were recruited during colonoscopy and cancer-associated mucosa came from
 surgical margins at least 10 cm from tumor. Class and acquisition are aliased,
 so the observed discrimination cannot establish a cancer-specific field effect.
+Genes that respond to handling and genes that mark deeper wall layers nearly
+reproduce the panel's performance. RNA extraction batch is unknown.
 See the independent audit for the external cohort-association sensitivity.
+The GSE161023 check had seven controls, who had surgery for unrecorded reasons, a different array
+platform, and no per-sample record of collection method. It is inconclusive.
 The permutation tests reuse splits and hyperparameters derived from the
 observed labels. Their p values describe conditional cohort diagnostics.
 
@@ -652,6 +770,10 @@ genes is absent on GPL96. Its two-gene transport refit is not the exact serializ
 primary model. Strong ROC-AUC coexists with imperfect locked-threshold specificity
 and calibration. Patient-cluster bootstrap accounts for repeated tissues but
 does not correct dataset shift.
+
+No analysis plan was registered. The external estimand, the threshold rule, and
+the Tier 1 rule replaced earlier versions after a first GSE41258 analysis, so the
+external evaluation is not a first look at that cohort.
 
 The models are retrospective biomarker-discovery tools. They have not undergone
 assay validation, decision-curve analysis, prospective calibration, clinical
@@ -665,8 +787,9 @@ the three cross-sectional tissue groups.
 Raw-CEL reanalysis of GSE44076 identified tissue-group expression associations.
 A five-gene panel distinguished the sampled healthy and adjacent mucosa in
 internal grouped validation. Acquisition protocol and case status were aliased,
-so the study cannot isolate a cancer-specific field effect. Composition
-sensitivity implicates stromal and vascular context in the cohort association.
+so the study cannot isolate a cancer-specific field effect. Handling-stress genes
+alone separated the groups almost as well. Composition sensitivity implicates
+stromal and vascular context in the cohort association.
 A separate three-gene tumor-versus-adjacent model supported
 cross-platform tumor-normal ranking in GSE41258 through a clearly labeled
 two-gene transport refit, with incomplete threshold and calibration transport.
@@ -686,7 +809,9 @@ archives and generated intermediate matrices are intentionally excluded from
 Git. The historical TAR hashes and separately pinned current GEO archives are
 documented in the reproduction audit. The original historical archive bytes
 were unavailable, leaving historical byte identity unresolved. JGAD000785
-requires approved Type I data use and was not accessed for this study.
+requires approved Type I data use and was not accessed for this study. GSE161023, used
+for one exploratory check, is available at
+https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161023.
 """
 
     author_contributions = """# Author contributions
@@ -732,6 +857,8 @@ scientific Python ecosystem.
 16. Yu G, Wang LG, Han Y, He QY. clusterProfiler: an R package for comparing biological themes among gene clusters. OMICS. 2012;16(5):284-287. doi:10.1089/omi.2011.0118. PMID:22455463.
 17. Jassal B, Matthews L, Viteri G, et al. The Reactome pathway knowledgebase. Nucleic Acids Research. 2020;48(D1):D498-D503. doi:10.1093/nar/gkz1031. PMID:31691815.
 18. Tullai JW, Schaffer ME, Mullenbrock S, Sholder G, Kasif S, Cooper GM. Immediate-early and delayed primary response genes are distinct in function and genomic architecture. Journal of Biological Chemistry. 2007;282(33):23981-23995. doi:10.1074/jbc.M702044200. PMID:17575275.
+19. Vaughan-Shaw PG, Timofeeva M, Ooi LY, et al. Differential genetic influences over colorectal cancer risk and gene expression in large bowel mucosa. International Journal of Cancer. 2021;149(5):1100-1108. doi:10.1002/ijc.33616. PMID:33937989.
+20. Vaughan-Shaw P, Ooi L, Timofeeva M, et al. Factors influencing patterns of gene expression in large bowel mucosa. bioRxiv [preprint]. 2022. doi:10.1101/2022.08.30.505238.
 """
 
     figure_legends = f"""# Figure legends
@@ -764,7 +891,7 @@ gene-expression values with samples colored by audited tissue class. PCA was a
 diagnostic and not an exclusion criterion; no confidence intervals are shown.
 
 **Figure 6. Adjacent-normal versus healthy differential expression.** Volcano
-plots show U0 tissue-only and U1 age/sex-adjusted limma estimates for 18,490 genes
+plots show U0 tissue-only and U1 age/sex-adjusted limma estimates for {tested_genes:,} genes
 from 98 adjacent-normal and 50 healthy samples. Dashed lines mark BH FDR 0.05 and
 absolute log2 fold change 0.5; red points satisfy both. BH, Benjamini-Hochberg.
 
@@ -778,7 +905,7 @@ FDR 0.05 and absolute log2 fold change 0.5; no longitudinal interpretation is ma
 
 **Figure 9. High-confidence field signature and gene distributions.** Heatmap
 and representative distributions use GSE44076 RMA expression across 50 healthy,
-98 adjacent-normal, and 98 tumor arrays. Tier 1 status comes from the prespecified
+98 adjacent-normal, and 98 tumor arrays. Tier 1 status comes from the configured
 multi-evidence rule, not clustering; group summaries are cross-sectional.
 
 **Figure 10. Tissue composition and evidence tiers.** MCP-counter 1.2.0 scores
@@ -839,12 +966,12 @@ gene, representation, panel-size, or threshold selection.
 Supplementary data include complete sample metadata; exclusion logs; CEL archive
 and platform audits; probe-to-gene mappings; full U0/U1/U2/QC and paired limma
 results; evidence tiers; composition and stress sensitivity; GO/Reactome and
-ranked enrichment outputs; fold assignments; repeated OOF predictions;
-hyperparameters; feature coefficients and stability; nested panel-selection
-decisions; task-specific permutation tests; threshold provenance; external
+ranked enrichment outputs; feature stability; fold-level performance;
+acquisition-proxy and single-gene baselines; the GSE161023 plan, scores and results; task-specific permutation tests; threshold provenance; external
 patient-tissue structure, predictions, and patient-cluster bootstrap intervals;
-model cards; and a SHA-256 artifact manifest. Large raw and intermediate files
-are reconstructed by the documented workflow and are not committed.
+model cards; and a SHA-256 artifact manifest. Fold assignments, internal
+out-of-fold predictions, fold-level hyperparameters, serialized models, and raw
+and intermediate matrices are not committed. The documented workflow recreates them.
 """
 
     sections = {
@@ -938,14 +1065,15 @@ direction, database, tested universe, mapped count, raw p value, and BH FDR in
 
 ## Executive summary
 
-GSE44076 supports reproducible transcriptomic differences between cancer-free
-healthy colon and tumor-adjacent histologically normal mucosa. Adjustment for
+GSE44076 shows consistent transcriptomic differences between colonoscopy
+biopsies of cancer-free colon and surgical samples of tumor-adjacent mucosa. Adjustment for
 age, sex, location, preprocessing, one-sample QC sensitivity, and demographic
 subgroups preserves most of the field signal. Composition adjustment retains
 {robust_count}/{len(high)} high-confidence genes, showing that the result is not
 wholly explained by estimated cell mixture while also preventing a purely
-epithelial interpretation. Task B is internally strong but has no independent
-healthy-versus-adjacent validation. Task C is a separate tumor-transition model:
+epithelial interpretation. Task B separates the groups internally, but class and
+collection method are the same variable and the {len(stress)} stress genes alone reach
+macro-F1 {number(proxies.loc['handling_stress_genes', 'f1_macro'])}. It has no independent healthy-versus-adjacent validation. Task C is a separate tumor-transition model:
 its cross-platform evaluation shows strong discrimination with incomplete
 threshold and probability transport. No clinical-readiness claim is made.
 
@@ -988,7 +1116,7 @@ never jointly normalized.
 All-array pre/post-RMA densities, RLE, MA diagnostics, PCA, correlations,
 hierarchical clustering, sample medians/IQRs, and non-finite checks were
 executed. `arrayQualityMetrics` completed for both cohorts and affyPLM NUSE was
-used only for GPL96. No GSE44076 array met the prespecified requirement of at
+used only for GPL96. No GSE44076 array met the configured requirement of at
 least two independent severe technical failures; biological PCA separation was
 not an exclusion criterion.
 
@@ -1022,7 +1150,7 @@ direction agreement, and significance retention are exported separately.
 
 ## Field-gene evidence tiers
 
-Prespecified evidence integration produced {len(high)} high-confidence and
+Evidence integration produced {len(high)} high-confidence and
 {len(provisional):,} provisional field-associated genes. The broad exploratory
 screen is explicitly separate. Tiering uses adjusted statistical evidence,
 effect size, sample-direction consistency, subgroup agreement, raw-versus-
@@ -1085,7 +1213,9 @@ after fold-local demographic residualization and
 {number(task_b_confounding.loc['composition_and_demographic_residualized', 'f1_macro'])}
 after demographics plus two fold-local composition PCs. The age/sex-matched
 subset achieved {number(task_b_confounding.loc['age_sex_matched_fixed_panel', 'f1_macro'])}.
-These fixed-panel sensitivities characterize robustness; the unbiased primary
+Reselecting the panel inside each residualized fold gave {number(ablations.loc['fold_selected_residualized', 'f1_macro'])}.
+Stress genes alone gave {number(proxies.loc['handling_stress_genes', 'f1_macro'])} and depth markers {number(proxies.loc['sampling_depth_genes', 'f1_macro'])}. The fixed-panel
+sensitivities are conditional on a panel chosen from all donors; the primary
 performance estimate remains the nested-policy outer result.
 
 ## Task B final signature
@@ -1112,7 +1242,7 @@ imputed.
 ## Threshold locking
 
 The transport threshold {number(threshold_row['threshold'], 2)} maximized the
-prespecified balanced-accuracy criterion on patient-aggregated repeated grouped
+configured balanced-accuracy criterion on patient-aggregated repeated grouped
 GSE44076 OOF rank probabilities. Ties were resolved toward 0.5 and then the
 lower threshold. GSE41258 labels were never accessed for this choice; 0.5 is
 reported only as a sensitivity.
@@ -1196,7 +1326,7 @@ compared explicitly rather than conflated.
 The study is retrospective and single-cohort for Task B. Healthy and adjacent
 samples differ demographically, bulk expression is composition-sensitive, and
 processing metadata are incomplete. Acquisition-matched field-effect validation
-remains outstanding. GPL96 lacks one Task C gene, and external threshold and
+remains outstanding: a check in GSE161023 with seven controls was inconclusive. GPL96 lacks one Task C gene, and external threshold and
 calibration transport are imperfect. Prospective clinical utility remains
 unevaluated. The
 [raw-CEL audit](ai_audit/15_raw_reproduction_continuation.md) records archive
@@ -1204,10 +1334,11 @@ identities, execution evidence and remaining reproducibility gates.
 
 ## Final scientific conclusions
 
-The primary field-effect evidence is strong within GSE44076 and survives several
-technical and demographic checks, but its marked composition sensitivity and
-lack of independent Task B validation require a cohort-specific, noncausal
-interpretation. Task B supports retrospective within-cohort research.
+The healthy-versus-adjacent difference is strong within GSE44076 and survives
+several technical and demographic checks. It cannot be attributed to field
+cancerization, because collection method is aliased with class and handling or
+depth markers nearly reproduce the classifier. Composition sensitivity and the
+lack of independent validation add to this. Task B supports retrospective within-cohort research.
 Task C supplies strong cross-platform ranking evidence but only moderate
 threshold/probability transport. Publication readiness also depends on the
 reproducibility gates and manuscript metadata tracked in the acceptance report.
@@ -1226,12 +1357,12 @@ executed, inspected, non-empty artifact; code presence alone is insufficient.
 | A. Data integrity | PASS | Metadata/CEL audit, 246 GSE44076 arrays, 390 GSE41258 arrays, 98 complete pairs, canonical external patient-tissue table | None |
 | B. Raw-array QC | PASS | All-array densities, custom diagnostics, two arrayQualityMetrics reports, GPL96 NUSE, exclusion sensitivity | None |
 | C. Differential expression | PASS | Full-rank U0/U1/U2 and patient-fixed-effect limma outputs with BH FDR and provenance | None |
-| D. Confounding and biology | PASS | Demographic, subgroup, MCP-counter, stress, QC, preprocessing, trajectory, and tier-specific enrichment sensitivities | Independent cell-resolved confirmation remains a scientific limitation |
+| D. Confounding and biology | PARTIAL | Demographic, subgroup, MCP-counter, stress, QC, preprocessing, trajectory, and tier-specific enrichment sensitivities | Collection method is aliased with Task B class, and stress or depth markers nearly match the panel. No analysis of this cohort can resolve this |
 | E. Modeling and external boundaries | PASS | Grouped nested selection; Task B primary; Task C secondary; locked GSE44076 threshold; exact model versus transport-refit distinction | Independent Task B cohort remains unavailable |
 | F. Uncertainty | PASS | Separate fold and aggregated-OOF estimands, 1,000 group bootstraps, task-specific 1,000-permutation tests, calibration | Prospective uncertainty remains unavailable |
 | G. Reproducibility | PARTIAL | Locked Python/R files and a checksummed result inventory | See the [raw-CEL audit](ai_audit/15_raw_reproduction_continuation.md) for current input and execution evidence. Historical TAR identity remains unresolved. |
 | H. Manuscript content | PASS | Complete scientific sections, references, legends, ten tables and figure renderings | Submission metadata is tracked separately |
-| I. Authorship and declarations | PASS | The manuscript records the sole author, independent affiliation, correspondence, author contributions, funding, and competing interests | Complete any journal-specific forms at submission |
+| I. Authorship and declarations | PARTIAL | The manuscript records the sole author, independent affiliation, correspondence, author contributions, funding, and competing interests | The author must confirm these fields and add an ethics statement for the reuse of public data |
 | J. Independent Task B validation | BLOCKED | GSE44076 case status is aliased with acquisition protocol | Obtain approved Type I JGAD000785 access and verify cohort eligibility, sampling distance, and sites |
 
 Overall decision is **partial publication readiness**. Review the raw-CEL
@@ -1241,16 +1372,11 @@ audit for the run-specific gates and historical archive identity.
         readiness.strip() + "\n", encoding="utf-8"
     )
 
-    commit = subprocess.run(
-        ["git", "rev-parse", "HEAD"],
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
-    manifest = artifact_manifest(commit)
-    manifest.to_csv(REPORTS / "result_artifact_manifest.csv", index=False)
-    if manifest.empty or not manifest["size_bytes"].gt(0).all():
-        raise AssertionError("Artifact manifest contains an empty or missing file")
+    run_inventory(ROOT).to_csv(ROOT / RUN_INVENTORY, index=False)
+    manifest = artifact_manifest(ROOT)
+    manifest.to_csv(ROOT / MANIFEST, index=False)
+    if manifest.empty:
+        raise AssertionError("Artifact manifest is empty")
     if "[REF]" in (MANUSCRIPT / "manuscript.md").read_text(encoding="utf-8"):
         raise AssertionError("Citation placeholder remains in manuscript")
     print(

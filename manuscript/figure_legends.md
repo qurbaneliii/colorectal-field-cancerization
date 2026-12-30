@@ -42,7 +42,7 @@ FDR 0.05 and absolute log2 fold change 0.5; no longitudinal interpretation is ma
 
 **Figure 9. High-confidence field signature and gene distributions.** Heatmap
 and representative distributions use GSE44076 RMA expression across 50 healthy,
-98 adjacent-normal, and 98 tumor arrays. Tier 1 status comes from the prespecified
+98 adjacent-normal, and 98 tumor arrays. Tier 1 status comes from the configured
 multi-evidence rule, not clustering; group summaries are cross-sectional.
 
 **Figure 10. Tissue composition and evidence tiers.** MCP-counter 1.2.0 scores

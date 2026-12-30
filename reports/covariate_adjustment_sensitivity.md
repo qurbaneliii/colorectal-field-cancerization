@@ -26,6 +26,6 @@ consistent direction in all adequately represented age/sex/location strata,
 and a field-compatible trajectory. Machine-learning coefficients do not define
 this biological tier.
 
-- Tier 1 high-confidence genes: 101
-- Tier 2 provisional genes: 1370
-- Tier 3 exploratory genes: 7
+- Tier 1 high-confidence genes: 107
+- Tier 2 provisional genes: 1547
+- Tier 3 exploratory genes: 8

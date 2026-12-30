@@ -1,7 +1,7 @@
 {
   "task_a_out_of_fold_confusion_matrix": {
     "source": "results/metrics/nested_cv_predictions.csv",
-    "source_sha256": "de99115021a915877a1cfdbfbe4a3b0dbf4db2f197f79fa80d0ab281e6395711",
+    "source_sha256": "718be89dbef6839a8719116eff277401ada575d30d00a421e0653aa10e5395b2",
     "samples": 246,
     "confusion_matrix": [
       [
@@ -23,7 +23,7 @@
   },
   "task_b_roc_pr_calibration": {
     "source": "results/metrics/nested_panel_outer_predictions.csv",
-    "source_sha256": "5a10dc54bd65fbeabcf7f56cdf1dac2b3eb8b594636d05ec28546554a02dfa63",
+    "source_sha256": "2baccfb91f9b06ad34ec3d5294692526a6302a4db6c65bd17a13982e699b5b6e",
     "samples": 148,
     "positive_class": "adjacent_normal",
     "roc": {
@@ -369,7 +369,7 @@
   },
   "task_c_roc_pr_calibration": {
     "source": "results/metrics/nested_panel_outer_predictions.csv",
-    "source_sha256": "5a10dc54bd65fbeabcf7f56cdf1dac2b3eb8b594636d05ec28546554a02dfa63",
+    "source_sha256": "2baccfb91f9b06ad34ec3d5294692526a6302a4db6c65bd17a13982e699b5b6e",
     "samples": 196,
     "positive_class": "tumor",
     "roc": {
@@ -794,7 +794,7 @@
       "mean_probability": [
         0.06482370001574353,
         0.09389296523295337,
-        0.11130220298965768,
+        0.11130220279097552,
         0.15706765320565963,
         0.7649077313641707,
         0.8862702282269795,

@@ -212,7 +212,9 @@ def summarize(outcomes: pd.DataFrame, positive: str, negative: str, threshold: f
     labels = np.array([negative, positive])
     observed = outcomes["y_true"].to_numpy()
     predicted = np.where(scores >= threshold, positive, negative)
-    return classification_metrics(observed, predicted, np.column_stack([1 - scores, scores]), labels)
+    return classification_metrics(
+        observed, predicted, np.column_stack([1 - scores, scores]), labels, positive_class=positive
+    )
 
 
 def task_b_summary(outcomes: pd.DataFrame, seed: int) -> pd.DataFrame:

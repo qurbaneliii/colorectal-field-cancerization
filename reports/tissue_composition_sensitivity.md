@@ -42,8 +42,8 @@ not literal cell fractions.
          1.376027321     0.11727115 11.7337238 9.863369e-23     4.931685e-22
 
 PC1 and PC2 explained 33.2% and 21.9% of standardized score variance.
-The composition-adjusted sensitivity model included tissue, age, sex, and only these two prespecified composition PCs.
-Of 101 high-confidence field genes, 74 (73.3%) retained FDR < 0.05,
+The composition-adjusted sensitivity model included tissue, age, sex, and only these two composition PCs.
+Of 107 high-confidence field genes, 77 (72.0%) retained FDR < 0.05,
 |log2FC| >= 0.5, and direction after composition adjustment.
 Among 10 stromal/ECM-flagged high-confidence genes, 10 attenuated by at least 25%.
 

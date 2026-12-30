@@ -1,0 +1,5 @@
+task,tissue_class,patients,correct,recall,ci_lower,ci_upper,method,analysis_provenance
+task_b_field_effect,adjacent_normal,98,98,1.0,0.9630580129648071,1.0,exact Clopper-Pearson; repeat-averaged OOF call,raw_cel_rma
+task_b_field_effect,healthy,50,50,1.0,0.9288782635357954,1.0,exact Clopper-Pearson; repeat-averaged OOF call,raw_cel_rma
+task_c_tumor_vs_adjacent,adjacent_normal,98,98,1.0,0.9630580129648071,1.0,exact Clopper-Pearson; repeat-averaged OOF call,raw_cel_rma
+task_c_tumor_vs_adjacent,tumor,98,97,0.9897959183673469,0.944455028336478,0.9997416883890455,exact Clopper-Pearson; repeat-averaged OOF call,raw_cel_rma
