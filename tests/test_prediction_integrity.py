@@ -4,6 +4,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 
 import numpy as np
 import pandas as pd
@@ -302,6 +303,41 @@ def test_reproduction_gate_held_and_conclusions_follow_the_recorded_numbers():
     assert pd.read_csv(root / "plate_heldout.csv").roc_auc.eq(1).all()
 
 
+def known_digests(source, root):
+    """Hashes a sealed input may have: the committed file or its preserved original.
+
+    `make all` rewrites result tables, so the working tree may differ from the commit. Code may not.
+    """
+    versions = {file_sha256(p) for p in (root / source, root / SUPERSEDED.relative_to(ROOT) / source)
+                if p.is_file()}
+    if source.startswith(("results/", "data/metadata/")):
+        committed = subprocess.run(
+            ["git", "show", f"HEAD:{source}"], cwd=root, check=True, capture_output=True).stdout
+        versions.add(hashlib.sha256(committed).hexdigest())
+    return versions
+
+
+def test_sealed_inputs_tolerate_regenerated_tables_but_not_edited_plans(tmp_path):
+    def git(*arguments):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org",
+                        "-c", "commit.gpgsign=false", *arguments], cwd=tmp_path, check=True)
+
+    table, plan = "results/tables/a.csv", "reports/plan.md"
+    for name in (table, plan):
+        (tmp_path / name).parent.mkdir(parents=True)
+        (tmp_path / name).write_bytes(b"sealed")
+    git("init", "-q")
+    git("add", ".")
+    git("commit", "-qm", "sealed")
+    digest = hashlib.sha256(b"sealed").hexdigest()
+    for name in (table, plan):
+        (tmp_path / name).write_bytes(b"changed")
+    assert digest in known_digests(table, tmp_path)
+    assert digest not in known_digests(plan, tmp_path)
+    git("commit", "-qam", "changed")
+    assert digest not in known_digests(table, tmp_path)
+
+
 @pytest.mark.parametrize("name", RUNS)
 def test_recorded_run_is_current(name):
     root = ROOT / "results" / name
@@ -311,9 +347,7 @@ def test_recorded_run_is_current(name):
     assert run["script_sha256"] == file_sha256(Path(RUNS[name].__file__))
     for source, digest in run.get("input_sha256", {}).items():
         if source != "GSE44076_RAW.tar":  # the archive is pinned but not tracked
-            # A run keeps its original inputs even after the current file was corrected.
-            versions = [ROOT / source, SUPERSEDED / source]
-            assert digest in {file_sha256(p) for p in versions if p.is_file()}, source
+            assert digest in known_digests(source, ROOT), source
     assert set(run["output_sha256"]) == {p.name for p in root.glob("*.csv")}
     for output, digest in run["output_sha256"].items():
         assert file_sha256(root / output) == digest, output
