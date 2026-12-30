@@ -255,3 +255,37 @@ def test_d3_headline_task_b_score_is_shown_with_the_adjusted_score(root: Path):
     once = add_adjusted_headline(report, adjusted)
     assert once.splitlines()[1].endswith("macro-F1: 0.8497")
     assert add_adjusted_headline(once, adjusted) == once
+
+
+# ---- D4: discrimination is never shown without the operating point ----
+def test_d4_external_roc_auc_is_reported_with_specificity_and_calibration(root: Path):
+    metrics = pd.read_csv(root / "results/metrics/external_validation_metrics.csv")
+    primary = metrics.loc[metrics["is_primary"]].iloc[0]
+    assert primary["threshold_policy"] == "primary_gse44076_locked"
+    printed_auc = {f"{primary['roc_auc']:.{digits}f}" for digits in (3, 4)}
+    text = (root / "manuscript/manuscript.md").read_text(encoding="utf-8")
+    main, supplement = text.split("# Supplementary", 1)
+    for part in (
+        section(main, "# Abstract"),
+        section(main, "## Tumor detection is a different and easier question"),
+        section("\n" + supplement, "### Locked threshold and external evaluation"),
+        (root / "README.md").read_text(encoding="utf-8"),
+        section((root / "reports/final_analysis_report.md").read_text(encoding="utf-8"), "## Uncertainty"),
+    ):
+        paragraphs = [p for p in part.split("\n\n") if any(auc in p for auc in printed_auc)]
+        assert paragraphs
+        for paragraph in paragraphs:
+            for metric in ("specificity", "calibration_slope", "calibration_intercept"):
+                printed = {f"{primary[metric]:.{digits}f}" for digits in (2, 3)}
+                assert any(value in paragraph for value in printed), (metric, paragraph[:80])
+
+
+def test_d4_sensitivity_results_do_not_replace_the_locked_threshold(root: Path):
+    text = (root / "manuscript/results.md").read_text(encoding="utf-8")
+    body = " ".join(section(text, "## Tumor detection is a different and easier question").split())
+    locked, sensitivity = body.split("Two sensitivity analyses of GSE41258 do not replace the primary result.")
+    assert "threshold of 0.41, which is the primary result" in locked
+    assert "0.558" in locked and "0.885" not in locked and "0.712" not in locked
+    assert "0.885" in sensitivity and "0.712" in sensitivity
+    protocol = (root / "reports/task_c_recalibration_protocol.md").read_text(encoding="utf-8")
+    assert "NOT RUN" in protocol and "GSE41258 cannot be used for this" in protocol

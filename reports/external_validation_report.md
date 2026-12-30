@@ -12,13 +12,13 @@ hyperparameters held fixed. GSE41258 outcomes were used for evaluation.
 The cohort has been examined in earlier project analyses.
 
 - Locked threshold 0.41
-- Default threshold sensitivity 0.50
+- Threshold 0.50 is a sensitivity analysis and does not replace the locked threshold
 - Canonical set of 233 arrays from 190 patients
 - ROC-AUC 0.9829 and average precision 0.9935
 - Balanced accuracy 0.7788 and macro-F1 0.8282
-- Sensitivity 1.0000 and specificity 0.5577
+- Sensitivity 1.0000 and specificity 0.5577 (29 of 52 normal samples)
 - Brier score 0.0533 and log loss 0.1950
-- Calibration intercept -2.0661 and slope 2.6198
+- Calibration intercept -2.0661 and slope 2.6198 (ideal values 0 and 1)
 
 Patient-cluster bootstrap intervals and the sensitivity estimands are in the
 external validation CSVs. Calibration coefficients describe score transport in

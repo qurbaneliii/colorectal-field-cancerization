@@ -41,6 +41,8 @@ direction in 27 of 32 rectal cancer patients (GSE90627), but near samples in bot
 position held constant the shift was +0.023 (0.007 to 0.038) in GSE97689 and
 -0.022 (-0.056 to 0.013) in GSE90627. A classifier for a related adenoma/polyp endpoint fell from a
 cross-validated ROC-AUC of 0.860 to 0.613 (0.312-0.887) in a new cohort.
+A secondary tumor classifier ranked samples well in GSE41258 (ROC-AUC 0.983), but its fixed threshold and
+probabilities did not transfer: specificity 0.558 (29 of 52 normal samples), calibration slope 2.62 and intercept -2.07.
 
 ## Conclusions
 
@@ -357,11 +359,14 @@ Only the selected model counts as the result. Predicting the prevalence for ever
 
 Task C was secondary. In GSE41258 the locked two-gene model's ROC-AUC was 0.983 (0.957–1.000), with
 macro-F1 0.828, balanced accuracy 0.779, sensitivity 1.000
-and specificity 0.558 at the GSE44076-locked threshold. In GSE106582 (77 tumor and
+and specificity 0.558 (29/52; 95% CI 0.417–0.692) at the GSE44076-locked threshold of 0.41, which is the primary result.
+The probabilities were also miscalibrated, with slope 2.62 and intercept -2.07 (ideal values 1 and 0).
+Ranking therefore transferred, but the operating point did not. In GSE106582 (77 tumor and
 117 mucosa samples) the tumor-direction score gave ROC-AUC 0.983 (0.959-0.998), sensitivity 0.961
 and specificity 0.957. The score and cohort differ, so the second result does not improve on the first.
-A later analysis of GSE41258 normalized each array alone and used an L2-penalized model of the same two genes at the same threshold. Its specificity was
-0.885 (0.792-0.962), so the operating point depends on processing and model as well as on the genes. Both cohorts show that tumor tissue is easy to
+Two sensitivity analyses of GSE41258 do not replace the primary result. A threshold of 0.5 gave specificity 0.712. Normalizing each
+array alone, with an L2-penalized model of the same two genes at the locked threshold, gave
+0.885 (0.792-0.962). The operating point therefore depends on processing and model as well as on the genes. Both cohorts show that tumor tissue is easy to
 recognize. Neither concerns normal-looking mucosa, and GSE41258 cannot
 independently validate healthy-versus-adjacent differences.
 
@@ -984,8 +989,11 @@ were 0.957–1.000 for ROC-AUC,
 intercept was -2.066 and slope was
 2.620. Thus ranking remained strong,
 but the locked threshold produced incomplete specificity and non-ideal
-calibration transport. Threshold 0.5 and one-array-per-patient results remain
-labeled sensitivities rather than replacements for the primary estimand.
+calibration transport. Threshold 0.5 (specificity 0.712), one array per patient and
+single-array preprocessing (specificity 0.885) are sensitivity
+analyses and do not replace the primary estimand. GSE41258 was not used to choose a
+threshold or to recalibrate the model. A protocol for doing so in a new cohort is in
+`reports/task_c_recalibration_protocol.md`.
 
 The two-gene model showed no clear advantage over single genes. Of the ten genes
 that best separated GSE44076 tumors from adjacent tissue, 3 reached at least the

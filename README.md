@@ -53,7 +53,8 @@ group means are not interpreted as longitudinal progression.
   stability rule; only **CEMIP** and **ETV4** are present on GPL96.
 - External Task C primary analysis: 233 canonical patient-tissue arrays from 190
   patients; patient-clustered ROC AUC 0.9829 and macro-F1 0.8282 at the
-  GSE44076-locked threshold of 0.41, where specificity is only 0.558. Several single genes
+  GSE44076-locked threshold of 0.41, where specificity is only 0.558 (29/52). The calibration slope
+  is 2.62 and the intercept -2.07, so the probabilities did not transfer either. Several single genes
   chosen on GSE44076 reach a similar ROC AUC. The two-gene transport refit is distinct from the
   exact three-gene primary model.
 - The [independent audit](reports/independent_audit/01_AUDIT_REPORT.md) lists defects,

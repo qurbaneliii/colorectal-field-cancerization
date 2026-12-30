@@ -330,8 +330,11 @@ were 0.957–1.000 for ROC-AUC,
 intercept was -2.066 and slope was
 2.620. Thus ranking remained strong,
 but the locked threshold produced incomplete specificity and non-ideal
-calibration transport. Threshold 0.5 and one-array-per-patient results remain
-labeled sensitivities rather than replacements for the primary estimand.
+calibration transport. Threshold 0.5 (specificity 0.712), one array per patient and
+single-array preprocessing (specificity 0.885) are sensitivity
+analyses and do not replace the primary estimand. GSE41258 was not used to choose a
+threshold or to recalibrate the model. A protocol for doing so in a new cohort is in
+`reports/task_c_recalibration_protocol.md`.
 
 The two-gene model showed no clear advantage over single genes. Of the ten genes
 that best separated GSE44076 tumors from adjacent tissue, 3 reached at least the

@@ -11,8 +11,8 @@ wholly explained by estimated cell mixture while also preventing a purely
 epithelial interpretation. Task B separates the groups internally, but class and
 collection method are the same variable, the 24 stress genes alone reach
 macro-F1 0.992, and the fixed panel falls to 0.850 after composition and demographic adjustment. It has no independent healthy-versus-adjacent validation. Task C is a separate tumor-transition model:
-its cross-platform evaluation shows strong discrimination with incomplete
-threshold and probability transport. No clinical-readiness claim is made.
+its cross-platform evaluation shows strong discrimination (ROC-AUC 0.983) with incomplete
+threshold and probability transport (specificity 0.558 (29 of 52 normal samples), calibration slope 2.62 and intercept -2.07). No clinical-readiness claim is made.
 
 This report covers the first-stage GSE44076 analysis. The later tests in cohorts with matched
 collection, which now lead the manuscript, are in `reports/phase_iv/`. They found no eligible cohort for Task B
@@ -220,7 +220,8 @@ External calibration intercept was
 2.620. Perfect sensitivity coexists
 with specificity 0.558; therefore the result
 is strong discrimination with incomplete threshold/probability transport, not
-clinical excellence.
+clinical excellence. The 0.41 threshold stays primary. The
+[recalibration protocol](task_c_recalibration_protocol.md) needs a new, untouched cohort and is NOT RUN.
 
 ## Permutation tests
 
@@ -243,7 +244,7 @@ reported; exact per-class intervals are given instead. These intervals treat the
 External ROC-AUC was
 0.983 (0.957–1.000)
 and macro-F1 was 0.828
-(0.755–0.889).
+(0.755–0.889), with specificity 0.558 (29 of 52 normal samples), calibration slope 2.62 and intercept -2.07.
 
 ## Raw-vs-deposited sensitivity
 

@@ -147,10 +147,13 @@ Only the selected model counts as the result. Predicting the prevalence for ever
 
 Task C was secondary. In GSE41258 the locked two-gene model's ROC-AUC was 0.983 (0.957–1.000), with
 macro-F1 0.828, balanced accuracy 0.779, sensitivity 1.000
-and specificity 0.558 at the GSE44076-locked threshold. In GSE106582 (77 tumor and
+and specificity 0.558 (29/52; 95% CI 0.417–0.692) at the GSE44076-locked threshold of 0.41, which is the primary result.
+The probabilities were also miscalibrated, with slope 2.62 and intercept -2.07 (ideal values 1 and 0).
+Ranking therefore transferred, but the operating point did not. In GSE106582 (77 tumor and
 117 mucosa samples) the tumor-direction score gave ROC-AUC 0.983 (0.959-0.998), sensitivity 0.961
 and specificity 0.957. The score and cohort differ, so the second result does not improve on the first.
-A later analysis of GSE41258 normalized each array alone and used an L2-penalized model of the same two genes at the same threshold. Its specificity was
-0.885 (0.792-0.962), so the operating point depends on processing and model as well as on the genes. Both cohorts show that tumor tissue is easy to
+Two sensitivity analyses of GSE41258 do not replace the primary result. A threshold of 0.5 gave specificity 0.712. Normalizing each
+array alone, with an L2-penalized model of the same two genes at the locked threshold, gave
+0.885 (0.792-0.962). The operating point therefore depends on processing and model as well as on the genes. Both cohorts show that tumor tissue is easy to
 recognize. Neither concerns normal-looking mucosa, and GSE41258 cannot
 independently validate healthy-versus-adjacent differences.

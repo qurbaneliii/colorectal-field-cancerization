@@ -130,6 +130,16 @@ and slope were {number(raw_reference['calibration_intercept'])} and
 {number(deposited_reference['calibration_slope'])} for deposited expression.
 The comparison changes the expression route in both cohorts and cannot isolate
 a single normalization step. The cutoff was fixed using GSE44076."""
+    external_default = external.set_index(
+        ["representation", "evaluation_set", "threshold_policy"]
+    ).loc[("within_sample_percentile_rank", "canonical_patient_tissue", "default_0_5")]
+    normals = int(external_primary["normal_colon_arrays"])
+    normals_correct = round(external_primary["specificity"] * normals)
+    external_operating_point = (
+        f"specificity {number(external_primary['specificity'])} ({normals_correct} of {normals} normal "
+        f"samples), calibration slope {number(external_primary['calibration_slope'], 2)} and intercept "
+        f"{number(external_primary['calibration_intercept'], 2)}"
+    )
     external_ci = read("external_validation_bootstrap_ci.csv", METRICS)
     external_ci = external_ci.loc[
         external_ci["representation"].eq("within_sample_percentile_rank")
@@ -370,6 +380,8 @@ direction in {rectum_up} of {rectum_n} rectal cancer patients (GSE90627), but ne
 position held constant the shift was {signed(held_near['adjusted'])} ({span(held_near, 'adjusted_ci_')}) in GSE97689 and
 {signed(held_rectum['adjusted'])} ({span(held_rectum, 'adjusted_ci_')}) in GSE90627. A classifier for a related adenoma/polyp endpoint fell from a
 cross-validated ROC-AUC of {number(chosen['cv_auc_mean'])} to {number(chosen['test_auc'])} ({span(chosen, 'test_ci_')}) in a new cohort.
+A secondary tumor classifier ranked samples well in GSE41258 (ROC-AUC {number(external_primary['roc_auc'])}), but its fixed threshold and
+probabilities did not transfer: {external_operating_point}.
 
 ## Conclusions
 
@@ -701,11 +713,14 @@ mean choosing a model by its test result, so we treat it as a hypothesis.
 
 Task C was secondary. In GSE41258 the locked two-gene model's ROC-AUC was {number(external_primary['roc_auc'])} ({external_interval(external_ci, 'roc_auc')}), with
 macro-F1 {number(external_primary['f1_macro'])}, balanced accuracy {number(external_primary['balanced_accuracy'])}, sensitivity {number(external_primary['sensitivity'])}
-and specificity {number(external_primary['specificity'])} at the GSE44076-locked threshold. In GSE106582 ({int(portable['tumor'])} tumor and
+and specificity {number(external_primary['specificity'])} ({normals_correct}/{normals}; 95% CI {external_interval(external_ci, 'specificity')}) at the GSE44076-locked threshold of {number(threshold_row['threshold'], 2)}, which is the primary result.
+The probabilities were also miscalibrated, with slope {number(external_primary['calibration_slope'], 2)} and intercept {number(external_primary['calibration_intercept'], 2)} (ideal values 1 and 0).
+Ranking therefore transferred, but the operating point did not. In GSE106582 ({int(portable['tumor'])} tumor and
 {int(portable['normal'])} mucosa samples) the tumor-direction score gave ROC-AUC {number(portable['auc'])} ({span(portable, 'auc_')}), sensitivity {number(portable['sensitivity'])}
 and specificity {number(portable['specificity'])}. The score and cohort differ, so the second result does not improve on the first.
-A later analysis of GSE41258 normalized each array alone and used an L2-penalized model of the same two genes at the same threshold. Its specificity was
-{number(single_array['estimate'])} ({number(single_array['lower'])}-{number(single_array['upper'])}), so the operating point depends on processing and model as well as on the genes. Both cohorts show that tumor tissue is easy to
+Two sensitivity analyses of GSE41258 do not replace the primary result. A threshold of 0.5 gave specificity {number(external_default['specificity'])}. Normalizing each
+array alone, with an L2-penalized model of the same two genes at the locked threshold, gave
+{number(single_array['estimate'])} ({number(single_array['lower'])}-{number(single_array['upper'])}). The operating point therefore depends on processing and model as well as on the genes. Both cohorts show that tumor tissue is easy to
 recognize. Neither concerns normal-looking mucosa, and GSE41258 cannot
 independently validate healthy-versus-adjacent differences.
 """
@@ -1380,8 +1395,11 @@ were {external_interval(external_ci, 'roc_auc')} for ROC-AUC,
 intercept was {number(external_primary['calibration_intercept'])} and slope was
 {number(external_primary['calibration_slope'])}. Thus ranking remained strong,
 but the locked threshold produced incomplete specificity and non-ideal
-calibration transport. Threshold 0.5 and one-array-per-patient results remain
-labeled sensitivities rather than replacements for the primary estimand.
+calibration transport. Threshold 0.5 (specificity {number(external_default['specificity'])}), one array per patient and
+single-array preprocessing (specificity {number(single_array['estimate'])}) are sensitivity
+analyses and do not replace the primary estimand. GSE41258 was not used to choose a
+threshold or to recalibrate the model. A protocol for doing so in a new cohort is in
+`reports/task_c_recalibration_protocol.md`.
 
 The two-gene model showed no clear advantage over single genes. Of the ten genes
 that best separated GSE44076 tumors from adjacent tissue, {better} reached at least the
@@ -1518,8 +1536,8 @@ wholly explained by estimated cell mixture while also preventing a purely
 epithelial interpretation. Task B separates the groups internally, but class and
 collection method are the same variable, the {len(stress)} stress genes alone reach
 macro-F1 {number(proxies.loc['handling_stress_genes', 'f1_macro'])}, and the fixed panel falls to {number(adjusted['f1_macro'])} after composition and demographic adjustment. It has no independent healthy-versus-adjacent validation. Task C is a separate tumor-transition model:
-its cross-platform evaluation shows strong discrimination with incomplete
-threshold and probability transport. No clinical-readiness claim is made.
+its cross-platform evaluation shows strong discrimination (ROC-AUC {number(external_primary['roc_auc'])}) with incomplete
+threshold and probability transport ({external_operating_point}). No clinical-readiness claim is made.
 
 This report covers the first-stage GSE44076 analysis. The later tests in cohorts with matched
 collection, which now lead the manuscript, are in `reports/phase_iv/`. They found no eligible cohort for Task B
@@ -1727,7 +1745,8 @@ External calibration intercept was
 {number(external_primary['calibration_slope'])}. Perfect sensitivity coexists
 with specificity {number(external_primary['specificity'])}; therefore the result
 is strong discrimination with incomplete threshold/probability transport, not
-clinical excellence.
+clinical excellence. The {number(threshold_row['threshold'], 2)} threshold stays primary. The
+[recalibration protocol](task_c_recalibration_protocol.md) needs a new, untouched cohort and is NOT RUN.
 
 ## Permutation tests
 
@@ -1750,7 +1769,7 @@ reported; exact per-class intervals are given instead. {interval_scope}
 External ROC-AUC was
 {number(external_primary['roc_auc'])} ({external_interval(external_ci, 'roc_auc')})
 and macro-F1 was {number(external_primary['f1_macro'])}
-({external_interval(external_ci, 'f1_macro')}).
+({external_interval(external_ci, 'f1_macro')}), with {external_operating_point}.
 
 ## Raw-vs-deposited sensitivity
 
