@@ -1,11 +1,5 @@
 # Task B confounding sensitivity
 
-> **Correction, 29 December 2026.** In the table below, sensitivity, specificity,
-> predictive values, `pr_auc` and the calibration intercept treat *healthy* as the
-> positive class. Values for the cancer-associated class are in
-> [restated_confounding_metrics.csv](../results/TASK-B-ARCHIVE-03/restated_confounding_metrics.csv).
-> AUC, macro-F1, balanced accuracy, Brier score and log loss are unaffected.
-
 Task B is the primary healthy-versus-adjacent endpoint. All molecular
 sensitivity analyses use the five-gene panel locked by grouped inner CV. The
     covariate residualizers are fitted on each outer-training fold and applied to

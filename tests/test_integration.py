@@ -3,6 +3,8 @@ import os
 import subprocess
 from pathlib import Path
 
+import pandas as pd
+
 import scripts.build_manuscript_outputs as builder
 
 
@@ -43,3 +45,15 @@ def test_stage_list_covers_both_lines_and_replays_skip_unknown_stages(root: Path
     environment = {**os.environ, "GITHUB_WORKSPACE": str(tmp_path), "logs": str(tmp_path)}
     subprocess.run(["bash", "-euo", "pipefail", "-c", loop], cwd=tmp_path, env=environment, check=True)
     assert (tmp_path / "stages.csv").read_text().split() == ["audit,PASS,0", "tables,PASS,0"]
+
+
+def test_confounding_report_states_one_positive_class(root: Path):
+    """A clean text merge once put a warning about the old class above the corrected table."""
+    text = (root / "reports/task_b_confounding_sensitivity.md").read_text(encoding="utf-8")
+    assert "treat *healthy*" not in text
+    table = pd.read_csv(root / "results/tables/task_b_confounding_sensitivity.csv")
+    assert table.positive_class.eq("adjacent_normal").all()
+    assert table.sensitivity.equals(table.recall_adjacent_normal.rename("sensitivity"))
+    for row in table.itertuples():
+        line = next(x for x in text.splitlines() if x.startswith(f"| {row.scenario} "))
+        assert f"{row.sensitivity:.6g}" in line and f"{row.specificity:.6g}" in line

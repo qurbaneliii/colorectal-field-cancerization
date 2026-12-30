@@ -186,5 +186,10 @@ collection effects remain inseparable.
 
 The project's original analysis software is available under the MIT license.
 GEO records, third-party packages, probe annotations and external reference
-materials remain governed by their source terms. [MIT license](LICENSE) ·
+materials remain governed by their source terms. The MIT license does not cover them:
+
+- `config/msigdb_hallmark_v7.5.1.csv` comes from MSigDB 7.5.1 (CC BY 4.0).
+- `results/IKUTA-DEG-03/` holds fold changes and donor counts taken from the supplement of
+  [Ikuta et al. 2024](https://doi.org/10.1186/s12943-024-02159-9). Europe PMC lists that article as CC BY-NC-ND.
+ [MIT license](LICENSE) ·
 [GEO data disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html)
