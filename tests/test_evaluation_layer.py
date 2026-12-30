@@ -15,7 +15,7 @@ import yaml
 
 from scripts.build_manuscript_outputs import interval
 from scripts.run_compact_panel_analysis import average_repeated_predictions, exact_intervals
-from scripts.run_nested_permutation_test import merge, nested_policy_score, summarize
+from scripts.run_nested_permutation_test import merge, nested_policy_score, read_result, summarize
 from scripts.run_task_b_confounding_sensitivity import add_adjusted_headline
 from src.modeling.evaluation import class_probability, classification_metrics, positive_label
 from src.modeling.external_validation import locked_binary_predictions
@@ -168,11 +168,30 @@ def test_d2_fixed_model_p_value_is_reported_only_with_its_own_model(root: Path):
     assert "ermutation" not in predictive and "0.0010" not in text
     tested = section(text, "### Label permutation of a fixed-setting Elastic Net")
     for statement in ("hyperparameters taken from the observed-label", "not the compact panels",
-                      "smallest value that 1,000 permutations can give", "has not been run"):
+                      "smallest value that 1,000 permutations can give"):
         assert statement in " ".join(tested.split())
     table = pd.read_csv(root / "results/metrics/group_preserving_permutation_tests.csv")
     for value in table["observed_mean_macro_f1"]:
         assert f"{value:.3f} observed" in tested
+
+
+def test_d2_published_nested_permutation_result_matches_its_scores(root: Path, tmp_path):
+    folder = root / "results/nested_permutation"
+    text = (root / "manuscript/supplementary_materials.md").read_text(encoding="utf-8")
+    tested = " ".join(section(text, "### Label permutation of the full nested panel procedure").split())
+    for task in ("task_b_field_effect", "task_c_tumor_vs_adjacent"):
+        result = read_result(folder, task)
+        assert result["observed_mean_macro_f1"] == result["published_mean_macro_f1"]
+        assert result["permutation_p_value"] == pytest.approx(1 / 1001)
+        assert f"{result['null_mean']:.3f} (95th percentile {result['null_95_percentile']:.3f}" in tested
+    assert "0.000999" in tested and "does not validate Task B" in tested
+
+    # A missing permutation must stop the build.
+    shutil.copy(folder / "task_b_field_effect_summary.json", tmp_path)
+    pd.read_csv(folder / "task_b_field_effect_scores.csv").iloc[:-1].to_csv(
+        tmp_path / "task_b_field_effect_scores.csv", index=False)
+    with pytest.raises(ValueError, match="does not match a complete set"):
+        read_result(tmp_path, "task_b_field_effect")
 
 
 def test_d2_partial_nested_permutation_run_gives_no_p_value():

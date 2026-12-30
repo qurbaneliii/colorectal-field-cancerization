@@ -141,6 +141,9 @@ the most frequent hyperparameters from the observed-label nested analysis. Folds
 and hyperparameters were not chosen again for permuted labels, and no compact
 panel was selected. These p values therefore do not test the nested panel
 policy, and reusing choices made with the observed labels can make them too small.
+A second test for Tasks B and C therefore repeated the whole nested policy for each of
+1,000 permutations: outer folds, tuning, gene ranking, panel-size selection and
+refitting. Its number of permutations was fixed before the run.
 
 ### Locked Task C threshold and external evaluation
 
@@ -303,7 +306,17 @@ analysis, not the compact panels above. Mean outer-fold macro-F1 was
 0.943 observed against a null mean of 0.664 (95th percentile 0.714) for Task A, whose null permuted only tumor and
 adjacent labels. No permutation reached the observed score, so each p value is 0.001, the
 smallest value that 1,000 permutations can give. For Task B this shows an association with the class label,
-which is also the collection method. A test that repeats the whole nested procedure has not been run.
+which is also the collection method.
+
+### Label permutation of the full nested panel procedure
+
+This test applies to the compact panels above. Mean outer-fold macro-F1 was
+1.000 observed against a null mean of 0.493 (95th percentile 0.564, highest 0.628) for Task B and
+0.990 observed against a null mean of 0.496 (95th percentile 0.565, highest 0.632) for Task C.
+No permutation reached the observed score, so each p value is 0.000999, the smallest value that
+1,000 permutations can give. The Task B label is also the collection method, so this result shows
+an association with that label. It cannot separate cancer from collection and does not validate Task B.
+Task A was not tested in this way.
 
 ### Locked threshold and external evaluation
 

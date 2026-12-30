@@ -231,9 +231,14 @@ policy. Task A used its conditional null, Task B the global donor-level label nu
 Task C paired within-patient exchangeability. Mean macro-F1 was 0.943 observed against a null mean of 0.664 (95th percentile 0.714) for Task A,
 0.993 observed against a null mean of 0.488 (95th percentile 0.575) for Task B and
 0.989 observed against a null mean of 0.495 (95th percentile 0.586) for Task C. Every p value was
-0.000999, the minimum attainable with 1,000 permutations. The test that repeats
-tuning, ranking and panel-size selection is specified in the
-[nested permutation protocol](nested_permutation_protocol.md) and is NOT RUN.
+0.000999, the minimum attainable with 1,000 permutations.
+
+A second test repeated tuning, ranking and panel-size selection for every permutation, following the
+[nested permutation protocol](nested_permutation_protocol.md). It is COMPLETE for Tasks B and C and NOT RUN for
+Task A. Mean macro-F1 was 1.000 observed against a null mean of 0.493 (95th percentile 0.564, highest 0.628) for Task B and
+0.990 observed against a null mean of 0.496 (95th percentile 0.565, highest 0.632) for Task C. Both p values were
+0.000999, the minimum attainable. In Task B the label is also the collection method, so the result does
+not validate a field effect. Scores: [`results/nested_permutation/`](../results/nested_permutation/README.md).
 
 ## Uncertainty
 

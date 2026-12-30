@@ -117,6 +117,17 @@ def summarize(scores: pd.DataFrame, planned: int) -> dict[str, object]:
     }
 
 
+def read_result(folder: Path, task: str) -> dict[str, object]:
+    """Load a finished result, recompute its p value and describe the null scores."""
+    summary = json.loads((folder / f"{task}_summary.json").read_text(encoding="utf-8"))
+    scores = pd.read_csv(folder / f"{task}_scores.csv")
+    recomputed = summarize(scores, summary["planned_permutations"])
+    if recomputed["status"] != "COMPLETE" or any(summary[k] != v for k, v in recomputed.items()):
+        raise ValueError(f"{task}: the summary does not match a complete set of scores")
+    null = scores.loc[scores["iteration"].gt(0), "mean_outer_fold_macro_f1"]
+    return {**summary, "null_mean": null.mean(), "null_95_percentile": null.quantile(0.95), "null_maximum": null.max()}
+
+
 def merge(parts: Path, output: Path, planned: int) -> None:
     """Join the score files of split runs and summarize each task."""
     scores = pd.concat([pd.read_csv(path) for path in sorted(parts.rglob("*_scores.csv"))])

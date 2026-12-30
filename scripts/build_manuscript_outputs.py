@@ -18,6 +18,7 @@ from scripts.build_artifact_manifest import (
     artifact_manifest,
     run_inventory,
 )
+from scripts.run_nested_permutation_test import read_result
 from scripts.verify_external_results import verify
 
 TABLES = ROOT / "results/tables"
@@ -174,6 +175,22 @@ a single normalization step. The cutoff was fixed using GSE44076."""
         return (
             f"{number(row['observed_mean_macro_f1'])} observed against a null mean of "
             f"{number(row['null_mean'])} (95th percentile {number(row['null_95_percentile'])})"
+        )
+    nested_permutation = {
+        task: read_result(ROOT / "results/nested_permutation", task)
+        for task in ("task_b_field_effect", "task_c_tumor_vs_adjacent")
+    }
+    if any(row["permutation_p_value"] > row["minimum_attainable_p_value"] for row in nested_permutation.values()):
+        raise ValueError("The nested permutation text assumes that no permuted score reached the observed score")
+    nested_p = nested_permutation["task_b_field_effect"]["permutation_p_value"]
+    nested_iterations = nested_permutation["task_b_field_effect"]["planned_permutations"]
+
+    def nested_permutation_text(task: str) -> str:
+        row = nested_permutation[task]
+        return (
+            f"{number(row['observed_mean_macro_f1'])} observed against a null mean of "
+            f"{number(row['null_mean'])} (95th percentile {number(row['null_95_percentile'])}, "
+            f"highest {number(row['null_maximum'])})"
         )
     matched = json.loads((ROOT / "results/gse161023/results.json").read_text(encoding="utf-8"))
     matched_panel, matched_tier1 = matched["primary"], matched["tier1_direction"]
@@ -770,8 +787,8 @@ not as a demonstrated field effect.
 ## Lessons for prediction studies
 
 Internal validation protects against overfitting to samples. It does not protect against a label that
-means something else. The GSE44076 classifier passed grouped nested cross-validation and bootstrap analysis, and a simpler
-fixed-setting model passed a label-permutation test, because the label was collection method as much as disease. The adenoma/polyp
+means something else. The GSE44076 classifier passed grouped nested cross-validation, bootstrap analysis and
+a permutation test of the whole nested procedure, because the label was collection method as much as disease. The adenoma/polyp
 classifier shows a second failure: ROC-AUC fell from {number(chosen['cv_auc_mean'])} to {number(chosen['test_auc'])} in a new cohort, and
 the interval includes no discrimination. Age alone reached {number(chosen['age_only_test_auc'])} there.
 
@@ -1206,6 +1223,9 @@ the most frequent hyperparameters from the observed-label nested analysis. Folds
 and hyperparameters were not chosen again for permuted labels, and no compact
 panel was selected. These p values therefore do not test the nested panel
 policy, and reusing choices made with the observed labels can make them too small.
+A second test for Tasks B and C therefore repeated the whole nested policy for each of
+{nested_iterations:,} permutations: outer folds, tuning, gene ranking, panel-size selection and
+refitting. Its number of permutations was fixed before the run.
 
 ### Locked Task C threshold and external evaluation
 
@@ -1368,7 +1388,17 @@ analysis, not the compact panels above. Mean outer-fold macro-F1 was
 {permutation_text('task_a_three_class')} for Task A, whose null permuted only tumor and
 adjacent labels. No permutation reached the observed score, so each p value is {number(smallest_p)}, the
 smallest value that {permutation_iterations:,} permutations can give. For Task B this shows an association with the class label,
-which is also the collection method. A test that repeats the whole nested procedure has not been run.
+which is also the collection method.
+
+### Label permutation of the full nested panel procedure
+
+This test applies to the compact panels above. Mean outer-fold macro-F1 was
+{nested_permutation_text('task_b_field_effect')} for Task B and
+{nested_permutation_text('task_c_tumor_vs_adjacent')} for Task C.
+No permutation reached the observed score, so each p value is {number(nested_p, 6)}, the smallest value that
+{nested_iterations:,} permutations can give. The Task B label is also the collection method, so this result shows
+an association with that label. It cannot separate cancer from collection and does not validate Task B.
+Task A was not tested in this way.
 
 ### Locked threshold and external evaluation
 
@@ -1756,9 +1786,14 @@ policy. Task A used its conditional null, Task B the global donor-level label nu
 Task C paired within-patient exchangeability. Mean macro-F1 was {permutation_text('task_a_three_class')} for Task A,
 {permutation_text('task_b_field_effect')} for Task B and
 {permutation_text('task_c_tumor_vs_adjacent')} for Task C. Every p value was
-{number(smallest_p, 6)}, the minimum attainable with {permutation_iterations:,} permutations. The test that repeats
-tuning, ranking and panel-size selection is specified in the
-[nested permutation protocol](nested_permutation_protocol.md) and is NOT RUN.
+{number(smallest_p, 6)}, the minimum attainable with {permutation_iterations:,} permutations.
+
+A second test repeated tuning, ranking and panel-size selection for every permutation, following the
+[nested permutation protocol](nested_permutation_protocol.md). It is COMPLETE for Tasks B and C and NOT RUN for
+Task A. Mean macro-F1 was {nested_permutation_text('task_b_field_effect')} for Task B and
+{nested_permutation_text('task_c_tumor_vs_adjacent')} for Task C. Both p values were
+{number(nested_p, 6)}, the minimum attainable. In Task B the label is also the collection method, so the result does
+not validate a field effect. Scores: [`results/nested_permutation/`](../results/nested_permutation/README.md).
 
 ## Uncertainty
 
@@ -1831,7 +1866,7 @@ executed, inspected, non-empty artifact; code presence alone is insufficient.
 | C. Differential expression | PASS | Full-rank U0/U1/U2 and patient-fixed-effect limma outputs with BH FDR and provenance | None |
 | D. Confounding and biology | PARTIAL | Second-stage tests in matched-collection and within-patient cohorts (`reports/phase_iv/`); demographic, subgroup, MCP-counter, stress, QC, preprocessing, trajectory, and tier-specific enrichment sensitivities | Collection method is aliased with Task B class, and stress or depth markers nearly match the panel. No analysis of this cohort can resolve this. The within-patient gradient is partly bowel position |
 | E. Modeling and external boundaries | PASS | Grouped nested selection; Task B primary; Task C secondary; locked GSE44076 threshold; exact model versus transport-refit distinction | Independent Task B cohort remains unavailable |
-| F. Uncertainty | PASS | Separate fold and aggregated-OOF estimands, 1,000 group bootstraps, task-specific 1,000-permutation tests of a fixed-setting Elastic Net, calibration | A permutation test of the full nested policy is specified but not run. Prospective uncertainty remains unavailable |
+| F. Uncertainty | PASS | Separate fold and aggregated-OOF estimands, 1,000 group bootstraps, task-specific 1,000-permutation tests of a fixed-setting Elastic Net and, for Tasks B and C, of the full nested policy, calibration | Prospective uncertainty remains unavailable |
 | G. Reproducibility | PARTIAL | Locked Python/R files and a checksummed result inventory | See the [raw-CEL audit](ai_audit/15_raw_reproduction_continuation.md) for current input and execution evidence. Historical TAR identity remains unresolved. |
 | H. Manuscript content | PASS | Complete sections built around confounding, 3 main tables, 3 main figures, 18 supplementary figure sets, numbered references | Submission metadata is tracked separately |
 | I. Authorship and declarations | PARTIAL | The manuscript records the sole author, independent affiliation, correspondence, author contributions, funding, and competing interests | The author must confirm these fields and add an ethics statement for the reuse of public data |

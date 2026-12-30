@@ -1,0 +1,12 @@
+{
+  "task": "task_b_field_effect",
+  "expression_matrix_sha256": "b2d76cd5f5dc82b479cd1231aff9be0a730d7578237aba36c6b83c9db19175c8",
+  "published_mean_macro_f1": 1.0,
+  "status": "COMPLETE",
+  "tested_procedure": "nested compact-panel policy, repeated in full for each permutation",
+  "planned_permutations": 1000,
+  "completed_permutations": 1000,
+  "observed_mean_macro_f1": 1.0,
+  "permutation_p_value": 0.000999000999000999,
+  "minimum_attainable_p_value": 0.000999000999000999
+}
