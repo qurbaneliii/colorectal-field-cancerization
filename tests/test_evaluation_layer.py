@@ -289,3 +289,77 @@ def test_d4_sensitivity_results_do_not_replace_the_locked_threshold(root: Path):
     assert "0.885" in sensitivity and "0.712" in sensitivity
     protocol = (root / "reports/task_c_recalibration_protocol.md").read_text(encoding="utf-8")
     assert "NOT RUN" in protocol and "GSE41258 cannot be used for this" in protocol
+
+
+# ---- D5: headline numbers follow from committed predictions ----
+def donor_level(predictions: pd.DataFrame, classes: list[str]) -> dict[str, object]:
+    """Average the repeats per sample, call the most probable class and score every donor once."""
+    probability = [f"probability_{label}" for label in classes]
+    samples = predictions.groupby("sample_id").agg(
+        {"y_true": "first", **{column: "mean" for column in probability}})
+    values = samples[probability].to_numpy()
+    values = values / values.sum(axis=1, keepdims=True)
+    called = np.array(classes)[values.argmax(axis=1)]
+    truth = samples["y_true"].to_numpy()
+    return classification_metrics(truth, called, values, np.array(classes)) | {
+        "calls": {label: f"{int((called[truth == label] == label).sum())}/{int((truth == label).sum())}"
+                  for label in classes}}
+
+
+def test_d5_manuscript_headlines_match_committed_predictions(root: Path):
+    text = (root / "manuscript/manuscript.md").read_text(encoding="utf-8")
+    main, supplement = text.split("# Supplementary", 1)
+    field = section(main, "## Disease and collection method are inseparable in GSE44076")
+    internal = section("\n" + supplement, "### Internal predictive performance")
+    tumor = section(main, "## Tumor detection is a different and easier question")
+    abstract = section(main, "# Abstract")
+
+    panel = archived(root, "nested_panel_outer_predictions")
+    fold_f1 = {}
+    for task, folds in panel.groupby("task"):
+        classes = sorted(folds["y_true"].unique())
+        fold_f1[task] = np.mean([
+            classification_metrics(
+                fold["y_true"].to_numpy(), fold["y_pred"].to_numpy(),
+                fold[[f"probability_{label}" for label in classes]].to_numpy(), np.array(classes),
+            )["f1_macro"]
+            for _, fold in folds.groupby(["repeat", "outer_fold"])
+        ])
+    task_b = donor_level(panel[panel["task"].eq("task_b_field_effect")], ["adjacent_normal", "healthy"])
+    task_c = donor_level(panel[panel["task"].eq("task_c_tumor_vs_adjacent")], ["adjacent_normal", "tumor"])
+    assert f"macro-F1\n{fold_f1['task_b_field_effect']:.3f}, with correct calls" in field
+    assert f"macro-F1 {fold_f1['task_b_field_effect']:.3f}, or" in abstract
+    assert f"macro-F1 was {fold_f1['task_c_tumor_vs_adjacent']:.3f}" in internal
+    for label in ("adjacent_normal", "healthy"):
+        assert f"{task_b['calls'][label]} (exact 95% CI" in field
+    assert f"{task_c['calls']['tumor']} (exact 95% CI" in internal
+
+    confounding = archived(root, "task_b_confounding_oof_predictions")
+    scores = {name: donor_level(rows, ["adjacent_normal", "healthy"])
+              for name, rows in confounding.groupby("scenario")}
+    adjusted = scores["composition_and_demographic_residualized"]
+    assert f"macro-F1 fell to {adjusted['f1_macro']:.3f}" in field
+    assert f"or {adjusted['f1_macro']:.3f}\nafter adjustment" in abstract
+    assert f"Age, sex and location gave {scores['demographic_only']['f1_macro']:.3f}" in field
+    table = pd.read_csv(root / "results/tables/task_b_confounding_sensitivity.csv").set_index("scenario")
+    for name, measured in scores.items():
+        for metric in ("roc_auc", "pr_auc", "f1_macro", "sensitivity", "specificity", "brier_score"):
+            assert table.loc[name, metric] == pytest.approx(measured[metric], abs=1e-8), (name, metric)
+
+    external = archived(root, "external_validation_predictions")
+    external = external[external["representation"].eq("within_sample_percentile_rank")
+                        & external["evaluation_set"].eq("canonical_patient_tissue")]
+    classes = np.array(["normal_colon", "primary_tumor"])
+    result = {
+        policy: classification_metrics(
+            rows["y_true"].to_numpy(), rows["y_pred"].to_numpy(),
+            rows[[f"probability_{label}" for label in classes]].to_numpy(), classes, True)
+        for policy, rows in external.groupby("threshold_policy")
+    }
+    primary = result["primary_gse44076_locked"]
+    assert f"ROC-AUC was {primary['roc_auc']:.3f}" in tumor
+    assert f"macro-F1 {primary['f1_macro']:.3f}" in tumor
+    assert f"sensitivity {primary['sensitivity']:.3f}\nand specificity {primary['specificity']:.3f}" in tumor
+    assert f"0.5 gave specificity {result['default_0_5']['specificity']:.3f}" in tumor
+    assert (f"specificity {primary['specificity']:.3f} (29 of 52 normal samples), calibration slope "
+            f"{primary['calibration_slope']:.2f} and intercept {primary['calibration_intercept']:.2f}") in abstract

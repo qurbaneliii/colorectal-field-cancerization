@@ -1,3 +1,5 @@
+import gzip
+import hashlib
 import subprocess
 from pathlib import Path
 
@@ -7,11 +9,32 @@ from scripts.build_artifact_manifest import MANIFEST, artifact_manifest, run_inv
 
 
 def test_a11_manifest_matches_every_committed_artifact(root: Path):
-    recorded = pd.read_csv(root / MANIFEST).set_index("path")["sha256"]
-    observed = artifact_manifest(root).set_index("path")["sha256"]
+    recorded = pd.read_csv(root / MANIFEST).set_index("path")
+    observed = artifact_manifest(root).set_index("path")
+    assert recorded.index.is_unique
+    recorded = recorded.loc[recorded["distribution"].eq("repository"), "sha256"]
+    observed = observed.loc[observed["distribution"].eq("repository"), "sha256"]
     assert sorted(set(observed.index) - set(recorded.index)) == [], "not recorded"
     assert sorted(set(recorded.index) - set(observed.index)) == [], "recorded but absent"
     assert observed.index[observed.ne(recorded.loc[observed.index])].tolist() == [], "hash differs"
+
+
+def test_every_manifest_entry_exists_or_is_marked_as_not_distributed(root: Path):
+    recorded = pd.read_csv(root / MANIFEST)
+    assert set(recorded["distribution"]) == {"repository", "not_distributed"}
+    tracked = set(subprocess.run(
+        ["git", "ls-files", "-z"], cwd=root, check=True, capture_output=True, text=True
+    ).stdout.split("\0"))
+    for row in recorded.itertuples():
+        if row.distribution == "repository":
+            content = (root / row.path).read_bytes()
+        else:
+            assert row.path not in tracked and isinstance(row.reason, str), row.path
+            if not isinstance(row.archived_copy, str):
+                assert row.path.endswith((".parquet", ".joblib")), row.path
+                continue
+            content = gzip.decompress((root / row.archived_copy).read_bytes())
+        assert hashlib.sha256(content).hexdigest() == row.sha256, row.path
 
 
 def test_a11_manifest_skips_ignored_files_and_run_inventory_keeps_them(tmp_path):
