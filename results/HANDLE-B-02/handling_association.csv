@@ -1,0 +1,4 @@
+contrast,task_b_donors,reference_paired_donors,common_genes,score_auc,case_median,control_median,p_rank_sum,spearman_oof
+CRC-associated minus healthy,148,14.0,16488.0,0.6298979591836735,0.07905673823386705,0.07362020863658417,0.009924764205948953,0.37806962584707093
+healthy,50,,,,,,,0.043937575030012
+adjacent_normal,98,,,,,,,0.43933337158668523

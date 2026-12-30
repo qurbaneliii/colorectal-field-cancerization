@@ -1,0 +1,17 @@
+tissue_class,variable,n,observed
+adjacent_normal,age,98,98
+adjacent_normal,sex,98,98
+adjacent_normal,location,98,98
+adjacent_normal,batch,98,0
+adjacent_normal,processing_date,98,0
+adjacent_normal,scan_date,98,0
+adjacent_normal,center,98,0
+adjacent_normal,stage,98,0
+healthy,age,50,50
+healthy,sex,50,50
+healthy,location,50,50
+healthy,batch,50,0
+healthy,processing_date,50,0
+healthy,scan_date,50,0
+healthy,center,50,0
+healthy,stage,50,0

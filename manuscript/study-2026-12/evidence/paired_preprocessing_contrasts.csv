@@ -1,0 +1,13 @@
+metric,delta_lower,delta_upper,valid_draws,estimand,estimate
+f1_macro,0.0418857402096143,0.1496057382626501,1000,conditional_frozen_minus_joint_rma,0.09429666777018919
+balanced_accuracy,0.0699291206236994,0.1896300188131073,1000,conditional_frozen_minus_joint_rma,0.12909052273693145
+roc_auc,-0.0040506510215507,0.0044228286075682,1000,conditional_frozen_minus_joint_rma,0.00021249468763273605
+pr_auc,-0.0011873122702435,0.0014677451903125,1000,conditional_frozen_minus_joint_rma,0.0001340433026287835
+sensitivity,-0.0277816573556797,0.0,1000,conditional_frozen_minus_joint_rma,-0.011049723756906049
+specificity,0.1509433962264151,0.3859748803827751,1000,conditional_frozen_minus_joint_rma,0.26923076923076916
+brier_score,-0.0358499467449229,-0.0090014787301264,1000,conditional_frozen_minus_joint_rma,-0.021765570480244502
+log_loss,-0.1094076954290784,-0.0281107063500673,1000,conditional_frozen_minus_joint_rma,-0.06763207735872778
+tn,7.975000000000001,21.0,1000,conditional_frozen_minus_joint_rma,14.0
+fp,-21.0,-7.975000000000023,1000,conditional_frozen_minus_joint_rma,-14.0
+fn,0.0,5.0,1000,conditional_frozen_minus_joint_rma,2.0
+tp,-5.0,0.0,1000,conditional_frozen_minus_joint_rma,-2.0

@@ -1,0 +1,21 @@
+location,sex,age_band,adjacent_normal,healthy
+Left,Female,"(0, 49]",0,2
+Left,Female,"(49, 59]",4,0
+Left,Female,"(59, 69]",3,3
+Left,Female,"(69, 79]",6,4
+Left,Female,"(79, 120]",3,1
+Left,Male,"(0, 49]",1,3
+Left,Male,"(49, 59]",4,3
+Left,Male,"(59, 69]",11,3
+Left,Male,"(69, 79]",22,3
+Left,Male,"(79, 120]",6,1
+Right,Female,"(0, 49]",0,1
+Right,Female,"(49, 59]",0,5
+Right,Female,"(59, 69]",8,2
+Right,Female,"(69, 79]",2,4
+Right,Female,"(79, 120]",1,1
+Right,Male,"(0, 49]",1,1
+Right,Male,"(49, 59]",2,5
+Right,Male,"(59, 69]",7,4
+Right,Male,"(69, 79]",12,4
+Right,Male,"(79, 120]",5,0

@@ -118,4 +118,4 @@ sensitivity-all: audit processed-matrix
 	$(PYTHON) scripts/build_manuscript_outputs.py
 	$(PYTHON) -m pytest -q
 
-all: audit extract preprocess convert differential-expression sensitivity composition stress train compact-panel acquisition enrichment confounding permutation threshold validate tables figures manuscript quality full-data-test
+all: $(shell cat config/raw_stages.txt)

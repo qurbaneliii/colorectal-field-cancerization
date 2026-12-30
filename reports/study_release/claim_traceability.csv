@@ -1,0 +1,11 @@
+claim,evidence,estimand,generation
+246 GSE44076 arrays and 98 complete CRC pairs,data/metadata/gse44076_samples.csv,cohort inventory,historical public data audit
+Task B design rank 2 of 3,reports/study_release/design_rank.json,acquisition positivity,December 2026 metadata audit
+4502 paired genes and 1580 adjusted adjacent normal genes,results/tables/table_3_unadjusted_and_adjusted_de_summary.csv,limma contrast and BH families,archived raw cohort RMA
+101 high-confidence and 74 composition-supported genes,results/tables/final_high_confidence_field_signature.csv,archived gene association evidence,archived raw cohort RMA
+Task B AUC 1.000 and composition residualized AUC 0.887,results/VERIFY-PM-01/development_intervals.csv,same-cohort grouped development conditional intervals,DEV-PM-01
+44 pairs and 147 QC-restricted donors,results/VERIFY-PM-01/task_b_subsets.csv,descriptive score subsets after fitting,post-development SAP amendment
+Task C frozen 0.982894 ROC AUC and 0.884615 specificity,results/TRANSPORT-PM-01/evaluation.json,retrospective transport at historical cutoff,TRANSPORT-PM-01
+Same-classifier specificity difference 0.269,manuscript/study-2026-12/evidence/paired_preprocessing_contrasts.csv,conditional paired difference,archived paired donor bootstrap
+Unstable calibration slopes,results/VERIFY-PM-01/transport_intervals.csv,conditional calibration by donor cluster,VERIFY-PM-01
+No eligible validated Task B target cohort,reports/study_release/dataset_registry.csv,assay and acquisition feasibility,public documentation audit

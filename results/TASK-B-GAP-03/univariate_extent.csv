@@ -1,0 +1,4 @@
+threshold,genes,tested,genes_outside_known_lists
+0.9,565,18490,481
+0.95,202,18490,159
+0.99,13,18490,9

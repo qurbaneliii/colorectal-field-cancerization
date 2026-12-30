@@ -1,5 +1,10 @@
 # Batch and confounding audit
 
+> **Update, 29 December 2026.** "Batch missing" below refers to deposited GEO metadata.
+> The GSE44076 CEL headers do record plate, hybridisation and scan times, and all are
+> balanced between Task B classes. See
+> [CEL-HEADER-03](../results/CEL-HEADER-03/alias_diagnostics.csv).
+
 The audit counts documented missing markers as missing. Raw scan dates are
 retained for provenance and excluded from association screening because GEO
 mixes date formats. Screens use available arrays and are descriptive.

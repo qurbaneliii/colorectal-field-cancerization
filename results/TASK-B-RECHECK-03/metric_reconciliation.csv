@@ -1,0 +1,36 @@
+source,metric,comparisons,failures,largest_difference
+DEV-PM-01 fold,average_precision,195,0,3.3306690738754696e-16
+DEV-PM-01 fold,brier,195,0,1.1102230246251565e-16
+DEV-PM-01 fold,fn,195,0,0.0
+DEV-PM-01 fold,fp,195,0,0.0
+DEV-PM-01 fold,log_loss,195,0,1.1102230246251565e-16
+DEV-PM-01 fold,roc_auc,195,0,1.1102230246251565e-16
+DEV-PM-01 fold,sensitivity,195,0,1.1102230246251565e-16
+DEV-PM-01 fold,specificity,195,0,0.0
+DEV-PM-01 fold,tn,195,0,0.0
+DEV-PM-01 fold,tp,195,0,0.0
+NEST-CAL-B-02 donor,average_precision,4,0,0.0
+NEST-CAL-B-02 donor,balanced_accuracy,4,0,1.1102230246251565e-16
+NEST-CAL-B-02 donor,brier,4,0,6.591949208711867e-17
+NEST-CAL-B-02 donor,fn,4,0,0.0
+NEST-CAL-B-02 donor,fp,4,0,0.0
+NEST-CAL-B-02 donor,log_loss,4,0,2.7755575615628914e-16
+NEST-CAL-B-02 donor,macro_f1,4,0,1.1102230246251565e-16
+NEST-CAL-B-02 donor,roc_auc,4,0,2.220446049250313e-16
+NEST-CAL-B-02 donor,sensitivity,4,0,1.1102230246251565e-16
+NEST-CAL-B-02 donor,specificity,4,0,0.0
+NEST-CAL-B-02 donor,tn,4,0,0.0
+NEST-CAL-B-02 donor,tp,4,0,0.0
+NEST-CAL-B-02 donor means,score,1,0,3.3306690738754696e-16
+NEST-CAL-B-02 fold,average_precision,60,0,4.440892098500626e-16
+NEST-CAL-B-02 fold,balanced_accuracy,60,0,1.1102230246251565e-16
+NEST-CAL-B-02 fold,brier,60,0,9.71445146547012e-17
+NEST-CAL-B-02 fold,fn,60,0,0.0
+NEST-CAL-B-02 fold,fp,60,0,0.0
+NEST-CAL-B-02 fold,log_loss,60,0,2.4424906541753444e-15
+NEST-CAL-B-02 fold,macro_f1,60,0,1.1102230246251565e-16
+NEST-CAL-B-02 fold,roc_auc,60,0,2.220446049250313e-16
+NEST-CAL-B-02 fold,sensitivity,60,0,1.1102230246251565e-16
+NEST-CAL-B-02 fold,specificity,60,0,0.0
+NEST-CAL-B-02 fold,tn,60,0,0.0
+NEST-CAL-B-02 fold,tp,60,0,0.0

@@ -1,0 +1,15 @@
+file,sensitivity_describes,rows
+results/GSE4107-REPLAY-02/gse4107_transfer_metrics.csv,adjacent_normal,1
+results/ai_audit/current_geo_task_b_ablations.csv,healthy,4
+results/ai_audit/current_geo_task_b_ablations.csv,uninformative,2
+results/ai_audit/gse4107_transfer_metrics.csv,adjacent_normal,1
+results/ai_audit/task_b_development_ablations.csv,healthy,4
+results/ai_audit/task_b_development_ablations.csv,uninformative,2
+results/metrics/compact_panel_fold_metrics.csv,healthy,10
+results/metrics/compact_panel_fold_metrics.csv,uninformative,95
+results/metrics/nested_cv_metrics.csv,healthy,6
+results/metrics/nested_cv_metrics.csv,uninformative,39
+results/tables/supplementary_fold_metrics.csv,healthy,6
+results/tables/supplementary_fold_metrics.csv,uninformative,39
+results/tables/task_b_confounding_sensitivity.csv,healthy,3
+results/tables/task_b_confounding_sensitivity.csv,uninformative,3

@@ -1,0 +1,24 @@
+{
+  "experiment": "NEST-CAL-B-02",
+  "commit": "af4e5b6684c9ae77ad9bea8ad727e292c09c970b",
+  "seed": 44076,
+  "input_sha256": {
+    "gse44076_samples.csv": "ef866c70f52adcf094fa56f211fd5d80519aee05d72715b1e779233ad6231dd9",
+    "reference_boundaries.csv": "3596ec03c28e46ddb590860c109ed6b48d61a8f0d2646add648acf1e13cea3b2",
+    "STATISTICAL_ANALYSIS_PLAN.md": "1fa925651a293276d7af647c8c92324b1c9cd3a06065c14d8027002c778ae66e",
+    "GSE44076_raw_cel_qc_diagnostics.csv": "f958b2bc967b76c17300f51b78ffa1027ec1848de600bb47ceaca0a6229599e9",
+    "index.json": "a734fa0af873270839c398d8aac9a071731ff2e6b44b93b6f396521a91627574"
+  },
+  "output_sha256": {
+    "conditional_intervals.csv": "1267eda4f6369e41653de6909b9e6af625f7bfe9658ebb146d23335e2e3aed2a",
+    "donor_means.csv": "698add57dba973f6ce7597ce3ce49d52c945cfb9af0b07c07a3079aff981d682",
+    "fit_boundaries.csv": "fa6af6fbcbd1c811f0d00d15424c13640aa0531acc5e084b3cb5605148a54372",
+    "fold_metrics.csv": "3fdeb1993b01348daa2dba948c23592168ba4ea73152daf96b317e84bbb5955c",
+    "models.csv": "94638b05b10d63bcac3dc3b21c624b591a283fb61ee2f5902e09b924ca3c9a69",
+    "paired_calibration.csv": "72e398f3f718b313592e3c3be0e67be8bff6c6cef430d66f0ac9259414bf2840",
+    "predictions.csv": "8783d0ab07d333b71ecdd4aa607f71034b756e98b613a764ceeb8470428ef27d",
+    "summary.csv": "50be09246bd9c1a5dbe617f86025688fc98e8742ee1563cf241bf29d97350e95"
+  },
+  "probability_rank_correlation": 0.9917967549798807,
+  "threads": "1"
+}

@@ -305,18 +305,7 @@ a single normalization step. The cutoff was fixed using GSE44076."""
                 rows.append((label, name, size, effect, row, verdict))
         return rows
 
-    title_page = """# Collection method and bowel position confound transcriptomic evidence of field cancerization in colorectal mucosa: a reanalysis of public cohorts
-
-Qurbanəli Feyzullayev
-
-Independent researcher
-
-Corresponding author: Qurbanəli Feyzullayev, qurbanelifeyzullayev@gmail.com
-
-Article type: Original research
-
-Running title: Confounding in colorectal field cancerization
-"""
+    title_page = (ROOT / "config/manuscript/title_page.md").read_text(encoding="utf-8")
 
     abstract = f"""# Abstract
 
@@ -792,22 +781,9 @@ no longer available, so byte identity with the first run could not be confirmed;
 archives are pinned separately in the reproduction audit.
 """
 
-    author_contributions = """# Author contributions
-
-Qurbanəli Feyzullayev is the sole author. He conceived and designed the study,
-curated and processed the publicly available data, developed the analysis
-software, performed the analyses and validation, prepared the figures and
-tables, and wrote and revised the manuscript. He approved this version for
-public posting.
-"""
-    funding = """# Funding
-
-The author self-funded this study. No external funding was received.
-"""
-    conflicts = """# Conflicts of interest
-
-The author declares no competing interests.
-"""
+    author_contributions = (ROOT / "config/manuscript/author_contributions.md").read_text(encoding="utf-8")
+    funding = (ROOT / "config/manuscript/funding.md").read_text(encoding="utf-8")
+    conflicts = (ROOT / "config/manuscript/conflicts_of_interest.md").read_text(encoding="utf-8")
     acknowledgments = """# Acknowledgments
 
 The author thanks the patients and investigators behind the public datasets used here, and

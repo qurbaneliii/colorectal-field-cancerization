@@ -1,0 +1,21 @@
+{
+  "experiment": "GSE4107-REPLAY-02",
+  "analysis_commit": "af4e5b6684c9ae77ad9bea8ad727e292c09c970b",
+  "lock_fields_differing": [
+    "task_b_card_sha256"
+  ],
+  "old_card_commit": "8452768a536921a8f1c540511711c16b26339c0d",
+  "card_fields_differing": [
+    "analysis_source_sha256",
+    "repository_commit",
+    "software_versions"
+  ],
+  "output_sha256": {
+    "gse4107_evaluation_predictions.csv": "805ccf60990cba1b78592d8fefac1ef306ca1fb8a352242a8a907d57a52ba706",
+    "gse4107_refit_development_scores.csv": "8f7698b40957bff8be9824f8ae1a83fbc4c5a386f5cdbe7c9580570e81407cc2",
+    "gse4107_transfer_bootstrap.csv": "90df1b9281f044bc4be8b84c0aa57b42650d1007c6e3e6b577ad99548544f021",
+    "gse4107_transfer_lock.json": "bc581d0d10f4b3cba4068e1c1e1fb71b10b517cf6cf3f72380dd2d0b7029ea34",
+    "gse4107_transfer_metrics.csv": "679ac311c57b9842c007379877aaefbef8a592281d5fd8f87fa3f77edae6e027",
+    "gse4107_unlabelled_scores.csv": "6f4e3bcd5897869a8621520766e9501e8be69818382c371b70d2bc1d7a2d7b24"
+  }
+}

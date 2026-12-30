@@ -1,0 +1,10 @@
+{
+  "sample": "GSM1012286",
+  "absolute_probability_difference": {
+    "batch": 0.0,
+    "reverse": 0.0,
+    "other": 0.0
+  },
+  "status": "PASS",
+  "tolerance": 1e-12
+}

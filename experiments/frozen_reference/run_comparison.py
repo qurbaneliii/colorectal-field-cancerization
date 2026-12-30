@@ -98,10 +98,18 @@ def main():
     for filename, expected in pins["archives"].items():
         assert file_sha256(args.archive_cache / filename) == expected, filename
     inputs, grids, ranks, maps, baseline, meta = [], {}, {}, {}, {}, {}
+    external_roster = Path(
+        "results/phase_iii/frozen_preprocessing/external_frozen_locked_scores.csv"
+    )
+    external_labels = Path("data/metadata/gse41258_samples.csv")
     for accession in ["GSE44076", "GSE41258"]:
-        source = Path(f"data/metadata/{accession.lower()}_samples.csv")
-        meta[accession] = pd.read_csv(source, dtype={"patient_id": str}).query(
-            "inclusion_status == 'included'").set_index("geo_accession")
+        if accession == "GSE41258":
+            source = external_roster
+            meta[accession] = pd.read_csv(source, usecols=["sample_id"]).set_index("sample_id")
+        else:
+            source = Path("data/metadata/gse44076_samples.csv")
+            meta[accession] = pd.read_csv(source, dtype={"patient_id": str}).query(
+                "inclusion_status == 'included'").set_index("geo_accession")
         mapping = Path(f"data/metadata/{accession}_probe_gene_mapping_raw_cel_rma.csv")
         maps[accession] = pd.read_csv(mapping, keep_default_na=False)
         members = pd.read_csv(f"results/ai_audit/{accession.lower()}_raw_integrity_members.csv")
@@ -201,7 +209,7 @@ def main():
     assert "FOXQ1" not in common
     (locks / "rank_universe.txt").write_text("\n".join(common) + "\n", encoding="utf-8")
     panel = protocol["task_c_transport_panel"]
-    external_predictions, external_metrics = [], []
+    external_predictions, external_metrics, sealed = [], [], {}
     for method in ["frozen", "joint_rma"]:
         matrices = {}
         for accession in ["GSE44076", "GSE41258"]:
@@ -232,7 +240,16 @@ def main():
                                    "probability_abs": abs(p-scores[i]),
                                    "decision_equal": (p >= .41) == (scores[i] >= .41)})
             assert ref.digest() == digest_before
-        external = meta["GSE41258"].loc[score_table.sample_id]
+        sealed[method] = score_table
+
+    # Both score arrays exist before the evaluation-only source is opened.
+    labels = pd.read_csv(external_labels, dtype={"patient_id": str}).query(
+        "inclusion_status == 'included'").set_index("geo_accession")
+    if not labels.index.is_unique or set(labels.index) != set(meta["GSE41258"].index):
+        raise ValueError("External endpoint roster and labels disagree")
+    for method, score_table in sealed.items():
+        scores = score_table.score.to_numpy()
+        external = labels.loc[score_table.sample_id]
         observed = external.tissue_class.eq("primary_tumor").to_numpy()
         external_metrics.append({"method": method, "threshold": .41,
                                  **binary_metrics(observed, scores >= .41, scores),
@@ -249,6 +266,7 @@ def main():
     dump(args.output / "execution.json", {"analysis_commit": subprocess.check_output(
         ["git", "rev-parse", "HEAD"], text=True).strip(), "python": platform.python_version(),
         "protocol_sha256": file_sha256(protocol_path), "split_sha256": file_sha256(split_path),
+        "external_outcome_sha256": file_sha256(external_labels),
         "source_archives": pins, "shared_genes": len(common), "outputs": output_hashes,
         "status": "PASS", "scope": "fixed-panel conditional sensitivity; no nested feature discovery"})
 
