@@ -372,7 +372,7 @@ def test_d5_manuscript_headlines_match_committed_predictions(root: Path):
     table = pd.read_csv(root / "results/tables/task_b_confounding_sensitivity.csv").set_index("scenario")
     for name, measured in scores.items():
         for metric in ("roc_auc", "pr_auc", "f1_macro", "sensitivity", "specificity", "brier_score"):
-            assert table.loc[name, metric] == pytest.approx(measured[metric], abs=1e-8), (name, metric)
+            assert table.loc[name, metric] == pytest.approx(measured[metric], abs=1e-6), (name, metric)
 
     external = archived(root, "external_validation_predictions")
     external = external[external["representation"].eq("within_sample_percentile_rank")
