@@ -1,5 +1,13 @@
 # Transcriptomic field cancerization in colorectal cancer
 
+> **Current focus.** The [manuscript](manuscript/manuscript.md) now asks how much of the reported field signal in normal
+> colorectal mucosa survives when collection method and bowel position are taken into account. No open cohort allows a
+> matched cancer-versus-healthy test, so the Task B panel is retired as a predictor and kept as a negative
+> benchmark. Mucosa next to the tumor is shifted toward the tumor profile in 22 of 23 patients (GSE97689), but bowel position
+> explains part of this and removes the apparent replication in GSE90627. See the
+> [Phase IV results](reports/phase_iv/04_EXPERIMENT_RESULTS.md) and
+> [decision](reports/phase_iv/05_GO_NO_GO_DECISION.md). The sections below describe the first-stage analysis.
+
 Publication-oriented reanalysis of **GSE44076** with raw Affymetrix CEL
 files. **GSE41258** is used only for locked tumor-versus-normal-colon external
 validation; it cannot independently validate the healthy-versus-adjacent field-effect
@@ -93,13 +101,15 @@ Rscript R/05_functional_enrichment.R
 .\.venv-publication\Scripts\python scripts/run_external_validation.py --provenance raw_cel_rma
 .\.venv-publication\Scripts\python scripts/build_publication_tables.py
 .\.venv-publication\Scripts\python scripts/build_publication_figures.py
+.\.venv-publication\Scripts\python scripts/build_confounding_figures.py
 .\.venv-publication\Scripts\python scripts/build_manuscript_outputs.py
 .\.venv-publication\Scripts\python -m pip check
 .\.venv-publication\Scripts\ruff check src scripts tests
 .\.venv-publication\Scripts\python -m pytest -q
 ```
 
-`make all` expresses the same full route on systems with GNU Make. `make smoke` runs a
+`make all` expresses the same full route on systems with GNU Make. `make phase-iv` downloads the
+second-stage inputs, checks them against the freeze and reruns that analysis; it needs `pip install -e .[phase-iv]`. `make smoke` runs a
 no-data grouped-CV smoke test. `make sensitivity-all` reproduces the explicitly labeled
 GEO-deposited-series-matrix sensitivity route.
 

@@ -1,41 +1,31 @@
 # Limitations
 
-This study is retrospective and uses two public microarray cohorts, plus a third for one
-exploratory check. Healthy and
-cancer-bearing participants were not randomized or prospectively matched, so
-unmeasured demographic, clinical, anatomic, medication, and processing factors
-may remain. Recorded covariates were incomplete, particularly in GSE41258.
+**The question changed after the first result.** This study began as a classifier study. The confounding question
+was posed after the near-perfect result was known, and no plan was registered. The second-stage protocol
+was fixed before scoring, but by the same author who knew the earlier results.
 
-Bulk tissue conflates epithelial, stromal, endothelial, and immune signals.
-MCP-counter is a marker-based sensitivity method, not a cell-count gold standard,
-and composition-PC residualization may remove biologically meaningful field
-signals as well as confounding. The immediate-early/stress audit is limited by a
-curated gene list and incomplete preanalytical metadata.
+**The primary tests cover related, not identical, questions.** Three of the four comparisons concern adenoma, polyps or
+previous cancer. None compares active cancer with healthy donors.
 
-The primary Task B estimate comes from internal grouped validation. Controls
-were recruited during colonoscopy and cancer-associated mucosa came from
-surgical margins at least 10 cm from tumor. Class and acquisition are aliased,
-so the observed discrimination cannot establish a cancer-specific field effect.
-Genes that respond to handling and genes that mark deeper wall layers nearly
-reproduce the panel's performance. RNA extraction batch is unknown.
-See the independent audit for the external cohort-association sensitivity.
-The GSE161023 check had seven controls, who had surgery for unrecorded reasons, a different array
-platform, and no per-sample record of collection method. It is inconclusive.
-The permutation tests reuse splits and hyperparameters derived from the
-observed labels. Their p values describe conditional cohort diagnostics.
+**Groups are small.** Unpaired comparisons had 8 to 16 donors per group, and "not shown" must not be read as "absent".
+Age differed between groups in GSE315715 and was not available per sample in GSE76987, GSE23194 or GSE23011. Patient numbers in GSE76987 suggest that the
+two groups may have been enrolled at different times.
 
-Task C uses a different normal comparator in GSE41258 and one of three primary
-genes is absent on GPL96. Its two-gene transport refit is not the exact serialized
-primary model. Strong ROC-AUC coexists with imperfect locked-threshold specificity
-and calibration. Patient-cluster bootstrap accounts for repeated tissues but
-does not correct dataset shift.
+**Key metadata are missing.** Collection method, bowel segment and treatment are not in the public record of GSE97689.
+GSE161023 does not record collection method per sample. Neoadjuvant treatment is not recorded for GSE90627.
 
-No analysis plan was registered. The external estimand, the threshold rule, and
-the Tier 1 rule replaced earlier versions after a first GSE41258 analysis, so the
-external evaluation is not a first look at that cohort.
+**The position analysis is post hoc.** It uses marker genes in place of recorded anatomy and assumes a
+linear relation. The deposited GSE90627 matrix is filtered: 86% of the tumor-direction genes were measured, but only
+71% of the Tier 1 genes and 75% of the stress genes, both below our 80% limit. The Tier 1 result and the stress
+adjustment in that cohort are therefore less certain.
 
-The models are retrospective biomarker-discovery tools. They have not undergone
-assay validation, decision-curve analysis, prospective calibration, clinical
-impact testing, regulatory review, or evaluation for individual patient care.
-No causal biological mechanism or longitudinal progression is inferred from
-the three cross-sectional tissue groups.
+**Marker sets are imperfect.** The stress and depth genes are curated lists and can also respond to biology. Bulk tissue
+mixes epithelial, stromal and immune cells, and adjustment by marker genes is approximate.
+
+**The search may have missed studies.** Screening relied on repository descriptions, and part of the ArrayExpress result was not
+read.
+
+**The tumor benchmarks have their own limits.** GSE41258 lacks one panel gene, had been analyzed before, and showed
+low specificity at the fixed threshold. In GSE106582 the sex-linked genes did not fully match the recorded sex (ROC-AUC 0.948), so a few records or samples may be wrong.
+
+The findings are cross-sectional. They do not establish causation, progression over time or clinical use.

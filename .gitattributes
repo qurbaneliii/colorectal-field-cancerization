@@ -8,3 +8,8 @@ reports/** -text
 manuscript/** -text
 models/** -text
 data/metadata/** -text
+# Frozen Phase IV inputs are checked by hash, also in Windows checkouts.
+experiments/phase_iv/** -text
+config/msigdb_hallmark_v7.5.1.csv -text
+config/immediate_early_stress_genes.tsv -text
+config/sampling_depth_genes.tsv -text

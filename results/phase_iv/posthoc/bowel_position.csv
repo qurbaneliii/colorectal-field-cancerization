@@ -1,0 +1,7 @@
+question,accession,signature,n_pairs,mean_difference,ci_low,ci_high,effect_dz,fraction_positive,p_two_sided,n_case,n_control,auc
+"left minus right colon, same polyp-free person",GSE76987,tier1_field,10,0.0365145,0.0170224,0.0561706,1.09724,0.8,0.0116988,,,
+"left minus right colon, same polyp-free person",GSE76987,tumor_direction,10,-0.0193608,-0.0291135,-0.0103369,-1.20448,0,0.0029997,,,
+"left minus right colon, same polyp-free person",GSE76987,distance_from_gse97689,10,0.00868142,-0.00763973,0.0273877,0.289886,0.5,0.40066,,,
+"rectum versus colon, adenoma-adjacent mucosa",GSE315715,tier1_field,,,0.0625,0.5625,,,0.157584,8,8,0.28125
+"rectum versus colon, adenoma-adjacent mucosa",GSE315715,tumor_direction,,,0.0621094,0.59375,,,0.191681,8,8,0.296875
+"rectum versus colon, adenoma-adjacent mucosa",GSE315715,distance_from_gse97689,,,0.265625,0.875,,,0.722728,8,8,0.5625
