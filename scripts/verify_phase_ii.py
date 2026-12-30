@@ -3,9 +3,15 @@ import argparse
 import hashlib
 from pathlib import Path
 
+import sys
+
 import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.modeling.evaluation import class_probability, positive_label
 
 
 def binary_metrics(observed, predicted, scores):
@@ -44,6 +50,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bundle", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--legacy-sorted-order", action="store_true",
+        help="Bundle predates the positive_class column and treated the last sorted label as "
+             "positive. Use only to replay such an archive as it was published.",
+    )
     args = parser.parse_args()
     root = args.bundle / "results/metrics"
     rows = []
@@ -82,11 +93,12 @@ def main():
         assert set(zip(fold.sample_id, fold.patient_id)) == set(zip(expected.sample_id, expected.patient_id))
         classes = sorted(fold.y_true.unique())
         if len(classes) == 2:
-            # Tables archived before the positive_class column used sorted label order.
+            positive = max(classes) if args.legacy_sorted_order else positive_label(classes)
             stored = metrics.loc[key].get("positive_class")
-            positive = stored if isinstance(stored, str) else classes[1]
+            if (stored is None) != args.legacy_sorted_order or (stored or positive) != positive:
+                raise ValueError(f"Stored case class {stored!r} disagrees with {positive!r}")
             probabilities = fold[["probability_" + label for label in classes]].to_numpy(float)
-            scores = probabilities[:, classes.index(positive)] / probabilities.sum(axis=1)
+            scores = class_probability(probabilities, classes, positive) / probabilities.sum(axis=1)
             add("nested_fold", key, binary_metrics(fold.y_true.eq(positive), fold.y_pred.eq(positive),
                                                   scores), metrics.loc[key], source)
         else:

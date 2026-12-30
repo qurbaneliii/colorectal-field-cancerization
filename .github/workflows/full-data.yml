@@ -224,7 +224,7 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14221831791/zip" > original.zip
           echo "96b0909b9213a2849a2c14efd0cfd8dfdf4b907ddece5b7472fc66394ea3c357  original.zip" | sha256sum -c -
           unzip -q original.zip -d original
-          python "$GITHUB_WORKSPACE/scripts/verify_phase_ii.py" original replay.csv
+          python "$GITHUB_WORKSPACE/scripts/verify_phase_ii.py" original replay.csv --legacy-sorted-order
           python -c 'import pandas as pd; assert len(pd.read_csv("replay.csv")) == 1465'
 
   compare-exports:
@@ -259,8 +259,8 @@ jobs:
           mv hosted-export-comparison.csv baseline-export-comparison.csv
           python "$GITHUB_WORKSPACE/experiments/study_release/compare_hosted.py" \
             baseline integration 7f4101a0e6b94e68ed2aa4f2f1a72ca45819a280 55215f1ceda2c7a4996e920b78f813422e39326f
-          python "$GITHUB_WORKSPACE/scripts/verify_phase_ii.py" baseline baseline-replay.csv
-          python "$GITHUB_WORKSPACE/scripts/verify_phase_ii.py" integration integration-replay.csv
+          python "$GITHUB_WORKSPACE/scripts/verify_phase_ii.py" baseline baseline-replay.csv --legacy-sorted-order
+          python "$GITHUB_WORKSPACE/scripts/verify_phase_ii.py" integration integration-replay.csv --legacy-sorted-order
       - uses: actions/upload-artifact@v4
         with:
           name: host-export-comparison

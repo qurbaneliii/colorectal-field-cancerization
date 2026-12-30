@@ -25,6 +25,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.data.cross_platform import within_sample_percentile_rank
+from src.modeling.evaluation import class_probability
 from src.modeling.splitters import stratified_group_splits
 
 TABLES = ROOT / "results/tables"
@@ -51,7 +52,9 @@ def grouped_oof(
                 StandardScaler(),
                 LogisticRegression(C=0.2, class_weight="balanced", max_iter=5000),
             ).fit(x[train], positive[train])
-            scores[repeat, test] = model.predict_proba(x[test])[:, 1]
+            scores[repeat, test] = class_probability(
+                model.predict_proba(x[test]), model.classes_, True
+            )
     return scores.mean(axis=0)
 
 

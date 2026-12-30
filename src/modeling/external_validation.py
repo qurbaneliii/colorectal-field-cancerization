@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from src.modeling.evaluation import classification_metrics
+from src.modeling.evaluation import class_probability, classification_metrics
 
 
 def locked_binary_predictions(
@@ -22,13 +22,14 @@ def locked_binary_predictions(
         raise ValueError(f"Locked model has unexpected classes: {classes}")
     if not 0 <= threshold <= 1:
         raise ValueError("Locked threshold must lie in [0, 1]")
-    tumor_index = int(np.flatnonzero(classes == "tumor")[0])
-    probability = model.predict_proba(x)[:, [1 - tumor_index, tumor_index]]
-    tumor_probability = probability[:, 1]
+    fitted = model.predict_proba(x)
+    normal_probability = class_probability(fitted, classes, "adjacent_normal")
+    tumor_probability = class_probability(fitted, classes, "tumor")
     predicted = np.where(
         tumor_probability >= threshold, external_positive_label, external_negative_label
     )
     external_classes = np.asarray([external_negative_label, external_positive_label])
+    probability = np.column_stack([normal_probability, tumor_probability])
     frame = pd.DataFrame(
         {
             "sample_id": sample_ids,
@@ -39,9 +40,10 @@ def locked_binary_predictions(
             "locked_threshold": threshold,
         }
     )
-    frame[f"probability_{external_negative_label}"] = probability[:, 0]
-    frame[f"probability_{external_positive_label}"] = probability[:, 1]
+    frame[f"probability_{external_negative_label}"] = normal_probability
+    frame[f"probability_{external_positive_label}"] = tumor_probability
     metrics = classification_metrics(
-        y_true, predicted, probability, external_classes, include_calibration=True
+        y_true, predicted, probability, external_classes, include_calibration=True,
+        positive_class=external_positive_label,
     )
     return frame, metrics
