@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import gzip
+import json
 import shutil
 import subprocess
 import sys
@@ -11,8 +12,10 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from scripts.run_nested_permutation_test import nested_policy_score, summarize
 from src.modeling.evaluation import class_probability, classification_metrics, positive_label
 from src.modeling.external_validation import locked_binary_predictions
+from src.modeling.nested_cv import run_nested_cv
 
 ARCHIVE = "results/HOSTED-METRICS-03"
 # Eight cases with two missed, five controls with one false alarm.
@@ -145,3 +148,63 @@ def test_d1_bundle_verifier_requires_a_declared_case_class(root: Path, tmp_path)
     shutil.copyfile(root / "results/metrics/nested_cv_metrics.csv", metrics / "nested_cv_metrics.csv")
     assert run().returncode == 0
     assert run("--legacy-sorted-order").returncode != 0
+
+
+# ---- D2: a p value stays with the procedure that was permuted ----
+def section(text: str, heading: str) -> str:
+    level = heading.split(" ")[0]
+    body = text.split(f"\n{heading}\n", 1)[1]
+    ends = [body.find(f"\n{'#' * n} ") for n in range(1, len(level) + 1)]
+    return body[: min([end for end in ends if end >= 0], default=len(body))]
+
+
+def test_d2_fixed_model_p_value_is_reported_only_with_its_own_model(root: Path):
+    text = (root / "manuscript/supplementary_materials.md").read_text(encoding="utf-8")
+    predictive = section(text, "### Internal predictive performance")
+    assert "ermutation" not in predictive and "0.0010" not in text
+    tested = section(text, "### Label permutation of a fixed-setting Elastic Net")
+    for statement in ("hyperparameters taken from the observed-label", "not the compact panels",
+                      "smallest value that 1,000 permutations can give", "has not been run"):
+        assert statement in " ".join(tested.split())
+    table = pd.read_csv(root / "results/metrics/group_preserving_permutation_tests.csv")
+    for value in table["observed_mean_macro_f1"]:
+        assert f"{value:.3f} observed" in tested
+
+
+def test_d2_partial_nested_permutation_run_gives_no_p_value():
+    scores = pd.DataFrame({"iteration": range(5), "mean_outer_fold_macro_f1": [0.9, 0.5, 0.4, 0.95, 0.6]})
+    partial = summarize(scores, planned=10)
+    assert partial["status"] == "PARTIAL" and partial["permutation_p_value"] is None
+    complete = summarize(scores, planned=4)
+    assert complete["status"] == "COMPLETE"
+    assert complete["permutation_p_value"] == pytest.approx((1 + 1) / 5)
+    with pytest.raises(ValueError, match="recorded twice"):
+        summarize(pd.concat([scores, scores]), planned=4)
+
+
+def test_d2_nested_permutation_repeats_tuning_and_panel_selection():
+    rng = np.random.default_rng(0)
+    y = np.array(["healthy"] * 24 + ["adjacent_normal"] * 24)
+    x = rng.normal(size=(48, 30)).astype(np.float32)
+    x[:, 0] += 4 * (y == "healthy")
+    groups = np.array([f"d{i}" for i in range(48)])
+    genes = [f"g{i}" for i in range(30)]
+    modeling = {
+        "seeds": [1], "outer_splits": 3, "inner_splits": 2, "max_features": [10, 20],
+        "variance_quantiles": [0.0], "compact_panels": [3, 5],
+        "elastic_net": {"C": [0.05, 0.2], "l1_ratio": [0.5]},
+        "compact_panel_practical_tolerance": 0.02, "compact_panel_min_balanced_accuracy": 0.8,
+        "compact_panel_max_brier_degradation": 0.02,
+    }
+    score, sizes, tuned = nested_policy_score(x, y, groups, genes, modeling)
+    assert score > 0.9 and len(sizes) == len(tuned) == 3
+    published = run_nested_cv(
+        x, y, groups, groups, genes, "task_b_field_effect", ["elastic_net"], [1], 3, 2, modeling)[1]
+    assert [json.dumps(p, sort_keys=True) for p in tuned] == published["best_parameters"].tolist()
+    # Leakage would lift the whole null. One shuffle can score high by chance, so use the mean:
+    # 200 shuffles gave mean 0.489 and SD 0.089, so the mean of 12 has SD 0.026.
+    null = [
+        nested_policy_score(x, np.random.default_rng(i).permutation(y), groups, genes, modeling)[0]
+        for i in range(12)
+    ]
+    assert np.mean(null) == pytest.approx(0.5, abs=0.1)

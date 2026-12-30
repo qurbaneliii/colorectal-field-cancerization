@@ -135,8 +135,11 @@ compact-consensus and exploratory labels were reported separately. Null tests
 were task-specific: Task A held healthy labels fixed while permuting the
 tumor/adjacent component, Task B permuted group-level healthy/adjacent labels,
 and Task C exchanged tumor/adjacent labels within patients. Each used 1,000
-permutations. The original-label split assignments and modal hyperparameters
-were held fixed. The resulting p values are conditional development diagnostics.
+permutations of one model: an Elastic Net on one set of five outer folds, with
+the most frequent hyperparameters from the observed-label nested analysis. Folds
+and hyperparameters were not chosen again for permuted labels, and no compact
+panel was selected. These p values therefore do not test the nested panel
+policy, and reusing choices made with the observed labels can make them too small.
 
 ### Locked Task C threshold and external evaluation
 
@@ -241,9 +244,7 @@ terms; these small-set results are descriptive, not mechanistic evidence.
 
 Task A was supporting. The Elastic Net donor/patient-bootstrap median and
 interval were 0.959 (0.929-0.982) for aggregated OOF macro-F1 and
-0.995 (0.988-0.999) for multiclass ROC-AUC. Its conditional
-permutation null tested tumor-versus-adjacent information and gave p=
-0.0010.
+0.995 (0.988-0.999) for multiclass ROC-AUC.
 
 Task B was primary. The nested panel policy selected a median of
 5 genes and produced mean
@@ -254,8 +255,7 @@ repeated OOF predictions were ROC-AUC 1.000 (1.000-1.000),
 macro-F1 1.000 (1.000-1.000),
 Brier score 0.027 (0.023-0.031), and log loss
 0.164 (0.153-0.178). Correct calls were 98/98 (exact 95% CI 0.963-1.000)
-for adjacent-normal and 50/50 (exact 95% CI 0.929-1.000) for healthy samples. The group-level permutation p value was
-0.0010.
+for adjacent-normal and 50/50 (exact 95% CI 0.929-1.000) for healthy samples.
 4 of 5 panel genes met strict stability; SNORA12 did not and is labeled exploratory.
 
 Simple acquisition proxies performed almost as well as the panel. The stress genes
@@ -289,8 +289,17 @@ macro-F1 was 0.990 (fold SD
 FOXQ1, CEMIP, ETV4. FOXQ1: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000; CEMIP: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000; ETV4: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000. Patient-bootstrap medians and
 intervals for aggregated OOF predictions were ROC-AUC
 0.991 (0.963-1.000) and Brier score 0.021 (0.014-0.033).
-Paired-permutation p=
-0.0010.
+
+### Label permutation of a fixed-setting Elastic Net
+
+This test used an Elastic Net with hyperparameters taken from the observed-label
+analysis, not the compact panels above. Mean outer-fold macro-F1 was
+0.993 observed against a null mean of 0.488 (95th percentile 0.575) for Task B,
+0.989 observed against a null mean of 0.495 (95th percentile 0.586) for Task C and
+0.943 observed against a null mean of 0.664 (95th percentile 0.714) for Task A, whose null permuted only tumor and
+adjacent labels. No permutation reached the observed score, so each p value is 0.001, the
+smallest value that 1,000 permutations can give. For Task B this shows an association with the class label,
+which is also the collection method. A test that repeats the whole nested procedure has not been run.
 
 ### Locked threshold and external evaluation
 

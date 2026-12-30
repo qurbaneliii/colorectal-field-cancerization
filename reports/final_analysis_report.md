@@ -223,12 +223,15 @@ clinical excellence.
 
 ## Permutation tests
 
-Each task used 1,000 group-preserving permutations. Task A used its conditional
-null, Task B the global donor-level label null, and Task C paired within-patient
-exchangeability. All three attained p=
-0.000999, the minimum
-attainable value 0.000999;
-this is reported as finite Monte Carlo resolution, not p=0.
+The tested model was an Elastic Net on one set of outer folds, with hyperparameters
+reused from the observed-label nested analysis. It was not the nested compact-panel
+policy. Task A used its conditional null, Task B the global donor-level label null, and
+Task C paired within-patient exchangeability. Mean macro-F1 was 0.943 observed against a null mean of 0.664 (95th percentile 0.714) for Task A,
+0.993 observed against a null mean of 0.488 (95th percentile 0.575) for Task B and
+0.989 observed against a null mean of 0.495 (95th percentile 0.586) for Task C. Every p value was
+0.000999, the minimum attainable with 1,000 permutations. The test that repeats
+tuning, ranking and panel-size selection is specified in the
+[nested permutation protocol](nested_permutation_protocol.md) and is NOT RUN.
 
 ## Uncertainty
 

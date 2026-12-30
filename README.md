@@ -20,7 +20,8 @@ The executed primary route is:
 - patient/donor-grouped repeated nested cross-validation in Python;
 - fold-internal compact-panel selection and group-aware SVM calibration;
 - GSE44076-locked rank threshold and patient-clustered cross-platform evaluation;
-- 1,000-iteration task-specific permutation tests and grouped bootstrap intervals.
+- 1,000-iteration permutation tests of a fixed-setting Elastic Net (not of the nested panel policy) and
+  grouped bootstrap intervals.
 
 This is retrospective biomarker discovery, not a clinical-readiness claim. Three tissue
 group means are not interpreted as longitudinal progression.

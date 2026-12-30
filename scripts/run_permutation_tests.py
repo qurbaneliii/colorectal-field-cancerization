@@ -126,6 +126,8 @@ def main() -> None:
         rows.append(
             {
                 "task": task,
+                "tested_model": "elastic_net with fixed hyperparameters, one set of outer folds",
+                "hyperparameter_origin": "modal nested-CV choice made with the observed labels",
                 "null_hypothesis": null_hypotheses[task],
                 "observed_mean_macro_f1": observed,
                 "null_mean": float(np.mean(null_scores)),
