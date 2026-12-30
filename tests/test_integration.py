@@ -83,3 +83,18 @@ def test_hosted_r_restore_tries_other_mirrors_then_fails(
     assert result.returncode == code
     assert len(mirrors) == len(set(mirrors)) == calls
     assert all(mirror.startswith("https://") for mirror in mirrors)
+
+
+@pytest.mark.parametrize(
+    ("table", "source"),
+    [
+        ("table_4_high_confidence_field_signature", "final_high_confidence_field_signature"),
+        ("table_5_enrichment_summary", "enrichment_top_terms_by_analysis_set"),
+    ],
+)
+def test_publication_tables_are_current_copies_of_their_source(root: Path, table, source):
+    """Table 5 once kept the terms of an earlier enrichment run."""
+    folder = root / "results/tables"
+    pd.testing.assert_frame_equal(
+        pd.read_csv(folder / f"{table}.csv"), pd.read_csv(folder / f"{source}.csv")
+    )
