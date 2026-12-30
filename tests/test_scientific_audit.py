@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 from scripts import run_development_audit as development
+from scripts import verify_external_results
 from scripts.run_data_audit import write_covariate_audit
 from scripts.select_task_c_threshold import threshold_grid
 from scripts.verify_external_results import read_components, verify
@@ -19,6 +20,12 @@ from src.modeling.external_validation import locked_binary_predictions
 
 def test_active_external_snapshot_replays_saved_predictions(root):
     assert verify(root)["locked_threshold"] == pytest.approx(0.41)
+
+
+def test_external_snapshot_rejects_a_different_execution_lock(root, monkeypatch):
+    monkeypatch.setattr(verify_external_results, "SNAPSHOT_LOCK", "pyproject.toml")
+    with pytest.raises(ValueError, match="hash mismatch for requirements-lock.txt"):
+        verify(root)
 
 
 def test_manuscript_and_primary_figure_use_current_external_evidence(root):
