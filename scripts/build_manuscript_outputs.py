@@ -36,6 +36,8 @@ def number(value: object, digits: int = 3) -> str:
 
 def interval(frame: pd.DataFrame, metric: str) -> str:
     row = frame.loc[frame["metric"].eq(metric)].iloc[0]
+    if row["ci_lower"] == row["ci_upper"]:
+        raise ValueError(f"The {metric} bootstrap has no width; report counts and exact intervals")
     return f"{number(row['median'])} ({number(row['ci_lower'])}-{number(row['ci_upper'])})"
 
 
@@ -128,6 +130,16 @@ and slope were {number(raw_reference['calibration_intercept'])} and
 {number(deposited_reference['calibration_slope'])} for deposited expression.
 The comparison changes the expression route in both cohorts and cannot isolate
 a single normalization step. The cutoff was fixed using GSE44076."""
+    external_default = external.set_index(
+        ["representation", "evaluation_set", "threshold_policy"]
+    ).loc[("within_sample_percentile_rank", "canonical_patient_tissue", "default_0_5")]
+    normals = int(external_primary["normal_colon_arrays"])
+    normals_correct = round(external_primary["specificity"] * normals)
+    external_operating_point = (
+        f"specificity {number(external_primary['specificity'])} ({normals_correct} of {normals} normal "
+        f"samples), calibration slope {number(external_primary['calibration_slope'], 2)} and intercept "
+        f"{number(external_primary['calibration_intercept'], 2)}"
+    )
     external_ci = read("external_validation_bootstrap_ci.csv", METRICS)
     external_ci = external_ci.loc[
         external_ci["representation"].eq("within_sample_percentile_rank")
@@ -152,6 +164,17 @@ a single normalization step. The cutoff was fixed using GSE44076."""
     )
     external_structure = read("external_patient_tissue_structure.csv")
     permutation_by_task = permutations.set_index("task")
+    smallest_p = permutation_by_task["minimum_attainable_p_value"].max()
+    if permutation_by_task["permutation_p_value"].gt(smallest_p).any():
+        raise ValueError("The permutation text assumes that every p value is the attainable minimum")
+    permutation_iterations = int(permutation_by_task["iterations"].min())
+
+    def permutation_text(task: str) -> str:
+        row = permutation_by_task.loc[task]
+        return (
+            f"{number(row['observed_mean_macro_f1'])} observed against a null mean of "
+            f"{number(row['null_mean'])} (95th percentile {number(row['null_95_percentile'])})"
+        )
     matched = json.loads((ROOT / "results/gse161023/results.json").read_text(encoding="utf-8"))
     matched_panel, matched_tier1 = matched["primary"], matched["tier1_direction"]
     matched_adults = matched["primary_without_17_year_old"]
@@ -200,6 +223,12 @@ a single normalization step. The cutoff was fixed using GSE44076."""
             f"{int(row['correct'])}/{int(row['patients'])} "
             f"(exact 95% CI {number(row['ci_lower'])}-{number(row['ci_upper'])})"
         )
+
+    adjusted = task_b_confounding.loc["composition_and_demographic_residualized"]
+    interval_scope = (
+        "These intervals treat the fitted models as fixed. They do not cover confounding by "
+        "collection method or transport to a new cohort."
+    )
 
     depth_retained = int(
         signature_models.loc["age_sex_composition_depth", "high_confidence_retained"]
@@ -341,7 +370,8 @@ earlier classification analysis of GSE44076.
 
 ## Results
 
-In GSE44076 a five-gene panel separated the groups almost perfectly, but {len(stress)} handling-stress genes
+In GSE44076 a five-gene panel separated the groups almost perfectly (macro-F1 {number(task_b_nested['outer_fold_macro_f1_mean'])}, or {number(adjusted['f1_macro'])}
+after adjustment for cell composition and demographics), but {len(stress)} handling-stress genes
 did nearly as well (macro-F1 {number(proxies.loc['handling_stress_genes', 'f1_macro'])}). We found no open cohort comparing mucosa from patients with
 active cancer and healthy donors collected by the same recorded method. One of eight primary tests
 met the fixed criteria: mucosa next to the tumor was shifted toward the tumor profile compared with mucosa at least
@@ -350,6 +380,8 @@ direction in {rectum_up} of {rectum_n} rectal cancer patients (GSE90627), but ne
 position held constant the shift was {signed(held_near['adjusted'])} ({span(held_near, 'adjusted_ci_')}) in GSE97689 and
 {signed(held_rectum['adjusted'])} ({span(held_rectum, 'adjusted_ci_')}) in GSE90627. A classifier for a related adenoma/polyp endpoint fell from a
 cross-validated ROC-AUC of {number(chosen['cv_auc_mean'])} to {number(chosen['test_auc'])} ({span(chosen, 'test_ci_')}) in a new cohort.
+A secondary tumor classifier ranked samples well in GSE41258 (ROC-AUC {number(external_primary['roc_auc'])}), but its fixed threshold and
+probabilities did not transfer: {external_operating_point}.
 
 ## Conclusions
 
@@ -577,7 +609,8 @@ Only the selected model counts as the result. Predicting the prevalence for ever
 After adjustment for age and sex, {de_count('U1_age_sex_adjusted', 'adjacent_vs_healthy'):,} genes differed between adjacent and healthy
 mucosa, and {len(high)} met the Tier 1 criteria. The nested classification policy reached macro-F1
 {number(task_b_nested['outer_fold_macro_f1_mean'])}, with correct calls for {exact_text('task_b_field_effect', 'adjacent_normal')} of
-adjacent and {exact_text('task_b_field_effect', 'healthy')} of healthy samples. The final panel was {', '.join(task_b_genes)}.
+adjacent and {exact_text('task_b_field_effect', 'healthy')} of healthy samples. {interval_scope} With the final
+panel held fixed, macro-F1 fell to {number(adjusted['f1_macro'])} after adjustment for estimated cell composition, age, sex and location. The final panel was {', '.join(task_b_genes)}.
 
 Genes related to collection did almost as well (Figure 1). The {len(stress)} stress genes alone gave {proxy('handling_stress_genes')};
 the 16 depth genes gave {proxy('sampling_depth_genes')}; and VIP, which enteric neurons express, gave
@@ -680,11 +713,14 @@ mean choosing a model by its test result, so we treat it as a hypothesis.
 
 Task C was secondary. In GSE41258 the locked two-gene model's ROC-AUC was {number(external_primary['roc_auc'])} ({external_interval(external_ci, 'roc_auc')}), with
 macro-F1 {number(external_primary['f1_macro'])}, balanced accuracy {number(external_primary['balanced_accuracy'])}, sensitivity {number(external_primary['sensitivity'])}
-and specificity {number(external_primary['specificity'])} at the GSE44076-locked threshold. In GSE106582 ({int(portable['tumor'])} tumor and
+and specificity {number(external_primary['specificity'])} ({normals_correct}/{normals}; 95% CI {external_interval(external_ci, 'specificity')}) at the GSE44076-locked threshold of {number(threshold_row['threshold'], 2)}, which is the primary result.
+The probabilities were also miscalibrated, with slope {number(external_primary['calibration_slope'], 2)} and intercept {number(external_primary['calibration_intercept'], 2)} (ideal values 1 and 0).
+Ranking therefore transferred, but the operating point did not. In GSE106582 ({int(portable['tumor'])} tumor and
 {int(portable['normal'])} mucosa samples) the tumor-direction score gave ROC-AUC {number(portable['auc'])} ({span(portable, 'auc_')}), sensitivity {number(portable['sensitivity'])}
 and specificity {number(portable['specificity'])}. The score and cohort differ, so the second result does not improve on the first.
-A later analysis of GSE41258 normalized each array alone and used an L2-penalized model of the same two genes at the same threshold. Its specificity was
-{number(single_array['estimate'])} ({number(single_array['lower'])}-{number(single_array['upper'])}), so the operating point depends on processing and model as well as on the genes. Both cohorts show that tumor tissue is easy to
+Two sensitivity analyses of GSE41258 do not replace the primary result. A threshold of 0.5 gave specificity {number(external_default['specificity'])}. Normalizing each
+array alone, with an L2-penalized model of the same two genes at the locked threshold, gave
+{number(single_array['estimate'])} ({number(single_array['lower'])}-{number(single_array['upper'])}). The operating point therefore depends on processing and model as well as on the genes. Both cohorts show that tumor tissue is easy to
 recognize. Neither concerns normal-looking mucosa, and GSE41258 cannot
 independently validate healthy-versus-adjacent differences.
 """
@@ -734,8 +770,8 @@ not as a demonstrated field effect.
 ## Lessons for prediction studies
 
 Internal validation protects against overfitting to samples. It does not protect against a label that
-means something else. The GSE44076 classifier passed grouped nested cross-validation, permutation testing and
-bootstrap analysis because its label was collection method as much as disease. The adenoma/polyp
+means something else. The GSE44076 classifier passed grouped nested cross-validation and bootstrap analysis, and a simpler
+fixed-setting model passed a label-permutation test, because the label was collection method as much as disease. The adenoma/polyp
 classifier shows a second failure: ROC-AUC fell from {number(chosen['cv_auc_mean'])} to {number(chosen['test_auc'])} in a new cohort, and
 the interval includes no discrimination. Age alone reached {number(chosen['age_only_test_auc'])} there.
 
@@ -1154,8 +1190,9 @@ the configured macro-F1 tolerance, balanced-accuracy floor, and Brier-loss limit
 was selected. Outer-fold means and variability describe model-building-policy
 performance; patient/donor bootstrap intervals of sample-aggregated repeated OOF
 predictions describe a separate estimand. These intervals are conditional on the
-fitted predictions and have zero width when no error occurs, so exact binomial
-intervals are given for per-class recall. Calibration was assessed with curves,
+fitted models. They have no width when no error occurs, so counts with exact
+Clopper-Pearson 95% intervals are given for per-class recall, with each donor counted once.
+No interval covers confounding or transport to a new cohort. Calibration was assessed with curves,
 Brier score, log loss, intercept, and slope where estimable [@calibration].
 
 Stability used all repeat-fold opportunities in its denominator. A gene was
@@ -1164,8 +1201,11 @@ compact-consensus and exploratory labels were reported separately. Null tests
 were task-specific: Task A held healthy labels fixed while permuting the
 tumor/adjacent component, Task B permuted group-level healthy/adjacent labels,
 and Task C exchanged tumor/adjacent labels within patients. Each used 1,000
-permutations. The original-label split assignments and modal hyperparameters
-were held fixed. The resulting p values are conditional development diagnostics.
+permutations of one model: an Elastic Net on one set of five outer folds, with
+the most frequent hyperparameters from the observed-label nested analysis. Folds
+and hyperparameters were not chosen again for permuted labels, and no compact
+panel was selected. These p values therefore do not test the nested panel
+policy, and reusing choices made with the observed labels can make them too small.
 
 ### Locked Task C threshold and external evaluation
 
@@ -1270,21 +1310,20 @@ terms; these small-set results are descriptive, not mechanistic evidence.
 
 Task A was supporting. The Elastic Net donor/patient-bootstrap median and
 interval were {interval(task_a_ci, 'f1_macro')} for aggregated OOF macro-F1 and
-{interval(task_a_ci, 'roc_auc_ovr_macro')} for multiclass ROC-AUC. Its conditional
-permutation null tested tumor-versus-adjacent information and gave p=
-{float(permutations.loc[permutations['task'].eq('task_a_three_class'), 'permutation_p_value'].iloc[0]):.4f}.
+{interval(task_a_ci, 'roc_auc_ovr_macro')} for multiclass ROC-AUC.
 
 Task B was primary. The nested panel policy selected a median of
 {int(task_b_nested['effective_gene_count_median'])} genes and produced mean
 outer-fold macro-F1 {number(task_b_nested['outer_fold_macro_f1_mean'])} (fold SD
 {number(task_b_nested['outer_fold_macro_f1_sd'])}). The final panel was
-{', '.join(task_b_genes)}. Donor-bootstrap medians and intervals for aggregated
-repeated OOF predictions were ROC-AUC {interval(task_b_ci, 'roc_auc')},
-macro-F1 {interval(task_b_ci, 'f1_macro')},
-Brier score {interval(task_b_ci, 'brier_score')}, and log loss
-{interval(task_b_ci, 'log_loss')}. Correct calls were {exact_text('task_b_field_effect', 'adjacent_normal')}
-for adjacent-normal and {exact_text('task_b_field_effect', 'healthy')} for healthy samples. The group-level permutation p value was
-{float(permutations.loc[permutations['task'].eq('task_b_field_effect'), 'permutation_p_value'].iloc[0]):.4f}.
+{', '.join(task_b_genes)}. After averaging the three repeats, so that each donor counts once, correct
+calls were {exact_text('task_b_field_effect', 'adjacent_normal')} for adjacent-normal and
+{exact_text('task_b_field_effect', 'healthy')} for healthy samples. ROC-AUC was also
+{number(task_b_ci.set_index('metric').loc['roc_auc', 'median'])}. No bootstrap interval is given for these values, because resampling
+error-free predictions cannot show any variation. Donor-bootstrap medians and
+intervals were {interval(task_b_ci, 'brier_score')} for the Brier score and
+{interval(task_b_ci, 'log_loss')} for log loss. {interval_scope}
+With the final panel held fixed, macro-F1 was {number(adjusted['f1_macro'])} after composition and demographic adjustment.
 {stability_sentence}
 
 Simple acquisition proxies performed almost as well as the panel. The stress genes
@@ -1317,9 +1356,19 @@ macro-F1 was {number(task_c_nested['outer_fold_macro_f1_mean'])} (fold SD
 {number(task_c_nested['outer_fold_macro_f1_sd'])}). The final panel was
 {', '.join(task_c_genes)}. {task_c_stability}. Patient-bootstrap medians and
 intervals for aggregated OOF predictions were ROC-AUC
-{interval(task_c_ci, 'roc_auc')} and Brier score {interval(task_c_ci, 'brier_score')}.
-Paired-permutation p=
-{float(permutations.loc[permutations['task'].eq('task_c_tumor_vs_adjacent'), 'permutation_p_value'].iloc[0]):.4f}.
+{interval(task_c_ci, 'roc_auc')} and Brier score {interval(task_c_ci, 'brier_score')}. Correct calls were
+{exact_text('task_c_tumor_vs_adjacent', 'tumor')} for tumor and {exact_text('task_c_tumor_vs_adjacent', 'adjacent_normal')} for adjacent-normal samples.
+
+### Label permutation of a fixed-setting Elastic Net
+
+This test used an Elastic Net with hyperparameters taken from the observed-label
+analysis, not the compact panels above. Mean outer-fold macro-F1 was
+{permutation_text('task_b_field_effect')} for Task B,
+{permutation_text('task_c_tumor_vs_adjacent')} for Task C and
+{permutation_text('task_a_three_class')} for Task A, whose null permuted only tumor and
+adjacent labels. No permutation reached the observed score, so each p value is {number(smallest_p)}, the
+smallest value that {permutation_iterations:,} permutations can give. For Task B this shows an association with the class label,
+which is also the collection method. A test that repeats the whole nested procedure has not been run.
 
 ### Locked threshold and external evaluation
 
@@ -1346,8 +1395,11 @@ were {external_interval(external_ci, 'roc_auc')} for ROC-AUC,
 intercept was {number(external_primary['calibration_intercept'])} and slope was
 {number(external_primary['calibration_slope'])}. Thus ranking remained strong,
 but the locked threshold produced incomplete specificity and non-ideal
-calibration transport. Threshold 0.5 and one-array-per-patient results remain
-labeled sensitivities rather than replacements for the primary estimand.
+calibration transport. Threshold 0.5 (specificity {number(external_default['specificity'])}), one array per patient and
+single-array preprocessing (specificity {number(single_array['estimate'])}) are sensitivity
+analyses and do not replace the primary estimand. GSE41258 was not used to choose a
+threshold or to recalibrate the model. A protocol for doing so in a new cohort is in
+`reports/task_c_recalibration_protocol.md`.
 
 The two-gene model showed no clear advantage over single genes. Of the ten genes
 that best separated GSE44076 tumors from adjacent tissue, {better} reached at least the
@@ -1482,10 +1534,10 @@ subgroups preserves most of the field signal. Composition adjustment retains
 {robust_count}/{len(high)} high-confidence genes, showing that the result is not
 wholly explained by estimated cell mixture while also preventing a purely
 epithelial interpretation. Task B separates the groups internally, but class and
-collection method are the same variable and the {len(stress)} stress genes alone reach
-macro-F1 {number(proxies.loc['handling_stress_genes', 'f1_macro'])}. It has no independent healthy-versus-adjacent validation. Task C is a separate tumor-transition model:
-its cross-platform evaluation shows strong discrimination with incomplete
-threshold and probability transport. No clinical-readiness claim is made.
+collection method are the same variable, the {len(stress)} stress genes alone reach
+macro-F1 {number(proxies.loc['handling_stress_genes', 'f1_macro'])}, and the fixed panel falls to {number(adjusted['f1_macro'])} after composition and demographic adjustment. It has no independent healthy-versus-adjacent validation. Task C is a separate tumor-transition model:
+its cross-platform evaluation shows strong discrimination (ROC-AUC {number(external_primary['roc_auc'])}) with incomplete
+threshold and probability transport ({external_operating_point}). No clinical-readiness claim is made.
 
 This report covers the first-stage GSE44076 analysis. The later tests in cohorts with matched
 collection, which now lead the manuscript, are in `reports/phase_iv/`. They found no eligible cohort for Task B
@@ -1612,9 +1664,10 @@ It is not the study's primary endpoint.
 Task B is the primary predictive endpoint. Grouped repeated nested CV keeps all
 feature filtering, selection, scaling, hyperparameter search, calibration, and
 panel-size choice within the relevant training boundary. The nested-policy mean
-outer-fold macro-F1 was {number(task_b_nested['outer_fold_macro_f1_mean'])}.
-The donor-bootstrap median and interval for aggregated OOF ROC-AUC were
-{interval(task_b_ci, 'roc_auc')}. Near-perfect
+outer-fold macro-F1 was {number(task_b_nested['outer_fold_macro_f1_mean'])}, against
+{number(adjusted['f1_macro'])} for the fixed panel after composition and demographic adjustment.
+Correct calls, counting each donor once, were {exact_text('task_b_field_effect', 'adjacent_normal')} for
+adjacent-normal and {exact_text('task_b_field_effect', 'healthy')} for healthy samples. Near-perfect
 performance is treated as a reason for additional confounding scrutiny, not as
 proof that confounding is absent.
 
@@ -1692,26 +1745,31 @@ External calibration intercept was
 {number(external_primary['calibration_slope'])}. Perfect sensitivity coexists
 with specificity {number(external_primary['specificity'])}; therefore the result
 is strong discrimination with incomplete threshold/probability transport, not
-clinical excellence.
+clinical excellence. The {number(threshold_row['threshold'], 2)} threshold stays primary. The
+[recalibration protocol](task_c_recalibration_protocol.md) needs a new, untouched cohort and is NOT RUN.
 
 ## Permutation tests
 
-Each task used 1,000 group-preserving permutations. Task A used its conditional
-null, Task B the global donor-level label null, and Task C paired within-patient
-exchangeability. All three attained p=
-{number(permutation_by_task['permutation_p_value'].max(), 6)}, the minimum
-attainable value {number(permutation_by_task['minimum_attainable_p_value'].max(), 6)};
-this is reported as finite Monte Carlo resolution, not p=0.
+The tested model was an Elastic Net on one set of outer folds, with hyperparameters
+reused from the observed-label nested analysis. It was not the nested compact-panel
+policy. Task A used its conditional null, Task B the global donor-level label null, and
+Task C paired within-patient exchangeability. Mean macro-F1 was {permutation_text('task_a_three_class')} for Task A,
+{permutation_text('task_b_field_effect')} for Task B and
+{permutation_text('task_c_tumor_vs_adjacent')} for Task C. Every p value was
+{number(smallest_p, 6)}, the minimum attainable with {permutation_iterations:,} permutations. The test that repeats
+tuning, ranking and panel-size selection is specified in the
+[nested permutation protocol](nested_permutation_protocol.md) and is NOT RUN.
 
 ## Uncertainty
 
 Mean outer-fold scores, repeat variability, aggregated repeated OOF scores,
 group-bootstrap intervals, and external patient-cluster intervals are distinct
-estimands. The Task B donor-bootstrap median and interval for aggregated OOF
-macro-F1 were {interval(task_b_ci, 'f1_macro')}. External ROC-AUC was
+estimands. A bootstrap of the error-free Task B predictions has no width and is not
+reported; exact per-class intervals are given instead. {interval_scope}
+External ROC-AUC was
 {number(external_primary['roc_auc'])} ({external_interval(external_ci, 'roc_auc')})
 and macro-F1 was {number(external_primary['f1_macro'])}
-({external_interval(external_ci, 'f1_macro')}).
+({external_interval(external_ci, 'f1_macro')}), with {external_operating_point}.
 
 ## Raw-vs-deposited sensitivity
 
@@ -1773,7 +1831,7 @@ executed, inspected, non-empty artifact; code presence alone is insufficient.
 | C. Differential expression | PASS | Full-rank U0/U1/U2 and patient-fixed-effect limma outputs with BH FDR and provenance | None |
 | D. Confounding and biology | PARTIAL | Second-stage tests in matched-collection and within-patient cohorts (`reports/phase_iv/`); demographic, subgroup, MCP-counter, stress, QC, preprocessing, trajectory, and tier-specific enrichment sensitivities | Collection method is aliased with Task B class, and stress or depth markers nearly match the panel. No analysis of this cohort can resolve this. The within-patient gradient is partly bowel position |
 | E. Modeling and external boundaries | PASS | Grouped nested selection; Task B primary; Task C secondary; locked GSE44076 threshold; exact model versus transport-refit distinction | Independent Task B cohort remains unavailable |
-| F. Uncertainty | PASS | Separate fold and aggregated-OOF estimands, 1,000 group bootstraps, task-specific 1,000-permutation tests, calibration | Prospective uncertainty remains unavailable |
+| F. Uncertainty | PASS | Separate fold and aggregated-OOF estimands, 1,000 group bootstraps, task-specific 1,000-permutation tests of a fixed-setting Elastic Net, calibration | A permutation test of the full nested policy is specified but not run. Prospective uncertainty remains unavailable |
 | G. Reproducibility | PARTIAL | Locked Python/R files and a checksummed result inventory | See the [raw-CEL audit](ai_audit/15_raw_reproduction_continuation.md) for current input and execution evidence. Historical TAR identity remains unresolved. |
 | H. Manuscript content | PASS | Complete sections built around confounding, 3 main tables, 3 main figures, 18 supplementary figure sets, numbered references | Submission metadata is tracked separately |
 | I. Authorship and declarations | PARTIAL | The manuscript records the sole author, independent affiliation, correspondence, author contributions, funding, and competing interests | The author must confirm these fields and add an ethics statement for the reuse of public data |

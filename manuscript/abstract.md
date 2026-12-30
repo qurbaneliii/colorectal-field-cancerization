@@ -19,7 +19,8 @@ earlier classification analysis of GSE44076.
 
 ## Results
 
-In GSE44076 a five-gene panel separated the groups almost perfectly, but 24 handling-stress genes
+In GSE44076 a five-gene panel separated the groups almost perfectly (macro-F1 1.000, or 0.850
+after adjustment for cell composition and demographics), but 24 handling-stress genes
 did nearly as well (macro-F1 0.992). We found no open cohort comparing mucosa from patients with
 active cancer and healthy donors collected by the same recorded method. One of eight primary tests
 met the fixed criteria: mucosa next to the tumor was shifted toward the tumor profile compared with mucosa at least
@@ -28,6 +29,8 @@ direction in 27 of 32 rectal cancer patients (GSE90627), but near samples in bot
 position held constant the shift was +0.023 (0.007 to 0.038) in GSE97689 and
 -0.022 (-0.056 to 0.013) in GSE90627. A classifier for a related adenoma/polyp endpoint fell from a
 cross-validated ROC-AUC of 0.860 to 0.613 (0.312-0.887) in a new cohort.
+A secondary tumor classifier ranked samples well in GSE41258 (ROC-AUC 0.983), but its fixed threshold and
+probabilities did not transfer: specificity 0.558 (29 of 52 normal samples), calibration slope 2.62 and intercept -2.07.
 
 ## Conclusions
 

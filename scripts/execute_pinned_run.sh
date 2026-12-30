@@ -48,5 +48,5 @@ while read -r target; do
     printf '%s,FAIL,%s\n' "$target" "$?" >> "$logs/stages.csv"
     blocked=1
   fi
-done < "$GITHUB_WORKSPACE/config/raw_stages.txt"
+done < "${STAGES_FILE:-$GITHUB_WORKSPACE/config/raw_stages.txt}"
 exit "$blocked"

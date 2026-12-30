@@ -20,7 +20,8 @@ The executed primary route is:
 - patient/donor-grouped repeated nested cross-validation in Python;
 - fold-internal compact-panel selection and group-aware SVM calibration;
 - GSE44076-locked rank threshold and patient-clustered cross-platform evaluation;
-- 1,000-iteration task-specific permutation tests and grouped bootstrap intervals.
+- 1,000-iteration permutation tests of a fixed-setting Elastic Net (not of the nested panel policy) and
+  grouped bootstrap intervals.
 
 This is retrospective biomarker discovery, not a clinical-readiness claim. Three tissue
 group means are not interpreted as longitudinal progression.
@@ -36,7 +37,8 @@ group means are not interpreted as longitudinal progression.
   the curated immediate-early/stress set.
 - Primary Task B compact panel: **CLC, DYNC1H1, FOS, VIP, SNORA12**. Every healthy
   sample is a colonoscopy biopsy and every adjacent sample a surgical margin, so the
-  near-perfect internal score **cannot be read as evidence of field cancerization**.
+  near-perfect internal score (macro-F1 1.000, but 0.850 for the fixed panel after composition and
+  demographic adjustment) **cannot be read as evidence of field cancerization**.
   FOS is on the study's own handling-stress list. The stress genes alone reach macro-F1
   0.992, VIP alone 0.977, and bowel-wall depth markers 0.956.
 - Exploratory check in GSE161023 right-colon mucosa (106 cancer, 7 cancer-free patients,
@@ -51,7 +53,8 @@ group means are not interpreted as longitudinal progression.
   stability rule; only **CEMIP** and **ETV4** are present on GPL96.
 - External Task C primary analysis: 233 canonical patient-tissue arrays from 190
   patients; patient-clustered ROC AUC 0.9829 and macro-F1 0.8282 at the
-  GSE44076-locked threshold of 0.41, where specificity is only 0.558. Several single genes
+  GSE44076-locked threshold of 0.41, where specificity is only 0.558 (29/52). The calibration slope
+  is 2.62 and the intercept -2.07, so the probabilities did not transfer either. Several single genes
   chosen on GSE44076 reach a similar ROC AUC. The two-gene transport refit is distinct from the
   exact three-gene primary model.
 - The [independent audit](reports/independent_audit/01_AUDIT_REPORT.md) lists defects,

@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.modeling.evaluation import classification_metrics
+from src.modeling.evaluation import classification_metrics, positive_label
 
 
 EVALUATION_KEYS = ["representation", "evaluation_set", "threshold_policy"]
@@ -16,6 +16,8 @@ PRIMARY_KEY = (
     "primary_gse44076_locked",
 )
 LABELS = np.array(["normal_colon", "primary_tumor"])
+CASE = positive_label(LABELS)
+CONTROL = "normal_colon"
 
 
 def external_summary(
@@ -82,14 +84,14 @@ def external_summary(
         observed = frame["y_true"].to_numpy()
         predicted = frame["y_pred"].to_numpy()
         if set(observed) != set(LABELS) or not np.array_equal(
-            predicted, np.where(probabilities[:, 1] >= limits[0], LABELS[1], LABELS[0])
+            predicted, np.where(frame[f"probability_{CASE}"] >= limits[0], CASE, CONTROL)
         ):
             raise ValueError(f"External class or threshold mapping disagrees for {key}")
         if (
             row["arrays"] != len(frame)
             or row["unique_patients"] != frame["patient_id"].nunique()
-            or row["normal_colon_arrays"] != int((observed == LABELS[0]).sum())
-            or row["primary_tumor_arrays"] != int((observed == LABELS[1]).sum())
+            or row["normal_colon_arrays"] != int((observed == CONTROL).sum())
+            or row["primary_tumor_arrays"] != int((observed == CASE).sum())
             or (key[1] == PRIMARY_KEY[1] and frame.duplicated(["patient_id", "y_true"]).any())
         ):
             raise ValueError(f"External sample or patient counts differ for {key}")
@@ -139,13 +141,13 @@ hyperparameters held fixed. GSE41258 outcomes were used for evaluation.
 The cohort has been examined in earlier project analyses.
 
 - Locked threshold {summary['locked_threshold']:.2f}
-- Default threshold sensitivity {summary['default_threshold_sensitivity']:.2f}
+- Threshold {summary['default_threshold_sensitivity']:.2f} is a sensitivity analysis and does not replace the locked threshold
 - Canonical set of {primary['arrays']} arrays from {primary['unique_patients']} patients
 - ROC-AUC {primary['roc_auc']:.4f} and average precision {primary['pr_auc']:.4f}
 - Balanced accuracy {primary['balanced_accuracy']:.4f} and macro-F1 {primary['f1_macro']:.4f}
-- Sensitivity {primary['sensitivity']:.4f} and specificity {primary['specificity']:.4f}
+- Sensitivity {primary['sensitivity']:.4f} and specificity {primary['specificity']:.4f} ({round(primary['specificity'] * primary['normal_colon_arrays'])} of {primary['normal_colon_arrays']} normal samples)
 - Brier score {primary['brier_score']:.4f} and log loss {primary['log_loss']:.4f}
-- Calibration intercept {primary['calibration_intercept']:.4f} and slope {primary['calibration_slope']:.4f}
+- Calibration intercept {primary['calibration_intercept']:.4f} and slope {primary['calibration_slope']:.4f} (ideal values 0 and 1)
 
 Patient-cluster bootstrap intervals and the sensitivity estimands are in the
 external validation CSVs. Calibration coefficients describe score transport in

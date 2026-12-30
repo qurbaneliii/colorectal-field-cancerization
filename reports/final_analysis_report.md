@@ -9,10 +9,10 @@ subgroups preserves most of the field signal. Composition adjustment retains
 77/107 high-confidence genes, showing that the result is not
 wholly explained by estimated cell mixture while also preventing a purely
 epithelial interpretation. Task B separates the groups internally, but class and
-collection method are the same variable and the 24 stress genes alone reach
-macro-F1 0.992. It has no independent healthy-versus-adjacent validation. Task C is a separate tumor-transition model:
-its cross-platform evaluation shows strong discrimination with incomplete
-threshold and probability transport. No clinical-readiness claim is made.
+collection method are the same variable, the 24 stress genes alone reach
+macro-F1 0.992, and the fixed panel falls to 0.850 after composition and demographic adjustment. It has no independent healthy-versus-adjacent validation. Task C is a separate tumor-transition model:
+its cross-platform evaluation shows strong discrimination (ROC-AUC 0.983) with incomplete
+threshold and probability transport (specificity 0.558 (29 of 52 normal samples), calibration slope 2.62 and intercept -2.07). No clinical-readiness claim is made.
 
 This report covers the first-stage GSE44076 analysis. The later tests in cohorts with matched
 collection, which now lead the manuscript, are in `reports/phase_iv/`. They found no eligible cohort for Task B
@@ -139,9 +139,10 @@ It is not the study's primary endpoint.
 Task B is the primary predictive endpoint. Grouped repeated nested CV keeps all
 feature filtering, selection, scaling, hyperparameter search, calibration, and
 panel-size choice within the relevant training boundary. The nested-policy mean
-outer-fold macro-F1 was 1.000.
-The donor-bootstrap median and interval for aggregated OOF ROC-AUC were
-1.000 (1.000-1.000). Near-perfect
+outer-fold macro-F1 was 1.000, against
+0.850 for the fixed panel after composition and demographic adjustment.
+Correct calls, counting each donor once, were 98/98 (exact 95% CI 0.963-1.000) for
+adjacent-normal and 50/50 (exact 95% CI 0.929-1.000) for healthy samples. Near-perfect
 performance is treated as a reason for additional confounding scrutiny, not as
 proof that confounding is absent.
 
@@ -219,26 +220,31 @@ External calibration intercept was
 2.620. Perfect sensitivity coexists
 with specificity 0.558; therefore the result
 is strong discrimination with incomplete threshold/probability transport, not
-clinical excellence.
+clinical excellence. The 0.41 threshold stays primary. The
+[recalibration protocol](task_c_recalibration_protocol.md) needs a new, untouched cohort and is NOT RUN.
 
 ## Permutation tests
 
-Each task used 1,000 group-preserving permutations. Task A used its conditional
-null, Task B the global donor-level label null, and Task C paired within-patient
-exchangeability. All three attained p=
-0.000999, the minimum
-attainable value 0.000999;
-this is reported as finite Monte Carlo resolution, not p=0.
+The tested model was an Elastic Net on one set of outer folds, with hyperparameters
+reused from the observed-label nested analysis. It was not the nested compact-panel
+policy. Task A used its conditional null, Task B the global donor-level label null, and
+Task C paired within-patient exchangeability. Mean macro-F1 was 0.943 observed against a null mean of 0.664 (95th percentile 0.714) for Task A,
+0.993 observed against a null mean of 0.488 (95th percentile 0.575) for Task B and
+0.989 observed against a null mean of 0.495 (95th percentile 0.586) for Task C. Every p value was
+0.000999, the minimum attainable with 1,000 permutations. The test that repeats
+tuning, ranking and panel-size selection is specified in the
+[nested permutation protocol](nested_permutation_protocol.md) and is NOT RUN.
 
 ## Uncertainty
 
 Mean outer-fold scores, repeat variability, aggregated repeated OOF scores,
 group-bootstrap intervals, and external patient-cluster intervals are distinct
-estimands. The Task B donor-bootstrap median and interval for aggregated OOF
-macro-F1 were 1.000 (1.000-1.000). External ROC-AUC was
+estimands. A bootstrap of the error-free Task B predictions has no width and is not
+reported; exact per-class intervals are given instead. These intervals treat the fitted models as fixed. They do not cover confounding by collection method or transport to a new cohort.
+External ROC-AUC was
 0.983 (0.957–1.000)
 and macro-F1 was 0.828
-(0.755–0.889).
+(0.755–0.889), with specificity 0.558 (29 of 52 normal samples), calibration slope 2.62 and intercept -2.07.
 
 ## Raw-vs-deposited sensitivity
 

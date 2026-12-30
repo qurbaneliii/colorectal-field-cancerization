@@ -725,7 +725,13 @@ def main() -> None:
         outer_metrics["task"].eq("task_b_field_effect")
         & outer_metrics["panel_size"].eq("nested_selected_policy")
     ]
-    task_b_ci = uncertainty[uncertainty["task"].eq("task_b_field_effect")]
+    task_b_ci = uncertainty[
+        uncertainty["task"].eq("task_b_field_effect")
+        & uncertainty["ci_lower"].lt(uncertainty["ci_upper"])
+    ]
+    task_b_exact = pd.DataFrame(exact_rows).query("task == 'task_b_field_effect'")[
+        ["tissue_class", "correct", "patients", "recall", "ci_lower", "ci_upper"]
+    ]
     task_b_report = f"""# Task B field-effect model report
 
 Task B (healthy versus adjacent-normal) is the primary predictive endpoint.
@@ -744,14 +750,17 @@ outer test fold was evaluated once.
 - Acquisition confounding: {ACQUISITION_ALIAS}
 - Intended use: retrospective biomarker discovery; not clinically ready
 
+Correct calls per class with exact Clopper-Pearson 95% intervals, each donor counted once:
+
+{task_b_exact.to_markdown(index=False)}
+
 Patient/donor-bootstrap intervals of aggregated repeated OOF predictions:
 
 {task_b_ci.to_markdown(index=False)}
 
-An interval of zero width means that no resample contained a ranking error. It
-does not mean that the estimate is certain. Exact per-class recall intervals are
-in `nested_panel_exact_recall_intervals.csv`. All intervals are conditional on
-the fitted out-of-fold predictions and do not include model refitting.
+Metrics whose bootstrap has no width are left out, because resampling error-free
+predictions cannot show uncertainty. All intervals treat the fitted models as fixed.
+None covers confounding by collection method or transport to a new cohort.
 """
     (reports_root / "task_b_field_effect_model_report.md").write_text(
         task_b_report, encoding="utf-8"

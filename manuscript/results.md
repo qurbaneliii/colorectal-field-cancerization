@@ -5,7 +5,8 @@
 After adjustment for age and sex, 1,580 genes differed between adjacent and healthy
 mucosa, and 107 met the Tier 1 criteria. The nested classification policy reached macro-F1
 1.000, with correct calls for 98/98 (exact 95% CI 0.963-1.000) of
-adjacent and 50/50 (exact 95% CI 0.929-1.000) of healthy samples. The final panel was CLC, DYNC1H1, FOS, VIP, SNORA12.
+adjacent and 50/50 (exact 95% CI 0.929-1.000) of healthy samples. These intervals treat the fitted models as fixed. They do not cover confounding by collection method or transport to a new cohort. With the final
+panel held fixed, macro-F1 fell to 0.850 after adjustment for estimated cell composition, age, sex and location. The final panel was CLC, DYNC1H1, FOS, VIP, SNORA12.
 
 Genes related to collection did almost as well (Figure 1). The 24 stress genes alone gave macro-F1 0.992, ROC-AUC 0.997;
 the 16 depth genes gave macro-F1 0.956, ROC-AUC 0.993; and VIP, which enteric neurons express, gave
@@ -146,10 +147,13 @@ Only the selected model counts as the result. Predicting the prevalence for ever
 
 Task C was secondary. In GSE41258 the locked two-gene model's ROC-AUC was 0.983 (0.957–1.000), with
 macro-F1 0.828, balanced accuracy 0.779, sensitivity 1.000
-and specificity 0.558 at the GSE44076-locked threshold. In GSE106582 (77 tumor and
+and specificity 0.558 (29/52; 95% CI 0.417–0.692) at the GSE44076-locked threshold of 0.41, which is the primary result.
+The probabilities were also miscalibrated, with slope 2.62 and intercept -2.07 (ideal values 1 and 0).
+Ranking therefore transferred, but the operating point did not. In GSE106582 (77 tumor and
 117 mucosa samples) the tumor-direction score gave ROC-AUC 0.983 (0.959-0.998), sensitivity 0.961
 and specificity 0.957. The score and cohort differ, so the second result does not improve on the first.
-A later analysis of GSE41258 normalized each array alone and used an L2-penalized model of the same two genes at the same threshold. Its specificity was
-0.885 (0.792-0.962), so the operating point depends on processing and model as well as on the genes. Both cohorts show that tumor tissue is easy to
+Two sensitivity analyses of GSE41258 do not replace the primary result. A threshold of 0.5 gave specificity 0.712. Normalizing each
+array alone, with an L2-penalized model of the same two genes at the locked threshold, gave
+0.885 (0.792-0.962). The operating point therefore depends on processing and model as well as on the genes. Both cohorts show that tumor tissue is easy to
 recognize. Neither concerns normal-looking mucosa, and GSE41258 cannot
 independently validate healthy-versus-adjacent differences.

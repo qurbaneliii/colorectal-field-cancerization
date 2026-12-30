@@ -18,9 +18,13 @@ from sklearn.metrics import (
 from sklearn.preprocessing import label_binarize
 
 
-# A binary contrast reports its case class as positive. Sorted label order is not a
-# substitute: "healthy" sorts after "adjacent_normal".
-CASE_CLASSES = ("primary_tumor", "tumor", "adjacent_normal")
+# Each binary contrast declares its case class. Sorted label order is not a substitute:
+# "healthy" sorts after "adjacent_normal".
+CASE_CLASS = {
+    frozenset({"healthy", "adjacent_normal"}): "adjacent_normal",  # Task B
+    frozenset({"adjacent_normal", "tumor"}): "tumor",  # Task C
+    frozenset({"normal_colon", "primary_tumor"}): "primary_tumor",  # external Task C
+}
 
 
 def positive_label(classes) -> str:
@@ -28,10 +32,17 @@ def positive_label(classes) -> str:
     labels = [str(label) for label in classes]
     if len(labels) != 2:
         raise ValueError("A positive class is defined only for binary contrasts")
-    for case in CASE_CLASSES:
-        if case in labels:
-            return case
-    raise ValueError(f"No declared case class in {labels}; pass positive_class explicitly")
+    if frozenset(labels) not in CASE_CLASS:
+        raise ValueError(f"No declared case class for {labels}; pass positive_class explicitly")
+    return CASE_CLASS[frozenset(labels)]
+
+
+def class_probability(probability: np.ndarray, classes, label: str) -> np.ndarray:
+    """Return the probability column of a named class, never of a position."""
+    matches = np.flatnonzero(np.asarray(classes) == label)
+    if len(matches) != 1:
+        raise ValueError(f"Class {label!r} is not exactly one of {list(classes)}")
+    return np.asarray(probability)[:, int(matches[0])]
 
 
 def prediction_probabilities(model, x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -77,11 +88,8 @@ def classification_metrics(
         result[f"f1_{safe}"] = float(f)
     if len(classes) == 2:
         positive = positive_label(classes) if positive_class is None else positive_class
-        if positive not in classes:
-            raise ValueError(f"Positive class {positive!r} is not one of {classes.tolist()}")
-        column = int(np.flatnonzero(classes == positive)[0])
-        negative = classes[1 - column]
-        score = probability[:, column]
+        score = class_probability(probability, classes, positive)
+        negative = classes[classes != positive][0]
         binary = (y_true == positive).astype(int)
         result["roc_auc"] = (
             roc_auc_score(binary, score) if np.unique(binary).size == 2 else np.nan
