@@ -1,0 +1,45 @@
+"""Guards for the integration of the two study lines into one result set and one manuscript."""
+import os
+import subprocess
+from pathlib import Path
+
+import scripts.build_manuscript_outputs as builder
+
+
+def test_manuscript_is_exactly_what_the_stored_tables_produce(root: Path, tmp_path, monkeypatch):
+    """Runs from committed files only, so a typed or stale number cannot stay in the text."""
+    monkeypatch.chdir(root)
+    monkeypatch.setattr(builder, "MANUSCRIPT", tmp_path / "manuscript")
+    monkeypatch.setattr(builder, "REPORTS", tmp_path / "reports")
+    monkeypatch.setattr(builder, "MANIFEST", str(tmp_path / "manifest.csv"))
+    monkeypatch.setattr(builder, "RUN_INVENTORY", str(tmp_path / "inventory.csv"))
+    builder.main()
+    built = [p for folder in ("manuscript", "reports") for p in (tmp_path / folder).iterdir()]
+    assert len(built) > 15
+    for path in built:
+        committed = root / path.relative_to(tmp_path)
+        assert path.read_bytes() == committed.read_bytes(), committed.name
+
+
+def test_only_one_document_is_presented_as_the_manuscript(root: Path):
+    index = (root / "manuscript/README.md").read_text(encoding="utf-8")
+    assert "manuscript.md](manuscript.md) is the only current manuscript" in index
+    for record in ("study-2026-12/manuscript.md", "task-b-forensics.md"):
+        assert (root / "manuscript" / record).is_file()
+        assert record in index
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    assert "English manuscript and supplement" not in readme
+
+
+def test_stage_list_covers_both_lines_and_replays_skip_unknown_stages(root: Path, tmp_path):
+    stages = (root / "config/raw_stages.txt").read_text().split()
+    assert stages.index("compact-panel") < stages.index("acquisition") < stages.index("tables")
+    # Run the real loop against an older Makefile that has no acquisition stage.
+    script = (root / "scripts/execute_pinned_run.sh").read_text()
+    loop = script[script.index("blocked=0"):]
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config/raw_stages.txt").write_text("audit\nacquisition\ntables\n")
+    (tmp_path / "Makefile").write_text("audit:\n\t@true\ntables:\n\t@true\n")
+    environment = {**os.environ, "GITHUB_WORKSPACE": str(tmp_path), "logs": str(tmp_path)}
+    subprocess.run(["bash", "-euo", "pipefail", "-c", loop], cwd=tmp_path, env=environment, check=True)
+    assert (tmp_path / "stages.csv").read_text().split() == ["audit,PASS,0", "tables,PASS,0"]

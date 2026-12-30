@@ -156,15 +156,19 @@ The raw and deposited expression inputs are public through NCBI GEO (GSE44076,
 GSE41258 and, for one exploratory check, GSE161023). Large raw/intermediate matrices and fitted models are intentionally ignored by
 Git; the checksum manifest and generation commands make their provenance auditable.
 
-### December 2026 reproducibility study
+### Superseded results
+
+The audit corrected some first-stage results in place. [The register](results/superseded/README.md) lists every changed
+file with its original hash and the reason, and keeps exact copies of the originals that later runs depend on.
+
+### December 2026 reproducibility study (supporting evidence)
 
 See the [study evidence index](reports/study_release/README.md) for the separated
-historical replay, single-array development and locked scoring commands. The
-[English manuscript and supplement](manuscript/study-2026-12/manuscript.md) report
-the retrospective preprocessing benchmark and the limits of the acquisition-confounded
-Task B comparison.
+historical replay, single-array development and locked scoring commands. Its
+[study record](manuscript/study-2026-12/manuscript.md) reports the retrospective preprocessing
+benchmark. The [current manuscript](manuscript/manuscript.md) uses its main results.
 
-### Task B prediction forensics
+### Task B prediction forensics (supporting evidence)
 
 A separate follow-up reproduced exact archived AUC and average precision, tested
 fold-local raw-CEL preprocessing and cross-fitted calibration, and re-evaluated
@@ -175,7 +179,7 @@ positive class used for threshold metrics, and found array plates balanced by cl
 Overfitting and normalisation do not explain the perfect score. Disease and
 collection effects remain inseparable.
 [Final report, version 2](reports/task_b_forensics/FINAL_RESEARCH_V2_REPORT.md) ·
-[Manuscript evidence](manuscript/task-b-forensics.md) ·
+[Study record](manuscript/task-b-forensics.md) ·
 [Runbook](reports/task_b_forensics/RUNBOOK.md)
 
 ### Software license

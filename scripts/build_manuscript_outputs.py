@@ -242,6 +242,19 @@ a single normalization step. The cutoff was fixed using GSE44076."""
     chosen = classifiers.loc[classifiers["selected"]].iloc[0]
     portable = read("task_c_portable_metrics.csv", phase).set_index("score").loc["tumor_direction"]
 
+    development = read("VERIFY-PM-01/development_intervals.csv", ROOT / "results")
+    development = development[
+        development["task"].eq("task_b_field_effect") & development["metric"].eq("roc_auc")
+    ].set_index("method")
+    transport = read("VERIFY-PM-01/transport_intervals.csv", ROOT / "results")
+    transport = transport[transport["metric"].eq("specificity")].set_index("method")
+    single_array = transport.loc["fresh_frozen_L2"]
+    plate_auc = read("TASK-B-GAP-03/plate_heldout.csv", ROOT / "results")["roc_auc"]
+    published = read("IKUTA-DEG-03/direction_concordance.csv", ROOT / "results")
+    published = published.loc[published["role"].eq("primary")].iloc[0]
+    published_genes = read("IKUTA-DEG-03/primary_shared_genes.csv", ROOT / "results")
+    published_tier1 = len(set(high["gene_symbol"]) & set(published_genes["gene"]))
+
     def score(comparison: str, signature: str) -> pd.Series:
         return compared.loc[(comparison, signature)]
 
@@ -413,6 +426,11 @@ sensitivity analyses. Elastic Net classifiers [@glmnet] were evaluated by donor-
 gene selection and tuning inside the training folds [@varma; @roberts], using scikit-learn [@sklearn]. Array normalization used the whole cohort.
 Full details are in the supplementary methods.
 
+Because whole-cohort normalization could leak information between folds, a later sensitivity analysis processed each
+CEL file alone and normalized it against a reference built from the training donors of each fold. Models trained on stress
+genes only, and on expression after regression on ten cell-type scores, were evaluated in the same folds. Array plates were read from
+the CEL headers and each plate was held out in turn.
+
 To measure how much collection method could contribute, the same outer folds were used to classify
 healthy versus adjacent mucosa from {len(stress)} immediate-early and stress genes [@tullai], from 16 markers of smooth muscle and
 enteric nerve that indicate sampling depth, from single panel genes, and from 200 random five-gene panels.
@@ -573,6 +591,11 @@ depth markers were added. A panel chosen without stress or cell-type marker gene
 healthy sample was a biopsy and every adjacent sample was surgical, the separation
 cannot be attributed to field cancerization.
 
+Neither whole-cohort normalization nor array plate explains the separation. With each array normalized against training donors only,
+ROC-AUC was {number(development.loc['frozen', 'estimate'])} for selected genes and {number(development.loc['stress_only', 'estimate'])} for stress genes alone. It fell to
+{number(development.loc['residualized', 'estimate'])} ({number(development.loc['residualized', 'lower'])}-{number(development.loc['residualized', 'upper'])}) after each gene was regressed on cell-type scores. With each of the {len(plate_auc)} array
+plates held out in turn, the lowest ROC-AUC was {number(plate_auc.min())}.
+
 In GSE161023 right-colon mucosa the panel signal was {matched_panel['verdict']}: ROC-AUC {auc_ci(matched_panel)} for {matched_panel['n_crc']} patients with
 and {matched_panel['n_control']} without colorectal cancer. With {matched_panel['n_control']} controls and an unverified collection method, this is
 neither validation nor evidence that a field effect is absent.
@@ -582,8 +605,12 @@ neither validation nor evidence that a field effect is absent.
 None of the open cohorts we identified compared normal mucosa from patients with active colorectal cancer and from
 healthy donors collected by the same recorded method. GSE161023 may contain such samples, but its public record does not
 give collection method or detailed diagnosis for each sample. JGAD000785 has endoscopic biopsies from both
-groups [@ikuta], but access is controlled and we did not use it. We therefore trained no classifier of
+groups [@ikuta], but access is controlled and we did not request it. We therefore trained no classifier of
 cancer-patient versus healthy mucosa in the second stage. Table 1 lists the cohorts used.
+
+The published gene lists of that study allow only a check of direction. For advanced cancer against healthy donors in the left colorectum,
+{int(published['shared_genes'])} listed genes were also measured in GSE44076, and {percent(published['concordance'])} changed in the same direction, against {percent(published['expected_concordance'])} expected
+by chance (P = {pval(published['fisher_p'])}). {'None' if published_tier1 == 0 else published_tier1} of the {len(high)} Tier 1 genes was listed. The lists contain only large differences, so this is inconclusive.
 
 {table_one}
 
@@ -655,7 +682,9 @@ Task C was secondary. In GSE41258 the locked two-gene model's ROC-AUC was {numbe
 macro-F1 {number(external_primary['f1_macro'])}, balanced accuracy {number(external_primary['balanced_accuracy'])}, sensitivity {number(external_primary['sensitivity'])}
 and specificity {number(external_primary['specificity'])} at the GSE44076-locked threshold. In GSE106582 ({int(portable['tumor'])} tumor and
 {int(portable['normal'])} mucosa samples) the tumor-direction score gave ROC-AUC {number(portable['auc'])} ({span(portable, 'auc_')}), sensitivity {number(portable['sensitivity'])}
-and specificity {number(portable['specificity'])}. The score and cohort differ, so the second result does not improve on the first. Both show that tumor tissue is easy to
+and specificity {number(portable['specificity'])}. The score and cohort differ, so the second result does not improve on the first.
+A later analysis of GSE41258 normalized each array alone and used an L2-penalized model of the same two genes at the same threshold. Its specificity was
+{number(single_array['estimate'])} ({number(single_array['lower'])}-{number(single_array['upper'])}), so the operating point depends on processing and model as well as on the genes. Both cohorts show that tumor tissue is easy to
 recognize. Neither concerns normal-looking mucosa, and GSE41258 cannot
 independently validate healthy-versus-adjacent differences.
 """

@@ -19,6 +19,11 @@ depth markers were added. A panel chosen without stress or cell-type marker gene
 healthy sample was a biopsy and every adjacent sample was surgical, the separation
 cannot be attributed to field cancerization.
 
+Neither whole-cohort normalization nor array plate explains the separation. With each array normalized against training donors only,
+ROC-AUC was 1.000 for selected genes and 0.997 for stress genes alone. It fell to
+0.887 (0.830-0.939) after each gene was regressed on cell-type scores. With each of the 3 array
+plates held out in turn, the lowest ROC-AUC was 1.000.
+
 In GSE161023 right-colon mucosa the panel signal was not shown: ROC-AUC 0.476 (95% bootstrap interval 0.261-0.709) for 106 patients with
 and 7 without colorectal cancer. With 7 controls and an unverified collection method, this is
 neither validation nor evidence that a field effect is absent.
@@ -28,8 +33,12 @@ neither validation nor evidence that a field effect is absent.
 None of the open cohorts we identified compared normal mucosa from patients with active colorectal cancer and from
 healthy donors collected by the same recorded method. GSE161023 may contain such samples, but its public record does not
 give collection method or detailed diagnosis for each sample. JGAD000785 has endoscopic biopsies from both
-groups [7], but access is controlled and we did not use it. We therefore trained no classifier of
+groups [7], but access is controlled and we did not request it. We therefore trained no classifier of
 cancer-patient versus healthy mucosa in the second stage. Table 1 lists the cohorts used.
+
+The published gene lists of that study allow only a check of direction. For advanced cancer against healthy donors in the left colorectum,
+229 listed genes were also measured in GSE44076, and 69% changed in the same direction, against 65% expected
+by chance (P = 0.056). None of the 107 Tier 1 genes was listed. The lists contain only large differences, so this is inconclusive.
 
 **Table 1. Cohorts used and how their samples were collected.**
 
@@ -139,6 +148,8 @@ Task C was secondary. In GSE41258 the locked two-gene model's ROC-AUC was 0.983 
 macro-F1 0.828, balanced accuracy 0.779, sensitivity 1.000
 and specificity 0.558 at the GSE44076-locked threshold. In GSE106582 (77 tumor and
 117 mucosa samples) the tumor-direction score gave ROC-AUC 0.983 (0.959-0.998), sensitivity 0.961
-and specificity 0.957. The score and cohort differ, so the second result does not improve on the first. Both show that tumor tissue is easy to
+and specificity 0.957. The score and cohort differ, so the second result does not improve on the first.
+A later analysis of GSE41258 normalized each array alone and used an L2-penalized model of the same two genes at the same threshold. Its specificity was
+0.885 (0.792-0.962), so the operating point depends on processing and model as well as on the genes. Both cohorts show that tumor tissue is easy to
 recognize. Neither concerns normal-looking mucosa, and GSE41258 cannot
 independently validate healthy-versus-adjacent differences.

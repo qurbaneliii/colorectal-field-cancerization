@@ -25,6 +25,7 @@ from src.data.provenance import artifact_sha256, file_sha256
 from src.modeling.evaluation import classification_metrics, positive_label
 
 ROOT = Path(__file__).resolve().parents[1]
+SUPERSEDED = ROOT / "results/superseded/876f52c"
 SOURCE = "results/metrics/nested_panel_outer_predictions.csv"
 FOLDS = "results/metrics/fold_assignments.csv"
 FIGURE_DATA = "results/figures/internal_validation_figure_data.json"
@@ -310,7 +311,29 @@ def test_recorded_run_is_current(name):
     assert run["script_sha256"] == file_sha256(Path(RUNS[name].__file__))
     for source, digest in run.get("input_sha256", {}).items():
         if source != "GSE44076_RAW.tar":  # the archive is pinned but not tracked
-            assert file_sha256(ROOT / source) == digest, source
+            # A run keeps its original inputs even after the current file was corrected.
+            versions = [ROOT / source, SUPERSEDED / source]
+            assert digest in {file_sha256(p) for p in versions if p.is_file()}, source
     assert set(run["output_sha256"]) == {p.name for p in root.glob("*.csv")}
     for output, digest in run["output_sha256"].items():
         assert file_sha256(root / output) == digest, output
+
+
+def test_superseded_originals_are_exact_and_no_longer_current():
+    register = pd.read_csv(SUPERSEDED.parent / "REGISTER.csv").set_index("path")
+    copies = register.preserved_copy.dropna()
+    stored = {p.relative_to(ROOT).as_posix() for p in SUPERSEDED.rglob("*") if p.is_file()}
+    assert set(copies) == stored
+    for path, copy in copies.items():
+        assert file_sha256(ROOT / copy) == register.original_sha256[path], path
+        assert file_sha256(ROOT / path) != register.original_sha256[path], path
+
+
+def test_longer_field_signature_leaves_the_ikuta_conclusion_unchanged():
+    """The sealed run used 101 genes. None of the current 107 is in its primary table either."""
+    current = set(pd.read_csv(ROOT / ikuta_public_tables.FIELD).gene_symbol)
+    earlier = set(pd.read_csv(
+        SUPERSEDED / ikuta_public_tables.FIELD.relative_to(ROOT)).gene_symbol)
+    assert len(earlier) == 101 and earlier < current and len(current) == 107
+    shared = pd.read_csv(ROOT / "results/IKUTA-DEG-03/primary_shared_genes.csv")
+    assert not current & set(shared.gene)

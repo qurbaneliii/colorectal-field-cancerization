@@ -27,6 +27,11 @@ sensitivity analyses. Elastic Net classifiers [11] were evaluated by donor-group
 gene selection and tuning inside the training folds [12, 13], using scikit-learn [14]. Array normalization used the whole cohort.
 Full details are in the supplementary methods.
 
+Because whole-cohort normalization could leak information between folds, a later sensitivity analysis processed each
+CEL file alone and normalized it against a reference built from the training donors of each fold. Models trained on stress
+genes only, and on expression after regression on ten cell-type scores, were evaluated in the same folds. Array plates were read from
+the CEL headers and each plate was held out in turn.
+
 To measure how much collection method could contribute, the same outer folds were used to classify
 healthy versus adjacent mucosa from 24 immediate-early and stress genes [15], from 16 markers of smooth muscle and
 enteric nerve that indicate sampling depth, from single panel genes, and from 200 random five-gene panels.
