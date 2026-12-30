@@ -146,12 +146,19 @@ jobs:
           cd "$RUNNER_TEMP/raw-analysis"
           # The pipeline supports gzip CSV plus Python conversion when optional R Arrow is absent.
           # Install the pinned MCPcounter tarball directly to avoid renv's duplicate staging path.
-          # Installed packages are kept, so a retry fetches only what a slow mirror dropped.
-          for attempt in 1 2 3; do
-            if Rscript -e 'renv::restore(exclude=c("arrow", "MCPcounter"), transactional=FALSE, prompt=FALSE)'; then break; fi
-            if [[ $attempt == 3 ]]; then echo "R package restore failed three times" >&2; exit 1; fi
-            sleep "${RESTORE_RETRY_SECONDS:-30}"
+          # Installed packages are kept. A retry fetches the missing ones, at the same locked
+          # versions, from another CRAN mirror, because one mirror can keep failing for some files.
+          restored=no
+          for mirror in https://cloud.r-project.org https://cran.r-project.org https://ftp.osuosl.org/pub/cran; do
+            echo "Restoring R packages from $mirror"
+            if CRAN_MIRROR="$mirror" Rscript -e '
+              options(renv.download.trace = TRUE)
+              repos <- renv::lockfile_read("renv.lock")$R$Repositories
+              repos[["CRAN"]] <- Sys.getenv("CRAN_MIRROR")
+              renv::restore(exclude = c("arrow", "MCPcounter"), repos = unlist(repos),
+                            transactional = FALSE, prompt = FALSE)'; then restored=yes; break; fi
           done
+          if [[ $restored != yes ]]; then echo "R package restore failed on every mirror" >&2; exit 1; fi
           r_library=$(Rscript -e 'cat(renv::paths$library(), "\n", sep="")' | tail -n 1)
           # Replace the threaded cache link with the same locked source built for serial execution.
           read -r bioc preprocess_version < <(python -c 'import json; lock = json.load(open("renv.lock")); print(lock["Bioconductor"]["Version"], lock["Packages"]["preprocessCore"]["Version"])')

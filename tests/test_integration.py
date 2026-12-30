@@ -62,19 +62,24 @@ def test_confounding_report_states_one_positive_class(root: Path):
 
 
 @pytest.mark.parametrize(("failures", "code", "calls"), [(0, 0, 1), (2, 0, 3), (3, 1, 3)])
-def test_hosted_r_restore_retries_then_fails(root: Path, tmp_path, failures, code, calls):
-    """One dropped CRAN download once ended the full raw-data run."""
+def test_hosted_r_restore_tries_other_mirrors_then_fails(
+        root: Path, tmp_path, failures, code, calls):
+    """One mirror kept failing for the same ten packages and ended the full raw-data run."""
     workflow = yaml.safe_load((root / ".github/workflows/full-data.yml").read_text(encoding="utf-8"))
     script = next(step["run"] for step in workflow["jobs"]["hosted-reproduction"]["steps"]
                   if step.get("name") == "Restore locked scientific dependencies")
-    start = script.index("for attempt in")
-    loop = script[start:script.index("done\n", start) + len("done\n")]
-    assert "renv::restore" in loop and script.count("renv::restore") == 1
+    end = script.index("exit 1; fi", script.index("restored=no")) + len("exit 1; fi")
+    block = script[script.index("restored=no"):end]
+    assert "renv::restore" in block and script.count("renv::restore") == 1
+    assert "transactional = FALSE" in block
     log = tmp_path / "calls"
     stub = tmp_path / "Rscript"
-    stub.write_text(f'#!/bin/bash\necho x >> "{log}"\n[[ $(wc -l < "{log}") -gt {failures} ]]\n')
+    stub.write_text(
+        f'#!/bin/bash\necho "$CRAN_MIRROR" >> "{log}"\n[[ $(wc -l < "{log}") -gt {failures} ]]\n')
     stub.chmod(0o755)
-    result = subprocess.run(["bash", "-e", "-c", loop], capture_output=True, env={
-        **os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "RESTORE_RETRY_SECONDS": "0"})
+    result = subprocess.run(["bash", "-e", "-c", block], capture_output=True, env={
+        **os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}"})
+    mirrors = log.read_text().splitlines()
     assert result.returncode == code
-    assert len(log.read_text().splitlines()) == calls
+    assert len(mirrors) == len(set(mirrors)) == calls
+    assert all(mirror.startswith("https://") for mirror in mirrors)
