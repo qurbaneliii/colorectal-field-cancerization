@@ -11,10 +11,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import pytest
+import yaml
 
 from scripts.build_manuscript_outputs import interval
 from scripts.run_compact_panel_analysis import average_repeated_predictions, exact_intervals
-from scripts.run_nested_permutation_test import nested_policy_score, summarize
+from scripts.run_nested_permutation_test import merge, nested_policy_score, summarize
 from scripts.run_task_b_confounding_sensitivity import add_adjusted_headline
 from src.modeling.evaluation import class_probability, classification_metrics, positive_label
 from src.modeling.external_validation import locked_binary_predictions
@@ -183,6 +184,33 @@ def test_d2_partial_nested_permutation_run_gives_no_p_value():
     assert complete["permutation_p_value"] == pytest.approx((1 + 1) / 5)
     with pytest.raises(ValueError, match="recorded twice"):
         summarize(pd.concat([scores, scores]), planned=4)
+
+
+def test_d2_split_run_covers_every_planned_permutation_once(root: Path, tmp_path, capsys):
+    workflow = yaml.safe_load((root / ".github/workflows/full-data.yml").read_text(encoding="utf-8"))
+    starts = workflow["jobs"]["nested-permutation-part"]["strategy"]["matrix"]["start"]
+    parts = [range(start, start + (126 if start == 0 else 125)) for start in starts]
+    assert sorted(i for part in parts for i in part) == list(range(1001))
+
+    def save(name: str, iterations, matrix="m"):
+        pd.DataFrame({
+            "task": "task_b_field_effect", "iteration": iterations, "matrix_sha256": matrix,
+            "mean_outer_fold_macro_f1": [1.0 if i == 0 else 0.5 for i in iterations],
+        }).to_csv(tmp_path / "parts" / f"{name}_scores.csv", index=False)
+
+    def result():
+        merge(tmp_path / "parts", tmp_path / "out", 1000)
+        return json.loads((tmp_path / "out/task_b_field_effect_summary.json").read_text())
+
+    (tmp_path / "parts").mkdir()
+    for number, part in enumerate(parts[:-1]):
+        save(str(number), part)
+    assert result()["status"] == "PARTIAL" and result()["permutation_p_value"] is None
+    save("last", parts[-1])
+    assert result()["permutation_p_value"] == pytest.approx(1 / 1001)
+    save("last", parts[-1], matrix="other")
+    with pytest.raises(ValueError, match="different expression matrices"):
+        result()
 
 
 def test_d2_nested_permutation_repeats_tuning_and_panel_selection():

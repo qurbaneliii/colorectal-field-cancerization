@@ -4,9 +4,9 @@
 labels. This script instead redraws the folds, tunes, ranks genes, chooses the panel size and
 refits inside every permutation, so its p value belongs to the nested-panel result.
 
-Runs can be split with --start and --count. Null scores are appended to one file per task. A
-p value is written only when every planned permutation is present; until then the summary says
-PARTIAL. See reports/nested_permutation_protocol.md.
+Runs can be split with --start and --count, and joined with --merge. A p value is written only
+when every planned permutation is present; until then the summary says PARTIAL. See
+reports/nested_permutation_protocol.md.
 """
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ from scripts.run_compact_panel_analysis import (
     rank_training_features,
 )
 from scripts.run_permutation_tests import TASKS, permute_labels
-from src.data.provenance import expression_path, result_root
+from src.data.provenance import expression_path, file_sha256
 from src.modeling.pipelines import build_pipeline, parameter_grid
 from src.modeling.splitters import stratified_group_splits
 
@@ -117,47 +117,73 @@ def summarize(scores: pd.DataFrame, planned: int) -> dict[str, object]:
     }
 
 
+def merge(parts: Path, output: Path, planned: int) -> None:
+    """Join the score files of split runs and summarize each task."""
+    scores = pd.concat([pd.read_csv(path) for path in sorted(parts.rglob("*_scores.csv"))])
+    if scores["matrix_sha256"].nunique() != 1:
+        raise ValueError("Parts were computed from different expression matrices")
+    published = pd.read_csv(ROOT / "results/tables/nested_compact_panel_summary.csv")
+    published = published[published["panel_size"].eq("nested_selected_policy")].set_index("task")
+    output.mkdir(parents=True, exist_ok=True)
+    for task, rows in scores.groupby("task"):
+        summary = {
+            "task": task, "expression_matrix_sha256": rows["matrix_sha256"].iloc[0],
+            "published_mean_macro_f1": float(published.loc[task, "outer_fold_macro_f1_mean"]),
+            **summarize(rows, planned),
+        }
+        rows.sort_values("iteration").to_csv(output / f"{task}_scores.csv", index=False)
+        (output / f"{task}_summary.json").write_text(
+            json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+        )
+        print(json.dumps(summary, indent=2))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", choices=list(TASKS), default="task_b_field_effect")
     parser.add_argument("--start", type=int, default=0, help="first iteration; 0 is the observed run")
-    parser.add_argument("--count", type=int, required=True)
+    parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--jobs", type=int, default=os.cpu_count())
+    parser.add_argument("--output", type=Path, default=ROOT / "results/nested_permutation")
+    parser.add_argument("--merge", type=Path, help="directory with the score files of split runs")
     args = parser.parse_args()
     config = yaml.safe_load((ROOT / "config/analysis.yaml").read_text(encoding="utf-8"))
     paths = yaml.safe_load((ROOT / "config/paths.yaml").read_text(encoding="utf-8"))
     modeling = config["modeling"]
     planned = int(modeling["permutation_iterations"])
+    if args.merge:
+        merge(args.merge, args.output, planned)
+        return
     if args.start < 0 or args.count < 1 or args.start + args.count > planned + 1:
         raise ValueError(f"Iterations must lie between 0 and {planned}")
     provenance = modeling["expression_provenance"]
-    expression = pd.read_parquet(
-        expression_path(ROOT / paths["processed"], "GSE44076", "gene", provenance)
-    ).set_index("gene_symbol")
+    matrix = expression_path(ROOT / paths["processed"], "GSE44076", "gene", provenance)
+    expression = pd.read_parquet(matrix).set_index("gene_symbol")
     metadata = pd.read_csv(ROOT / paths["metadata"] / "gse44076_samples.csv", dtype=str)
     selected = metadata[
         metadata["inclusion_status"].eq("included") & metadata["tissue_class"].isin(TASKS[args.task])
     ]
     x = expression[selected["geo_accession"]].T.to_numpy(dtype=np.float32)
-    rows = Parallel(n_jobs=args.jobs)(
-        delayed(one_score)(
-            iteration, args.task, x, selected["tissue_class"].to_numpy(),
-            selected["donor_or_patient_group"].to_numpy(), expression.index.astype(str).tolist(),
-            modeling, int(config["project"]["random_seed"]),
-        )
-        for iteration in range(args.start, args.start + args.count)
-    )
-    output = result_root(ROOT / paths["metrics"], provenance)
-    scores_path = output / f"nested_permutation_{args.task}_scores.csv"
-    scores = pd.DataFrame(rows)
-    if scores_path.is_file():
-        scores = pd.concat([pd.read_csv(scores_path), scores], ignore_index=True)
-    summary = {"task": args.task, "analysis_provenance": provenance, **summarize(scores, planned)}
-    scores.sort_values("iteration").to_csv(scores_path, index=False)
-    (output / f"nested_permutation_{args.task}_summary.json").write_text(
-        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
-    )
-    print(json.dumps(summary, indent=2))
+    args.output.mkdir(parents=True, exist_ok=True)
+    scores_path = args.output / f"{args.task}_from_{args.start}_scores.csv"
+    if scores_path.exists():
+        raise FileExistsError(scores_path)
+    digest, rows, stop = file_sha256(matrix), [], args.start + args.count
+    # Save after every batch, so that an interrupted part keeps its finished permutations.
+    batch = 8 * args.jobs
+    with Parallel(n_jobs=args.jobs) as pool:
+        for first in range(args.start, stop, batch):
+            rows += pool(
+                delayed(one_score)(
+                    iteration, args.task, x, selected["tissue_class"].to_numpy(),
+                    selected["donor_or_patient_group"].to_numpy(),
+                    expression.index.astype(str).tolist(), modeling,
+                    int(config["project"]["random_seed"]),
+                )
+                for iteration in range(first, min(first + batch, stop))
+            )
+            pd.DataFrame(rows).assign(matrix_sha256=digest).to_csv(scores_path, index=False)
+            print(f"{args.task}: {len(rows)}/{args.count} done", flush=True)
 
 
 if __name__ == "__main__":

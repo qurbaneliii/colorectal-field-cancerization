@@ -1,6 +1,7 @@
 # Protocol: permutation test of the full nested procedure
 
-**Status: specified and timed. The full run is NOT RUN and needs the owner's approval.**
+**Status: the owner approved the full run for Tasks B and C on 30 December 2026, after the settings below were
+committed. Task A is NOT RUN. Until a complete result is in `results/nested_permutation/`, Tasks B and C are NOT RUN.**
 
 ## Why it is needed
 
@@ -45,6 +46,10 @@ scores are for timing only and are not evidence.
 
 The code gave the published observed scores in these trials: 1.000 for Task B and 0.990 for Task C.
 Task A gave 0.939 against 0.948 with the raw-CEL matrix.
+
+The approved run uses the `nested-permutation` option of the full raw-data workflow. It rebuilds the raw-CEL matrix once
+and splits each task into eight fixed blocks of permutations. A merge step rejects repeated permutations and mixed
+matrices.
 
 ## What it cannot show
 
