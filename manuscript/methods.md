@@ -115,8 +115,18 @@ model and threshold fixed in GSE44076 were evaluated in GSE41258 [20] (233 array
 earlier version of this work, so this is not a first look. The tumor-direction score, with its
 threshold fixed in GSE44076, was applied to GSE106582, which had not been used before.
 
+## Statistical analysis
+
+The unit of analysis was the donor or patient. Where a patient gave both tumor and normal samples (GSE41258 and GSE106582), each
+sample was scored and patients were resampled as clusters. The primary tests were two-sided with a significance level of 0.05 after
+Holm adjustment. Gene and pathway analyses controlled the FDR. All other P values are descriptive and not adjusted for the
+number of tests. Permutation tests of classifiers counted shuffled runs that scored at least as high as the
+observed one. Intervals are 95% percentile bootstrap intervals over donors or patients unless they are called exact, which means Clopper-Pearson.
+All eligible public samples were used, and no sample size was calculated in advance. The locked environment uses Python 3.12 with
+scikit-learn 1.8.0 and SciPy 1.17.1, and R 4.5.1 with limma 3.64.3, oligo 1.71.7 and affy 1.86.0.
+
 ## Reproducibility and reporting
 
 Software versions are locked, seeds and settings are in configuration files, and result values in the
 text are read from stored result tables when the manuscript is built. Search counts and
-cohort descriptions come from the registry. Reporting follows TRIPOD principles where they apply [21].
+cohort descriptions come from the registry. Reporting follows TRIPOD+AI where it applies to a study that proposes no model for use [21, 22].
