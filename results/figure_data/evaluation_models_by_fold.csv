@@ -1,0 +1,181 @@
+task,model,fold,macro_f1,mean
+task_a_three_class,Nested compact panel,0,0.958913308913,0.948173919081
+task_a_three_class,Nested compact panel,1,0.952153110048,0.948173919081
+task_a_three_class,Nested compact panel,2,1,0.948173919081
+task_a_three_class,Nested compact panel,3,0.957574115469,0.948173919081
+task_a_three_class,Nested compact panel,4,0.92297817715,0.948173919081
+task_a_three_class,Nested compact panel,5,0.917376775272,0.948173919081
+task_a_three_class,Nested compact panel,6,0.952153110048,0.948173919081
+task_a_three_class,Nested compact panel,7,0.935508935509,0.948173919081
+task_a_three_class,Nested compact panel,8,0.949122807018,0.948173919081
+task_a_three_class,Nested compact panel,9,0.975117975118,0.948173919081
+task_a_three_class,Nested compact panel,10,0.90707538076,0.948173919081
+task_a_three_class,Nested compact panel,11,0.952153110048,0.948173919081
+task_a_three_class,Nested compact panel,12,0.933729414217,0.948173919081
+task_a_three_class,Nested compact panel,13,0.957574115469,0.948173919081
+task_a_three_class,Nested compact panel,14,0.951178451178,0.948173919081
+task_a_three_class,Elastic Net,0,0.958913308913,0.941280839698
+task_a_three_class,Elastic Net,1,0.92673992674,0.941280839698
+task_a_three_class,Elastic Net,2,0.951178451178,0.941280839698
+task_a_three_class,Elastic Net,3,0.957574115469,0.941280839698
+task_a_three_class,Elastic Net,4,0.89417989418,0.941280839698
+task_a_three_class,Elastic Net,5,0.958913308913,0.941280839698
+task_a_three_class,Elastic Net,6,0.952153110048,0.941280839698
+task_a_three_class,Elastic Net,7,0.912887011285,0.941280839698
+task_a_three_class,Elastic Net,8,0.921727395412,0.941280839698
+task_a_three_class,Elastic Net,9,0.975117975118,0.941280839698
+task_a_three_class,Elastic Net,10,0.916666666667,0.941280839698
+task_a_three_class,Elastic Net,11,0.92673992674,0.941280839698
+task_a_three_class,Elastic Net,12,0.933729414217,0.941280839698
+task_a_three_class,Elastic Net,13,0.957574115469,0.941280839698
+task_a_three_class,Elastic Net,14,0.975117975118,0.941280839698
+task_a_three_class,Linear SVM,0,0.958913308913,0.970518512607
+task_a_three_class,Linear SVM,1,1,0.970518512607
+task_a_three_class,Linear SVM,2,1,0.970518512607
+task_a_three_class,Linear SVM,3,1,0.970518512607
+task_a_three_class,Linear SVM,4,0.917920656635,0.970518512607
+task_a_three_class,Linear SVM,5,0.983322910152,0.970518512607
+task_a_three_class,Linear SVM,6,1,0.970518512607
+task_a_three_class,Linear SVM,7,1,0.970518512607
+task_a_three_class,Linear SVM,8,0.884920634921,0.970518512607
+task_a_three_class,Linear SVM,9,1,0.970518512607
+task_a_three_class,Linear SVM,10,0.958036115931,0.970518512607
+task_a_three_class,Linear SVM,11,0.95,0.970518512607
+task_a_three_class,Linear SVM,12,0.94708994709,0.970518512607
+task_a_three_class,Linear SVM,13,0.957574115469,0.970518512607
+task_a_three_class,Linear SVM,14,1,0.970518512607
+task_a_three_class,Random Forest,0,0.933729414217,0.933386584563
+task_a_three_class,Random Forest,1,0.958036115931,0.933386584563
+task_a_three_class,Random Forest,2,0.973909131804,0.933386584563
+task_a_three_class,Random Forest,3,1,0.933386584563
+task_a_three_class,Random Forest,4,0.813664596273,0.933386584563
+task_a_three_class,Random Forest,5,0.878619227456,0.933386584563
+task_a_three_class,Random Forest,6,0.97432605905,0.933386584563
+task_a_three_class,Random Forest,7,0.90707538076,0.933386584563
+task_a_three_class,Random Forest,8,0.921727395412,0.933386584563
+task_a_three_class,Random Forest,9,1,0.933386584563
+task_a_three_class,Random Forest,10,0.890051347882,0.933386584563
+task_a_three_class,Random Forest,11,0.92673992674,0.933386584563
+task_a_three_class,Random Forest,12,0.89417989418,0.933386584563
+task_a_three_class,Random Forest,13,0.982443982444,0.933386584563
+task_a_three_class,Random Forest,14,0.946296296296,0.933386584563
+task_b_field_effect,Nested compact panel,0,1,1
+task_b_field_effect,Nested compact panel,1,1,1
+task_b_field_effect,Nested compact panel,2,1,1
+task_b_field_effect,Nested compact panel,3,1,1
+task_b_field_effect,Nested compact panel,4,1,1
+task_b_field_effect,Nested compact panel,5,1,1
+task_b_field_effect,Nested compact panel,6,1,1
+task_b_field_effect,Nested compact panel,7,1,1
+task_b_field_effect,Nested compact panel,8,1,1
+task_b_field_effect,Nested compact panel,9,1,1
+task_b_field_effect,Nested compact panel,10,1,1
+task_b_field_effect,Nested compact panel,11,1,1
+task_b_field_effect,Nested compact panel,12,1,1
+task_b_field_effect,Nested compact panel,13,1,1
+task_b_field_effect,Nested compact panel,14,1,1
+task_b_field_effect,Elastic Net,0,1,0.992627792628
+task_b_field_effect,Elastic Net,1,1,0.992627792628
+task_b_field_effect,Elastic Net,2,1,0.992627792628
+task_b_field_effect,Elastic Net,3,0.962676962677,0.992627792628
+task_b_field_effect,Elastic Net,4,1,0.992627792628
+task_b_field_effect,Elastic Net,5,1,0.992627792628
+task_b_field_effect,Elastic Net,6,1,0.992627792628
+task_b_field_effect,Elastic Net,7,0.96336996337,0.992627792628
+task_b_field_effect,Elastic Net,8,1,0.992627792628
+task_b_field_effect,Elastic Net,9,1,0.992627792628
+task_b_field_effect,Elastic Net,10,1,0.992627792628
+task_b_field_effect,Elastic Net,11,0.96336996337,0.992627792628
+task_b_field_effect,Elastic Net,12,1,0.992627792628
+task_b_field_effect,Elastic Net,13,1,0.992627792628
+task_b_field_effect,Elastic Net,14,1,0.992627792628
+task_b_field_effect,Linear SVM,0,1,1
+task_b_field_effect,Linear SVM,1,1,1
+task_b_field_effect,Linear SVM,2,1,1
+task_b_field_effect,Linear SVM,3,1,1
+task_b_field_effect,Linear SVM,4,1,1
+task_b_field_effect,Linear SVM,5,1,1
+task_b_field_effect,Linear SVM,6,1,1
+task_b_field_effect,Linear SVM,7,1,1
+task_b_field_effect,Linear SVM,8,1,1
+task_b_field_effect,Linear SVM,9,1,1
+task_b_field_effect,Linear SVM,10,1,1
+task_b_field_effect,Linear SVM,11,1,1
+task_b_field_effect,Linear SVM,12,1,1
+task_b_field_effect,Linear SVM,13,1,1
+task_b_field_effect,Linear SVM,14,1,1
+task_b_field_effect,Random Forest,0,1,0.992627792628
+task_b_field_effect,Random Forest,1,1,0.992627792628
+task_b_field_effect,Random Forest,2,1,0.992627792628
+task_b_field_effect,Random Forest,3,0.962676962677,0.992627792628
+task_b_field_effect,Random Forest,4,1,0.992627792628
+task_b_field_effect,Random Forest,5,1,0.992627792628
+task_b_field_effect,Random Forest,6,1,0.992627792628
+task_b_field_effect,Random Forest,7,0.96336996337,0.992627792628
+task_b_field_effect,Random Forest,8,1,0.992627792628
+task_b_field_effect,Random Forest,9,1,0.992627792628
+task_b_field_effect,Random Forest,10,1,0.992627792628
+task_b_field_effect,Random Forest,11,0.96336996337,0.992627792628
+task_b_field_effect,Random Forest,12,1,0.992627792628
+task_b_field_effect,Random Forest,13,1,0.992627792628
+task_b_field_effect,Random Forest,14,1,0.992627792628
+task_c_tumor_vs_adjacent,Nested compact panel,0,1,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,1,1,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,2,1,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,3,0.973665973666,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,4,0.973665973666,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,5,0.974984365228,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,6,0.949874686717,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,7,1,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,8,1,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,9,1,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,10,0.974984365228,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,11,1,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,12,1,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,13,1,0.989811690967
+task_c_tumor_vs_adjacent,Nested compact panel,14,1,0.989811690967
+task_c_tumor_vs_adjacent,Elastic Net,0,1,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,1,1,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,2,1,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,3,1,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,4,0.947222222222,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,5,0.974984365228,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,6,0.974984365228,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,7,0.974984365228,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,8,1,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,9,1,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,10,0.974984365228,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,11,1,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,12,0.949874686717,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,13,0.973665973666,0.984713356235
+task_c_tumor_vs_adjacent,Elastic Net,14,1,0.984713356235
+task_c_tumor_vs_adjacent,Linear SVM,0,1,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,1,1,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,2,1,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,3,1,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,4,0.947222222222,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,5,0.974984365228,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,6,0.974984365228,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,7,1,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,8,1,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,9,1,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,10,0.974984365228,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,11,1,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,12,0.949874686717,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,13,1,0.988136666975
+task_c_tumor_vs_adjacent,Linear SVM,14,1,0.988136666975
+task_c_tumor_vs_adjacent,Random Forest,0,1,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,1,1,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,2,1,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,3,0.973665973666,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,4,0.973665973666,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,5,1,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,6,0.974984365228,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,7,0.974984365228,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,8,1,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,9,1,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,10,0.974984365228,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,11,1,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,12,0.949874686717,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,13,1,0.988143981982
+task_c_tumor_vs_adjacent,Random Forest,14,1,0.988143981982

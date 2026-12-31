@@ -78,41 +78,49 @@ Reactome terms are shown for high-confidence and composition-stratified field
 sets. Bar length is -log10 BH FDR. Over-representation used the tested mapped
 gene universe; ranked panels are explicitly labeled separately.
 
-**Figure S12. Supporting Task A validation.** Confusion counts are aggregated
-repeated OOF predictions from three repeats of five-fold donor/patient-grouped
-nested CV on 246 GSE44076 samples. Feature selection and tuning used the
-training partitions after cohort-wide RMA. Bootstrap intervals are reported in
-the text.
+**Figure S12. Overview of the classification results.** ROC-AUC, sensitivity and specificity with 95% intervals. Filled circles are
+held-out folds in GSE44076 and open diamonds are other cohorts. Task A shows the macro-average of one class against the rest.
+Task B in GSE44076 and GSE4107 is confounded: healthy samples were biopsies and adjacent samples were surgical. Matched collection in
+GSE161023 is assumed, not recorded. Scores and cutoffs differ between rows, so the rows are not a ranking. Intervals are percentiles of donor, patient or class-stratified bootstraps, or exact (Clopper-Pearson) where a bootstrap has no width because the group contains no mixed result.
+File: `evaluation_overview`.
 
-**Figure S13. First-stage Task B discrimination and calibration.** ROC, precision-
-recall, and calibration curves use aggregated repeated OOF predictions from 50
-healthy and 98 adjacent-normal samples under grouped nested CV. The positive
-class is adjacent-normal; confidence intervals use 1,000 donor/patient bootstrap
-replicates. PR, precision-recall; ROC, receiver operating characteristic.
+**Figure S13. Held-out folds of every model.** Each point is the macro-F1 of one of 15 held-out folds (three repeats of
+five donor-grouped folds) in GSE44076; bars are means. The folds share donors across repeats, so their spread is not a confidence
+interval. Shading marks Task B, whose class is also the collection method. File: `evaluation_models_by_fold`.
 
-**Figure S14. Task B compact-panel selection.** Points show mean untouched
+**Figure S14. Task B under each confounding check.** Large markers are pooled held-out results and small points are single folds.
+All rows remain confounded by collection method, because every healthy sample was a biopsy and every adjacent sample was surgical.
+The dashed line is a model given demographics and no genes (macro-F1 0.626). Intervals for sensitivity and specificity are
+exact (Clopper-Pearson) and treat the panel as fixed; none is given for macro-F1. File: `evaluation_task_b_confounding`.
+
+**Figure S15. Task B scores in three cohorts.** One point per person; bars are medians. (A) Held-out probabilities in GSE44076.
+(B) A four-gene refit in GSE4107. (C) A mean of within-sample ranks in GSE161023, for which no cutoff was set. A and B compare
+biopsies with surgical samples and are confounded by collection method. The three scores are different quantities, so their levels cannot be
+compared between panels. Intervals are percentiles of donor, patient or class-stratified bootstraps, or exact (Clopper-Pearson) where a bootstrap has no width because the group contains no mixed result. File: `evaluation_task_b_transfer`.
+
+**Figure S16. Compact-panel selection for Tasks B and C.** Points show mean untouched
 outer-fold macro-F1 and bars show outer-fold standard deviation for candidate
 panel sizes. Panel size was selected only inside grouped inner CV using the
-configured performance and Brier-loss tolerances.
+configured performance and Brier-loss tolerances. Files: `task_b_panel_size_performance`, `task_c_panel_size_performance`.
 
-**Figure S15. Secondary Task C discrimination, calibration, and compact-panel
-selection.** Repeated grouped nested CV compares 98 tumor and 98 paired
-adjacent-normal samples. ROC, PR, calibration, and panel-size curves were produced
-without external labels; intervals use patient bootstrap where reported.
-
-**Figure S16. Feature stability and threshold lock.** Feature frequency divides
+**Figure S17. Feature stability in Task C.** Feature frequency divides
 by all 15 repeat-fold opportunities; strict stability requires frequency >=0.65
-and sign consistency >=0.80. The threshold curve uses patient-aggregated repeated
-GSE44076 OOF rank probabilities and locks 0.41;
-GSE41258 labels were unavailable to selection.
+and sign consistency >=0.80. File: `stable_feature_coefficient_plot_task_c`.
 
-**Figure S17. External tumor-normal evaluation.** ROC, PR, calibration, and
-confusion matrix use 233 canonical patient-tissue GSE41258 arrays
-from 190 patients, within-sample percentile ranks, the
-GSE44076-locked threshold, and the two-gene common-platform transport refit.
-Intervals are 95% patient-cluster bootstrap intervals from 1,000 replicates.
+**Figure S18. Task C in GSE41258.** The two-gene rank model with its cutoff locked in GSE44076, in 233 samples
+from 190 patients. (A) ROC curve. (B) Precision-recall curve; the dashed line is the share of tumors. (C) Observed tumor fraction in
+ten equal-width score bins, with exact intervals and the number of samples; the intervals ignore that some patients gave two samples.
+(D) All scores. (E) Calls at the locked cutoff. Other intervals are 95% patient-cluster bootstrap intervals from 1,000 draws. File: `evaluation_task_c_external`.
 
-**Figure S18. External patient-structure and signature-intersection sensitivity.**
+**Figure S19. Sensitivity and specificity at every cutoff.** The same model in held-out GSE44076 samples (A) and in GSE41258 (B).
+Markers show the cutoff of 0.41, locked in GSE44076, with 95% intervals. GSE41258 was not used to choose a cutoff,
+and no better cutoff is proposed from it. File: `evaluation_threshold_transfer`.
+
+**Figure S20. Nested permutation test.** Mean macro-F1 of the held-out folds after the labels were shuffled 1,000 times and the whole
+nested selection was repeated. The line is the result with true labels. P = 0.000999 is the smallest value that 1,000 permutations can give.
+For Task B the test shows that the classes differ, not why: collection method differs with them. File: `evaluation_permutation_null`.
+
+**Figure S21. External patient-structure and signature-intersection sensitivity.**
 The primary all-canonical-tissue estimand is contrasted with one-array-per-patient
 and threshold-0.5 sensitivities. The intersection identifies CEMIP, ETV4
 as present on GPL96 and FOXQ1 as missing. No external result influenced

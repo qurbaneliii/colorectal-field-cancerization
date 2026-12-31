@@ -30,6 +30,7 @@ results/metrics/**
 !results/metrics/external_validation_bootstrap_ci.csv
 !results/metrics/compact_panel_fold_metrics.csv
 !results/metrics/nested_panel_oof_bootstrap_ci.csv
+!results/metrics/metrics_latest.csv
 results/differential_expression/**
 !results/differential_expression/.gitkeep
 reports/run_artifact_inventory.csv
