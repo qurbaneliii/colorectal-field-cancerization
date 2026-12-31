@@ -4,7 +4,7 @@ RSCRIPT ?= Rscript
 # The aggregate targets share intermediate files between prerequisite stages.
 .NOTPARALLEL:
 
-.PHONY: help restore-r verify-env audit extract preprocess convert processed-matrix qc differential-expression sensitivity composition stress train compact-panel acquisition matched-collection phase-iv confounding permutation threshold validate enrichment figures tables evaluation-figures manuscript quality test smoke full-data-test sensitivity-all all
+.PHONY: help restore-r verify-env audit extract preprocess convert processed-matrix qc differential-expression sensitivity composition stress train compact-panel acquisition matched-collection phase-iv confounding permutation threshold validate enrichment figures tables evaluation-figures submission-package manuscript quality test smoke full-data-test sensitivity-all all
 
 help:
 	@echo "make all              Full raw-CEL publication pipeline"
@@ -93,6 +93,10 @@ figures: tables
 evaluation-figures:
 	$(PYTHON) scripts/build_evaluation_metrics.py
 	$(PYTHON) scripts/build_evaluation_figures.py
+
+# Word and PDF files for the journal. Needs pandoc, LibreOffice and python-docx.
+submission-package:
+	python3 scripts/build_submission_package.py
 
 tables:
 	$(PYTHON) scripts/build_publication_tables.py

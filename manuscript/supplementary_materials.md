@@ -115,7 +115,8 @@ splitting. Internal estimates therefore describe cohort-processed expression
 and do not estimate performance after frozen-reference preprocessing of a new
 array. For the SVM comparator, variance filtering, supervised selection and
 scaling were refitted separately inside each group-disjoint calibration training
-partition. Sigmoid calibration used the corresponding held-out groups.
+partition. Sigmoid calibration used the corresponding held-out groups. Every
+fitted classifier weighted the classes inversely to their size.
 
 Internal performance used three deterministic repetitions of five-fold outer
 cross-validation with donor/patient groups kept intact. Four-fold grouped inner
@@ -292,7 +293,7 @@ Task C was secondary. The nested policy selected a median of
 3 genes and mean outer-fold
 macro-F1 was 0.990 (fold SD
 0.016). The final panel was
-FOXQ1, CEMIP, ETV4. FOXQ1: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000; CEMIP: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000; ETV4: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000. Patient-bootstrap medians and
+FOXQ1, CEMIP, ETV4. FOXQ1: strictly stable, selection frequency 1.000, sign consistency 1.000; CEMIP: strictly stable, selection frequency 1.000, sign consistency 1.000; ETV4: strictly stable, selection frequency 1.000, sign consistency 1.000. Patient-bootstrap medians and
 intervals for aggregated OOF predictions were ROC-AUC
 0.991 (0.963-1.000) and Brier score 0.021 (0.014-0.033). Correct calls were
 97/98 (exact 95% CI 0.944-1.000) for tumor and 98/98 (exact 95% CI 0.963-1.000) for adjacent-normal samples.

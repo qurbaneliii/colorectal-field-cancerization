@@ -57,3 +57,6 @@ renv/staging/
 Thumbs.db
 .idea/
 .vscode/
+
+# Built submission files (scripts/build_submission_package.py)
+dist/

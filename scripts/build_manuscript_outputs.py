@@ -213,7 +213,7 @@ a single normalization step. The cutoff was fixed using GSE44076."""
         task_c_signature["present_on_gpl96"], "gene_symbol"
     ].astype(str).tolist()
     task_c_stability = "; ".join(
-        f"{row.gene_symbol}: {row.panel_label}, selection frequency "
+        f"{row.gene_symbol}: {row.panel_label.removesuffix("_gene").replace("_", " ")}, selection frequency "
         f"{float(row.selection_frequency):.3f}, sign consistency "
         f"{float(row.sign_consistency):.3f}"
         for row in task_c_signature.itertuples()
@@ -1015,45 +1015,52 @@ GSE97689, and 1 cm away and the proximal resection end in GSE90627. Panels B and
 supporting Task A, and Task C development; GSE41258 supplies {external_arrays}
 eligible HG-U133A patient-tissue arrays for secondary tumor-normal evaluation.
 Arrows distinguish inference, internal validation, and external transfer; no
-error bars or statistical tests are used. Abbreviations: CV, cross-validation.
+error bars or statistical tests are used. Abbreviations: CV, cross-validation. File: `study_objectives_and_dataset_roles`.
 
 **Figure S2. Sample inclusion flow.** Audited GEO arrays, tissue classes, paired
 structure, exclusions, and the {external_patients}-patient external estimand are
 shown. Counts follow CEL/metadata reconciliation; no inferential test or interval
-is displayed.
+is displayed. File: `sample_count_flowchart`.
 
-**Figure S3. Raw-array quality control.** Cohort-wide boxplot, relative log
-expression, MA, PCA, correlation, clustering, arrayQualityMetrics, and GPL96 NUSE
-summaries are based on independently RMA-preprocessed CEL files. Samples required
+**Figure S3. Raw-array quality control.** Arrays flagged by arrayQualityMetrics (AQM) and by the custom
+checks, then boxplots, relative log expression and MA plots (first six arrays) for each cohort, and NUSE for GPL96. All
+are based on CEL files processed by RMA within each cohort. Samples required
 two severe independent custom failures for exclusion; PCA separation alone did
 not qualify. NUSE, normalized unscaled standard error; RLE, relative log expression.
+Files: `raw_array_qc_summary`, `GSE44076_post_rma_boxplot`, `GSE41258_post_rma_boxplot`, `GSE44076_rle`, `GSE41258_rle`, `GSE44076_ma_diagnostic`, `GSE41258_ma_diagnostic`, `GSE41258_nuse`.
 
 **Figure S4. Pre- and post-RMA signal distributions.** Semi-transparent density
 curves represent every array in GSE44076 (n=246) and GSE41258 (n=390), before and
 after cohort-specific RMA. Curves are descriptive; no hypothesis test or error
 bar is used. RMA, robust multi-array average.
+Files: `GSE44076_pre_rma_density_all_arrays`, `GSE44076_post_rma_density_all_arrays`, `GSE41258_pre_rma_density_all_arrays`, `GSE41258_post_rma_density_all_arrays`.
 
 **Figure S5. PCA, correlation, and clustering.** Unsupervised views use RMA
-gene-expression values with samples colored by audited tissue class. PCA was a
+gene-expression values; the PCA plots are colored by audited tissue class. PCA was a
 diagnostic and not an exclusion criterion; no confidence intervals are shown.
+Files: `GSE44076_pca`, `GSE41258_pca`, `GSE44076_sample_correlation`, `GSE41258_sample_correlation`, `GSE44076_hierarchical_clustering`, `GSE41258_hierarchical_clustering`.
 
 **Figure S6. Adjacent-normal versus healthy differential expression.** Volcano
 plots show U0 tissue-only and U1 age/sex-adjusted limma estimates for {tested_genes:,} genes
 from 98 adjacent-normal and 50 healthy samples. Dashed lines mark BH FDR 0.05 and
 absolute log2 fold change 0.5; red points satisfy both. BH, Benjamini-Hochberg.
+Files: `unadjusted_adjacent_vs_healthy_volcano`, `adjusted_adjacent_vs_healthy_volcano`.
 
 **Figure S7. Unadjusted-adjusted concordance.** Each point is one gene; axes show
 U0 and U1 log2 fold changes from the same 148 GSE44076 samples. The diagonal is
 identity. The reported Pearson coefficient is descriptive; no error bars are used.
+File: `unadjusted_vs_adjusted_field_logfc`.
 
 **Figure S8. Paired tumor versus adjacent-normal differential expression.** limma
 patient fixed effects compare 98 complete pairs (196 arrays). Thresholds are BH
 FDR 0.05 and absolute log2 fold change 0.5; no longitudinal interpretation is made.
+File: `paired_tumor_vs_adjacent_volcano`.
 
 **Figure S9. High-confidence field signature and gene distributions.** Heatmap
 and representative distributions use GSE44076 RMA expression across 50 healthy,
 98 adjacent-normal, and 98 tumor arrays. Tier 1 status comes from the configured
 multi-evidence rule, not clustering; group summaries are cross-sectional.
+Files: `final_field_signature_heatmap`, `top_field_gene_group_distributions`.
 
 **Figure S10. Tissue composition and evidence tiers.** MCP-counter 1.2.0 scores
 for eight immune and two stromal populations are compared between 50 healthy and
@@ -1061,11 +1068,13 @@ for eight immune and two stromal populations are compared between 50 healthy and
 Boxplots show medians and interquartile ranges; whiskers follow the standard
 1.5-IQR definition. Tier bars count genes after U0/U1/U2, QC, subgroup,
 preprocessing, trajectory, and composition checks.
+Files: `tissue_composition_by_group`, `field_gene_evidence_tier_summary`.
 
 **Figure S11. Pathway enrichment.** Nonredundant GO Biological Process and
 Reactome terms are shown for high-confidence and composition-stratified field
 sets. Bar length is -log10 BH FDR. Over-representation used the tested mapped
 gene universe; ranked panels are explicitly labeled separately.
+File: `high_confidence_field_enrichment`.
 
 **Figure S12. Overview of the classification results.** ROC-AUC, sensitivity and specificity with 95% intervals. Filled circles are
 held-out folds in GSE44076 and open diamonds are other cohorts. Task A shows the macro-average of one class against the rest.
@@ -1110,10 +1119,10 @@ nested selection was repeated. The line is the result with true labels. P = 0.00
 For Task B the test shows that the classes differ, not why: collection method differs with them. File: `evaluation_permutation_null`.
 
 **Figure S21. External patient-structure and signature-intersection sensitivity.**
-The primary all-canonical-tissue estimand is contrasted with one-array-per-patient
-and threshold-0.5 sensitivities. The intersection identifies {', '.join(common_task_c)}
+The primary analysis (one array per patient and tissue) is compared with all arrays and with one array per
+patient, all at the locked threshold of 0.41. The intersection identifies {', '.join(common_task_c)}
 as present on GPL96 and {task_c_genes[0]} as missing. No external result influenced
-gene, representation, panel-size, or threshold selection.
+gene, representation, panel-size, or threshold selection. Files: `external_patient_structure_sensitivity`, `signature_intersection`.
 """
 
     supplementary = f"""# Supplementary materials
@@ -1233,7 +1242,8 @@ splitting. Internal estimates therefore describe cohort-processed expression
 and do not estimate performance after frozen-reference preprocessing of a new
 array. For the SVM comparator, variance filtering, supervised selection and
 scaling were refitted separately inside each group-disjoint calibration training
-partition. Sigmoid calibration used the corresponding held-out groups.
+partition. Sigmoid calibration used the corresponding held-out groups. Every
+fitted classifier weighted the classes inversely to their size.
 
 Internal performance used three deterministic repetitions of five-fold outer
 cross-validation with donor/patient groups kept intact. Four-fold grouped inner
