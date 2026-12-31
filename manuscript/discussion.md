@@ -43,8 +43,8 @@ not as a demonstrated field effect.
 ## Lessons for prediction studies
 
 Internal validation protects against overfitting to samples. It does not protect against a label that
-means something else. The GSE44076 classifier passed grouped nested cross-validation and bootstrap analysis, and a simpler
-fixed-setting model passed a label-permutation test, because the label was collection method as much as disease. The adenoma/polyp
+means something else. The GSE44076 classifier passed grouped nested cross-validation, bootstrap analysis and
+a permutation test of the whole nested procedure, because the label was collection method as much as disease. The adenoma/polyp
 classifier shows a second failure: ROC-AUC fell from 0.860 to 0.613 in a new cohort, and
 the interval includes no discrimination. Age alone reached 0.806 there.
 
