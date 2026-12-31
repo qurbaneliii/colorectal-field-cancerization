@@ -20,6 +20,7 @@ from scripts.build_artifact_manifest import (
 )
 from scripts.run_nested_permutation_test import read_result
 from scripts.verify_external_results import verify
+from src.modeling.small_sample import perfect_auc_interval
 
 TABLES = ROOT / "results/tables"
 METRICS = ROOT / "results/metrics"
@@ -343,6 +344,14 @@ a single normalization step. The cutoff was fixed using GSE44076."""
         row = score(comparison, "tier1_field")
         return f"{int(row['n_case'])}{joiner}{int(row['n_control'])}"
 
+    perfect = score("crc_adjacent_vs_healthy_gse315715", "stress_genes")
+    if perfect["auc"] != 1:
+        raise ValueError("The exact ROC-AUC interval applies only to complete separation")
+    perfect_pairs = int(min(perfect["n_case"], perfect["n_control"]))
+    perfect_stress = "-".join(
+        number(limit) for limit in perfect_auc_interval(int(perfect["n_case"]), int(perfect["n_control"]))
+    )
+
     def primary_table() -> list[tuple]:
         labels = [
             ("near_vs_far_crypts", "Next to tumor vs at least 20 cm, GSE97689"),
@@ -453,7 +462,7 @@ stray tumor cells as explanations for what remains.
 This is a retrospective secondary analysis of public, de-identified expression data. The work
 had two stages, and the order matters for interpretation.
 
-The first stage developed classifiers in GSE44076. Task B (healthy versus adjacent-normal) was the
+The first stage developed classifiers in GSE44076. Task B (healthy versus adjacent-normal) was its
 primary endpoint, Task C was secondary (tumor versus adjacent-normal) and a three-class Task A was
 supporting. This analysis was not preregistered. The near-perfect Task B result and its confounding were
 known before the second stage was designed.
@@ -528,7 +537,7 @@ patients versus polyp-free controls (GSE76987 [@kanth]), and mucosa after curati
 asymptomatic controls (GSE23194 and GSE23011, combined within study). Only the first concerns mucosa from patients
 with active cancer.
 
-Unpaired comparisons used ROC-AUC, a donor bootstrap interval and label permutation. Paired
+Unpaired comparisons used ROC-AUC, a donor bootstrap interval (an exact interval when separation was complete) and label permutation. Paired
 comparisons used the mean within-patient difference, after averaging the two crypt fractions in GSE97689, with a patient bootstrap and sign-flip test
 (10,000 draws each). A result was called supported only if the adjusted P value was below 0.05, the direction was as
 expected, the interval excluded no effect and the value exceeded the 95th percentile of 1,000
@@ -668,7 +677,7 @@ by chance (P = {pval(published['fisher_p'])}). {'None' if published_tier1 == 0 e
 
 In two further cohorts with surgical cases and colonoscopy controls, the same scores behaved erratically
 (Figure 2). In GSE315715 the stress genes separated {counts('crc_adjacent_vs_healthy_gse315715', ' cancer patients from ')} healthy donors
-completely (ROC-AUC {number(score('crc_adjacent_vs_healthy_gse315715', 'stress_genes')['auc'])}). The five-gene panel gave {number(score('crc_adjacent_vs_healthy_gse315715', 'historical_five_gene')['auc'])} there but {number(score('crc_adjacent_vs_healthy_gse20916', 'historical_five_gene')['auc'])} in GSE20916 [@skrzypczak].
+completely (ROC-AUC {number(perfect['auc'])}, exact 95% interval {perfect_stress}). The five-gene panel gave {number(score('crc_adjacent_vs_healthy_gse315715', 'historical_five_gene')['auc'])} there but {number(score('crc_adjacent_vs_healthy_gse20916', 'historical_five_gene')['auc'])} in GSE20916 [@skrzypczak].
 The tumor-direction signature was reversed in the first cohort ({number(score('crc_adjacent_vs_healthy_gse315715', 'tumor_direction')['auc'])}) and strongly positive in the second
 ({number(score('crc_adjacent_vs_healthy_gse20916', 'tumor_direction')['auc'])}). In GSE315715 the 95th percentile for random sets of {len(stress)} genes was {number(score('crc_adjacent_vs_healthy_gse315715', 'stress_genes')['random_p95'])}, so a high value
 is weak evidence for any particular gene set. These groups are small and age also differed (ROC-AUC of age alone {number(score('crc_adjacent_vs_healthy_gse315715', 'stress_genes')['age_only_auc'])} and {number(score('crc_adjacent_vs_healthy_gse20916', 'stress_genes')['age_only_auc'])}).
@@ -971,7 +980,10 @@ predictions. The axis starts at 0.5. File: `confounding_internal_proxies`.
 
 **Figure 2. Scores behave differently when collection method is matched.** ROC-AUC with 95% donor bootstrap intervals for four scores in five
 comparisons. Orange squares: all cases surgical and all controls from colonoscopy, so the value cannot be attributed to
-disease. Blue circles: same recorded method in both groups. The dashed line marks no discrimination.
+disease. Blue circles: same recorded method in both groups. The vertical dashed line marks no discrimination.
+The stress genes completely separated the {counts('crc_adjacent_vs_healthy_gse315715', ' cancer and ')} healthy samples of GSE315715. A bootstrap then has zero width, because every
+resample is also separated, so the dashed bar shows an exact interval instead ({perfect_stress}): the Clopper-Pearson interval for
+{perfect_pairs} of {perfect_pairs} case-control pairs that share no sample. It uses only those pairs and is conservative.
 Numbers of cases and controls are given in the row labels. File: `confounding_method_contrast`.
 
 **Figure 3. The within-patient gradient and bowel position.** (A) Difference in tumor-direction score between mucosa near the
@@ -1045,7 +1057,7 @@ nested CV on 246 GSE44076 samples. Feature selection and tuning used the
 training partitions after cohort-wide RMA. Bootstrap intervals are reported in
 the text.
 
-**Figure S13. Primary Task B discrimination and calibration.** ROC, precision-
+**Figure S13. First-stage Task B discrimination and calibration.** ROC, precision-
 recall, and calibration curves use aggregated repeated OOF predictions from 50
 healthy and 98 adjacent-normal samples under grouped nested CV. The positive
 class is adjacent-normal; confidence intervals use 1,000 donor/patient bootstrap
@@ -1186,7 +1198,7 @@ after adjustment for age, sex, and batch.
 
 ### Predictive modeling and internal validation
 
-Task B (healthy versus adjacent-normal) was the primary predictive endpoint;
+In the first stage, Task B (healthy versus adjacent-normal) was the primary predictive endpoint;
 Task C (tumor versus adjacent-normal) was secondary; Task A was supporting.
 Elastic Net logistic regression [@glmnet] was designated as the primary interpretable model,
 with calibrated linear SVM and random forest comparators. All scaling, variance
@@ -1332,7 +1344,7 @@ Task A was supporting. The Elastic Net donor/patient-bootstrap median and
 interval were {interval(task_a_ci, 'f1_macro')} for aggregated OOF macro-F1 and
 {interval(task_a_ci, 'roc_auc_ovr_macro')} for multiclass ROC-AUC.
 
-Task B was primary. The nested panel policy selected a median of
+Task B was primary in the first stage and is now a retired predictor, kept as a negative benchmark. The nested panel policy selected a median of
 {int(task_b_nested['effective_gene_count_median'])} genes and produced mean
 outer-fold macro-F1 {number(task_b_nested['outer_fold_macro_f1_mean'])} (fold SD
 {number(task_b_nested['outer_fold_macro_f1_sd'])}). The final panel was
@@ -1691,7 +1703,8 @@ It is not the study's primary endpoint.
 
 ## Task B
 
-Task B is the primary predictive endpoint. Grouped repeated nested CV keeps all
+Task B was the primary predictive endpoint of the first stage. Because its label is also the
+collection method, it is now a retired predictor, kept as a negative benchmark. Grouped repeated nested CV keeps all
 feature filtering, selection, scaling, hyperparameter search, calibration, and
 panel-size choice within the relevant training boundary. The nested-policy mean
 outer-fold macro-F1 was {number(task_b_nested['outer_fold_macro_f1_mean'])}, against
@@ -1865,7 +1878,7 @@ executed, inspected, non-empty artifact; code presence alone is insufficient.
 | B. Raw-array QC | PASS | All-array densities, custom diagnostics, two arrayQualityMetrics reports, GPL96 NUSE, exclusion sensitivity | None |
 | C. Differential expression | PASS | Full-rank U0/U1/U2 and patient-fixed-effect limma outputs with BH FDR and provenance | None |
 | D. Confounding and biology | PARTIAL | Second-stage tests in matched-collection and within-patient cohorts (`reports/phase_iv/`); demographic, subgroup, MCP-counter, stress, QC, preprocessing, trajectory, and tier-specific enrichment sensitivities | Collection method is aliased with Task B class, and stress or depth markers nearly match the panel. No analysis of this cohort can resolve this. The within-patient gradient is partly bowel position |
-| E. Modeling and external boundaries | PASS | Grouped nested selection; Task B primary; Task C secondary; locked GSE44076 threshold; exact model versus transport-refit distinction | Independent Task B cohort remains unavailable |
+| E. Modeling and external boundaries | PASS | Grouped nested selection; Task B was the first-stage primary endpoint and is now a retired predictor and negative benchmark; Task C secondary; locked GSE44076 threshold; exact model versus transport-refit distinction | Independent Task B cohort remains unavailable |
 | F. Uncertainty | PASS | Separate fold and aggregated-OOF estimands, 1,000 group bootstraps, task-specific 1,000-permutation tests of a fixed-setting Elastic Net and, for Tasks B and C, of the full nested policy, calibration | Prospective uncertainty remains unavailable |
 | G. Reproducibility | PARTIAL | Locked Python/R files and a checksummed result inventory | See the [raw-CEL audit](ai_audit/15_raw_reproduction_continuation.md) for current input and execution evidence. Historical TAR identity remains unresolved. |
 | H. Manuscript content | PASS | Complete sections built around confounding, 3 main tables, 3 main figures, 18 supplementary figure sets, numbered references | Submission metadata is tracked separately |

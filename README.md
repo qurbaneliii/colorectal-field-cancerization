@@ -35,7 +35,7 @@ group means are not interpreted as longitudinal progression.
 - High-confidence field signature: **107 genes**; 77 retain composition-adjusted support,
   66 after also adjusting for muscle and nerve markers of sampling depth, and 3 overlap
   the curated immediate-early/stress set.
-- Primary Task B compact panel: **CLC, DYNC1H1, FOS, VIP, SNORA12**. Every healthy
+- First-stage Task B compact panel (retired as a predictor): **CLC, DYNC1H1, FOS, VIP, SNORA12**. Every healthy
   sample is a colonoscopy biopsy and every adjacent sample a surgical margin, so the
   near-perfect internal score (macro-F1 1.000, but 0.850 for the fixed panel after composition and
   demographic adjustment) **cannot be read as evidence of field cancerization**.
@@ -63,7 +63,7 @@ group means are not interpreted as longitudinal progression.
 See [the final readiness report](reports/publication_readiness_final.md),
 [the manuscript](manuscript/manuscript.md), and
 [the artifact manifest](reports/result_artifact_manifest.csv).
-The audit trail starts with
+The audit trail starts with two records from August 2026, whose counts predate the later fixes:
 [objective alignment](reports/objective_alignment_baseline_audit.md) and the
 [research traceability matrix](reports/research_objective_traceability.md).
 The [raw-CEL reproduction continuation](reports/ai_audit/15_raw_reproduction_continuation.md)
@@ -105,6 +105,7 @@ Rscript R/05_functional_enrichment.R
 .\.venv-publication\Scripts\python scripts/build_publication_tables.py
 .\.venv-publication\Scripts\python scripts/build_publication_figures.py
 .\.venv-publication\Scripts\python scripts/build_confounding_figures.py
+.\.venv-publication\Scripts\python scripts/build_model_cards.py
 .\.venv-publication\Scripts\python scripts/build_manuscript_outputs.py
 .\.venv-publication\Scripts\python -m pip check
 .\.venv-publication\Scripts\ruff check src scripts tests

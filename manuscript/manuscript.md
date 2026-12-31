@@ -94,7 +94,7 @@ stray tumor cells as explanations for what remains.
 This is a retrospective secondary analysis of public, de-identified expression data. The work
 had two stages, and the order matters for interpretation.
 
-The first stage developed classifiers in GSE44076. Task B (healthy versus adjacent-normal) was the
+The first stage developed classifiers in GSE44076. Task B (healthy versus adjacent-normal) was its
 primary endpoint, Task C was secondary (tumor versus adjacent-normal) and a three-class Task A was
 supporting. This analysis was not preregistered. The near-perfect Task B result and its confounding were
 known before the second stage was designed.
@@ -169,7 +169,7 @@ patients versus polyp-free controls (GSE76987 [18]), and mucosa after curative r
 asymptomatic controls (GSE23194 and GSE23011, combined within study). Only the first concerns mucosa from patients
 with active cancer.
 
-Unpaired comparisons used ROC-AUC, a donor bootstrap interval and label permutation. Paired
+Unpaired comparisons used ROC-AUC, a donor bootstrap interval (an exact interval when separation was complete) and label permutation. Paired
 comparisons used the mean within-patient difference, after averaging the two crypt fractions in GSE97689, with a patient bootstrap and sign-flip test
 (10,000 draws each). A result was called supported only if the adjusted P value was below 0.05, the direction was as
 expected, the interval excluded no effect and the value exceeded the 95th percentile of 1,000
@@ -275,7 +275,7 @@ CRC, colorectal cancer.
 
 In two further cohorts with surgical cases and colonoscopy controls, the same scores behaved erratically
 (Figure 2). In GSE315715 the stress genes separated 6 cancer patients from 10 healthy donors
-completely (ROC-AUC 1.000). The five-gene panel gave 0.933 there but 0.491 in GSE20916 [22].
+completely (ROC-AUC 1.000, exact 95% interval 0.541-1.000). The five-gene panel gave 0.933 there but 0.491 in GSE20916 [22].
 The tumor-direction signature was reversed in the first cohort (0.167) and strongly positive in the second
 (0.911). In GSE315715 the 95th percentile for random sets of 24 genes was 0.950, so a high value
 is weak evidence for any particular gene set. These groups are small and age also differed (ROC-AUC of age alone 0.833 and 0.817).
@@ -549,7 +549,10 @@ predictions. The axis starts at 0.5. File: `confounding_internal_proxies`.
 
 **Figure 2. Scores behave differently when collection method is matched.** ROC-AUC with 95% donor bootstrap intervals for four scores in five
 comparisons. Orange squares: all cases surgical and all controls from colonoscopy, so the value cannot be attributed to
-disease. Blue circles: same recorded method in both groups. The dashed line marks no discrimination.
+disease. Blue circles: same recorded method in both groups. The vertical dashed line marks no discrimination.
+The stress genes completely separated the 6 cancer and 10 healthy samples of GSE315715. A bootstrap then has zero width, because every
+resample is also separated, so the dashed bar shows an exact interval instead (0.541-1.000): the Clopper-Pearson interval for
+6 of 6 case-control pairs that share no sample. It uses only those pairs and is conservative.
 Numbers of cases and controls are given in the row labels. File: `confounding_method_contrast`.
 
 **Figure 3. The within-patient gradient and bowel position.** (A) Difference in tumor-direction score between mucosa near the
@@ -623,7 +626,7 @@ nested CV on 246 GSE44076 samples. Feature selection and tuning used the
 training partitions after cohort-wide RMA. Bootstrap intervals are reported in
 the text.
 
-**Figure S13. Primary Task B discrimination and calibration.** ROC, precision-
+**Figure S13. First-stage Task B discrimination and calibration.** ROC, precision-
 recall, and calibration curves use aggregated repeated OOF predictions from 50
 healthy and 98 adjacent-normal samples under grouped nested CV. The positive
 class is adjacent-normal; confidence intervals use 1,000 donor/patient bootstrap
@@ -763,7 +766,7 @@ after adjustment for age, sex, and batch.
 
 ### Predictive modeling and internal validation
 
-Task B (healthy versus adjacent-normal) was the primary predictive endpoint;
+In the first stage, Task B (healthy versus adjacent-normal) was the primary predictive endpoint;
 Task C (tumor versus adjacent-normal) was secondary; Task A was supporting.
 Elastic Net logistic regression [11] was designated as the primary interpretable model,
 with calibrated linear SVM and random forest comparators. All scaling, variance
@@ -909,7 +912,7 @@ Task A was supporting. The Elastic Net donor/patient-bootstrap median and
 interval were 0.959 (0.929-0.982) for aggregated OOF macro-F1 and
 0.995 (0.988-0.999) for multiclass ROC-AUC.
 
-Task B was primary. The nested panel policy selected a median of
+Task B was primary in the first stage and is now a retired predictor, kept as a negative benchmark. The nested panel policy selected a median of
 5 genes and produced mean
 outer-fold macro-F1 1.000 (fold SD
 0.000). The final panel was

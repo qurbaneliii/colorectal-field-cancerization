@@ -4,6 +4,19 @@ This report covers every branch and pull request, compares the two unmerged stud
 fixed before they were joined. Findings A01 to A19 are described in the
 [independent audit](../independent_audit/01_AUDIT_REPORT.md).
 
+> **Update, 31 December 2026.** The text below describes 30 December 2026, before the merge. Since then:
+>
+> - `main` contains all of this work: PR 15 (merge `cbcc2d4`), PR 17 (`b307c4f`) and PR 18 (`d167db8`). Every finding marked
+>   "Fixed" is now fixed on `main`. PRs 11, 12 and 16 are merged. PR 13 was closed because its commits arrived through PR 15.
+> - I08: the owner decided to keep the values, with a [licence notice](../../results/IKUTA-DEG-03/LICENSE_NOTICE.md).
+> - I10: `provenance.py` is now in both source lists. New runs record it. The published model cards keep the lists they were
+>   made with.
+> - I11: still open. The hosted workflow does not build the CEL cache that this experiment reads. The manuscript uses no
+>   number from it.
+> - The raw-CEL pipeline ran on `main` at `b307c4f` with all 28 `full_data` tests
+>   ([run 52749429563](https://github.com/qurbaneliii/colorectal-field-cancerization/actions/runs/52749429563)): 21 stages and
+>   204 tests passed.
+
 ## 1. Inventory and decisions
 
 "Behind" means commits that `main` at `876f52c` did not contain.

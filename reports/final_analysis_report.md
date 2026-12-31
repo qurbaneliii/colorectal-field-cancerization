@@ -136,7 +136,8 @@ It is not the study's primary endpoint.
 
 ## Task B
 
-Task B is the primary predictive endpoint. Grouped repeated nested CV keeps all
+Task B was the primary predictive endpoint of the first stage. Because its label is also the
+collection method, it is now a retired predictor, kept as a negative benchmark. Grouped repeated nested CV keeps all
 feature filtering, selection, scaling, hyperparameter search, calibration, and
 panel-size choice within the relevant training boundary. The nested-policy mean
 outer-fold macro-F1 was 1.000, against

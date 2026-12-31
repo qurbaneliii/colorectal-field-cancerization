@@ -414,7 +414,7 @@ def main() -> None:
     primary = summary[summary["scenario"].eq("primary_fixed_panel")].iloc[0]
     report = f"""# Task B confounding sensitivity
 
-Task B is the primary healthy-versus-adjacent endpoint. All molecular
+Task B was the primary healthy-versus-adjacent endpoint of the first stage. All molecular
 sensitivity analyses use the five-gene panel locked by grouped inner CV. The
     covariate residualizers are fitted on each outer-training fold and applied to
     the held-out fold. The panel itself was selected with all donors, so these

@@ -10,6 +10,8 @@ data/processed/**
 models/**
 !models/.gitkeep
 !models/*.json
+!models/cards_v*/
+!models/cards_v*/*.json
 results/figures/**
 !results/figures/.gitkeep
 !results/figures/*.png

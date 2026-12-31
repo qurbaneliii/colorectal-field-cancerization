@@ -1,5 +1,9 @@
 # Protocol: permutation test of the full nested procedure
 
+> **Completion note, 31 December 2026.** The run finished on 30 December 2026: 1,000 of 1,000 permutations for Task B and
+> for Task C, with p = 0.000999 for each. The [result](../results/nested_permutation/README.md) replaces the status below
+> for Tasks B and C. Task A is still NOT RUN. The settings in this protocol were not changed.
+
 **Status: the owner approved the full run for Tasks B and C on 30 December 2026, after the settings below were
 committed. Task A is NOT RUN. Until a complete result is in `results/nested_permutation/`, Tasks B and C are NOT RUN.**
 

@@ -104,7 +104,7 @@ after adjustment for age, sex, and batch.
 
 ### Predictive modeling and internal validation
 
-Task B (healthy versus adjacent-normal) was the primary predictive endpoint;
+In the first stage, Task B (healthy versus adjacent-normal) was the primary predictive endpoint;
 Task C (tumor versus adjacent-normal) was secondary; Task A was supporting.
 Elastic Net logistic regression [11] was designated as the primary interpretable model,
 with calibrated linear SVM and random forest comparators. All scaling, variance
@@ -250,7 +250,7 @@ Task A was supporting. The Elastic Net donor/patient-bootstrap median and
 interval were 0.959 (0.929-0.982) for aggregated OOF macro-F1 and
 0.995 (0.988-0.999) for multiclass ROC-AUC.
 
-Task B was primary. The nested panel policy selected a median of
+Task B was primary in the first stage and is now a retired predictor, kept as a negative benchmark. The nested panel policy selected a median of
 5 genes and produced mean
 outer-fold macro-F1 1.000 (fold SD
 0.000). The final panel was

@@ -16,7 +16,15 @@ Code cannot repair any of these.
 | L10 | Muscle, nerve and stress scores come from the same arrays as the outcome | Reading the adjusted gene counts as causal | Histology or single-cell data from matched samples |
 | L11 | Permutation p values keep the observed-label splits and hyperparameters | Reading them as tests of the whole selection procedure | The audit ran a smaller test that repeats tuning (see 03); the published p values are unchanged |
 
+> **Update, 31 December 2026, L11.** Resolved for Tasks B and C. The [full nested permutation test](../../results/nested_permutation/README.md)
+> repeated folds, tuning, ranking and panel-size selection 1,000 times per task and gave p = 0.000999 for each. L11 still
+> applies to Task A and to the older fixed-setting p values. In Task B the label is also the collection method (L01), so a
+> small p value does not validate it.
+
 ## Decisions for the owner
+
+> **Update, 31 December 2026.** Decision 2 is done: the owner approved a new title and framing on 30 December 2026.
+> Decisions 3 and 4 are still open.
 
 1. **A17, re-hybridised arrays.** The authors of GSE41258 approve GSM1012495 and GSM1012653, but the
    `_ez` rule drops them and their originals. Including them adds one correct tumor call and one

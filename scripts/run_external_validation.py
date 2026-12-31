@@ -35,6 +35,7 @@ TRANSPORT_SOURCE_FILES = [
     "config/analysis.yaml",
     "scripts/run_external_validation.py",
     "src/data/cross_platform.py",
+    "src/data/provenance.py",
     "src/modeling/evaluation.py",
     "src/modeling/external_result.py",
     "src/modeling/external_validation.py",
