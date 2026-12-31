@@ -151,9 +151,19 @@ def test_d1_bundle_verifier_requires_a_declared_case_class(root: Path, tmp_path)
     refused = run()
     assert refused.returncode != 0 and "Stored case class None disagrees" in refused.stderr
     assert run("--legacy-sorted-order").returncode == 0
-    shutil.copyfile(root / "results/metrics/nested_cv_metrics.csv", metrics / "nested_cv_metrics.csv")
+    # The published table belongs to the archived predictions. A full run replaces the working copy with its own
+    # results, which differ in the last digits on another processor.
+    published = subprocess.check_output(["git", "show", "HEAD:results/metrics/nested_cv_metrics.csv"], cwd=root)
+    (metrics / "nested_cv_metrics.csv").write_bytes(published)
     assert run().returncode == 0
     assert run("--legacy-sorted-order").returncode != 0
+
+
+@pytest.mark.full_data
+def test_d1_metrics_of_a_full_run_follow_from_its_own_predictions(root: Path, tmp_path):
+    result = subprocess.run([sys.executable, "scripts/verify_phase_ii.py", str(root), str(tmp_path / "out.csv")],
+                            cwd=root, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr[-2000:]
 
 
 # ---- D2: a p value stays with the procedure that was permuted ----
