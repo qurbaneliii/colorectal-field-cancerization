@@ -323,6 +323,7 @@ def test_main_figures_exist_have_legends_and_are_collected():
                for name in re.findall(r"`(\w+)`", " ".join(re.findall(r"Files?: (.*)", supplementary))))
     figures = re.findall(r"File: `(\w+)`", main)
     assert len(figures) == 3 and set(figures) <= set(PUBLICATION_FIGURES)
+    assert set(re.findall(r"`(\w+)`", " ".join(re.findall(r"Files?: (.*)", legends)))) <= set(PUBLICATION_FIGURES)
     for name in figures:
         for suffix in ("png", "svg", "pdf"):
             assert (ROOT / f"results/figures/{name}.{suffix}").stat().st_size > 1000
