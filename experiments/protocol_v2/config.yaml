@@ -1,0 +1,62 @@
+# Protocol v2 settings. DRAFT: not frozen. Hashed in results/protocol_v2/FREEZE.json after the owner's approval.
+seed: 20270101
+draws: 10000
+near_far: GSE90627
+healthy:            # healthy difference = near site minus far site, one value per person
+  primary:     {dataset: GSE66407,  layer: mucosa,     far: sigmoid, label: GSE66407}
+  replication: {dataset: SRP068609, layer: epithelium, far: sigmoid, label: SRP068609}
+  left_colon:  {dataset: GSE319878, layer: mucosa,     far: left,    label: GSE319878}
+  stroma:      {dataset: SRP068609, layer: stroma,     far: sigmoid, label: "SRP068609, stroma"}    # described only
+raw:                # the same arrays as `primary` and its anchor, from the raw files with one pipeline (arrays.py)
+  dataset: GSE66407
+  far: sigmoid
+  label: "GSE66407, raw arrays"
+  anchor: GSE44076
+margin: 0.0175      # half of the stored near-minus-far shift (0.0351)
+observed_shift: 0.0351226
+scale:
+  log2_change: 0.5              # known change added to the score genes
+  acceptable: [0.8, 1.25]       # response to it, relative to GSE90627
+  anchor_acceptable: [0.67, 1.5]  # tumor minus normal mucosa on the platform, relative to GSE90627
+  anchors: {near_far: [GSE90627], primary: [GSE44076], replication: [TCGA-COAD, TCGA-READ], left_colon: [TCGA-COAD, TCGA-READ],
+            stroma: [TCGA-COAD, TCGA-READ]}
+  # The score genes were selected on GSE44076, which is also the HG-U219 anchor. That anchor is divided by this factor before the check.
+  # From anchor_inflation.py: genes selected again in random halves of the patients, scored in the other half.
+  anchor_inflation: {primary: 1.019, primary_raw: 1.019}
+  factors: [0.5, 0.67, 0.8, 1.0, 1.25, 1.5, 2.0]
+distances:
+  rectum_top_cm: 15
+  near_sample_cm: 1             # the near sample is 1 cm from the tumor
+  tumor_heights_cm: [0, 3, 5, 8, 10, 12]
+  healthy_gap_cm: 21.5          # 30-35 cm minus 10-12 cm, midpoints (PMC6669062)
+authors_reply:      # gse90627_reply.csv is empty at the freeze. One analysis at most, the first that the reply allows
+  minimum_patients: 10
+minimum_score_gene_coverage: 0.95
+minimum_reads: 1000000
+markers:
+  tested: [HOXB13, HOXD10, HOXD13, PRAC1]      # measured in both tumor cohorts
+  described: [HOXD8, HOXD9, HOXD12]
+  detected_in_share_of_people: 0.5
+  minimum_reads: 10
+  silent_control: "^OR[0-9]+[A-Z]+[0-9]+$"     # olfactory receptors set the floor on arrays
+  floor_quantile: 0.95
+enrichment:
+  random_sets: 10000
+  neighbors: 200                 # random partner genes closest in average abundance
+  delay_genes_per_side: 50
+  # Normal tissue, biopsy before surgery against resection, with direction: PMC4294341 Table 2, PMC4519187 Table 1
+  resection_up: [CCN1, RGS1, EGR1, SGK1, FOS, TCIM, DUSP1]
+  resection_down: [DUOX2, SLC6A14, VNN1]
+secondary_family:                # Holm over all ten; a test that cannot be run counts as P = 1
+  - healthy difference, GSE66407
+  - healthy difference, SRP068609
+  - healthy difference, GSE319878
+  - marker HOXB13, GSE66407
+  - marker HOXD10, GSE66407
+  - marker HOXD13, GSE66407
+  - marker PRAC1, GSE66407
+  - delay after resection (GSE37175)
+  - resection against biopsy (PMC4294341)
+  - classifier with the choice of the model
+reliability: [1.0, 0.9, 0.8, 0.7, 0.6, 0.5]
+classifier: {repeats: 5, permutations: 200}    # same repeats for the real and every permuted data set

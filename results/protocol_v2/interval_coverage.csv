@@ -1,0 +1,25 @@
+differences,dataset,spread,coverage
+normal,GSE66407 (primary),low,0.948
+normal,GSE66407 (primary),middle,0.949
+normal,GSE66407 (primary),high,0.952
+normal,SRP068609 (replication),low,0.953
+normal,SRP068609 (replication),middle,0.947
+normal,SRP068609 (replication),high,0.952
+normal,"GSE66407 and SRP068609, average",low,0.95
+normal,"GSE66407 and SRP068609, average",middle,0.952
+normal,"GSE66407 and SRP068609, average",high,0.95
+normal,GSE319878 (left colon),low,0.953
+normal,GSE319878 (left colon),middle,0.951
+normal,GSE319878 (left colon),high,0.949
+"t distribution, 4 degrees of freedom",GSE66407 (primary),low,0.952
+"t distribution, 4 degrees of freedom",GSE66407 (primary),middle,0.952
+"t distribution, 4 degrees of freedom",GSE66407 (primary),high,0.953
+"t distribution, 4 degrees of freedom",SRP068609 (replication),low,0.95
+"t distribution, 4 degrees of freedom",SRP068609 (replication),middle,0.954
+"t distribution, 4 degrees of freedom",SRP068609 (replication),high,0.953
+"t distribution, 4 degrees of freedom","GSE66407 and SRP068609, average",low,0.951
+"t distribution, 4 degrees of freedom","GSE66407 and SRP068609, average",middle,0.952
+"t distribution, 4 degrees of freedom","GSE66407 and SRP068609, average",high,0.954
+"t distribution, 4 degrees of freedom",GSE319878 (left colon),low,0.953
+"t distribution, 4 degrees of freedom",GSE319878 (left colon),middle,0.952
+"t distribution, 4 degrees of freedom",GSE319878 (left colon),high,0.948
