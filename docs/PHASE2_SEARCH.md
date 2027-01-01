@@ -112,8 +112,13 @@ Platform and tissue layer also differ between the healthy and the tumor data, wh
 - **Other delay data:** GSE50746 (4 patients), and EGAD00001015661 (9 patients, 0 to 60 minutes, 44 genes change).
 - **Biopsy against resection in the same patients:** gene tables of PMID 25526028 and 26222051 (50 patients). The biopsy was taken under
   anesthesia, so anesthesia is not part of that difference.
-- **Reference 5:** the abstract confirms 851 genes for anesthesia and 2,515 for site. The figure of 14 genes for the sampling method and the
-  gene lists are NOT RUN; the site refuses automated reading. Without the lists, the anesthesia part of H2 cannot be tested.
+- **Reference 5, read in full:** 851 genes differ with anesthesia, 2,515 with site (above against below the splenic flexure) and 14 with the
+  sampling method, all at FDR below 0.05. The lists are Supplementary Tables 6 and 8 and Table 6 of the paper. They were not opened.
+- **Anesthesia cannot be separated cleanly there.** All 298 stripped samples come from surgery, all 126 biopsies from the rectum. Of 424 people,
+  342 had anesthesia, so about 44 biopsies with it stand against 82 without (INFERRED). The paper itself calls site, method and cancer status
+  collinear. Its list therefore stands for "anesthesia and everything that goes with surgery".
+- **Evidence against a large effect of delay, same paper:** only one gene (TSC22D3) differs when RNA is preserved after 45 to 90 minutes, although
+  gene groups for ischemia and cell death are enriched.
 - **Storage time is one more difference in GSE44076 (F30).** The patients had surgery from 1996 to 2000. The healthy donors were
   invited prospectively, and all arrays were scanned in August 2010 (PMC9526730 and the raw files). No dataset here measures storage time.
 - **Shared donors.** BarcUVa-Seq and GSE44076 both recruited at Bellvitge University Hospital. Shared *samples* are unlikely, because the
@@ -128,7 +133,7 @@ How each study dealt with the two problems:
 | Sanz-Pamplona 2014 (source of GSE44076) | Healthy by colonoscopy, adjacent from the resection margin; the difference is not discussed in the text we searched | Left and right recorded (2022 data paper); not discussed in the text we searched | Adjacent mucosa "activated" by the tumor |
 | Aran 2017 (reference 4) | Healthy tissue from autopsies, adjacent from surgery; joint normalization | **Shows that the colon result changes** between sigmoid and transverse | Adjacent tissue lies between healthy and tumor |
 | Dampier 2020 | Healthy by colonoscopy, adjacent mostly by surgery; unknown factors removed by surrogate variables; collection is not named as a limit | Not discussed as a cause; distance analysis inconclusive | 1,701 genes called a field effect, TNF, EGR1 and AREG among them |
-| Reference 5, 2022 (abstract) | **Measured:** 851 genes differ with anesthesia | **Measured:** 2,515 genes | Not applied to a tumor contrast, as far as the abstract shows |
+| Reference 5, 2022 | **Measured:** 851 genes differ with anesthesia | **Measured:** 2,515 genes | Not applied to a tumor contrast; the authors say that cancer status cannot be studied there, because of collinearity |
 | PMID 25526028, 26222051 | **Measured** in the same patients | Not the question | Biopsy and resection differ |
 | Ikuta 2024 (reference 7) | **Matched:** endoscopic biopsies in patients and healthy people | **Compared within each side** | Still finds differences, mostly with advanced cancer |
 | PMID 38062443, 2023 | All surgical | Right colon only, both sides of the tumor pooled | 12 of 770 genes differ at 1 cm |
@@ -161,6 +166,7 @@ The protocol must disclose these, because they were seen before it was written.
 | H1 | 219 probe sets differ between proximal and distal bowel, 115 between cecum and rectum, none between neighboring segments | PMID 18056783, abstract |
 | H1 | 1,261 genes differ between proximal and distal mucosa (PRAC1 most), 2,515 in the later preprint, 4,430 between three segments in BarcUVa-Seq | References 6 and 5; PMID 33601062 |
 | H2 | The delay signature of GSE37175 reaches only 0.630 in Task B; stress genes reach 0.825 when collection is matched | F4 |
+| H2 | 851 genes differ with anesthesia, 14 with the sampling method, and only one with a delay of 45 to 90 minutes | Reference 5, full text |
 | H2 | About 10% of genes change between 30 and 120 minutes after resection, 10 to 15% within 15 minutes in another study | PMID 24573535, 15211754 |
 | H2 | CYR61, RGS1, DUSP1, DUOX2 and SLC6A14 are higher in resected normal mucosa than in the biopsy before surgery | PMID 26222051 |
 | Near-far | From 5 cm to 1 cm the score rises by +0.021 while the position markers hardly move. Seen after the fact; no evidence for field cancerization | F13 |
@@ -198,7 +204,7 @@ excluded records (two have no abstract). It marked 91. Reading them again change
 - **One reader.** No second person screened the records. Papers were excluded from the title when it settled the question.
 - **Coded sites stay hidden.** The first GEO queries missed GSE319878, because GEO gives its sites only as sample codes, and they missed GSE66407
   and GSE193677. Other such series may exist. Embase was not searched.
-- **Read only as abstracts:** reference 5, LaPointe 2008, Illig 2013, Noble 2008, PMID 15008896 and 11340635. Full texts are NOT RUN.
+- **Read only as abstracts:** LaPointe 2008, Illig 2013, Noble 2008, PMID 15008896 and 11340635. Full texts are NOT RUN.
 - Knight 2016, PMC1774427 and PMC2361828 were read as web pages through a page reader. The tables were copied word for word; parts of the
   discussion were only summarized.
 - "No shared donor" means that none is visible in the public records.

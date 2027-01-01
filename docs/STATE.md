@@ -56,7 +56,7 @@ says "continue".
 - Whether an ethics committee reviewed this study; ORCID, affiliation, supervisor and contributors.
 - Useful for F2: PDFs of Illig 2013 (doi 10.1002/dvdy.23893) and LaPointe 2008 (doi 10.1152/physiolgenomics.00185.2006). Both
   publishers refuse automated reading.
-- Needed for the anesthesia part of H2 (F29): the supplementary gene lists of reference 5 (doi 10.1101/2022.08.30.505238).
+- Needed for the anesthesia part of H2 (F29): Supplementary Table 6 of reference 5 (doi 10.1101/2022.08.30.505238). The article itself was read.
 
 ## Results of Phase 1
 - F2: near and far labels and probes are correct, and the marker shift is real. Anatomy and a tumor effect cannot be told
@@ -71,7 +71,7 @@ says "continue".
 - **H1** can be estimated with open data that this study has not used (F28), but probably not decided: the residual is known to about +/-0.02
   at best with one sigmoid-rectum set, against a shift of 0.035. GSE90627 alone sets a floor of +/-0.015. GSE97689 has no recorded segment,
   so H1 can only be bounded there.
-- **H2** can be estimated only in part: delay, and biopsy against resection. Anesthesia needs the lists of reference 5 (F29). Storage time
+- **H2** can be estimated only in part: delay, and biopsy against resection. Anesthesia needs a list from reference 5, which cannot separate it from surgery (F29). Storage time
   also differs between the groups of GSE44076 and cannot be tested (F30).
 - **H3** cannot be settled with open data. What remains after H1 can be estimated for GSE90627 only, and its cause would stay open.
 - The novelty is weak to modest: a joint, quantitative check of a known problem, not a discovery.
