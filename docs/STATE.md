@@ -2,7 +2,7 @@
 
 Read this first in every session, then [FINDINGS.md](FINDINGS.md).
 
-**Phase:** 1 (deep audit). **Updated:** 1 January 2027.
+**Phase:** 2 (literature and data). **Updated:** 1 January 2027.
 **Verdict:** not ready for submission. F1-F5 are open, and the audit added F10-F25.
 
 ## Question
@@ -20,8 +20,8 @@ The main cohorts were already analyzed, so every new test on them is post hoc.
 | Phase | Content | State |
 |---|---|---|
 | 0 | Stabilize: merge open work, withdraw the readiness claim, register findings | Done |
-| 1 | Deep audit of every main claim ([PHASE1_AUDIT.md](PHASE1_AUDIT.md)) | Waiting for the owner at the gate |
-| 2 | Literature and data search, without outcome analysis | Not started |
+| 1 | Deep audit of every main claim ([PHASE1_AUDIT.md](PHASE1_AUDIT.md)) | Done |
+| 2 | Literature and data search, without outcome analysis | In progress |
 | 3 | Protocol v2, frozen before any new calculation | Not started |
 | 4 | Analyses A-F | Not started |
 | 5 | Engineering | Not started |
@@ -40,6 +40,7 @@ says "continue".
 | 1 Jan 2027 | Pull request 21 merged with unconfirmed declaration drafts, which stay marked | Owner |
 | 1 Jan 2027 | The readiness verdict is withdrawn | Owner |
 | 1 Jan 2027 | The title and thesis stay unchanged until the gate of Phase 4 | Owner |
+| 1 Jan 2027 | Gate of Phase 1 passed: pull request 23 merged, Phase 2 started | Owner |
 
 ## Limits that always apply
 - Never tune on or re-score sealed cohorts to choose a method. The left-colon outcomes of GSE161023 stay closed.
@@ -65,4 +66,4 @@ says "continue".
 - How to handle markers at the detection floor (F11), patient PX3 (F12) and the recorded distances (F17).
 
 ## Next step
-Phase 2, after the owner's "continue".
+Phase 2: pull request and gate report.

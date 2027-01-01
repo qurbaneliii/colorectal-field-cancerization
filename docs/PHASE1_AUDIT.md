@@ -72,8 +72,16 @@ For Phase 2: BarcUVa-Seq and GSE44076 both come from Barcelona, so healthy donor
 | 2 | Values and n correct. The legend title does not hold for Tier 1 (F4) |
 | 3 | Values correct. PX3 drives the left end of panel B. The interval methods are now named (F20) |
 | S1, S3, S9, S10, S11, S16, S17, S21 | Defects listed in F22 and F23 |
-| S5 | Wrong heatmap, corrected (F21) |
+| S5 | Wrong heatmap, corrected (F21). Title cut at the top edge (F23) |
 | S2, S4, S6-S8, S12-S15, S18-S20 | Values agree with their tables. In S2, S6 and S8 text touches a line or a box edge |
+
+## Raw-data run after the corrections
+Run [53172775038](https://github.com/qurbaneliii/colorectal-field-cancerization/actions/runs/53172775038) of commit `6378ba5` passed
+all 22 stages and 240 tests. Every table gives the same numbers as the previous full run, and the only PNG images that changed are the
+two heatmaps of Figure S5. Each of them now equals its mirror image in every cell; in the earlier ones 55% and 62% of the cells did.
+
+One stored value differs from both runs: the median ROC-AUC of 200 random five-gene panels is 0.8420 in
+`task_b_acquisition_proxy_baselines.csv` and 0.8428 in the runs. The manuscript text does not quote it, and the stored file stays as it is.
 
 ## Not done
 - Bootstrap intervals, pathway results, the GSE76987 left-right difference and the first-stage models were checked by reading the code, not by a second calculation.
