@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -19,7 +20,7 @@ RESULTS = ROOT / "results/protocol_v2"
 @pytest.fixture(scope="module")
 def code():
     """Import the program modules by their own folder, and remove them again so that other tests find theirs."""
-    names = ["h1", "secondary", "run", "run_other", "dry_run", "simulate"]
+    names = ["h1", "secondary", "run", "run_other", "dry_run", "simulate", "arrays", "anchor_inflation", "freeze"]
     before, known = list(sys.path), set(sys.modules)
     sys.path[:0] = [str(FOLDER), str(ROOT / "experiments/phase_iv"), str(ROOT / "scripts")]
     try:
@@ -31,21 +32,129 @@ def code():
                 del sys.modules[name]
 
 
+OPENED: set[Path] = set()
+sys.addaudithook(lambda event, details: event == "open" and isinstance(details[0], str) and OPENED.add(Path(details[0])))
+
+
+@contextmanager
+def only_bound_files(run):
+    """Fails if the program reads or imports a repository file that the freeze does not cover."""
+    OPENED.clear()
+    yield
+    imported = {Path(module.__file__) for module in list(sys.modules.values()) if getattr(module, "__file__", None)}
+    used = {path.resolve() for path in OPENED | imported}
+    used = {path.relative_to(ROOT).as_posix() for path in used if path.is_relative_to(ROOT) and path.is_file()}
+    skipped = ("tests/", ".git/", ".pytest_cache/", ".venv/", "venv/")
+    unbound = {name for name in used if not name.startswith(skipped) and "site-packages" not in name and not name.endswith(".pyc")} - set(run.bound_files())
+    assert not unbound, f"read but not bound by the freeze: {sorted(unbound)}"
+
+
+def test_an_unbound_file_is_noticed(code):
+    run = code["run"]
+    with pytest.raises(AssertionError, match="README.md"), only_bound_files(run):
+        (ROOT / "README.md").read_text(encoding="utf-8")
+    bound = run.bound_files()
+    assert len(bound) == len(set(bound)) and all((ROOT / name).is_file() for name in bound)
+    for name in ("results/tables/supplementary_full_raw_cel_de_results.csv", "data/metadata/GSE44076_probe_gene_mapping_raw_cel_rma.csv",
+                 "data/metadata/gse44076_samples.csv", "data/metadata/phase_iv_sample_manifest.csv", "results/tables/supplementary_sample_metadata.csv",
+                 "config/immediate_early_stress_genes.tsv", "config/sampling_depth_genes.tsv", "config/msigdb_hallmark_v7.5.1.csv",
+                 "requirements-lock.txt", "results/phase_iv/FREEZE.json"):
+        assert name in bound
+
+
+def test_older_freeze_and_environment_are_checked(code, tmp_path):
+    run, names = code["run"], json.loads((ROOT / "results/phase_iv/FREEZE.json").read_text(encoding="utf-8"))
+    run.check_older_freeze(tmp_path)
+    (tmp_path / "GSE90627_series_matrix.txt.gz").write_bytes(b"another file")
+    with pytest.raises(SystemExit, match="Phase IV freeze"):
+        run.check_older_freeze(tmp_path)
+    changed = tmp_path / "FREEZE.json"
+    changed.write_text(json.dumps(names | {"repository_files": names["repository_files"] | {"config/sampling_depth_genes.tsv": "0"}}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="sampling_depth_genes"):
+        run.check_older_freeze(None, changed)
+    for name in ("run.py", "run_other.py"):
+        assert "    check_environment(" in (FOLDER / name).read_text(encoding="utf-8")
+    assert "    check_older_freeze()" in (FOLDER / "run.py").read_text(encoding="utf-8")
+
+
+def test_reply_of_the_authors_counts_only_before_the_data_are_opened(code, tmp_path, monkeypatch):
+    run, tool = code["run"], code["freeze"]
+    header = (ROOT / run.REPLY).read_text(encoding="utf-8").splitlines()[0]
+    source, freeze = tmp_path / "reply.csv", tmp_path / "FREEZE.json"
+    source.write_text(f"{header}\nR1,yes,\nR2,no,\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="deviation"):
+        tool.record_reply(freeze, source)                                     # no freeze yet
+    freeze.write_text("{}", encoding="utf-8")
+    tool.record_reply(freeze, source)
+    assert json.loads((tmp_path / "FREEZE_REPLY.json").read_text())["sha256"] == run.sha256(source)
+    with pytest.raises(SystemExit, match="once"):
+        tool.record_reply(freeze, source)
+    (tmp_path / "FREEZE_REPLY.json").unlink()
+    with pytest.raises(SystemExit, match="OSF registration"):
+        run.record_opening(freeze)
+    (tmp_path / "REGISTRATION.txt").write_text("https://osf.io/abcde\n", encoding="utf-8")
+    log = run.record_opening(freeze)
+    assert json.loads(log.read_text())["registration"] == "https://osf.io/abcde"
+    assert json.loads(log.read_text())["freeze_sha256"] == run.sha256(freeze)
+    with pytest.raises(SystemExit, match="before the data are opened"):
+        tool.record_reply(freeze, source)
+    freeze.write_text("{ }", encoding="utf-8")
+    with pytest.raises(SystemExit, match="after the data were opened"):
+        run.record_opening(freeze)
+    with pytest.raises(SystemExit, match="patient codes"):
+        tool.check_reply(pd.DataFrame({"patient": ["X"], "neoadjuvant": ["no"], "tumor_height_cm": [""]}), {"R1"})
+
+
+def test_reply_allows_one_analysis_at_most(code):
+    patients = [f"R{i}" for i in range(20)]
+    distance = pd.Series(6.0, patients)
+    allowed = code["h1"].reply_patients
+    empty = pd.DataFrame({"patient": [], "neoadjuvant": [], "tumor_height_cm": []}, dtype=str)
+    assert allowed(empty, distance, 15, 10) is None
+    both = pd.DataFrame({"patient": patients, "neoadjuvant": ["No"] * 12 + ["yes"] * 8, "tumor_height_cm": "12"})
+    label, chosen = allowed(both, distance, 15, 10)
+    assert "treatment" in label and chosen == patients[:12]
+    assert allowed(both.assign(neoadjuvant=["no"] * 9 + ["yes"] * 11), distance, 15, 10) is None      # too few; height is not used instead
+    label, chosen = allowed(both.assign(neoadjuvant="", tumor_height_cm=["12"] * 15 + [""] * 5), distance, 15, 10)
+    assert "above the rectum" in label and chosen == patients[:15]
+
+
+def test_freeze_tool_names_every_data_file(code, tmp_path):
+    tool, text = code["freeze"], (FOLDER / "run.py").read_text(encoding="utf-8") + (FOLDER / "run_other.py").read_text(encoding="utf-8")
+    assert len(tool.SOURCES) == 20 and all(source.startswith("https://") or (ROOT / source).exists() for source in tool.SOURCES.values())
+    for name in ("GSE319878_countsNDI.csv.gz", "sra.gene_sums.SRP068609.G026.gz", "GPL6947.annot.gz", "human.gene_sums.G026.gtf.gz"):
+        assert name in tool.SOURCES and name in text
+    with pytest.raises(SystemExit, match="exactly the data files"):
+        tool.write(tmp_path, tmp_path / "FREEZE.json")
+    stored = json.loads((ROOT / "results/phase_iv/FREEZE.json").read_text(encoding="utf-8"))["input_files"]["Homo_sapiens.gene_info.gz"]
+    assert code["run"].sha256(ROOT / tool.SOURCES["Homo_sapiens.gene_info.gz"]) == stored
+
+
 def test_real_data_stay_closed_until_the_freeze(code, tmp_path):
     run, freeze, cache = code["run"], tmp_path / "FREEZE.json", tmp_path / "cache"
     cache.mkdir()
-    (cache / "data.gz").write_bytes(b"synthetic")
+    (cache / "data.gz").write_bytes(gzip.compress(b"synthetic", mtime=1))
     with pytest.raises(SystemExit, match="not frozen"):
         run.check_freeze(cache, freeze)
 
     def store(**changes):
         files = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in run.bound_files()}
-        content = {"files": files, "data": {"data.gz": hashlib.sha256(b"synthetic").hexdigest()}}
+        content = {"files": files, "data": {"data.gz": {"content_sha256": hashlib.sha256(b"synthetic").hexdigest()}}}
         freeze.write_text(json.dumps(content | changes), encoding="utf-8")
         return content
 
     complete = store()
     run.check_freeze(cache, freeze)
+    (cache / "data.gz").write_bytes(gzip.compress(b"synthetic", mtime=2))             # packed again, same content
+    run.check_freeze(cache, freeze)
+    (cache / "data.gz").write_bytes(gzip.compress(b"something else"))
+    with pytest.raises(SystemExit, match="data.gz changed after the freeze"):
+        run.check_freeze(cache, freeze)
+    (cache / "data.gz").write_bytes(gzip.compress(b"synthetic"))
+    (tmp_path / "FREEZE_REPLY.json").write_text(json.dumps({"sha256": "0" * 64}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="gse90627_reply.csv changed"):                # the amendment must fit the file
+        run.check_freeze(cache, freeze)
+    (tmp_path / "FREEZE_REPLY.json").unlink()
     first = run.bound_files()[0]
     store(files=complete["files"] | {first: "0" * 64})
     with pytest.raises(SystemExit, match="changed after the freeze"):
@@ -107,7 +216,7 @@ def test_residual_interval_equals_welch_and_carries_both_errors(code):
 @pytest.mark.parametrize(("residual", "healthy_low", "expected"), [
     ((0.018, 0.050), -0.01, "not explained"), ((0.018, 0.050), 0.001, "not explained"), ((0.001, 0.030), 0.001, "partly explained"),
     ((0.001, 0.016), 0.001, "partly explained"), ((0.001, 0.016), -0.01, "explained"), ((-0.020, 0.017), 0.02, "explained"),
-    ((-0.030, -0.001), 0.02, "explained"), ((-0.010, 0.040), 0.01, "inconclusive"), ((0.001, 0.030), -0.01, "inconclusive")])
+    ((-0.030, -0.001), 0.02, "over-explained"), ((-0.030, 0.0), 0.02, "explained"), ((-0.010, 0.040), 0.01, "inconclusive"), ((0.001, 0.030), -0.01, "inconclusive")])
 def test_decision_rule(code, residual, healthy_low, expected):
     assert code["h1"].decide({"ci_low": residual[0], "ci_high": residual[1]}, {"ci_low": healthy_low}, 0.0175) == expected
 
@@ -115,7 +224,18 @@ def test_decision_rule(code, residual, healthy_low, expected):
 def test_disagreeing_studies_give_no_conclusion(code):
     overall = code["h1"].overall_outcome
     assert overall("explained", "not explained") == overall("not explained", "explained") == "inconclusive"
-    assert overall("explained", "inconclusive") == overall("explained", "partly explained") == "explained"
+    assert overall("over-explained", "not explained") == overall("not explained", "over-explained") == "inconclusive"
+    assert overall("explained", "explained", "not explained") == overall("not explained", "not explained", "explained") == "inconclusive"
+    assert overall("explained", "inconclusive") == overall("explained", "partly explained", "over-explained") == "explained"
+    assert overall("over-explained", "explained", "explained") == "over-explained"
+    assert overall("partly explained", "explained", "not explained") == "partly explained"
+
+
+def test_too_few_people_give_no_conclusion(code):
+    row = code["h1"].compare(pd.Series(np.arange(32.0)), [pd.Series([0.1, 0.2, 0.3, 0.4])], 0.0175)
+    assert row["outcome"] == "inconclusive" and "residual" not in row
+    samples = pd.DataFrame({"person": [], "visit": [], "site": [], "sample": []})
+    assert code["h1"].person_differences(pd.Series(dtype=float), samples, "sigmoid").empty
 
 
 def test_holm_family_has_a_fixed_size(code):
@@ -135,7 +255,11 @@ def test_score_scale_checks(code):
                            [0.8, 1.25], [0.67, 1.5])
     assert table["comparable"].to_dict() == {"near_far": True, "primary": False, "replication": False}
     assert table.loc["primary", "factor_to_near_far_scale"] == pytest.approx(2)
+    corrected = h1.scale_table({"near_far": 0.1, "primary": 0.1}, {"near_far": 0.30, "primary": 0.306}, [0.8, 1.25], [0.67, 1.5], {"primary": 1.02})
+    assert corrected.loc["primary", ["tumor_ratio_uncorrected", "tumor_ratio"]].tolist() == pytest.approx([1.02, 1.0])
+    assert corrected.loc["near_far", "tumor_ratio"] == 1
     assert h1.final_outcome("explained", "partly explained", False) == "inconclusive"
+    assert h1.final_outcome("over-explained", "explained", False) == "explained"
     assert h1.final_outcome("explained", "explained", False) == h1.final_outcome("explained", "inconclusive", True) == "explained"
 
 
@@ -151,7 +275,38 @@ def test_distances_bound_the_position_of_the_far_sample(code):
     distance = pd.read_csv(ROOT / "results/audit_2027/gse90627_distances.csv")["resection_end_cm"]
     table = code["h1"].above_rectum(distance, [0, 5, 10, 12], 15).set_index("tumor_height_cm")["far_sample_above_rectum"]
     assert table.to_dict() == {0: (distance > 15).sum(), 5: (distance > 10).sum(), 10: 32, 12: 32}
-    assert code["h1"].linear_factor(pd.Series([10.75, 43.0]), 21.5) == 0.75
+    assert code["h1"].linear_factor(pd.Series([11.75, 44.0]), 1, 21.5) == 0.75
+    assert round(code["h1"].linear_factor(distance, 1, 21.5), 2) == 0.56
+
+
+def test_raw_array_pipeline(code):
+    arrays, rng = code["arrays"], np.random.default_rng(3)
+    data = code["dry_run"].array_file(np.array([5.0, 7.5, 9.0]), 2)
+    assert arrays.intensities(data).tolist() == [5.0, 7.5, 9.0, 0.0]
+    with pytest.raises(ValueError, match="Command Console"):
+        arrays.intensities(b"CEL text")
+    block = rng.normal(size=(1, 5, 1)) + rng.normal(size=(1, 1, 6))                    # an additive table is recovered
+    assert np.ptp(arrays.median_polish(block)[0] - block[0].mean(axis=0)) < 1e-9
+    equal = arrays.quantile_normalize(rng.normal(size=(50, 3)))
+    assert np.allclose(np.sort(equal, axis=0), np.sort(equal, axis=0)[:, :1])
+    signal = rng.exponential(500, 40_000)
+    raw = signal + rng.normal(100, 10, 40_000)
+    corrected = arrays.background(raw)                                                  # RMA is known to overcorrect simulated data
+    assert corrected.min() > 0 and (np.diff(corrected[np.argsort(raw)]) >= 0).all()
+    assert abs(np.median(corrected - signal)) < 0.5 * abs(np.median(raw - signal))
+    row = pd.read_csv(RESULTS / "raw_array_check.csv").iloc[0]
+    assert row["arrays"] == 246 and row["missing_probe_sets"] == 0 and row["correlation"] > 0.999 and row["median_absolute_difference"] < 0.02
+
+
+def test_anchor_inflation(code):
+    tool, rng = code["anchor_inflation"], np.random.default_rng(5)
+    noise = rng.normal(0, 1, (400, 20))                                                 # no gene changes: the selecting half shows a change, the other none
+    table = tool.inflation(noise, noise, 10, 0.0, 30, 1)
+    assert table["same_half"].mean() > 0.5 and abs(table["other_half"].mean()) < 0.1
+    row = pd.read_csv(RESULTS / "anchor_inflation.csv").iloc[0]
+    config = yaml.safe_load((FOLDER / "config.yaml").read_text(encoding="utf-8"))["scale"]["anchor_inflation"]
+    assert config == {"primary": round(row["inflation"], 3), "primary_raw": round(row["inflation"], 3)}
+    assert row["inflation"] == pytest.approx(row["same_half"] / row["other_half"], abs=1e-3)
 
 
 def test_markers_at_the_detection_floor(code):
@@ -252,7 +407,12 @@ def test_other_program_runs_from_start_to_end_on_synthetic_files(code, tmp_path)
         handle.write("\t".join(['"ID_REF"', *(f'"{name}"' for name in arrays)]) + "\n")
         values.to_csv(handle, sep="\t", header=False)
         handle.write("!series_matrix_table_end\n")
-    tables = other.analyze(tmp_path, data, field, {"healthy difference, GSE66407": 0.5}, config)
+    with only_bound_files(code["run"]):
+        other.check_environment()
+        other.settings()
+        assert len(other.field_statistics()) > 10_000
+        Data(tmp_path, False)
+        tables = other.analyze(tmp_path, data, field, {"healthy difference, GSE66407": 0.5}, config)
     h2 = tables["h2_enrichment"].set_index("set")
     assert h2.loc["delay after resection (GSE37175)", "p_adjusted"] < 0.001 < 0.01 < h2.loc["resection against biopsy (PMC4294341)", "p_adjusted"]
     assert tables["bias_delay_units"]["delay_units_needed"].iloc[0] == pytest.approx(3, abs=0.1)
@@ -292,7 +452,14 @@ def test_delay_profile_is_read_from_the_series_format(code, tmp_path):
 def test_complete_program_recovers_a_known_answer(code):
     """Synthetic files in the real formats, all of the shift explained by position; a smaller background keeps it short."""
     config = yaml.safe_load((FOLDER / "config.yaml").read_text(encoding="utf-8"))
-    row = code["dry_run"].one_case("all", 1.0, 0.05, 1.0, "explained", 11, background=1200)
+    people = [f"R{i}" for i in range(1, 15)]
+    reply = pd.DataFrame({"patient": people, "neoadjuvant": "no", "tumor_height_cm": ""})
+    with only_bound_files(code["run"]):
+        code["run"].check_environment()
+        code["run"].check_older_freeze()
+        row = code["dry_run"].one_case("all", 1.0, 0.05, 1.0, "explained", seed=11, background=1200, reply=reply)
+    assert row["raw_outcome"] == "explained" and 0.9 < row["raw_tumor_ratio"] < 1.1
+    assert row["roles"].count("sensitivity from the authors' reply: patients without neoadjuvant treatment") == 1
     assert row["as_expected"] and row["interval_holds_truth"] and row["units_comparable"]
     assert row["percent_explained"] == pytest.approx(100, abs=12)
     assert set(row["tests"].split("; ")) < set(config["secondary_family"]) and "marker HOXD10, GSE66407" in row["tests"]
@@ -302,7 +469,9 @@ def test_complete_program_recovers_a_known_answer(code):
 
 def test_stored_dry_run_and_simulation(code):
     dry = pd.read_csv(RESULTS / "synthetic_dry_run.csv")
-    assert len(dry) == 6 and dry["as_expected"].all()
+    assert len(dry) == 8 and dry["as_expected"].all()
+    last = dry.iloc[-1]                                                                 # compressed only by the processing of the deposited values
+    assert (last["final_outcome"], last["raw_outcome"], last["overall_outcome"]) == ("not explained", "explained", "inconclusive")
     stored = pd.read_csv(RESULTS / "decision_probabilities.csv")
     assert np.allclose(stored[code["simulate"].OUTCOMES].sum(axis=1), 1, atol=0.003)
     config = yaml.safe_load((FOLDER / "config.yaml").read_text(encoding="utf-8"))
@@ -322,14 +491,23 @@ def test_stored_dry_run_and_simulation(code):
 def test_protocol_text_matches_the_stored_results():
     text = (ROOT / "docs/PROTOCOL_V2.md").read_text(encoding="utf-8")
     table = pd.read_csv(RESULTS / "decision_probabilities.csv")
-    table = table[table["near_far_shift"].str.startswith("fixed") & table["margin"].str.startswith("half") & table["percent_truly_explained"].ge(0)]
-    names = ["explained", "partly explained", "not explained", "inconclusive"]
+    table = table[table["near_far_shift"].str.startswith("fixed") & table["margin"].str.startswith("half") & table["percent_truly_explained"].ne(-50)]
+    names = ["over-explained", "explained", "partly explained", "not explained", "inconclusive"]
     for _, row in table.iterrows():
         cells = [f"**{100 * row[n]:.0f}%**" if row["most_likely"] == n else f"{100 * row[n]:.0f}%" for n in names]
-        assert f"| {row['dataset']} | {row['spread']} | {row['percent_truly_explained']}% | {' | '.join(cells)} |" in text
+        assert f"| {row['dataset']} | {row['spread']} | {row['healthy_difference']:+.3f} ({row['percent_truly_explained']}%) | {' | '.join(cells)} |" in text
     for row in pd.read_csv(RESULTS / "synthetic_dry_run.csv").itertuples():
-        assert f"| {row.residual:+.3f} ({row.residual_low:+.3f} to {row.residual_high:+.3f}) | {row.tumor_ratio:.2f} | {row.overall_outcome} |" in text
+        assert f"| {row.residual:+.3f} ({row.residual_low:+.3f} to {row.residual_high:+.3f}) | {row.tumor_ratio:.2f} | {row.final_outcome} | {row.raw_outcome} | {row.overall_outcome} |" in text
     primary = table[table["dataset"].str.contains("primary")]
+    falling = primary[primary["percent_truly_explained"].lt(0)]
+    assert len(falling) == 6 and falling["most_likely"].eq("not explained").all()
+    middle = falling[falling["spread"].eq("middle")].set_index("healthy_difference")["not explained"]
+    assert (round(100 * middle[-0.010]), round(100 * middle[-0.019])) == (83, 98)
+    assert all(part in text for part in ("-0.010 gives \"not explained\" in 83%", "-0.019 in 98%"))
+    assert "83%" in (ROOT / "docs/STATE.md").read_text(encoding="utf-8")
+    inflation = pd.read_csv(RESULTS / "anchor_inflation.csv").iloc[0]
+    assert f"{inflation['same_half']:.3f} in the selecting half and {inflation['other_half']:.3f} in the other" in text and "1.019" in text
+    primary = primary[primary["percent_truly_explained"].ge(0)]
     unclear = primary[primary["most_likely"].eq("inconclusive")]["inconclusive"]
     assert len(unclear) == 6 and (round(100 * unclear.min()), round(100 * unclear.max())) == (64, 98) and "64 to 98%" in text
     middle = pd.read_csv(RESULTS / "required_healthy_difference.csv").set_index(["dataset", "spread"]).loc[("GSE66407 (primary)", "middle")]
@@ -341,11 +519,11 @@ def test_protocol_text_matches_the_stored_results():
         assert f"{row['mean_difference']:+.3f} ({row['ci_low']:.3f} to {row['ci_high']:.3f}), with {share}%" in text and round(100 * row["coverage"]) == share
 
 
-def test_protocol_is_marked_as_a_draft_until_it_is_frozen():
+def test_no_result_exists_before_the_registration():
     text = (ROOT / "docs/PROTOCOL_V2.md").read_text(encoding="utf-8")
-    if not (RESULTS / "FREEZE.json").exists():
-        assert text.startswith("# Protocol v2 (DRAFT, NOT FROZEN)")
+    assert "only if `results/protocol_v2/FREEZE.json` exists" in text
+    if not all((RESULTS / name).exists() for name in ("FREEZE.json", "REGISTRATION.txt", "OPENED.json")):
         assert not any((RESULTS / name).exists() for name in ("h1_residual.csv", "h1_people.csv", "marker_direction.csv", "h2_enrichment.csv"))
-    for word in ("Explained.", "Partly explained.", "Not explained.", "Inconclusive."):      # one prepared sentence for each outcome
+    for word in ("Over-explained.", "Explained.", "Partly explained.", "Not explained.", "Inconclusive."):      # one prepared sentence for each outcome
         assert f'**{word}** "' in text
     assert "not** a confirmation of H3" in text and "F13" in text and "**Post hoc.**" in text

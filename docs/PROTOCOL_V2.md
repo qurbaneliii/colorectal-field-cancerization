@@ -1,13 +1,14 @@
-# Protocol v2 (DRAFT, NOT FROZEN)
+# Protocol v2
 
-Status: draft of 1 January 2027, waiting for the owner. No expression value of a new dataset was opened to write it. The programs refuse to
-run on real data until `results/protocol_v2/FREEZE.json` exists. Title and thesis of the manuscript stay unchanged.
+Status: approved by the owner on 1 January 2027, with the corrections in [PROTOCOL_V2_DEVIATIONS.md](PROTOCOL_V2_DEVIATIONS.md). It is frozen
+only if `results/protocol_v2/FREEZE.json` exists. No expression value of a new dataset was opened to write it. The programs refuse real data
+without that file and without the link to the public registration. Title and thesis of the manuscript stay unchanged.
 
 **In one sentence:** we estimate how much of the near-minus-far tumor shift in GSE90627 remains after subtracting the difference between healthy
 rectum and healthy sigmoid, measured with the same score.
 
-**This is estimation, not a test.** With the number of people available, "inconclusive" is the most likely outcome of the primary analysis at the
-middle and high spread (section 6).
+**This is estimation, not a test.** At the middle and high spread, "inconclusive" is the most likely outcome of the primary analysis if position explains 0 to
+100% of the shift. If the score falls toward the rectum, as F1 suggests, "not explained" is the most likely outcome (section 6).
 
 Code: [`experiments/protocol_v2`](../experiments/protocol_v2). Settings: [`config.yaml`](../experiments/protocol_v2/config.yaml). Simulated and synthetic
 results: [`results/protocol_v2`](../results/protocol_v2).
@@ -51,6 +52,19 @@ Chosen from records and papers, before any expression value was opened.
   1. *Known change.* Every score gene is moved by 0.5 log2 in its own direction. The score must respond 0.80 to 1.25 times as strongly.
   2. *Real contrast.* Tumor minus normal mucosa on the same platform: GSE44076 for HG-U219, TCGA COAD and READ for RNA-seq. The ratio must lie between 0.67
      and 1.5. The first check cannot see an array that compresses real differences; the dry run shows that the second one can.
+- **The HG-U219 anchor may be inflated.** The score genes were selected on tumor against adjacent mucosa in GSE44076, and the anchor comes from the same 98
+  patients. To estimate this, the 200 genes were selected again in 500 random halves of these patients: the difference was 0.320 in the selecting half and 0.314 in the other, a factor of
+  **1.019** ([`anchor_inflation.csv`](../results/protocol_v2/anchor_inflation.csv)). The GSE44076 anchor is divided by 1.019 before the check and before any
+  rescaling. Both ratios are reported. The halves show only the part that comes from chance. Genes that suit this cohort, laboratory or platform
+  favor both halves alike, so the true inflation can be larger.
+- **The anchor tests the platform, not the processing.** GSE44076 was processed with RMA in R and the probe sets of the manufacturer. GSE66407 was processed with RMA in Affymetrix
+  Power Tools and probe sets regrouped by Ensembl gene, together with arrays of patients with bowel inflammation.
+- **Fixed sensitivity analysis for that.** The raw arrays of both are processed by one program ([`arrays.py`](../experiments/protocol_v2/arrays.py)): RMA, manufacturer probe sets, the same gene
+  table, only the 43 and 196 arrays that are used here. The residual and both scale checks are calculated again. On the 246 arrays of GSE44076, which are open already, the program agrees with
+  the authors' values (median difference 0.008 log2, correlation 0.99998). If the raw arrays and the deposited values give opposite outcomes, the overall outcome is
+  "inconclusive" (section 6). Any other difference in the outcome is stated in the abstract.
+- **The RNA-seq anchor is bulk tissue.** TCGA measured whole tumor and mucosa, while SRP068609 is separated epithelium. For SRP068609 the check covers the method,
+  not this difference in tissue.
 - **If a check fails:** the healthy difference is also rescaled by the ratio of the real contrast. The outcome counts only if both versions agree.
   Otherwise it is "inconclusive", and no percent is given.
 - **Tipping points.** The primary analysis is repeated with the healthy difference multiplied by 0.5 to 2.
@@ -72,8 +86,8 @@ The height of the tumor is unknown. The far samples lie 6 to 30 cm from the tumo
 All three are reported side by side. Sigmoid is primary because more than half of the far samples lie above the rectum once the tumors sit at 5 cm or higher. This choice uses
 distances only. The heights themselves stay unknown, so the choice is an assumption.
 
-Sensitivity analyses: (a) the healthy difference shrinks in proportion to distance, factor 0.60, from the recorded distances and the 21.5 cm between the two
-biopsies in SRP068609; (b) only the nine patients whose far sample lies above 15 cm at any tumor height; (c) the shift against distance. An increase
+Sensitivity analyses: (a) the healthy difference shrinks in proportion to distance, mean factor 0.56: (distance - 1 cm) / 21.5 cm, at most 1, because the near
+sample lies 1 cm from the tumor and the two biopsies in SRP068609 are 21.5 cm apart; (b) only the nine patients whose far sample lies above 15 cm at any tumor height; (c) the shift against distance. An increase
 with distance fits position and a field effect alike, so (c) cannot tell them apart.
 
 No open dataset separates lower from upper rectum. The healthy rectum of SRP068609 is middle to upper rectum (10 to 12 cm). Near a low tumor the
@@ -86,6 +100,7 @@ true position effect could be larger or smaller than any estimate here.
 
 SRP068609 is a crossover trial of lignan and placebo. Both sites of a visit share period and treatment, so these cancel in the difference if they
 act alike on both sites. Two analyses check that: placebo visits only (17 people) and first visits only (17 people).
+With fewer than five people a comparison gets no interval, and its outcome is "inconclusive".
 RNA-seq samples with less than one million counted reads are left out before pairing. In GSE66407 person 6 has two rectal arrays (averaged), and the biopsy
 numbers of person 53 are out of order (kept; one analysis without). Where sex genes disagree within a person, one analysis leaves that person out.
 
@@ -94,12 +109,14 @@ Checked in this order, with 95% intervals. Margin: 0.0175.
 
 | Outcome | Rule |
 |---|---|
+| Over-explained | The whole interval of the residual lies below zero: position predicts more than was observed. Never reported simply as "explained" |
 | Not explained | The whole interval of the residual lies above the margin: more than half of the shift remains |
 | Partly explained | The intervals of the residual and of the healthy difference both lie above zero |
 | Explained | The whole interval of the residual lies below the margin: less than half remains |
 | Inconclusive | Everything else |
 
-"Explained" therefore means that position could account for more than half of the shift, not for all of it.
+"Explained" therefore means that position could account for more than half of the shift, not for all of it. "Over-explained" is a warning about the
+comparison: the far samples may have been lower than assumed, the datasets may not be comparable, or something else lowers the score near the tumor.
 
 **Why this margin.** It is half of the known shift, so it answers "most of it or not". It also matches the known difference between healthy left and right
 colon (0.019), and it is 6% of the distance between tumor and normal mucosa (0.313). It was chosen with knowledge of the shift, but without
@@ -109,62 +126,91 @@ knowledge of any sigmoid-rectum difference. A third and two thirds of the shift 
 ([`decision_probabilities.csv`](../results/protocol_v2/decision_probabilities.csv)). The spread is unknown until the data are opened; the three values come from published studies
 and our own data.
 
-| Healthy data | Spread | Position truly explains | Explained | Partly | Not explained | Inconclusive |
-|---|---|---|---|---|---|---|
-| GSE66407 (primary) | low | 0% | 0% | 3% | **56%** | 42% |
-| GSE66407 (primary) | low | 50% | 0% | **52%** | 0% | 48% |
-| GSE66407 (primary) | low | 100% | **55%** | 0% | 0% | 45% |
-| GSE66407 (primary) | middle | 0% | 0% | 2% | 35% | **64%** |
-| GSE66407 (primary) | middle | 50% | 0% | 8% | 0% | **91%** |
-| GSE66407 (primary) | middle | 100% | 34% | 0% | 0% | **66%** |
-| GSE66407 (primary) | high | 0% | 0% | 0% | 22% | **78%** |
-| GSE66407 (primary) | high | 50% | 1% | 0% | 1% | **98%** |
-| GSE66407 (primary) | high | 100% | 21% | 0% | 0% | **79%** |
-| SRP068609 (replication) | low | 0% | 0% | 3% | **61%** | 36% |
-| SRP068609 (replication) | low | 50% | 0% | **59%** | 0% | 41% |
-| SRP068609 (replication) | low | 100% | **60%** | 0% | 0% | 40% |
-| SRP068609 (replication) | middle | 0% | 0% | 2% | 39% | **59%** |
-| SRP068609 (replication) | middle | 50% | 0% | 15% | 0% | **85%** |
-| SRP068609 (replication) | middle | 100% | 38% | 0% | 0% | **62%** |
-| SRP068609 (replication) | high | 0% | 0% | 0% | 24% | **76%** |
-| SRP068609 (replication) | high | 50% | 1% | 0% | 1% | **98%** |
-| SRP068609 (replication) | high | 100% | 24% | 0% | 0% | **76%** |
-| GSE66407 and SRP068609, average | low | 0% | 0% | 3% | **74%** | 24% |
-| GSE66407 and SRP068609, average | low | 50% | 0% | **74%** | 0% | 26% |
-| GSE66407 and SRP068609, average | low | 100% | **73%** | 0% | 0% | 27% |
-| GSE66407 and SRP068609, average | middle | 0% | 0% | 2% | **52%** | 45% |
-| GSE66407 and SRP068609, average | middle | 50% | 0% | 45% | 0% | **55%** |
-| GSE66407 and SRP068609, average | middle | 100% | **50%** | 0% | 0% | 50% |
-| GSE66407 and SRP068609, average | high | 0% | 0% | 1% | 35% | **64%** |
-| GSE66407 and SRP068609, average | high | 50% | 0% | 6% | 0% | **94%** |
-| GSE66407 and SRP068609, average | high | 100% | 34% | 0% | 0% | **66%** |
-| GSE319878 (left colon) | low | 0% | 0% | 2% | **87%** | 11% |
-| GSE319878 (left colon) | low | 50% | 0% | **86%** | 0% | 14% |
-| GSE319878 (left colon) | low | 100% | **86%** | 0% | 0% | 14% |
-| GSE319878 (left colon) | middle | 0% | 0% | 2% | **66%** | 32% |
-| GSE319878 (left colon) | middle | 50% | 0% | **66%** | 0% | 34% |
-| GSE319878 (left colon) | middle | 100% | **65%** | 0% | 0% | 35% |
-| GSE319878 (left colon) | high | 0% | 0% | 2% | 48% | **50%** |
-| GSE319878 (left colon) | high | 50% | 0% | 36% | 0% | **64%** |
-| GSE319878 (left colon) | high | 100% | 46% | 0% | 0% | **54%** |
+| Healthy data | Spread | True healthy difference (share of the shift) | Over-explained | Explained | Partly | Not explained | Inconclusive |
+|---|---|---|---|---|---|---|---|
+| GSE66407 (primary) | low | -0.019 (-54%) | 0% | 0% | 0% | **100%** | 0% |
+| GSE66407 (primary) | low | -0.010 (-28%) | 0% | 0% | 0% | **99%** | 1% |
+| GSE66407 (primary) | low | +0.000 (0%) | 0% | 0% | 3% | **56%** | 42% |
+| GSE66407 (primary) | low | +0.018 (50%) | 0% | 0% | **52%** | 0% | 48% |
+| GSE66407 (primary) | low | +0.035 (100%) | 0% | **55%** | 0% | 0% | 45% |
+| GSE66407 (primary) | middle | -0.019 (-54%) | 0% | 0% | 0% | **98%** | 2% |
+| GSE66407 (primary) | middle | -0.010 (-28%) | 0% | 0% | 0% | **83%** | 17% |
+| GSE66407 (primary) | middle | +0.000 (0%) | 0% | 0% | 2% | 35% | **64%** |
+| GSE66407 (primary) | middle | +0.018 (50%) | 0% | 0% | 8% | 0% | **91%** |
+| GSE66407 (primary) | middle | +0.035 (100%) | 0% | 34% | 0% | 0% | **66%** |
+| GSE66407 (primary) | high | -0.019 (-54%) | 0% | 0% | 0% | **80%** | 20% |
+| GSE66407 (primary) | high | -0.010 (-28%) | 0% | 0% | 0% | **53%** | 47% |
+| GSE66407 (primary) | high | +0.000 (0%) | 0% | 0% | 0% | 22% | **78%** |
+| GSE66407 (primary) | high | +0.018 (50%) | 0% | 1% | 0% | 1% | **98%** |
+| GSE66407 (primary) | high | +0.035 (100%) | 1% | 20% | 0% | 0% | **79%** |
+| SRP068609 (replication) | low | -0.019 (-54%) | 0% | 0% | 0% | **100%** | 0% |
+| SRP068609 (replication) | low | -0.010 (-28%) | 0% | 0% | 0% | **100%** | 0% |
+| SRP068609 (replication) | low | +0.000 (0%) | 0% | 0% | 3% | **61%** | 36% |
+| SRP068609 (replication) | low | +0.018 (50%) | 0% | 0% | **59%** | 0% | 41% |
+| SRP068609 (replication) | low | +0.035 (100%) | 0% | **60%** | 0% | 0% | 40% |
+| SRP068609 (replication) | middle | -0.019 (-54%) | 0% | 0% | 0% | **99%** | 1% |
+| SRP068609 (replication) | middle | -0.010 (-28%) | 0% | 0% | 0% | **88%** | 12% |
+| SRP068609 (replication) | middle | +0.000 (0%) | 0% | 0% | 2% | 39% | **59%** |
+| SRP068609 (replication) | middle | +0.018 (50%) | 0% | 0% | 15% | 0% | **85%** |
+| SRP068609 (replication) | middle | +0.035 (100%) | 0% | 38% | 0% | 0% | **62%** |
+| SRP068609 (replication) | high | -0.019 (-54%) | 0% | 0% | 0% | **87%** | 13% |
+| SRP068609 (replication) | high | -0.010 (-28%) | 0% | 0% | 0% | **61%** | 39% |
+| SRP068609 (replication) | high | +0.000 (0%) | 0% | 0% | 0% | 24% | **76%** |
+| SRP068609 (replication) | high | +0.018 (50%) | 0% | 1% | 0% | 1% | **98%** |
+| SRP068609 (replication) | high | +0.035 (100%) | 1% | 23% | 0% | 0% | **76%** |
+| GSE66407 and SRP068609, average | low | -0.019 (-54%) | 0% | 0% | 0% | **100%** | 0% |
+| GSE66407 and SRP068609, average | low | -0.010 (-28%) | 0% | 0% | 0% | **100%** | 0% |
+| GSE66407 and SRP068609, average | low | +0.000 (0%) | 0% | 0% | 3% | **74%** | 24% |
+| GSE66407 and SRP068609, average | low | +0.018 (50%) | 0% | 0% | **74%** | 0% | 26% |
+| GSE66407 and SRP068609, average | low | +0.035 (100%) | 0% | **73%** | 0% | 0% | 27% |
+| GSE66407 and SRP068609, average | middle | -0.019 (-54%) | 0% | 0% | 0% | **100%** | 0% |
+| GSE66407 and SRP068609, average | middle | -0.010 (-28%) | 0% | 0% | 0% | **98%** | 2% |
+| GSE66407 and SRP068609, average | middle | +0.000 (0%) | 0% | 0% | 2% | **52%** | 45% |
+| GSE66407 and SRP068609, average | middle | +0.018 (50%) | 0% | 0% | 45% | 0% | **55%** |
+| GSE66407 and SRP068609, average | middle | +0.035 (100%) | 0% | **50%** | 0% | 0% | 50% |
+| GSE66407 and SRP068609, average | high | -0.019 (-54%) | 0% | 0% | 0% | **98%** | 2% |
+| GSE66407 and SRP068609, average | high | -0.010 (-28%) | 0% | 0% | 0% | **83%** | 17% |
+| GSE66407 and SRP068609, average | high | +0.000 (0%) | 0% | 0% | 1% | 35% | **64%** |
+| GSE66407 and SRP068609, average | high | +0.018 (50%) | 0% | 0% | 6% | 0% | **94%** |
+| GSE66407 and SRP068609, average | high | +0.035 (100%) | 0% | 34% | 0% | 0% | **66%** |
+| GSE319878 (left colon) | low | -0.019 (-54%) | 0% | 0% | 0% | **100%** | 0% |
+| GSE319878 (left colon) | low | -0.010 (-28%) | 0% | 0% | 0% | **100%** | 0% |
+| GSE319878 (left colon) | low | +0.000 (0%) | 0% | 0% | 2% | **87%** | 11% |
+| GSE319878 (left colon) | low | +0.018 (50%) | 0% | 0% | **86%** | 0% | 14% |
+| GSE319878 (left colon) | low | +0.035 (100%) | 0% | **86%** | 0% | 0% | 14% |
+| GSE319878 (left colon) | middle | -0.019 (-54%) | 0% | 0% | 0% | **100%** | 0% |
+| GSE319878 (left colon) | middle | -0.010 (-28%) | 0% | 0% | 0% | **100%** | 0% |
+| GSE319878 (left colon) | middle | +0.000 (0%) | 0% | 0% | 2% | **66%** | 32% |
+| GSE319878 (left colon) | middle | +0.018 (50%) | 0% | 0% | **66%** | 0% | 34% |
+| GSE319878 (left colon) | middle | +0.035 (100%) | 0% | **65%** | 0% | 0% | 35% |
+| GSE319878 (left colon) | high | -0.019 (-54%) | 0% | 0% | 0% | **100%** | 0% |
+| GSE319878 (left colon) | high | -0.010 (-28%) | 0% | 0% | 0% | **96%** | 4% |
+| GSE319878 (left colon) | high | +0.000 (0%) | 0% | 0% | 2% | 48% | **50%** |
+| GSE319878 (left colon) | high | +0.018 (50%) | 0% | 0% | 36% | 0% | **64%** |
+| GSE319878 (left colon) | high | +0.035 (100%) | 0% | 46% | 0% | 0% | **54%** |
 
-- **Primary analysis:** "inconclusive" is the most likely outcome in six of the nine cells, with 64 to 98%. H1 is therefore reported as an estimate with its
+The differences of -0.010 and -0.019 stand for a score that falls toward the rectum; -0.019 is the known difference between healthy left and right colon (F1).
+
+- **Primary analysis, position explains 0 to 100%:** "inconclusive" is the most likely outcome at the middle and high spread, with 64 to 98%.
+- **Primary analysis, score falls toward the rectum:** "not explained" is the most likely outcome at every spread. At the middle spread a true difference of
+  -0.010 gives "not explained" in 83% of studies and -0.019 in 98%.
+- H1 is therefore reported as an estimate with its
   interval. The label is added, but the abstract leads with the numbers.
 - "Partly explained" is almost out of reach for the primary analysis unless the spread is low.
 - The shift is known, so each outcome belongs to a range of the healthy difference
   ([`required_healthy_difference.csv`](../results/protocol_v2/required_healthy_difference.csv)). At the middle spread the primary analysis says "not explained" at -0.003 or
-  less, and "explained" only at +0.038 or more, **which is more than the shift itself**.
+  less, "explained" only at +0.038 or more, **which is more than the shift itself**, and "over-explained" at +0.056 or more.
 
-**When the two healthy studies disagree.** The primary result counts. If one study says "explained" and the other "not explained", the overall outcome is
-"inconclusive".
+**When analyses disagree.** The primary result counts. If the second healthy study, or the analysis from raw arrays, says the opposite, the overall
+outcome is "inconclusive". Opposite means "not explained" on one side and "explained" or "over-explained" on the other.
 
 ## 7. What we already know (G)
 This protocol is not blind. The main cohorts were analyzed before, so **every test here is post hoc**.
 
 - F1: the score is lower in healthy left than right colon (-0.019, 10 of 10 people). GSE315715: near adenomas the score tends to be lower in rectum than in
   colon (AUC 0.30, 0.06 to 0.59). Both suggest that the score **falls** toward the rectum, while it rises toward the tumor.
-- **"Not explained" is therefore partly expected.** If the score falls by half of the shift, the rule gives "not explained" in 97% of simulated studies at the
-  middle spread. Such a result repeats what is known. It is **not** a confirmation of H3.
+- **"Not explained" is therefore partly expected.** If the score falls toward the rectum by 0.010 or 0.019, the rule gives it in 83% or 98% of simulated
+  studies at the middle spread. Such a result repeats what is known. It is **not** a confirmation of H3.
 - F2: near and far labels and probes are correct. HOXD10 and HOXD13 rise toward the tumor, HOXB13 little, PRAC1 not at all.
 - F3, F10, F12: the marker-adjusted shift depends on one patient in GSE97689 and is not resolved in GSE90627.
 - Stress genes and genes of sampling depth also rise toward the tumor in GSE90627 (section 8).
@@ -182,7 +228,7 @@ Listed before the result is known. A residual would not choose between them, and
 
 | Explanation | What the public records say | What we can do |
 |---|---|---|
-| **Neoadjuvant treatment** (F31) | The GEO record, the paper and its supplement of GSE90627 do not mention it. Radiotherapy is common before rectal surgery and would act most near the tumor | Describe the 12 stage I patients alone; they rarely get it. This cannot exclude it. Authors are contacted only if the owner agrees |
+| **Neoadjuvant treatment** (F31) | The GEO record, the paper and its supplement of GSE90627 do not mention it. Radiotherapy is common before rectal surgery and would act most near the tumor | Describe the 12 stage I patients alone. This cannot exclude it: the paper does not say whether the stage is pathological or clinical. If it is pathological, tumors downstaged by treatment may be in this group. The stages are also uncertain: Table 1 counts 15 patients in stage I and II, the supplement 21. The owner asks the authors (section 11) |
 | Stray tumor cells in the near sample | Near is 1 cm from the tumor. The score rises by 0.021 between 5 cm and 1 cm (F13), which stray cells, position or a field effect could all cause | Nothing decisive |
 | Ischemia | Both samples come from one resection, so the delay is similar, but the blood supply may differ. **Stored:** stress genes rise toward the tumor as well, +0.036 (0.013 to 0.060), with 75% of them measured | Stated next to the residual |
 | Inflammation around the tumor | Not recorded | Nothing decisive |
@@ -211,10 +257,8 @@ for HOXD8, HOXD9 and HOXD12 (described).
   (GSE37175). Reported whatever it shows.
 - **Biopsy against resection:** ten genes with a published direction (PMC4294341, PMC4519187). Ten genes give little power, and the biopsy was already taken under
   anesthesia. A weak result is no evidence of absence.
-- **Anesthesia:** only if the owner supplies Supplementary Table 6 of reference 5. The check for collinearity is done, and the answer is **mostly yes**. All
-  298 stripped samples come from surgery and all 126 biopsies from the rectum; the authors name site, method and cancer status as collinear. With 342 of 424 people under
-  anesthesia, only about 44 biopsies with it can be compared with 82 without (INFERRED). The list would therefore be called "anesthesia and surgery together",
-  and no claim on anesthesia alone is made. It would be an eleventh test, added to the Holm family before the freeze.
+- **Anesthesia is left out** (decision of the owner). The gene list of reference 5 cannot separate it from surgery: all 298 stripped samples come from surgery and all 126
+  biopsies from the rectum, and the authors name site, method and cancer status as collinear (F29). The manuscript makes no claim on anesthesia.
 - **Enrichment is not causation.** It shows that genes overlap, not that procurement caused the difference. Storage time (F30) cannot be tested.
 - **Bias analysis.** How many times the measured delay effect would be needed to produce the GSE44076 difference, and the largest share of it that delay could match. The
   true procurement effect cannot be identified from these data.
@@ -228,11 +272,25 @@ for HOXD8, HOXD9 and HOXD12 (described).
   P = 1, so the family does not shrink.
 - Everything else is described with intervals and without P values.
 - Changes after the freeze go to [PROTOCOL_V2_DEVIATIONS.md](PROTOCOL_V2_DEVIATIONS.md) with date, reason and what was known. The planned result is always reported as well.
-- Files hashed at the freeze: this protocol, everything in `experiments/protocol_v2`, the older programs it uses, and every downloaded data file before it is
-  opened. The programs stop if a file is missing from that list, is not expected, or has changed.
+- **Files hashed at the freeze:** this protocol, everything in `experiments/protocol_v2`, the older programs it uses, every other repository file that a program reads, the list of package
+  versions, and every downloaded data file before it is opened. A test fails if a program reads a file that is not on the list. The programs stop if a file is missing from the list, is not expected or has
+  changed, if the Phase IV freeze no longer holds, or if a package has another version. Packed data files are compared by their content, because GEO packs them again from time to time.
+- The first run on real data writes its time, the registration link and the hashes to `results/protocol_v2/OPENED.json`.
+
+**Reply from the authors of GSE90627.** The owner asks them about treatment, tumor height and stage. We do not wait for a reply, and the primary analysis does not change either way.
+- *Before the data are opened*, a reply may add **one** sensitivity analysis, the first of these that it allows:
+  1. Treatment is given for each patient: the primary analysis with the patients who had no treatment before surgery.
+  2. Otherwise, tumor height is given for each patient: the primary analysis with the patients whose far sample lies above 15 cm (height plus distance).
+
+  With fewer than 10 patients the reply is described without this analysis. Information about the stage alone changes the text only. The reply goes into
+  [`gse90627_reply.csv`](../experiments/protocol_v2/gse90627_reply.csv), which is empty at the freeze, and `freeze.py reply` records its hash once.
+- *After the data are opened*, using a reply is a deviation and is logged as one.
 
 ## 12. Conclusion sentences written in advance (L)
-Brackets are filled with the results. All four hold only if the distant samples came from the sigmoid, and the abstract says so. In every case the next sentence gives the replication, the average and the other two scenarios.
+Brackets are filled with the results. All five hold only if the distant samples came from the sigmoid, and the abstract says so. In every case the next sentence gives the replication, the average and the other two scenarios.
+
+**Over-explained.** "The difference between healthy rectum and sigmoid was [x] (95% CI), larger than the near-tumor shift of [s], so that the residual was [r] (95% CI), below zero; if the distant samples came
+from the sigmoid, bowel position predicts more than was observed, which gives no support for a tumor-related increase but also questions whether the two sets of samples are comparable."
 
 **Explained.** "The score difference between healthy rectum and sigmoid was [x] (95% CI), so that [r] (95% CI) of the near-tumor shift of [s] remained; if the distant
 samples came from the sigmoid, bowel position could account for more than half of this shift, and these data give no support for a tumor-related gradient of that size."
@@ -247,41 +305,37 @@ inside the rectum were not measured."
 **Inconclusive.** "The difference between healthy rectum and sigmoid was [x] (95% CI) and left [r] (95% CI) of the near-tumor shift of [s]; with [n] people without cancer this estimate is too
 imprecise to say whether bowel position accounts for the shift."
 
+If the analysis from raw arrays gives another outcome, this sentence follows: "The result depended on how the arrays were processed: from the raw arrays the residual was [r] (95% CI)."
+
 If the healthy difference clearly has the opposite sign, the sentence for "not explained" starts with: "The score was lower, not higher, in healthy rectum than in sigmoid, [x] (95% CI), ..."
 
 **Consequences for the thesis, decided by the owner at the gate of Phase 4:**
 - Healthy difference clearly of the opposite sign: withdraw "position explains the gradient". The cause is unresolved, which is not proof of cancer.
 - Explained: the position argument can stay, now with this evidence.
+- Over-explained: the position argument is not strengthened. The likely reasons are named, and the comparison is called doubtful.
 - Partly explained or inconclusive: say exactly that. The claims that the audit found unsupported are withdrawn in any case.
 
 ## 13. Tests on synthetic data
 [`dry_run.py`](../experiments/protocol_v2/dry_run.py) writes files in the real formats with a known answer and runs the whole H1 program
 ([`synthetic_dry_run.csv`](../results/protocol_v2/synthetic_dry_run.csv)).
 
-| Case | True residual | Estimate (95% CI) | Tumor check | Outcome |
-|---|---|---|---|---|
-| Position explains nothing | +0.035 | +0.034 (+0.031 to +0.037) | 1.02 | not explained |
-| Position explains half | +0.018 | +0.019 (+0.015 to +0.024) | 1.01 | partly explained |
-| Position explains all | +0.000 | +0.001 (-0.002 to +0.005) | 1.03 | explained |
-| Score falls toward the rectum | +0.057 | +0.058 (+0.054 to +0.062) | 1.04 | not explained |
-| Position explains all, HG-U219 halves every change | +0.000 | +0.021 (+0.018 to +0.024) | 0.54 | inconclusive |
-| All, with the middle published spread | +0.000 | -0.005 (-0.022 to +0.013) | 1.06 | explained |
+| Case | True residual | Estimate (95% CI) | Tumor check | Outcome | From raw arrays | Overall |
+|---|---|---|---|---|---|---|
+| Position explains nothing | +0.035 | +0.034 (+0.031 to +0.037) | 1.00 | not explained | not explained | not explained |
+| Position explains half | +0.018 | +0.019 (+0.015 to +0.024) | 0.99 | partly explained | partly explained | partly explained |
+| Position explains all | +0.000 | +0.001 (-0.002 to +0.005) | 1.01 | explained | explained | explained |
+| Score falls toward the rectum | +0.057 | +0.058 (+0.054 to +0.062) | 1.02 | not explained | not explained | not explained |
+| Position explains all, HG-U219 halves every change | +0.000 | +0.021 (+0.018 to +0.024) | 0.53 | inconclusive | inconclusive | inconclusive |
+| All, with the middle published spread | +0.000 | -0.005 (-0.022 to +0.013) | 1.04 | explained | explained | explained |
+| Position predicts more than the shift | -0.023 | -0.021 (-0.025 to -0.017) | 1.02 | over-explained | over-explained | over-explained |
+| Position explains all; only the deposited GSE66407 values are compressed | +0.000 | +0.025 (+0.021 to +0.028) | 1.02 | not explained | explained | inconclusive |
 
-The fifth case shows why the second scale check is needed: compression would have turned "explained" into "not explained". In the sixth case the spread is realistic; the
+The last case shows why the raw arrays are processed again: the deposited values alone would have given a wrong "not explained". The fifth case shows why the second scale check is needed: compression would have turned "explained" into "not explained". In the sixth case the spread is realistic; the
 correct label is then partly luck, as section 6 shows.
 
 The program for H2, robustness, bias and classifier also runs from start to end on synthetic files (`tests/test_protocol_v2.py`). It finds a planted delay effect of the
 right size and calls no random set significant. There the stored statistics of GSE44076 were replaced by random numbers, so no real H2 result exists yet.
 
 ## 14. Public registration
-Recommended: a registration on OSF after the owner's approval and before Phase 4. It costs nothing, gives a date that we cannot change, and can be kept private for a time.
-It must say that the near-far shift was known and that the analysis is post hoc. Only the owner can submit it.
-
-| OSF question | Answer |
-|---|---|
-| Hypotheses | Section 1; H1 as estimation |
-| Existing data | Yes. Part already analyzed (sections 2 and 7) |
-| Sample size | Fixed by public data (section 2) |
-| Analysis plan, inference criteria | Sections 3 to 6, 9 to 11 |
-| Data exclusion, missing data | Sections 3 and 5 |
-| Other | Sections 7, 8 and 12 |
+The protocol is registered on OSF after the freeze and before any data are opened, with the template "Secondary Data Preregistration". The registration says that the near-far
+shift was known and that the analysis is post hoc. Only the owner can submit it. The programs need its link in `results/protocol_v2/REGISTRATION.txt`.
