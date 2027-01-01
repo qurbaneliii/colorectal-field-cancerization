@@ -2,8 +2,8 @@
 
 Read this first in every session, then [FINDINGS.md](FINDINGS.md).
 
-**Phase:** 2 (literature and data). **Updated:** 1 January 2027.
-**Verdict:** not ready for submission. F1-F5 are open, the audit added F10-F25, and the search added F26-F30.
+**Phase:** 3 (protocol v2, draft). **Updated:** 1 January 2027.
+**Verdict:** not ready for submission. F1-F5 are open, the audit added F10-F25, the search F26-F30, and the protocol work F31.
 
 ## Question
 How much of the transcriptomic difference attributed to field cancerization in normal-appearing colorectal mucosa can be
@@ -21,8 +21,8 @@ The main cohorts were already analyzed, so every new test on them is post hoc.
 |---|---|---|
 | 0 | Stabilize: merge open work, withdraw the readiness claim, register findings | Done |
 | 1 | Deep audit of every main claim ([PHASE1_AUDIT.md](PHASE1_AUDIT.md)) | Done |
-| 2 | Literature and data search, without outcome analysis ([PHASE2_SEARCH.md](PHASE2_SEARCH.md)) | Waiting for the owner at the gate |
-| 3 | Protocol v2, frozen before any new calculation | Not started |
+| 2 | Literature and data search, without outcome analysis ([PHASE2_SEARCH.md](PHASE2_SEARCH.md)) | Done |
+| 3 | Protocol v2 ([PROTOCOL_V2.md](PROTOCOL_V2.md)) | **Draft, not frozen.** Waiting for the owner at the gate |
 | 4 | Analyses A-F | Not started |
 | 5 | Engineering | Not started |
 | 6 | Manuscript | Not started |
@@ -43,6 +43,7 @@ says "continue".
 | 1 Jan 2027 | Gate of Phase 1 passed: pull request 23 merged, Phase 2 started | Owner |
 | 1 Jan 2027 | Phase 2 extended: marker direction, precision for H1, novelty, data for H2. Records and papers only | Owner |
 | 1 Jan 2027 | F13 is a post hoc observation and is not described as support for field cancerization. F1 and F2 stay open in both directions | Owner |
+| 1 Jan 2027 | Gate of Phase 2 passed: pull request 24 merged, Phase 3 started as a draft only. No expression value of a new dataset is opened | Owner |
 
 ## Limits that always apply
 - Never tune on or re-score sealed cohorts to choose a method. The left-colon outcomes of GSE161023 stay closed.
@@ -78,13 +79,18 @@ says "continue".
 - Sequencing batch is ruled out as the cause of F1 (F19).
 - Results already known for H1-H3 are listed in PHASE2_SEARCH.md and belong in the protocol.
 
-## Questions for the protocol (Phase 3)
-- Which datasets are primary and which only repeat the result, decided before any expression value is opened.
-- Which segments to compare: near and far samples seem to lie in the distal bowel, so sigmoid versus rectum (F14). The far samples of
-  GSE90627 may also come from above the sigmoid, so left colon versus rectum is the second comparison.
-- Whether to use marker genes for position at all, given F2, or only the measured difference between segments.
-- What counts as an answer to H1 if the spread turns out larger than assumed.
-- How to handle markers at the detection floor (F11), patient PX3 (F12) and the recorded distances (F17).
+## Draft of Phase 3
+- **H1 is estimation, not a test.** At the middle and high spread, "inconclusive" is the most likely outcome of the primary analysis (64 to 98%).
+- "Not explained" is partly expected from F1 and GSE315715, and would not confirm H3.
+- Primary: GSE66407, far sample in the sigmoid. Replication: SRP068609 (epithelium). Third scenario: GSE319878 (left colon).
+- The H1 program runs on synthetic files from start to end and gives the planted answer in all cases. So does the program for H2, robustness and classifier.
+- The programs refuse real data until `results/protocol_v2/FREEZE.json` exists. **It must not be created without the owner's approval.**
+
+## Decisions the owner has to make on the draft
+1. Approve the margin (half of the shift), the primary dataset and the primary scenario.
+2. Registration on OSF before Phase 4: recommended.
+3. Contact the authors of GSE90627 about neoadjuvant treatment and tumor height (F31)? Nobody was contacted.
+4. Supply Supplementary Table 6 of reference 5, or leave anesthesia out.
 
 ## Next step
-Phase 3, protocol v2, after the owner's "continue".
+The owner's approval or changes. Then: freeze (hashes), registration, Phase 4. Not before.

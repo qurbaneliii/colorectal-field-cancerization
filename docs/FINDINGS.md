@@ -8,6 +8,7 @@ Opened on 1 January 2027. One row per finding; no row is ever removed.
   [`results/audit_2027`](../results/audit_2027). It checks stated numbers and adds no analysis.
 - F2 and F10-F25 come from the Phase 1 audit. Its claim table, figure check and commands are in
   [PHASE1_AUDIT.md](PHASE1_AUDIT.md). F26-F30 come from the search of Phase 2, in [PHASE2_SEARCH.md](PHASE2_SEARCH.md).
+  F31 comes from the work on the protocol, in [PROTOCOL_V2.md](PROTOCOL_V2.md).
 
 F1-F5 must be closed before the study can be called ready for submission.
 
@@ -80,6 +81,12 @@ F1-F5 must be closed before the study can be called ready for submission.
 | F28 | **Better anatomy data exist and were not used.** Sigmoid and rectum from the same people without cancer: GSE66407 (14, same array type as GSE44076) and SRP068609 (17). Left colon and rectum: GSE319878 (57). Right colon and rectum: GSE193677 (91). That is the contrast that matches a rectal tumor; right against left (F1) is not | VERIFIED from the records. No expression value was opened. Under an assumed spread, one set gives the residual to about +/-0.02, against a shift of 0.035, so these data allow an estimate but probably no decision (`expected_residual_precision.csv`). SRP068609 took its rectal biopsies at 10 to 12 cm, so no set is known to show the lower rectum | OPEN | Phase 3, 4A |
 | F29 | **No open dataset measures anesthesia alone.** This part of H2 depends on the gene lists of reference 5 | VERIFIED for the records searched, and for reference 5 in its full text: it lists 851 genes for anesthesia (601 up, 250 down; Supplementary Table 6), but not for anesthesia alone. All 298 stripped samples come from surgery, which needs general anesthesia, and all 126 biopsies come from the rectum. With 342 of 424 people under anesthesia, about 44 biopsies with it stand against 82 without (INFERRED from these counts). The authors name site, method and cancer status as collinear. The list itself was not opened | OPEN | Phase 3, 4B |
 | F30 | **Storage time differs between the groups of GSE44076.** The patients had surgery from 1996 to 2000; the healthy donors were invited prospectively; all arrays were scanned in August 2010. Tissue of patients was therefore frozen for about ten years or more. The manuscript names anesthesia, ischemia and method, but not storage | VERIFIED for the patients (PMC9526730) and the scan dates. The time of storage of the healthy samples is not stated (INFERRED: shorter) | OPEN | Phase 3, 6 |
+
+## Found in Phase 3
+
+| ID | Finding | Evidence | Status | Resolved in |
+|---|---|---|---|---|
+| F31 | **Neoadjuvant treatment in GSE90627 is unknown.** Radiotherapy before surgery is common in rectal cancer and would act most near the tumor, so it could produce a near-far shift without any field effect | VERIFIED: the GEO record, the paper (PMC5617410) and its supplement do not mention neoadjuvant treatment, radiotherapy or chemotherapy, and give no tumor height. The supplement lists 12 patients in stage I, 9 in II, 10 in III and 1 in IV. The manuscript says that treatment is not recorded, but does not name it as another explanation for the shift. The authors were not contacted | OPEN | Phase 4A, 6 |
 
 ## Carried over from earlier audits
 
