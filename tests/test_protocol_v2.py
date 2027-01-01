@@ -546,18 +546,47 @@ def test_frozen_files_are_unchanged(code):
     assert len(stored["commit_of_the_frozen_files"]) == 40 and all(len(entry["content_sha256"]) == 64 for entry in stored["data"].values())
 
 
-def test_registration_text_names_the_freeze_and_marks_the_fields_of_the_owner(code):
+OSF_QUESTIONS = ("Title", "Description", "Contributors", "License", "Subject", "Tags", "Research questions", "Hypotheses", "Datasets used", "Data availability",
+                 "Data access", "Data identifiers", "Access date", "Data collection procedures", "Codebook", "Codebook documentation", "Manipulated variables",
+                 "Manipulated variables documentation", "Measured variables", "Missing data", "Unit of analysis", "Statistical outliers", "Sampling weights",
+                 "Prior Publication/Dissemination", "Prior knowledge", "Statistical models", "Effect size", "Statistical power", "Inference criteria",
+                 "Assumption Violation/Model Non-Convergence", "Reliability and Robustness Testing", "Exploratory analysis")
+
+
+def test_registration_text_is_complete_and_names_the_freeze(code):
     text = (ROOT / "docs/OSF_REGISTRATION.md").read_text(encoding="utf-8")
     stored = json.loads((RESULTS / "FREEZE.json").read_text(encoding="utf-8"))
     assert code["run"].sha256(RESULTS / "FREEZE.json") in text and stored["commit_of_the_frozen_files"] in text
     assert f"{len(stored['files'])} files and {len(stored['data'])} data files" in text
-    answers = re.findall(r"^### (\d+)\. (.+?)\n\*.+?\*\n```text\n(.+?)\n```$", text, re.M | re.S)
-    assert [int(number) for number, _, _ in answers] == list(range(1, 27)) and all(answer.strip() for _, _, answer in answers)
-    marked = {title for _, title, answer in answers if "[OWNER: " in answer}
-    assert marked == {"Authors", "Date(s) data were accessed", "Previous work", "Prior knowledge", "Integrity statement"}
+    answers = dict(re.findall(r"^### (.+?)\n(.+?)(?=\n##|\Z)", text, re.M | re.S))
+    assert tuple(answers) == OSF_QUESTIONS and all(answer.strip() for answer in answers.values())
+    assert "[OWNER" not in text                                                           # every field of the owner is filled in
+    for dataset in {"GSE90627", "GSE66407", "SRP068609", "GSE319878", "GSE44076", "GSE37175"}:
+        assert dataset in answers["Datasets used"] and dataset in answers["Access date"] and dataset in answers["Data identifiers"]
+    assert "GSE90627 and GSE37175: first analyzed on 6 December 2026" in answers["Access date"]
     for part in ("NOT BLIND AND IS POST HOC", "+0.0351 (standard error 0.0072, 32 patients)", "would NOT confirm field cancerization", "0.0175", "83%", "98%"):
         assert part in text
     assert "@" not in text                                                                # no mail address
+
+
+def is_registration_link(text: str) -> bool:
+    """One line with the address of an OSF page: five small letters or digits. The frozen lock in run.py accepts any word, also a placeholder."""
+    found = re.fullmatch(r"https://osf\.io/([a-z0-9]{5})/?\n?", text)
+    return bool(found) and len(set(found[1])) > 2 and found[1] not in {"abcde", "12345"}
+
+
+@pytest.mark.parametrize("text", ["https://osf.io/XXXXX\n", "https://osf.io/xxxxx\n", "https://osf.io/abcde\n", "https://osf.io/12345\n", "https://osf.io/00000\n",
+                                  "https://osf.io/<id>\n", "https://osf.io/\n", "https://osf.io/registries\n", "https://osf.io/TODO1\n", "", "TODO\n",
+                                  "https://example.org/7kq3d\n", "https://osf.io/7kq3d\nhttps://osf.io/xxxxx\n", "see https://osf.io/7kq3d\n"])
+def test_a_placeholder_is_not_a_registration_link(text):
+    assert not is_registration_link(text)
+
+
+def test_stored_registration_link_is_real():
+    """Fails if REGISTRATION.txt holds a placeholder. Run it after the link is stored and before run.py."""
+    assert is_registration_link("https://osf.io/7kq3d\n") and is_registration_link("https://osf.io/7kq3d/")
+    stored = RESULTS / "REGISTRATION.txt"
+    assert not stored.exists() or is_registration_link(stored.read_text(encoding="utf-8"))
 
 
 def test_no_result_exists_before_the_registration():

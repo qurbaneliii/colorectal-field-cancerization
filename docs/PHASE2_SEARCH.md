@@ -169,6 +169,7 @@ The protocol must disclose these, because they were seen before it was written.
 | H2 | 851 genes differ with anesthesia, 14 with the sampling method, and only one with a delay of 45 to 90 minutes | Reference 5, full text |
 | H2 | About 10% of genes change between 30 and 120 minutes after resection, 10 to 15% within 15 minutes in another study | PMID 24573535, 15211754 |
 | H2 | CYR61, RGS1, DUSP1, DUOX2 and SLC6A14 are higher in resected normal mucosa than in the biopsy before surgery | PMID 26222051 |
+| Near-far | Exploratory analysis of 6 December 2026, GSE90627: FOS ranks higher at 1 cm than at the proximal end (0.047, 95% CI 0.021 to 0.072), and so does a score of four panel genes (0.025, 0.005 to 0.044) | `results/SPATIAL-B-02`, added on 2 January 2027 |
 | Near-far | From 5 cm to 1 cm the score rises by +0.021 while the position markers hardly move. Seen after the fact; no evidence for field cancerization | F13 |
 | H3 | Nine genes are higher and three lower at 1 cm than farther away; both sides of the tumor pooled | PMID 38062443 |
 | H3, against | No relation between altered expression and distance from the tumor in a small set of genes | PMID 15150130 |

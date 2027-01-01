@@ -4,8 +4,20 @@ Frozen on 1 January 2027 at 21:44 UTC (commit `0c5b855`).
 
 **After the freeze:** none.
 
-Note: the first comment line of the frozen `config.yaml` still says "DRAFT: not frozen". That comment is out of date and changes no setting. The file stays as it was
-frozen.
+## Notes on the frozen files
+These are corrections of wording, not deviations. No analysis changes, and the files stay as they were frozen.
+
+- **First analysis of GSE90627 and GSE37175: 6 December 2026**, in the exploratory Task B work (`results/SPATIAL-B-02`, `results/HANDLE-B-02`,
+  [reports/task_b_forensics](../reports/task_b_forensics)), not 29 December. An earlier version of OSF_REGISTRATION.md gave the wrong date for GSE90627. No frozen file gives a
+  wrong date: the Phase IV protocol says that panel scores of GSE90627 "were seen before". Section 7 of PROTOCOL_V2.md does not mention the work of 6 December. Its results for
+  GSE90627: FOS ranked higher at 1 cm than at the proximal end (0.047, 95% CI 0.021 to 0.072, Holm P = 0.016), and so did a score of the four measured panel genes (0.025, 0.005 to
+  0.044, Holm P = 0.12).
+- **"No expression value was read"** (FREEZE.json, PROTOCOL_V2.md) needs one addition. To test the programs on the real file formats, a script passed over the files of GSE66407, SRP068609,
+  GSE319878 and TCGA and replaced every value by a random number. No value was shown, stored or analyzed.
+- **GSE37175** has 15 patients, as section 10 of PROTOCOL_V2.md says, but only 14 of them have both the first and the last time. The program uses these 14.
+- The lock in `run.py` accepts any link that starts with `https://osf.io/`, also a placeholder. A placeholder is never written to `REGISTRATION.txt`, and a test in
+  `tests/test_protocol_v2.py` fails if the stored link is one. It must pass before the programs run.
+- The first comment line of `config.yaml` still says "DRAFT: not frozen". It is out of date and changes no setting.
 
 Rule: every change after the freeze gets one line before its result is read. The planned analysis is still run and reported.
 
