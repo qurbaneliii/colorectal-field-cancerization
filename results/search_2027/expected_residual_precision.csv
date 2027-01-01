@@ -1,0 +1,7 @@
+contrast,dataset,pairs,half_width_low,half_width_normal_low,half_width_middle,half_width_normal_middle,half_width_high,half_width_normal_high,separates_0_from_observed_shift
+none: healthy difference known exactly,floor set by GSE90627,not applicable,0.0147,0.0141,0.0147,0.0141,0.0147,0.0141,in all three cases
+sigmoid vs rectum,GSE66407,14,0.0169,0.0165,0.0206,0.0199,0.0269,0.0256,only if the spread is low
+sigmoid vs rectum,"SRP068609, epithelium",17,0.0165,0.0161,0.0196,0.019,0.0249,0.024,only if the spread is low
+sigmoid vs rectum,GSE66407 and SRP068609 together,14 + 17,0.0157,0.0152,0.0174,0.017,0.0206,0.0202,if the spread is low or middle
+left colon vs rectum,GSE319878,57,0.0152,0.0147,0.0162,0.0158,0.018,0.0177,if the spread is low or middle
+left colon vs rectum,"GSE48634, all three sites",12,0.0173,0.0168,0.0216,0.0207,0.0288,0.0271,only if the spread is low

@@ -1,0 +1,15 @@
+contrast,dataset,design,n,half_width_low,detectable_low,half_width_middle,detectable_middle,half_width_high,detectable_high,separates_0_from_shift
+sigmoid vs rectum,GSE66407,paired,14,0.0093,0.013,0.0155,0.0217,0.0236,0.0331,only if the spread is low
+sigmoid vs rectum,"SRP068609, epithelium",paired,17,0.0083,0.0116,0.0138,0.0194,0.021,0.0295,if the spread is low or middle
+sigmoid vs rectum,GSE66407 and SRP068609 together,paired,31,0.0059,0.0084,0.0098,0.0139,0.015,0.0212,in all three cases
+sigmoid vs rectum,GSE9254,one site per person,4 + 7,0.0228,0.0317,0.038,0.0529,0.0579,0.0805,no
+left colon vs rectum,GSE319878,paired,57,0.0043,0.0061,0.0071,0.0101,0.0108,0.0154,in all three cases
+left colon vs rectum,"GSE48634, all three sites",paired,12,0.0102,0.0143,0.017,0.0238,0.0259,0.0363,only if the spread is low
+right colon or cecum vs rectum,GSE193677,paired,91,0.0033,0.0048,0.0056,0.008,0.0085,0.0121,in all three cases
+right colon or cecum vs rectum,GSE105074,paired,13,0.0097,0.0136,0.0162,0.0227,0.0247,0.0345,only if the spread is low
+right colon or cecum vs rectum,E-MTAB-9658,paired,9,0.0124,0.0172,0.0206,0.0286,0.0314,0.0435,only if the spread is low
+right vs left colon,GSE319878,paired,57,0.0043,0.0061,0.0071,0.0101,0.0108,0.0154,in all three cases
+right vs left colon,"GSE139179, ascending vs sigmoid",paired,17,0.0083,0.0116,0.0138,0.0194,0.021,0.0295,if the spread is low or middle
+right vs left colon,"GSE11223, ascending vs sigmoid",paired,13,0.0097,0.0136,0.0162,0.0227,0.0247,0.0345,only if the spread is low
+right vs left colon,GSE76987,paired,10,0.0115,0.016,0.0192,0.0267,0.0292,0.0406,only if the spread is low
+right vs left colon,GSE44076 healthy donors,one site per person,27 + 23,0.0092,0.013,0.0153,0.0218,0.0233,0.0331,only if the spread is low

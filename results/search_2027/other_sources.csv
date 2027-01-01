@@ -1,0 +1,23 @@
+record,type,found_through,decision,reason
+29057876,paper,known before; reference 4,background,"F: adjacent tissue vs healthy autopsy tissue in many organs, colon included (Aran 2017)"
+24967636,paper,known before,background,Method: batch linked to class makes cross-validation optimistic (Soneson 2014)
+10.1101/2022.08.30.505238,preprint,known before; reference 5,include,"P and S: 424 patients; anesthesia, sampling method, delay and site. Chosen from the abstract; the full text was read later"
+33601062,paper,named by the owner,include,"S: 445 healthy people, ascending, transverse, descending (BarcUVa-Seq)"
+12917207,paper,reference lists,include,S: ascending vs descending colon (Glebov 2003)
+39327466,paper,reference list of 41860925,include,P: ischemia time and the tumor-normal difference in 633 colorectal cancers
+24573535,paper,GEO record GSE50746,include,P: 0 to 120 min after resection
+27551929,paper,reference lists,background,P: review of cold ischemia and expression
+22343191,paper,reference lists,background,P: review of warm ischemia and expression
+21976543,paper,reference lists,background,S: tumors by site; the few differences are mostly HOX genes
+25171508,paper,GEO record GSE48634,background,Names the data of GSE48634; segments are not its question
+30452647,paper,GEO record GSE105074,background,Names the data of GSE105074; segments are not its question
+20848455,paper,GEO record GSE20881,background,Names the data of GSE20881; inflammatory bowel disease
+33556098,paper,GEO record GSE139179,background,Names the data of GSE139179; inflammatory bowel disease
+34561227,paper,GEO record GSE179285,background,Names the data of GSE179285; inflammatory bowel disease
+22829946,paper,GEO record GSE55258,background,"Immune cells of healthy cecum, ileum and sigmoid; expression by site is a side result"
+GSE319878,dataset,paper 41979606 found by the segment query,include,"S: right colon, left colon and rectum in 57 people. GEO names the sites only as sample codes, so the GEO queries missed it"
+SRP068609,dataset,named by the owner,include,S: sigmoid and rectum of healthy people
+EGAS00001004891,dataset,named by the owner (BarcUVa-Seq),include,S: restricted
+JGAD000785,dataset,known before; reference 7,include,S and F: restricted
+EGAD00001015661,dataset,paper 41860925,include,P: targeted panel
+HRA018980,dataset,paper 42891902,include,F: restricted
