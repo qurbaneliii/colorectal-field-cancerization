@@ -1,365 +1,365 @@
 record,year,samples,title,queries,decision,reason
-GSE284547,2026,6,CBX2 as a Therapeutic Target in Colorectal Cancer: Insights into the altered chromatin accessibility via RUNX1-CBX2-MAP4K1 Axis,geo_field,,
-GSE357868,2026,7,Spatially Resolved Blood-Brain Barrier Stability States Across Gliomas and Brain Metastases,geo_field,,
-GSE318793,2026,30,Comparative gene expression profiling of colonic epithelial cells from normal mucosa of colon cancer patients and inflamed mucosa of inflammatory bowel disease patients,geo_field geo_segment,,
-GSE355116,2026,6,Construction of Primary Colon Cancer Organoids from in Situ Tissue for Uncovering the Transcriptomic Signatures and Chemosensitivity,geo_field,,
-GSE327909,2026,6,Single-cell atlas reveals shared early microenvironmental remodeling in colorectal polypogenesis,geo_field,,
-GSE349075,2026,47,Cancer-Associated Transcriptional Readthrough Reveals Distinct Stress- and Proliferation-Related Programs,geo_field,,
-GSE347528,2026,20,Transcriptomic comparison of colorectal cancer biopsies and human iPSC-derived intestinal organoids,geo_field,,
-GSE271690,2026,16,An integrated single cell and spatial transcriptomic map of Tumor Margin in Colorectal Cancer,geo_field,,
-GSE294300,2026,36,Single-cell gene expression profiles of cells from primary colorectal cancer and adjacent normal tissue [scRNA-Seq],geo_field,,
-GSE334973,2026,6,Genome-wide characterization of extrachromosomal circular DNA and its functional role in colon cancer carcinogenesis and progression [RNA-seq],geo_field,,
-GSE296448,2026,12,Glycerol-3-Phosphate Dehydrogenase 1-Like serves as a tumor suppressor in colorectal cancer through ATF3-mediated ferroptosis,geo_field,,
-GSE303444,2026,30,Transcriptional and immune repertoire profiling of mismatch repair-deficient colorectal cancer,geo_field,,
-GSE308712,2026,12,Effects of overexpression of HKDC1 on gene expression in two colon cancer cells.,geo_field,,
-GSE327054,2026,9,Resolving cell-cell interaction networks and their molecular logic in complex tissues,geo_field,,
-GSE288724,2026,20,Network analysis of normal colon organoids exposed to metformin reveals likely regulatory role for colorectal cancer genome-wide association study candidate genes,geo_field,,
-GSE315534,2026,15,"Single-cell RNA sequencing of primary colorectal cancer, matched adjacent normal tissues, and paired liver metastases",geo_field,,
-GSE325374,2026,20,MUC21 is downregulated in oral squamous cell carcinoma and associated with poor prognosis,geo_field,,
-GSE268991,2026,56,Transcriptional profile and TCR sequences from tumor and adjacent normal human colorectal samples,geo_field,,
-GSE298852,2026,26,NSMF Mitigates Excessive Replication Stress to Facilitate Colorectal Cancer Progression,geo_field,,
-GSE291125,2026,2,TL1A-activated Tcells as upstream regulators of perianal fistulizing disease-associated changes in the rectum of Crohn's Disease patients.,geo_field,,
-GSE290220,2026,29,TL1A-activated Tcells as upstream regulators of perianal fistulizing disease-associated changes in the rectum of Crohn's Disease patients [scRNA-seq],geo_field,,
-GSE316039,2026,14,Downregulation of MGST3 promotes colorectal cancer progression,geo_field,,
-GSE309697,2025,265,Generation of a Comprehensive Epigenomic Atlas in Clear Cell Renal Cell Carcinoma Informs Kidney Cancer Progression and Heritability,geo_field,,
-GSE290622,2025,102,Opposing functions of distinct regulatory T cell subsets in colorectal cancer,geo_field,,
-GSE290616,2025,12,Opposing functions of distinct regulatory T cell subsets in colorectal cancer,geo_field,,
-GSE308020,2025,66,Integrative multi-omics deciphers the potential mechanism and microbial biomarkers for lymph node metastasis in colorectal cancer,geo_field,,
-GSE274061,2025,8,Gene expressions of primary fibroblasts derived from human right-sided and left-sided colorectal cancer and adjacent normal tissues,geo_field,,
-GSE216724,2025,64,Colon Cancer Patient-Derived Spheroids and their Stem Cell-Intrinsic mRNA Expression Yield Novel Prognostic Signatures,geo_field,,
-GSE305337,2025,73,Patient-Specific Pharmacogenomics demonstrates xCT as Predictive Therapeutic Target in Colon Cancer with Possible Implications in Tumor Connectivity,geo_field,,
-GSE212156,2025,6,mRNA microarray analysis in colorectal cancer tissues,geo_field,,
-GSE305538,2025,25,"Gene expression profiling of colorectal cancer tissues, matched normal tissues, colorectal cancer cell lines, and primary cultures (2D organoids)",geo_field,,
-GSE248094,2025,51,Systematic characterization of single-cell full-length RNA isoforms in human colorectal cancer,geo_field,,
-GSE83925,2025,8,Regulation of PRDM1 (PRDBF-1/BLIMP1) isoform expression in T cells by an Inflammatory Bowel Disease -associated polymorphism,geo_field,,
-GSE280312,2025,16,Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling [VDJ],geo_field,,
-GSE280311,2025,12,Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling [Flex],geo_field,,
-GSE280318,2025,39,Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling,geo_field,,
-GSE279979,2025,6,Patient-derived Organoids and Xenografts Uncover Therapeutic Vulnerabilities in Colorectal Signet Ring Cell Carcinomas,geo_field,,
-GSE223243,2024,4,LINC00261 Suppresses Epithelial-Mesenchymal Transition and Metastatic Potential of Colorectal Cancer by Down-regulating the MeCP2-ZEB1 Feedback Loop,geo_field,,
-GSE282765,2024,42,Eosinophils restrict CRC metastasis by inhibiting pro-tumorigenic Spp1+ macrophage differentiation.,geo_field,,
-GSE277905,2024,7,Exploring Immune Microenvironment of Colorectal Cancer Patients after Renal Transplantation,geo_field,,
-GSE246219,2024,80,Cross-tissue human fibroblast atlas reveals myofibroblast subtypes with distinct roles in immune modulation,geo_field,,
-GSE246216,2024,42,Cross-tissue human fibroblast atlas reveals myofibroblast subtypes with distinct roles in immune modulation [RNA-seq],geo_field,,
-GSE236697,2024,2,Spatial transcriptomics reveals functional compartmentalization of mucinous colorectal adenocarcinoma,geo_field,,
-GSE236696,2024,12,Gene expression profile at single cell level of pair human mucinous colorectal adenocarcinoma(MCA) tissues and adjacent normal colon tissues,geo_field,,
-GSE251845,2024,44,Identification of unique gene expression and splicing events in early-onset colorectal cancer,geo_field,,
-GSE224707,2024,34,Identification and Validation of Frameshift Neoantigens for Mismatch-Repair Deficient Lynch Syndrome,geo_field geo_segment,,
-GSE243625,2024,45,Inflammatory transcriptomic signatures and cell type compositions in inflamed and non-inflamed colonic mucosa of ulcerative colitis,geo_field,,
-GSE261086,2024,52,Multi-Omics Characterization of Colon Mucosa and Submucosa/Wall from Crohn's Disease Patients,geo_field geo_procurement,,
-GSE246067,2024,230,MYC-driven increases in mitochondrial DNA copy number occur early and persist throughout prostatic cancer progression,geo_field,,
-GSE240624,2023,164,Spatial profiling of a unique cancer-associated fibroblast population in the tumor microenvironment in sporadic early-onset colon cancer,geo_field,,
-GSE240623,2023,52,Spatial profiling of a unique cancer-associated fibroblast population in the tumor microenvironment in sporadic early-onset colon cancer [eocc_pip],geo_field,,
-GSE240531,2023,112,Spatial profiling of a unique cancer-associated fibroblast population in the tumor microenvironment in sporadic early-onset colon cancer [eocc],geo_field,,
-GSE160089,2023,8,Pharmacological target dysfunction cell cycle pathways induce vulnerabilities of chemotherapy in colorectal cancer,geo_field,,
-GSE203608,2023,53,Mapping and modeling human colorectal carcinoma interactions with the tumor microenvironment,geo_field,,
-GSE211831,2023,30,Plasma Multi-omics Nucleic Acid Landscape of Gastrointestinal Cancer [Tissue RNA-seq],geo_field,,
-GSE186607,2023,404,Plasma Multi-omics Nucleic Acid Landscape of Gastrointestinal Cancer,geo_field,,
-GSE235850,2023,10,RNA-Seq profiling of circular RNAs in colorectal cancer and circST7L as a potential biomarker,geo_field,,
-GSE233800,2023,44,High expression of circRNAs in muscle and stromal cell confound bulk tissue analyses in cancer research,geo_field,,
-GSE233799,2023,36,High expression of circRNAs in muscle and stromal cell confound bulk tissue analyses in cancer research [NanoString],geo_field,,
-GSE233529,2023,8,High expression of circRNAs in muscle and stromal cell confound bulk tissue analyses in cancer research [RNA-Seq],geo_field,,
-GSE200253,2023,6,High-resolution analysis of mononuclear phagocytes reveals clinically relevant markers in human colo-rectal liver metastasis II,geo_field,,
-GSE200068,2023,6,High-resolution analysis of mononuclear phagocytes reveals clinically relevant markers in human colo-rectal liver metastasis,geo_field,,
-GSE220040,2023,2,CMTR1 promotes colorectal cancer cell growth and immune evasion by transcriptionally regulating STAT3,geo_field,,
-GSE200660,2023,20,Cancer-associated fibroblasts in T1 colorectal cancer,geo_field geo_segment,,
-GSE227550,2023,6,Expression data from colorectal cancer and adjacent normal tissues of human,geo_field,,
-GSE213912,2023,32,Cancer-Associated Fibroblasts are the Main Source of Epithelial-to-Mesenchymal Signaling in the Tumor Microenvironment,geo_field,,
-GSE213411,2023,6,piR-36249 and DHX36 together inhibit testicular cancer cell progression by upregulating OAS2,geo_field,,
-GSE143939,2023,12,Noncoding RNA and mRNA expression data from human colorectal cancer tissues and adjacent non-cancerous tissues,geo_field,,
-GSE222300,2023,3,Molecular Profiling Provides Clinical Insights into Targeted and Immunotherapies as well as Prognosis for Colorectal Cancer,geo_field,,
-GSE52060,2022,46,Expression of the MET oncogene correlates with upregulation of coagulation factor XII and procoagulant disorders in colorectal cancer,geo_field,,
-GSE198692,2022,20,Transcriptome of sessile serrated adenoma/polyps shows a relation with MSI-high colorectal cancer and decrease of CDX2,geo_field,,
-GSE221575,2022,5,Single cell analysis of colorectal cancer tissues,geo_field,,
-GSE142279,2022,40,RNA-seq data of 20 pairs of colorectal tumor with matched adjacent normal colorectal tissue,geo_field,,
-GSE196006,2022,42,Transcriptome analysis implicates MYC as a driver of early onset colorectal cancer,geo_field,,
-GSE198103,2022,55,Expression data for tumor and normal tissue samples from deceased sepsis and non-sepsis colorectal cancer patients,geo_field,,
-GSE205547,2022,3,KCTD9 inhibits the Wnt/β-catenin pathway by decreasing the level of β-catenin in colorectal cancer,geo_field,,
-GSE166254,2022,100,Super-enhancer landscape profiling in primary colorectal carcinoma,geo_field,,
-GSE110009,2022,76,Single cell transcriptome landscape of primary and metastatic tumor in colon cancer,geo_field,,
-GSE209892,2022,12,Circular RNA hsa_circ_0064559 is identified to affect the progression of colorectal cancer,geo_field,,
-GSE134834,2022,10,Colorectal cancer lncRNA/mRNA expression,geo_field,,
-GSE208303,2022,35,RNA-seq for inflamed and non-inflamed mucosa in patients with Crohn's disease,geo_field geo_segment,,
-GSE200427,2022,4,Gene expression profiles of colorectal cancer tissues and tumor-adjacant tissues reveal key genes that participate in oncogenic activities,geo_field,,
-GSE121455,2022,58,A comprehensive transcriptome portrait of colorectal cancer derived organoid at single cell levels,geo_field,,
-GSE121454,2022,6,A comprehensive transcriptome portrait of colorectal cancer derived organoid at single cell levels (Bulk RNA-seq),geo_field,,
-GSE120065,2022,52,A comprehensive transcriptome portrait of colorectal cancer derived organoid at single cell levels (Single cell RNA-seq),geo_field,,
-GSE195985,2022,17,Immunopeptidomic analyses of colorectal cancers with and without microsatellite instability,geo_field,,
-GSE200997,2022,23,Refining Colorectal Cancer Classification and Clinical Stratification Through a Single-Cell Atlas,geo_field geo_segment,,
-GSE178516,2022,30,Expression of immune-related genes in the normal colorectal mucosa and colorectal carcinoma samples from Lynch syndrome individuals,geo_field,,
-GSE190234,2022,4,SHMT2 drives the progression of colorectal cancer by regulating UHRF1 expression,geo_field,,
-GSE196576,2022,579,Tumor immunogenomic features determine outcomes in metastatic colorectal cancer patients treated with standard-of-care combinations of bevacizumab and cetuximab,geo_field geo_procurement,,
-GSE164522,2022,17,Single-cell analyses reveal phenotypic linkage between colorectal cancer and liver metastasis,geo_field,,
-GSE156172,2021,4,Combination of Sulindac and Bexarotene for Prevention of Intestinal Carcinogenesis in Familial Adenomatous Polyposis,geo_field,,
-GSE164541,2021,15,Identification of genes associated with the onset of colorectal cancer by transcriptomic analyses of the adenoma-carcinoma sequence,geo_field,,
-GSE171468,2021,59,Genome-wide maps of colorectal cancer diagnosis and toxicity of capecitabine-based chemotherapy.,geo_field,,
-GSE178341,2021,181,A Single Cell Atlas of MMRd and MMRp Colorectal Cancer,geo_field geo_segment,,
-GSE136044,2021,10,Mucosa samples from patients with Familial Adenomatous Polyposis (FAP),geo_field,,
-GSE156732,2021,12,"miRNA, mRNA and lncRNA expression in colorectal cancer",geo_field,,
-GSE156720,2021,6,Profiles of mRNA and lncRNA expression in colorectal cancer,geo_field,,
-GSE180263,2021,2,LYAR promotes colorectal cancer progression by up-regulating FSCN1 expression and fatty acid metabolism,geo_field,,
-GSE165814,2021,8,Dysregulation of ILC3s unleashes progression and immunotherapy resistance in colon cancer,geo_field,,
-GSE157982,2021,98,Scottish Colorectal Cancer Vitamin D Intervention Study (SCoViDS) [RNA-seq],geo_field,,
-GSE153385,2021,81,Gene Expression Profiling of Mismatch Repair Deficient Intestinal Stem Cells,geo_field,,
-GSE136889,2021,309,Epigenomics landscape of colorectal cancer,geo_field,,
-GSE136630,2021,12,RNA-seq access dataset for epigenomics landscape of colorectal cancer,geo_field,,
-GSE174519,2021,10,Expression profiles for lymph node metastasis in I-III colorectal cancer,geo_field,,
-GSE173609,2021,10,The prevalence of human cytomegalovirus in colorectal cancer and viral gene expression profiles,geo_field,,
-GSE161023,2021,481,Differential genetic influences over colorectal cancer risk and gene expression in large bowel mucosa,geo_field,,
-GSE128213,2021,76,Expression data from CRC patient-derived organoids,geo_field,,
-GSE166319,2021,3,Human MSI colon cancer study,geo_field,,
-GSE166318,2021,1,Human adjacent normal colon downsampled related to GSE158636,geo_field,,
-GSE158636,2021,2,Human MSI colon cancer,geo_field,,
-GSE140327,2021,8,Sequencing profiling data of tRNA-derived small RNAs (tsRNAs) in human colorectal cancer.,geo_field,,
-GSE166555,2021,25,Single-cell profiling of normal and tumor intestinal tissue,geo_field,,
-GSE166427,2021,486,"Healthy, adjacent normal and tumor colon cells",geo_field,,
-GSE156355,2020,12,Gene expression data for tumor and paired adjacent normal tissues from colorectal cancer patients,geo_field,,
-GSE133296,2020,30,"Matched primary ovarian cancer, omental metastases, and non-omental metastases from 10 patients with high-grade serous ovarian carcinoma ",geo_field,,
-GSE144381,2020,118,Naproxen Chemoprevention Promotes Immune Activation In Lynch Syndrome Colorectal Mucosa,geo_field,,
-GSE151165,2020,30,Neutrophils expressing lysyl oxidase-like 4 protein are present in colorectal cancer liver metastases resistant to anti-angiogenic therapy,geo_field,,
-GSE140458,2020,9,Functional genomics of human colon organoids,geo_field,,
-GSE140455,2020,3,Functional genomics of human colon organoids (RNA-Seq),geo_field,,
-GSE150226,2020,30,Heterogeneity and chimerism of endothelial cells revealed by single cell transcriptome in orthotopic liver tumors,geo_field,,
-GSE128969,2020,6,Screening key lncRNAs for human rectal adenocarcinoma based on lncRNA-mRNA functional synergistic network,geo_field,,
-GSE144735,2020,18,Single cell 3' RNA sequencing of 6 Belgian colorectal cancer patients,geo_field geo_segment,,
-GSE132465,2020,33,Single cell 3' RNA sequencing of 23 Korean colorectal cancer patients,geo_field geo_segment,,
-GSE132257,2020,10,Single cell RNA sequencing of colorectal cancer with diverse tissue dissociation protocols or fresh vs. frozen cell preparations.,geo_field,,
-GSE146889,2020,176,RNA-seq Reveals Differences in Expressed Tumor Mutation Burden in Colorectal and Endometrial Cancer With and Without Defective DNA Mismatch Repair,geo_field,,
-GSE145626,2020,9,Expression data from human non-affected and cancerous colon,geo_field geo_segment,,
-GSE136735,2020,12,Identification of distinct immune subtypes in colorectal cancer based on stroma compartment,geo_field,,
-GSE143952,2020,48,Conjunctival and mucosal melanoma,geo_field,,
-GSE139555,2019,32,Peripheral clonal expansion of T lymphocytes associates with tumour infiltration and response to cancer immunotherapy,geo_field,,
-GSE121842,2019,12,Next Generation Sequencing Analysis of Colorectal Cancer Tissue Transcriptomes,geo_field,,
-GSE109308,2019,97,Single-cell transcriptomic survey of adenomatous polyposis patients with germline APC mutations,geo_field geo_segment,,
-GSE137327,2019,18,Differential gene expression between human colon cancers and the adjacent nomral colon tissues.,geo_field,,
-GSE126095,2019,60,Hsa_circ_101555 functions as a competing endogenous RNA of miR-597-5p to promote colorectal cancer progression,geo_field,,
-GSE126092,2019,20,Hsa_circ_101555 functions as a competing endogenous RNA of miR-597-5p to promote colorectal cancer progression [lncRNA/mRNAs],geo_field,,
-GSE93255,2019,11,Hypoxic microenvironment activates GLI2 through synergistic action of TGF-β2 and HIF-1α to confer chemoresistance and poor clinical outcome in colorectal cancer,geo_field,,
-GSE93253,2019,7,Hypoxic microenvironment activates GLI2 through synergistic action of TGF-β2 and HIF-1α to confer chemoresistance and poor clinical outcome in colorectal cancer [IlluminaExpr_1_CAF_NF],geo_field,,
-GSE115313,2019,84,"Transcriptomics analysis of paired tumor and normal mucosa samples in a cohort of patients with colon cancer, with and without T2DM.",geo_field,,
-GSE110225,2018,60,Expression data from 30 patients with colorectal cancer,geo_field geo_procurement,,
-GSE110224,2018,34,Expression data from 17 patients with colorectal cancer,geo_field geo_procurement geo_segment,,
-GSE110223,2018,26,Expression data from 13 patients with colorectal cancer,geo_field geo_procurement geo_segment,,
-GSE92914,2018,12,RNA-Seq analysis of human colorectal cancer with liver metastasis,geo_field,,
-GSE97693,2018,2503,Single-cell Multi-omics Sequencing and Analyses of Human Colorectal Cancer,geo_field,,
-GSE122183,2018,25,Expression data from colorectal cancer and the adjacent normal tissues infected without F. nucleatum,geo_field,,
-GSE105074,2018,57,Elevation in cell cycle and protein metabolism gene transcription in inactive colonic tissue from Icelandic patients with ulcerative colitis,geo_field geo_segment,,
-GSE108989,2018,12,Lineage tracking reveals dynamic relationships of T cells in colorectal cancer,geo_field,,
-GSE102208,2018,8,Duodenal adenoma/adenocarcinomas vs matched normal mucosa,geo_field,,
-GSE97689,2018,92,Colorectal cancer initiation site,geo_field,,
-GSE113513,2018,28,Gene expression profile of human colorectal carcinoma,geo_field,,
-GSE110538,2018,28,Active BRAF-V600E is the key player in generation of a sessile serrated polyp-specific DNA methylation profile,geo_field,,
-GSE104178,2018,6,RNA-Sequencing approach for the identification of novel long non-coding RNA biomarkers in colorectal cancer,geo_field,,
-GSE95656,2018,71,Genome-wide DNA methylation profiling reveals cancer-associated changes within early colonic neoplasia,geo_field geo_segment,,
-GSE95132,2018,31,Coding and noncoding transcriptome sequencing of KRAS mutated colorectal tumors and adjacent tissues from cancer patients and KRAS mutated Aberrant Crypt Foci and matching normal crypts from healthy individuals [RNA-Seq],geo_field geo_segment,,
-GSE87211,2017,363,Colorectal cancer susceptibility loci as predictive markers of rectal cancer prognosis after surgery,geo_field,,
-GSE90627,2017,128,A distance-related model identified PDCD6IP as a local host protective factor in colorectal cancer,geo_field,,
-GSE103512,2017,280,"Gene expression profiles of breast, colorectal, prostate, and non-small cell lung cancer",geo_field,,
-GSE81582,2017,102,Genomic characterization of liver metastases from colorectal cancer patients,geo_field,,
-GSE81558,2017,51,Genomic characterization of liver metastases from colorectal cancer patients [PrimeView],geo_field,,
-GSE83889,2017,136,Prognosis of Stage III Colorectal Carcinomas with FOLFOX Adjuvant Chemotherapy can be Predicted by Molecular Subtype,geo_field,,
-GSE81804,2017,10,Bioenergetic Alterations in Colorectal Polyp and Cancer,geo_field,,
-GSE84984,2017,15,Human Transcriptome Array 2.0 (HTA) in matched colorectal cancer and normal colonic mucosa.,geo_field geo_segment,,
-GSE81861,2017,1220,Reference component analysis of single-cell transcriptomes elucidates cellular heterogeneity in human colorectal tumors,geo_field,,
-GSE70880,2017,152,Expression of mRNAs and lncRNAs in cancer revealed by microarray,geo_field,,
-GSE73360,2016,96,Human Transcriptome Array 2.0 (HTA) in matched colorectal cancer and normal colonic mucosa and in widely used cancer cell lines,geo_field geo_segment,,
-GSE90708,2016,22,Expression data of multi regional colorectal carcinoma,geo_field,,
-GSE77635,2016,39,Genetic and Epigenetic Landscapes of Laterally Spreading Tumors of the Colorectum,geo_field,,
-GSE72820,2016,14,Gene expression analysis of human adenomas.,geo_field,,
-GSE50592,2016,52,Expression data from colorectal biopsy samples - adenomas or normal mucosae,geo_field geo_segment,,
-GSE60331,2016,50,Combining bevacizumab and chemoradiation in rectal cancer. Translational results of the AXEBeam trial.,geo_field,,
-GSE83129,2016,36,RNA profiling in metastatic colorectal cancer patients treated first-line with oxaliplatin,geo_field,,
-GSE76987,2016,86,Gene signature in sessile serrated polyps identifies colon cancer subtype,geo_field,,
-GSE76855,2016,12,Medullary Carcinoma of the colon,geo_field,,
-GSE77434,2016,41,Functionally relevant prediction model for colorectal cancer,geo_field,,
-GSE65480,2016,40,Expression data at each site in colon cancer,geo_field,,
-GSE70550,2015,22,"Transcriptomics and proteomics show selenium affects inflammation, cytoskeleton and cancer pathways in human rectal biopsies",geo_field,,
-GSE69333,2015,12,TET-catalyzed 5-hydroxymethylcytosine regulates gene expression in differentiating colonocytes and colon cancer,geo_field,,
-GSE75550,2015,24,Integrated analysis of genome-wide DNA methylation and gene expression profiles identifies potential novel biomarkers of rectal cancer,geo_field,,
-GSE75548,2015,12,Integrated analysis of genome-wide DNA methylation and gene expression profiles identifies potential novel biomarkers of rectal cancer [expression],geo_field,,
-GSE41657,2015,88,"Gene expression profiling of colorectal normal mucosa, adenoma and adenocarcinoma tissues",geo_field,,
-GSE41015,2015,66,Dynamic Transcriptome Analysis Reveal New Prognosis Biomarker in Colorectal Cancer,geo_field,,
-GSE41011,2015,31,Dynamic Transcriptome Analysis Reveal New Prognosis Biomarker in Colorectal Cancer (gene expression),geo_field,,
-GSE71729,2015,357,Virtual Microdissection of Pancreatic Ductal Adenocarcinoma Reveals Tumor and Stroma Subtypes.,geo_field,,
-GSE65253,2015,108,Prospective derivation of a 'Living Organoid Biobank' of colorectal cancer patients,geo_field,,
-GSE64392,2015,37,Prospective derivation of a 'Living Organoid Biobank' of colorectal cancer patients,geo_field,,
-GSE68468,2015,390,caArray_notte-00422: Molecular Dissection of Colon Cancer,geo_field,,
-GSE64192,2015,4,Response to TGFB in colon fibroblasts,geo_field,,
-GSE48634,2014,171,Mucosal transcriptomics implicates under expression of FAM5C in the pathogenesis of ulcerative colitis,geo_field geo_segment,,
-GSE50421,2014,49,Exon Array Data for Colerectal Tumor and Normal Samples,geo_field,,
-GSE42690,2014,19,Exon-level expression profiling of normal colonic mucosa samples.,geo_field,,
-GSE46513,2014,15,RNA-sequencing analysis of 5' capped RNAs identifies novel differentially expressed genes in sessile serrated colon polyps (SSPs),geo_field geo_segment,,
-GSE56448,2014,8,Initiation of an inflammatory response in resident intestinal lamina propria cells -use of a human organ culture model,geo_field,,
-GSE44076,2014,246,"Gene expression data from healthy, adjacent normal and tumor colon cells",geo_field,,
-GSE35834,2014,158,Impact of miRNAs modulation on regulatory networks and pathways involved in colon cancer and metastasis development,geo_field geo_segment,,
-GSE23194,2013,17,Mucosal biopsies from groups Normal (NOR) and patients who underwent curative large bowel resection for colorectal cancer (M-CRC),geo_field,,
-GSE23011,2013,12,"Transcription profile of colon biopsies from normal (NOR) donors, patients, underwent resection for CRC (M-CRC) and patients carriers of mutations predisposed to HNPCC (HNPC)",geo_field,,
-GSE52413,2013,3,lncRNAs expression signatures of colon cancer,geo_field,,
-GSE40928,2013,28,The influence of folate supplementation on global gene expression in normal colonic mucosa of subjects with colorectal adenoma,geo_field,,
-GSE50746,2013,28,Time dependent changes of gene expression in surgical specimen of colorectal cancer,geo_field,,
-GSE50117,2013,18,Identification of a gene expression signature in colorectal adenocarcinoma in comparison with normal mucosa,geo_field geo_segment,,
-GSE50114,2013,46,Identification of a gene expression signature in colorectal adenoma in comparison with normal mucosa,geo_field geo_segment,,
-GSE46905,2013,16,"S100P, a calcium-binding protein, is associated with polypoid tumour growth in colorectal carcinogenesis",geo_field,,
-GSE35982,2013,32,Identifying microRNA-mRNA regulatory networks in colorectal cancer by a combination of expression profile and bioinformatics analysis,geo_field geo_segment,,
-GSE38713,2012,43,Expression data from intestinal mucosa of patients with UC,geo_field,,
-GSE30292,2012,43,Establishment of objective criteria for selecting relevant intestinal cell-based models,geo_field,,
-GSE37283,2012,20,Gene Expression Changes in Non-Dysplastic Mucosa from Patients with Ulcerative Colitis Harboring Remote Neoplastic Lesions,geo_field,,
-GSE32863,2012,116,Gene expression analysis of lung adenocarcinoma and matched adjacent non-tumor lung tissue,geo_field,,
-GSE32323,2012,44,"Screening for Epigenetically Masked Genes in Colorectal Cancer using 5-aza-2’-deoxycytidine treatment, Microarray and Gene Expression Profile",geo_field,,
-GSE31737,2012,80,cis-Expression QTL Analysis of Established Risk Variants for Colorectal Cancer,geo_field,,
-GSE33114,2011,108,Methylation of Cancer Stem Cell-associated Wnt target genes predicts poor prognosis in colorectal cancer patients,geo_field,,
-GSE33113,2011,96,AMC colon cancer AJCCII,geo_field,,
-GSE31905,2011,67,Gene expression profiling of colorectal carcinoma,geo_field,,
-GSE31927,2011,6,"To study colon cell line, HCT116, transfected with a candidate microsatellite instability (MSI) gene at one time point after induction",geo_field,,
-GSE25070,2011,52,Gene expression analysis of colorectal tumors and matched adjacent non-tumor colorectal tissues.,geo_field,,
-GSE20970,2011,103,"Gene Expression Profiling Reveals a Massive, Aneuploidy-Dependent Transcriptional Deregulation and Distinct Differences between Lymph Node–Negative and Lymph Node–Positive Colon Carcinomas",geo_field,,
-GSE20842,2011,130,"Mutated KRAS induces overexpression of DUSP4, a MAP-kinase phosphatase, and SMYD3, a histone methyltransferase, in rectal carcinomas",geo_field,,
-GSE20916,2010,145,Modeling oncogenic signaling in colon tumors by multidirectional analyses of microarray data,geo_field geo_procurement geo_segment,,
-GSE21032,2010,743,Integrative genomic profiling of human prostate cancer,geo_field,,
-GSE21962,2010,92,The transcriptome of nonpolypoid and polypoid preinvasive lesions of the human large intestine,geo_field geo_segment,,
-GSE17047,2010,61,Candidate driver genes in focal chromosomal aberrations of stage II colon cancer,geo_field,,
-GSE18105,2010,111,Stage II and stage III colorectal cancer,geo_field,,
-GSE19163,2009,12,Normal Colon Epithelial Cells,geo_field,,
-GSE16879,2009,133,Mucosal expression profiling in patients with inflammatory bowel disease before and after first infliximab treatment,geo_field,,
-GSE17312,2009,633,BI Human Reference Epigenome Mapping Project,geo_field geo_procurement geo_segment,,
-GSE10982,2009,84,Gene expression profiling of colorectal cancers to understand molecular changes and clinicopathological features,geo_field geo_segment,,
-GSE12236,2008,40,"Whole Genome Exon Arrays Identify Differential Expression of Alternatively Spliced, Cancer-related Genes in Lung Cancer",geo_field,,
-GSE5364,2008,341,A Precisely Regulated Gene Expression Cassette Potently Modulates Metastasis and Survival in Multiple Solid Cancers,geo_field,,
-GSE6988,2008,123,Whole genome analysis for liver metastasis gene signitures in colorectal cancer,geo_field,,
-GSE8671,2007,64,Transcriptome profile of human colorectal adenomas.,geo_field geo_segment,,
-GSE4107,2007,22,Expression profiling in early onset colorectal cancer,geo_field,,
-GSE6272,2006,36,House keeping gene analysis - carcinoids and normal mucosa,geo_field,,
-GSE6064,2006,23,Microarray identification of PCa markers highlights HOXB13,geo_field,,
-GSE3294,2006,24,Comparative study of gene expression in human colorectal cancer tissues and normal mucosa,geo_field,,
-GSE2461,2005,8,Control (IBS) & Ulcerative colitis (UC) subjects,geo_field,,
-GSE282405,2026,71,Serum leucine-rich α2-glycoprotein and Monocyte chemoattractant protein-1 as Novel Biomarkers for Predicting Vedolizumab Response in Ulcerative Colitis Patients,geo_procurement,,
-GSE344111,2026,236,Salivary proline-rich proteins are non-canonical serum biomarkers of chronic kidney disease,geo_procurement,,
-GSE300623,2026,17,Transcriptomic analyses of PDX tumors (QQX-17) to gain insight into the mechanisms underlying FOLFOXIRI-induced DTP state.,geo_procurement,,
-GSE300621,2026,15,Transcriptomic analyses of PDX tumors (QQX-09) to gain insight into the mechanisms underlying FOLFOXIRI-induced DTP state.,geo_procurement,,
-GSE310492,2025,13,ADH1C downregulation is a key hypoxia response in colon epithelium,geo_procurement,,
-GSE303377,2025,384,Colorectal Cancer cohort from the Geneva Cancer Registry,geo_procurement,,
-GSE309239,2025,28,"High-dimensional profiling uncovers heterogeneity, lineage-specific precursors and inflammation-induced changes in the mononuclear phagocyte compartment of the human intestine",geo_procurement,,
-GSE282383,2025,6,KLK1 prevents colorectal inflammation-cancer transformation via B1R-mediated ECM pathway,geo_procurement,,
-GSE284232,2025,113,Spatially Resolved Insights Into Fistulating Crohn’s Disease Pathogenesis,geo_procurement geo_segment,,
-GSE282580,2025,60,Colon tissue gene expression associated with vedolizumab treatment effectiveness in ulcerative colitis.,geo_procurement,,
-GSE277387,2025,21,Single-Cell and Spatial Multi-omics Reveal Interferon Signaling in the Pathogenesis of Perianal Fistulizing Crohn’s Disease,geo_procurement,,
-GSE299043,2025,654,Multimodal profiling reveals tissue-directed signatures of human immune cells altered with age,geo_procurement,,
-GSE298630,2025,5,A deep learning framework for the reconstruction of gene expression profiles derived from formalin-fixed paraffin-embedded samples,geo_procurement,,
-GSE266616,2024,85,Reveal the key mediators of inflammation in Crohn's disease undergoing biological treatments,geo_procurement geo_segment,,
-GSE260461,2024,39,Sex-dependent APOE4 Neutrophil-microglia interactions drive cognitive impairment in Alzheimer's Disease,geo_procurement,,
-GSE243750,2024,288,SEX-DEPENDENT APOE4 NEUTROPHIL-MICROGLIA INTERACTIONS DRIVE COGNITIVE IMPAIRMENT IN ALZHEIMER'S DISEASE,geo_procurement,,
-GSE244404,2023,16,Effect of Hyperbaric Oxygen and Inflammation on Human Gingival Mesenchymal Stem/Progenitor Cells,geo_procurement,,
-GSE154548,2023,40,Transcriptomic profiles of advanced colorectal adenomas from 40 Korean patients,geo_procurement,,
-GSE195994,2022,15,Elevated ATGL in colon cancer cells and cancer stem cells promotes metabolic and tumorigenic reprogramming reinforced by obesity,geo_procurement,,
-GSE186582,2021,489,Expression data from intestinal mucosa of patients with Crohn disease,geo_procurement,,
-GSE186344,2021,18,Cellular Architecture of Human Brain Metastases,geo_procurement,,
-GSE152529,2021,237,Pharmacogenomic characterization of the MDM2 inhibitor MI-773 reveals candidate tumours and predictive biomarkers,geo_procurement,,
-GSE175994,2021,8,Gene expression changes by telomere shortening in human colonic organoids,geo_procurement,,
-GSE160310,2021,158,In-depth transcriptomic analyses investigating molecular mechanisms underlying diabetic retinopathy,geo_procurement,,
-GSE160306,2021,79,In-depth transcriptomic analyses investigating molecular mechanisms underlying diabetic retinopathy (totalRNA),geo_procurement,,
-GSE161533,2020,84,Expression data from esophageal squamous cell carcinoma patients,geo_procurement,,
-GSE156806,2020,15,Gene expression of UC organoids and UC model organoids (long-term inflammation model) derived from human colonic organoids,geo_procurement,,
-GSE136717,2020,20,An advanced intestinal tissue model reveals host and pathogen strategies during Salmonella infection,geo_procurement,,
-GSE70170,2018,7,IDENTIFICATION OF A NOVEL GENETIC PROGRAM AT THE INITIATION OF COLON CANCER DEVELOPMENT.,geo_procurement,,
-GSE109304,2018,84,Efficacy of the highly selective focal adhesion kinase inhibitor BI 853520 in adenocarcinoma xenograft models is linked to a mesenchymal tumor phenotype,geo_procurement,,
-GSE109302,2018,47,Efficacy of the highly selective focal adhesion kinase inhibitor BI 853520 in adenocarcinoma xenograft models is linked to a mesenchymal tumor phenotype [mRNA],geo_procurement,,
-GSE81867,2016,12,miRNA-mediated expression switch of cell adhesion genes driven by microcirculation in chip,geo_procurement,,
-GSE78220,2016,28,mRNA expressions in pre-treatment melanomas undergoing anti-PD-1 checkpoint inhibition therapy,geo_procurement,,
-GSE66749,2015,66,Cloning and Variation of Ground State Intestinal Stem Cells Super [expression & SNP studies],geo_procurement,,
-GSE64018,2014,24,RNA-seq of autistic and control cortex,geo_procurement,,
-GSE59651,2014,26,Divergent influence of microRNA-21 deletion on murine colitis phenotypes,geo_procurement,,
-GSE58233,2014,20,Genome-wide analysis in Human Colorectal Cells reveals Ischaemia-mediated expression of motility genes via DNA hypomethylation,geo_procurement,,
-GSE58049,2014,9,Genome-wide analysis in human colorectal cancer cells reveals ischemia-mediated expression of motility genes via DNA hypomethylation (expression),geo_procurement,,
-GSE57343,2014,575,Immune regulation by low doses of the DNA methyltransferase inhibitor 5-azacitidine in common human epithelial cancers,geo_procurement,,
-GSE57341,2014,237,"Effect of AZA on gene expression of multiple breast, colon, and ovarian cell lines [expression]",geo_procurement,,
-GSE46451,2013,12,Effects of Inflammation and 5-ASA on ex vivo cultured ulcerative colitis biopsies,geo_procurement,,
-GSE46862,2013,69,Predicting multi-class responses to preoperative chemoradiotherapy in rectal patients,geo_procurement,,
-GSE46517,2013,121,Human melanoma samples comparing nevi and primary and metastatic melanoma,geo_procurement,,
-GSE37178,2013,84,Time course analysis of colon cancer samples (part 2),geo_procurement,,
-GSE37175,2013,88,Time course analysis of colon cancer samples (part 1),geo_procurement,,
-GSE33126,2012,18,Comparison of microarray platforms for measuring differential microRNA expression (Gene Expression data),geo_procurement,,
-GSE20881,2010,172,Colon biopsies from Crohns patients and healthy controls,geo_procurement geo_segment,,
-GSE10028,2008,36,"Low-Fat, Low-Glycemic Load Diet, Surgical Manipulation and Prostate Gene Expression",geo_procurement,,
-GSE11223,2008,202,Colon biopsies from UC patients and healthy controls,geo_procurement geo_segment,,
-GSE4595,2007,20,Expression profiling of motor cortex in sporadic amyotrophic lateral sclerosis,geo_procurement,,
-GSE6731,2007,36,Genome-wide gene expression differences between Crohn’s and ulcerative colitis from endoscopic pinch biopsies: ,geo_procurement geo_segment,,
-GSE1935,2004,24,PGA_DogLung_regional_MV,geo_procurement,,
-GSE361136,2026,10,Single-cell RNA sequencing of human intestinal tissue in Crohn's disease and normal controls,geo_segment,,
-GSE356360,2026,7,Single-cell profiling reveals immune and stromal transcriptional alterations in slow-transit constipation and acquired megacolon,geo_segment,,
-GSE308913,2026,11,Aberrant epithelial-stromal interactions drive aspects of fibrosis and inflammation in an engineered human intestinal tissue model [scRNA-seq],geo_segment,,
-GSE281635,2026,15,Molecular Profiling of the Appendix in Pediatric Inflammatory Bowel Diseases,geo_segment,,
-GSE282757,2026,39,Evidence of a gut-adipose-liver axis: microbiota encroachment in metabolic dysfunction-associated steatotic liver disease,geo_segment,,
-GSE289238,2026,3,In vivo co-cultures of colitis-associated cancer epithelial organoids alone or with matched proximal colon fibroblasts or with matched colitis-associated cancer fibroblasts,geo_segment,,
-GSE299477,2026,7,Biopsy-derived colonoid air-liquid interface monolayers reveal persistent mucosal defects in ulcerative colitis patients,geo_segment,,
-GSE312486,2025,6,scRNAseq data of healthy and agangionic colon whole-tissue samples from three Hirschsprung's disease patient,geo_segment,,
-GSE304649,2025,59,Myeloid Cell Adhesion Molecule 1 (CADM1) promotes pro-inflammatory signaling in human Inflammatory Bowel Diseases,geo_segment,,
-GSE267465,2025,35,Phagocyte-Associated Pathobionts in Crohn's Disease,geo_segment,,
-GSE296969,2025,13,Gene expression at single cell level of stromal cells from the distal colon of normal sites of colorectal cancer and inflamed sites of ulcerative colitis.,geo_segment,,
-GSE266302,2025,20,Cell of origin and expression profiles of pseudomyxoma peritonei derived from the appendix,geo_segment,,
-GSE15284,2025,56,The FISHGASTRO study: gene expression profiles in human colonic biopsies following a 6 month fish intervention,geo_segment,,
-GSE285291,2024,53,Intestinal Mucosal Mitochondrial Oxidative Phosphorylation worsens with Cirrhosis Progression and is ameliorated with FMT,geo_segment,,
-GSE282122,2024,216,A longitudinal single-cell atlas of anti-tumour necrosis factor treatment in inflammatory bowel disease,geo_segment,,
-GSE276837,2024,15,Type III interferons induce pyroptosis in gut epithelial cells and impair tissue repair upon intestinal injury.,geo_segment,,
-GSE266546,2024,170,Identification and multimodal characterization of a specialized epithelial cell type associated with Crohn's Disease,geo_segment,,
-GSE206171,2024,152,Gene expression profiling of sigmoid colonic tissue form patients with ulcerative colitis and healthy controls,geo_segment,,
-GSE261040,2024,48,Epithelial relay of microbial signals coordinates intestinal macrophage supported barrier repair,geo_segment,,
-GSE255775,2024,319,Transcriptomic Profiling of Plasma Extracellular Vesicles Enables Reliable Annotation of the Cancer-specific Transcriptome and Molecular Subtype,geo_segment,,
-GSE236951,2023,34,Gene based immune profiling of vermiform appendix GALT of adult patients with pancreatic cancer or colon diseases.,geo_segment,,
-GSE244031,2023,16,"Integrated characterization of cell types, states and molecular programs in disseinated appendiceal neoplasms",geo_segment,,
-GSE230067,2023,15,Assessment of colorectal cancer risk factors through the application of network-based approaches in a biracial cohort of colon organoid stem cells,geo_segment,,
-GSE235236,2023,56,Bulk RNAseq expression data of colon biopsies from intestinal mucosa of non-IBD controls and patients with Crohn's disease or ulcerative colitis,geo_segment,,
-GSE214695,2023,18,IBD single cell data from colonic mucosa,geo_segment,,
-GSE211222,2023,74,Multi-omic colon organoid analysis highlight MSH4 as a marker of Lynch syndrome and microsatellite instability,geo_segment,,
-GSE211221,2023,16,Multi-omic colon organoid analysis highlight MSH4 as a marker of Lynch syndrome and microsatellite instability [RNA-sequencing],geo_segment,,
-GSE231993,2023,12,Selective oxidative protection leads to tissue topological changes orchestrated by macrophage during ulcerative colitis,geo_segment,,
-GSE197698,2023,211,Transcriptional and functional characterization of human intestinal organoid and monolayer models for IBD-therapeutic development,geo_segment,,
-GSE197106,2023,54,Comparative transcriptomics reveal highly conserved regional programs between porcine and human colonic enteric nervous system,geo_segment,,
-GSE221925,2022,62,PFKFB3 overexpression in monocytes of patients with colon but not rectal cancer programs pro-tumor macrophages and is indicative for higher risk of tumor relapse [RNAseq],geo_segment,,
-GSE202778,2022,22,NOX1 is essential for TNFα-induced intestinal epithelial ROS secretion and inhibits M cell differentiation,geo_segment,,
-GSE202777,2022,14,NOX1 is essential for TNFα-induced intestinal epithelial ROS secretion and inhibits M cell differentiation [RNA-seq organoid],geo_segment,,
-GSE221261,2022,21,Aberrant miR-29 is a predictive feature of severe phenotypes in pediatric Crohn’s disease,geo_segment,,
-GSE207398,2022,13,Seeking insights into early onset colorectal cancer through analysis of normal colon organoids of Familial Adenomatous Polyposis patients,geo_segment,,
-GSE196168,2022,72,Transcriptomic response to calcium in normal colon organoids is impacted by colon location and sex,geo_segment,,
-GSE206285,2022,568,Efficacy and safety of ustekinumab treatment in patients with ulcerative colitis,geo_segment,,
-GSE185224,2022,6,A proximal-to-distal survey of healthy adult human small intestine and colon epithelium by single-cell transcriptomics,geo_segment,,
-GSE190899,2021,35,"Transcriptional Responses of Human Intestinal Organoids to Interferon Types I, II, and III",geo_segment,,
-GSE174650,2021,74,Single-cell deconvolution of colon organoids exposed to carcinogens reveals novel insights into the early molecular events defining the role of smoking in colorectal cancer,geo_segment,,
-GSE183069,2021,30,RNAseq of pedriatic IBD and XIAP-deficient biopsy samples,geo_segment,,
-GSE180440,2021,190,NTRK1 fusions for the therapeutic intervention of Korean patients with colon cancer,geo_segment,,
-GSE179285,2021,254,Embark cross-sectional study of inactive and active lesions from the ileum and colon of inflammatory bowel disease patients,geo_segment,,
-GSE163282,2021,74,Transcriptome-wide in vitro effects of aspirin on patient-derived normal colon organoids,geo_segment,,
-GSE150050,2020,28,Tissue-specific transcriptional imprinting and heterogeneity in human innate lymphoid cells revealed by full-length single-cell RNA-sequencing,geo_segment,,
-GSE150027,2020,68,Ethanol exposure drives colon location-specific cell composition changes in a normal colon crypt 3D organoid model,geo_segment,,
-GSE160804,2020,6,Integrated analysis of DNA methylation and gene expression profiles identified S100A9 as a potential biomarker in ulcerative colitis,geo_segment,,
-GSE139179,2020,158,Differences in tissue populations following hematopoietic stem cell transplantation in Crohn’s disease patients,geo_segment,,
-GSE138297,2019,45,The host response of IBS patients to allogenic and autologous faecal microbiota transfer,geo_segment,,
-GSE123553,2019,95,Expression data of butyrate stimulated epithelial organoid cultures generated from intestinal mucosa,geo_segment,,
-GSE87473,2018,127,Gene expression profiling of mucosal biopsies from pediatric or adult patients with moderately to severely active ulcerative colitis,geo_segment,,
-GSE102746,2018,20,Transcriptome-analysis of patient-derived normal and ulcerative colitis intestinal epithelial organoids,geo_segment,,
-GSE111889,2018,251,Longitudinal Multi’omics of the Human Microbiome in Inflammatory Bowel Disease,geo_segment,,
-GSE97012,2017,68,Integrated Analysis Of Biopsies From Inflammatory Bowel Disease Patients Identifies SAA1 As A Link Between Mucosal Microbes With TH17 And TH22 Cells,geo_segment,,
-GSE88710,2017,10,Diarrhoeal mechanisms of the Campylobacter jejuni enteritis,geo_segment,,
-GSE83687,2017,134,A functional genomics predictive network model identifies regulators of inflammatory bowel disease: Mount Sinai Hospital (MSH) Population Specimen Collection and Profiling of Inflammatory Bowel Disease,geo_segment,,
-GSE90709,2016,172,"Methylation, expression, and SNP data of multi regional colorectal carcinoma",geo_segment,,
-GSE77312,2016,44,Profiling of epithelial and stromal cells in early proximal colon preneoplasia with matched normals.,geo_segment,,
-GSE75916,2016,36,Expression data of epithelial organoid cultures generated from intestinal mucosa of non-IBD controls and patients with ulcerative colitis,geo_segment,,
-GSE77955,2016,106,Global gene expression and methylation analysis of development and progression of colorectal carcinoma,geo_segment,,
-GSE80013,2016,697,Rapid Inflammasome Activation Following Mucosal SIV infection of Rhesus Monkeys,geo_segment,,
-GSE77199,2016,24,"Development of gene expression profiles for tumour derived endothelium vs. matched healthy tissues (in renal cell carcinoma, colorectal cancer and colorectal metastasis to the liver)",geo_segment,,
-GSE65114,2015,28,Expression data from colonic mucosal biopsies from healthy controls and patients with active ulcerative colitis,geo_segment,,
-GSE62322,2014,114,"Gene expression signature in advanced colorectal cancer patients select drugs and response for the use of leucovorin, fluorouracil, and irinotecan",geo_segment,,
-GSE62321,2014,57,Specific extracellular matrix remodeling signature of colon hepatic metastases [HG-U133B],geo_segment,,
-GSE56789,2014,40,Enrichment of inflammatory bowel disease and colorectal cancer risk variants in colon expression quantitative trait loci,geo_segment,,
-GSE55258,2014,21,"Th17, Th22 and Treg cells are enriched in the healthy human cecum",geo_segment,,
-GSE49355,2013,57,Specific extracellular matrix remodeling signature of colon hepatic metastases [HG-U133A],geo_segment,,
-GSE43841,2013,18,Gene expression analysis of microvesicular hyperplastic polyps and sessile serrated polyps/adenomas,geo_segment,,
-GSE41258,2012,390,Expression data from colorectal cancer patients,geo_segment,,
-GSE22619,2012,20,"Genome wide expression data from discordant twins (ulcerative colitis, primary mucosal tissue)",geo_segment,,
-GSE14297,2010,48,Expression Profile of Primary Colorectal Cancers and associated Liver Metastases,geo_segment,,
-GSE10867,2010,20,Biomarkers of human gastro-intestinal tract regions,geo_segment,,
-GSE20075,2010,20,Molecular signatures of mucosal immunity that distinguish HIV controllers from non-controllers,geo_segment,,
-GSE16256,2009,878,UCSD Human Reference Epigenome Mapping Project,geo_segment,,
-GSE10791,2009,2,Gene expression profiles in sigmoid colon biopsies from healthy and patients with ulcerative colitis,geo_segment,,
-GSE1476,2008,150,CWRU_Colon_Cancer,geo_segment,,
-GSE9254,2007,19,"Normal human colorectal mucosa, cecum, ascending, transverse, sigmoid and rectum",geo_segment,,
-GSE1510,2004,5,Human UniGene Set RZPD 1 - Zipf's Normalization,geo_segment,,
+GSE284547,2026,6,CBX2 as a Therapeutic Target in Colorectal Cancer: Insights into the altered chromatin accessibility via RUNX1-CBX2-MAP4K1 Axis,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE357868,2026,7,Spatially Resolved Blood-Brain Barrier Stability States Across Gliomas and Brain Metastases,geo_field,exclude,Another organ
+GSE318793,2026,30,Comparative gene expression profiling of colonic epithelial cells from normal mucosa of colon cancer patients and inflamed mucosa of inflammatory bowel disease patients,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE355116,2026,6,Construction of Primary Colon Cancer Organoids from in Situ Tissue for Uncovering the Transcriptomic Signatures and Chemosensitivity,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE327909,2026,6,Single-cell atlas reveals shared early microenvironmental remodeling in colorectal polypogenesis,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE349075,2026,47,Cancer-Associated Transcriptional Readthrough Reveals Distinct Stress- and Proliferation-Related Programs,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE347528,2026,20,Transcriptomic comparison of colorectal cancer biopsies and human iPSC-derived intestinal organoids,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE271690,2026,16,An integrated single cell and spatial transcriptomic map of Tumor Margin in Colorectal Cancer,geo_field,exclude,"Tumor and adjacent tissue, one distance"
+GSE294300,2026,36,Single-cell gene expression profiles of cells from primary colorectal cancer and adjacent normal tissue [scRNA-Seq],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE334973,2026,6,Genome-wide characterization of extrachromosomal circular DNA and its functional role in colon cancer carcinogenesis and progression [RNA-seq],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE296448,2026,12,Glycerol-3-Phosphate Dehydrogenase 1-Like serves as a tumor suppressor in colorectal cancer through ATF3-mediated ferroptosis,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE303444,2026,30,Transcriptional and immune repertoire profiling of mismatch repair-deficient colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE308712,2026,12,Effects of overexpression of HKDC1 on gene expression in two colon cancer cells.,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE327054,2026,9,Resolving cell-cell interaction networks and their molecular logic in complex tissues,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE288724,2026,20,Network analysis of normal colon organoids exposed to metformin reveals likely regulatory role for colorectal cancer genome-wide association study candidate genes,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE315534,2026,15,"Single-cell RNA sequencing of primary colorectal cancer, matched adjacent normal tissues, and paired liver metastases",geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE325374,2026,20,MUC21 is downregulated in oral squamous cell carcinoma and associated with poor prognosis,geo_field,exclude,Another organ
+GSE268991,2026,56,Transcriptional profile and TCR sequences from tumor and adjacent normal human colorectal samples,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE298852,2026,26,NSMF Mitigates Excessive Replication Stress to Facilitate Colorectal Cancer Progression,geo_field,exclude,Most samples are not human
+GSE291125,2026,2,TL1A-activated Tcells as upstream regulators of perianal fistulizing disease-associated changes in the rectum of Crohn's Disease patients.,geo_field,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE290220,2026,29,TL1A-activated Tcells as upstream regulators of perianal fistulizing disease-associated changes in the rectum of Crohn's Disease patients [scRNA-seq],geo_field,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE316039,2026,14,Downregulation of MGST3 promotes colorectal cancer progression,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE309697,2025,265,Generation of a Comprehensive Epigenomic Atlas in Clear Cell Renal Cell Carcinoma Informs Kidney Cancer Progression and Heritability,geo_field,exclude,Another organ
+GSE290622,2025,102,Opposing functions of distinct regulatory T cell subsets in colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE290616,2025,12,Opposing functions of distinct regulatory T cell subsets in colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE308020,2025,66,Integrative multi-omics deciphers the potential mechanism and microbial biomarkers for lymph node metastasis in colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE274061,2025,8,Gene expressions of primary fibroblasts derived from human right-sided and left-sided colorectal cancer and adjacent normal tissues,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE216724,2025,64,Colon Cancer Patient-Derived Spheroids and their Stem Cell-Intrinsic mRNA Expression Yield Novel Prognostic Signatures,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE305337,2025,73,Patient-Specific Pharmacogenomics demonstrates xCT as Predictive Therapeutic Target in Colon Cancer with Possible Implications in Tumor Connectivity,geo_field,exclude,"Tumor and normal tissue 5 to 7 cm away, one distance"
+GSE212156,2025,6,mRNA microarray analysis in colorectal cancer tissues,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE305538,2025,25,"Gene expression profiling of colorectal cancer tissues, matched normal tissues, colorectal cancer cell lines, and primary cultures (2D organoids)",geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE248094,2025,51,Systematic characterization of single-cell full-length RNA isoforms in human colorectal cancer,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE83925,2025,8,Regulation of PRDM1 (PRDBF-1/BLIMP1) isoform expression in T cells by an Inflammatory Bowel Disease -associated polymorphism,geo_field,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE280312,2025,16,Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling [VDJ],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE280311,2025,12,Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling [Flex],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE280318,2025,39,Characterization of immune cell populations in the tumor microenvironment of colorectal cancer using high definition spatial profiling,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE279979,2025,6,Patient-derived Organoids and Xenografts Uncover Therapeutic Vulnerabilities in Colorectal Signet Ring Cell Carcinomas,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE223243,2024,4,LINC00261 Suppresses Epithelial-Mesenchymal Transition and Metastatic Potential of Colorectal Cancer by Down-regulating the MeCP2-ZEB1 Feedback Loop,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE282765,2024,42,Eosinophils restrict CRC metastasis by inhibiting pro-tumorigenic Spp1+ macrophage differentiation.,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE277905,2024,7,Exploring Immune Microenvironment of Colorectal Cancer Patients after Renal Transplantation,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE246219,2024,80,Cross-tissue human fibroblast atlas reveals myofibroblast subtypes with distinct roles in immune modulation,geo_field,exclude,"No human large-bowel mucosa that could serve S, P or F"
+GSE246216,2024,42,Cross-tissue human fibroblast atlas reveals myofibroblast subtypes with distinct roles in immune modulation [RNA-seq],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE236697,2024,2,Spatial transcriptomics reveals functional compartmentalization of mucinous colorectal adenocarcinoma,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE236696,2024,12,Gene expression profile at single cell level of pair human mucinous colorectal adenocarcinoma(MCA) tissues and adjacent normal colon tissues,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE251845,2024,44,Identification of unique gene expression and splicing events in early-onset colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE224707,2024,34,Identification and Validation of Frameshift Neoantigens for Mismatch-Repair Deficient Lynch Syndrome,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE243625,2024,45,Inflammatory transcriptomic signatures and cell type compositions in inflamed and non-inflamed colonic mucosa of ulcerative colitis,geo_field,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE261086,2024,52,Multi-Omics Characterization of Colon Mucosa and Submucosa/Wall from Crohn's Disease Patients,geo_field geo_procurement,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE246067,2024,230,MYC-driven increases in mitochondrial DNA copy number occur early and persist throughout prostatic cancer progression,geo_field,exclude,Another organ
+GSE240624,2023,164,Spatial profiling of a unique cancer-associated fibroblast population in the tumor microenvironment in sporadic early-onset colon cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE240623,2023,52,Spatial profiling of a unique cancer-associated fibroblast population in the tumor microenvironment in sporadic early-onset colon cancer [eocc_pip],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE240531,2023,112,Spatial profiling of a unique cancer-associated fibroblast population in the tumor microenvironment in sporadic early-onset colon cancer [eocc],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE160089,2023,8,Pharmacological target dysfunction cell cycle pathways induce vulnerabilities of chemotherapy in colorectal cancer,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE203608,2023,53,Mapping and modeling human colorectal carcinoma interactions with the tumor microenvironment,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE211831,2023,30,Plasma Multi-omics Nucleic Acid Landscape of Gastrointestinal Cancer [Tissue RNA-seq],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE186607,2023,404,Plasma Multi-omics Nucleic Acid Landscape of Gastrointestinal Cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE235850,2023,10,RNA-Seq profiling of circular RNAs in colorectal cancer and circST7L as a potential biomarker,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE233800,2023,44,High expression of circRNAs in muscle and stromal cell confound bulk tissue analyses in cancer research,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE233799,2023,36,High expression of circRNAs in muscle and stromal cell confound bulk tissue analyses in cancer research [NanoString],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE233529,2023,8,High expression of circRNAs in muscle and stromal cell confound bulk tissue analyses in cancer research [RNA-Seq],geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE200253,2023,6,High-resolution analysis of mononuclear phagocytes reveals clinically relevant markers in human colo-rectal liver metastasis II,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE200068,2023,6,High-resolution analysis of mononuclear phagocytes reveals clinically relevant markers in human colo-rectal liver metastasis,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE220040,2023,2,CMTR1 promotes colorectal cancer cell growth and immune evasion by transcriptionally regulating STAT3,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE200660,2023,20,Cancer-associated fibroblasts in T1 colorectal cancer,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE227550,2023,6,Expression data from colorectal cancer and adjacent normal tissues of human,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE213912,2023,32,Cancer-Associated Fibroblasts are the Main Source of Epithelial-to-Mesenchymal Signaling in the Tumor Microenvironment,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE213411,2023,6,piR-36249 and DHX36 together inhibit testicular cancer cell progression by upregulating OAS2,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE143939,2023,12,Noncoding RNA and mRNA expression data from human colorectal cancer tissues and adjacent non-cancerous tissues,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE222300,2023,3,Molecular Profiling Provides Clinical Insights into Targeted and Immunotherapies as well as Prognosis for Colorectal Cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE52060,2022,46,Expression of the MET oncogene correlates with upregulation of coagulation factor XII and procoagulant disorders in colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE198692,2022,20,Transcriptome of sessile serrated adenoma/polyps shows a relation with MSI-high colorectal cancer and decrease of CDX2,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE221575,2022,5,Single cell analysis of colorectal cancer tissues,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE142279,2022,40,RNA-seq data of 20 pairs of colorectal tumor with matched adjacent normal colorectal tissue,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE196006,2022,42,Transcriptome analysis implicates MYC as a driver of early onset colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE198103,2022,55,Expression data for tumor and normal tissue samples from deceased sepsis and non-sepsis colorectal cancer patients,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE205547,2022,3,KCTD9 inhibits the Wnt/β-catenin pathway by decreasing the level of β-catenin in colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE166254,2022,100,Super-enhancer landscape profiling in primary colorectal carcinoma,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE110009,2022,76,Single cell transcriptome landscape of primary and metastatic tumor in colon cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE209892,2022,12,Circular RNA hsa_circ_0064559 is identified to affect the progression of colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE134834,2022,10,Colorectal cancer lncRNA/mRNA expression,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE208303,2022,35,RNA-seq for inflamed and non-inflamed mucosa in patients with Crohn's disease,geo_field geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE200427,2022,4,Gene expression profiles of colorectal cancer tissues and tumor-adjacant tissues reveal key genes that participate in oncogenic activities,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE121455,2022,58,A comprehensive transcriptome portrait of colorectal cancer derived organoid at single cell levels,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE121454,2022,6,A comprehensive transcriptome portrait of colorectal cancer derived organoid at single cell levels (Bulk RNA-seq),geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE120065,2022,52,A comprehensive transcriptome portrait of colorectal cancer derived organoid at single cell levels (Single cell RNA-seq),geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE195985,2022,17,Immunopeptidomic analyses of colorectal cancers with and without microsatellite instability,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE200997,2022,23,Refining Colorectal Cancer Classification and Clinical Stratification Through a Single-Cell Atlas,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE178516,2022,30,Expression of immune-related genes in the normal colorectal mucosa and colorectal carcinoma samples from Lynch syndrome individuals,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE190234,2022,4,SHMT2 drives the progression of colorectal cancer by regulating UHRF1 expression,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE196576,2022,579,Tumor immunogenomic features determine outcomes in metastatic colorectal cancer patients treated with standard-of-care combinations of bevacizumab and cetuximab,geo_field geo_procurement,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE164522,2022,17,Single-cell analyses reveal phenotypic linkage between colorectal cancer and liver metastasis,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE156172,2021,4,Combination of Sulindac and Bexarotene for Prevention of Intestinal Carcinogenesis in Familial Adenomatous Polyposis,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE164541,2021,15,Identification of genes associated with the onset of colorectal cancer by transcriptomic analyses of the adenoma-carcinoma sequence,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE171468,2021,59,Genome-wide maps of colorectal cancer diagnosis and toxicity of capecitabine-based chemotherapy.,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE178341,2021,181,A Single Cell Atlas of MMRd and MMRp Colorectal Cancer,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE136044,2021,10,Mucosa samples from patients with Familial Adenomatous Polyposis (FAP),geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE156732,2021,12,"miRNA, mRNA and lncRNA expression in colorectal cancer",geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE156720,2021,6,Profiles of mRNA and lncRNA expression in colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE180263,2021,2,LYAR promotes colorectal cancer progression by up-regulating FSCN1 expression and fatty acid metabolism,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE165814,2021,8,Dysregulation of ILC3s unleashes progression and immunotherapy resistance in colon cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE157982,2021,98,Scottish Colorectal Cancer Vitamin D Intervention Study (SCoViDS) [RNA-seq],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE153385,2021,81,Gene Expression Profiling of Mismatch Repair Deficient Intestinal Stem Cells,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE136889,2021,309,Epigenomics landscape of colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE136630,2021,12,RNA-seq access dataset for epigenomics landscape of colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE174519,2021,10,Expression profiles for lymph node metastasis in I-III colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE173609,2021,10,The prevalence of human cytomegalovirus in colorectal cancer and viral gene expression profiles,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE161023,2021,481,Differential genetic influences over colorectal cancer risk and gene expression in large bowel mucosa,geo_field,exclude,Sealed cohort of this project; only 7 people without cancer on the right side. Must not be opened
+GSE128213,2021,76,Expression data from CRC patient-derived organoids,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE166319,2021,3,Human MSI colon cancer study,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE166318,2021,1,Human adjacent normal colon downsampled related to GSE158636,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE158636,2021,2,Human MSI colon cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE140327,2021,8,Sequencing profiling data of tRNA-derived small RNAs (tsRNAs) in human colorectal cancer.,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE166555,2021,25,Single-cell profiling of normal and tumor intestinal tissue,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE166427,2021,486,"Healthy, adjacent normal and tumor colon cells",geo_field,background,Superseries of GSE44076
+GSE156355,2020,12,Gene expression data for tumor and paired adjacent normal tissues from colorectal cancer patients,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE133296,2020,30,"Matched primary ovarian cancer, omental metastases, and non-omental metastases from 10 patients with high-grade serous ovarian carcinoma ",geo_field,exclude,Another organ
+GSE144381,2020,118,Naproxen Chemoprevention Promotes Immune Activation In Lynch Syndrome Colorectal Mucosa,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE151165,2020,30,Neutrophils expressing lysyl oxidase-like 4 protein are present in colorectal cancer liver metastases resistant to anti-angiogenic therapy,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE140458,2020,9,Functional genomics of human colon organoids,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE140455,2020,3,Functional genomics of human colon organoids (RNA-Seq),geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE150226,2020,30,Heterogeneity and chimerism of endothelial cells revealed by single cell transcriptome in orthotopic liver tumors,geo_field,exclude,Most samples are not human
+GSE128969,2020,6,Screening key lncRNAs for human rectal adenocarcinoma based on lncRNA-mRNA functional synergistic network,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE144735,2020,18,Single cell 3' RNA sequencing of 6 Belgian colorectal cancer patients,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE132465,2020,33,Single cell 3' RNA sequencing of 23 Korean colorectal cancer patients,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE132257,2020,10,Single cell RNA sequencing of colorectal cancer with diverse tissue dissociation protocols or fresh vs. frozen cell preparations.,geo_field,background,Single cells after different dissociation or freezing; tumor
+GSE146889,2020,176,RNA-seq Reveals Differences in Expressed Tumor Mutation Burden in Colorectal and Endometrial Cancer With and Without Defective DNA Mismatch Repair,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE145626,2020,9,Expression data from human non-affected and cancerous colon,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE136735,2020,12,Identification of distinct immune subtypes in colorectal cancer based on stroma compartment,geo_field,exclude,"Tumor and normal tissue more than 5 cm away, one distance"
+GSE143952,2020,48,Conjunctival and mucosal melanoma,geo_field,exclude,Another organ
+GSE139555,2019,32,Peripheral clonal expansion of T lymphocytes associates with tumour infiltration and response to cancer immunotherapy,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE121842,2019,12,Next Generation Sequencing Analysis of Colorectal Cancer Tissue Transcriptomes,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE109308,2019,97,Single-cell transcriptomic survey of adenomatous polyposis patients with germline APC mutations,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE137327,2019,18,Differential gene expression between human colon cancers and the adjacent nomral colon tissues.,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE126095,2019,60,Hsa_circ_101555 functions as a competing endogenous RNA of miR-597-5p to promote colorectal cancer progression,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE126092,2019,20,Hsa_circ_101555 functions as a competing endogenous RNA of miR-597-5p to promote colorectal cancer progression [lncRNA/mRNAs],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE93255,2019,11,Hypoxic microenvironment activates GLI2 through synergistic action of TGF-β2 and HIF-1α to confer chemoresistance and poor clinical outcome in colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE93253,2019,7,Hypoxic microenvironment activates GLI2 through synergistic action of TGF-β2 and HIF-1α to confer chemoresistance and poor clinical outcome in colorectal cancer [IlluminaExpr_1_CAF_NF],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE115313,2019,84,"Transcriptomics analysis of paired tumor and normal mucosa samples in a cohort of patients with colon cancer, with and without T2DM.",geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE110225,2018,60,Expression data from 30 patients with colorectal cancer,geo_field geo_procurement,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE110224,2018,34,Expression data from 17 patients with colorectal cancer,geo_field geo_procurement geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE110223,2018,26,Expression data from 13 patients with colorectal cancer,geo_field geo_procurement geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE92914,2018,12,RNA-Seq analysis of human colorectal cancer with liver metastasis,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE97693,2018,2503,Single-cell Multi-omics Sequencing and Analyses of Human Colorectal Cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE122183,2018,25,Expression data from colorectal cancer and the adjacent normal tissues infected without F. nucleatum,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE105074,2018,57,Elevation in cell cycle and protein metabolism gene transcription in inactive colonic tissue from Icelandic patients with ulcerative colitis,geo_field geo_segment,include,"S: healthy ascending 15, rectum 15 donors"
+GSE108989,2018,12,Lineage tracking reveals dynamic relationships of T cells in colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE102208,2018,8,Duodenal adenoma/adenocarcinomas vs matched normal mucosa,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE97689,2018,92,Colorectal cancer initiation site,geo_field,include,"F: mucosa next to the tumor and at least 20 cm away, 23 patients; cohort of this study"
+GSE113513,2018,28,Gene expression profile of human colorectal carcinoma,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE110538,2018,28,Active BRAF-V600E is the key player in generation of a sessile serrated polyp-specific DNA methylation profile,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE104178,2018,6,RNA-Sequencing approach for the identification of novel long non-coding RNA biomarkers in colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE95656,2018,71,Genome-wide DNA methylation profiling reveals cancer-associated changes within early colonic neoplasia,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE95132,2018,31,Coding and noncoding transcriptome sequencing of KRAS mutated colorectal tumors and adjacent tissues from cancer patients and KRAS mutated Aberrant Crypt Foci and matching normal crypts from healthy individuals [RNA-Seq],geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE87211,2017,363,Colorectal cancer susceptibility loci as predictive markers of rectal cancer prognosis after surgery,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE90627,2017,128,A distance-related model identified PDCD6IP as a local host protective factor in colorectal cancer,geo_field,include,"F: mucosa 1 cm, 5 cm and at the proximal end, 32 patients; cohort of this study"
+GSE103512,2017,280,"Gene expression profiles of breast, colorectal, prostate, and non-small cell lung cancer",geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE81582,2017,102,Genomic characterization of liver metastases from colorectal cancer patients,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE81558,2017,51,Genomic characterization of liver metastases from colorectal cancer patients [PrimeView],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE83889,2017,136,Prognosis of Stage III Colorectal Carcinomas with FOLFOX Adjuvant Chemotherapy can be Predicted by Molecular Subtype,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE81804,2017,10,Bioenergetic Alterations in Colorectal Polyp and Cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE84984,2017,15,Human Transcriptome Array 2.0 (HTA) in matched colorectal cancer and normal colonic mucosa.,geo_field geo_segment,exclude,"Tumor and normal tissue 3 to 6 cm away, one distance"
+GSE81861,2017,1220,Reference component analysis of single-cell transcriptomes elucidates cellular heterogeneity in human colorectal tumors,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE70880,2017,152,Expression of mRNAs and lncRNAs in cancer revealed by microarray,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE73360,2016,96,Human Transcriptome Array 2.0 (HTA) in matched colorectal cancer and normal colonic mucosa and in widely used cancer cell lines,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE90708,2016,22,Expression data of multi regional colorectal carcinoma,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE77635,2016,39,Genetic and Epigenetic Landscapes of Laterally Spreading Tumors of the Colorectum,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE72820,2016,14,Gene expression analysis of human adenomas.,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE50592,2016,52,Expression data from colorectal biopsy samples - adenomas or normal mucosae,geo_field geo_segment,background,Normal samples only from four people with adenomas
+GSE60331,2016,50,Combining bevacizumab and chemoradiation in rectal cancer. Translational results of the AXEBeam trial.,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE83129,2016,36,RNA profiling in metastatic colorectal cancer patients treated first-line with oxaliplatin,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE76987,2016,86,Gene signature in sessile serrated polyps identifies colon cancer subtype,geo_field,include,S: right and left colon of 10 people without polyps
+GSE76855,2016,12,Medullary Carcinoma of the colon,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE77434,2016,41,Functionally relevant prediction model for colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE65480,2016,40,Expression data at each site in colon cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE70550,2015,22,"Transcriptomics and proteomics show selenium affects inflammation, cytoskeleton and cancer pathways in human rectal biopsies",geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE69333,2015,12,TET-catalyzed 5-hydroxymethylcytosine regulates gene expression in differentiating colonocytes and colon cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE75550,2015,24,Integrated analysis of genome-wide DNA methylation and gene expression profiles identifies potential novel biomarkers of rectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE75548,2015,12,Integrated analysis of genome-wide DNA methylation and gene expression profiles identifies potential novel biomarkers of rectal cancer [expression],geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE41657,2015,88,"Gene expression profiling of colorectal normal mucosa, adenoma and adenocarcinoma tissues",geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE41015,2015,66,Dynamic Transcriptome Analysis Reveal New Prognosis Biomarker in Colorectal Cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE41011,2015,31,Dynamic Transcriptome Analysis Reveal New Prognosis Biomarker in Colorectal Cancer (gene expression),geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE71729,2015,357,Virtual Microdissection of Pancreatic Ductal Adenocarcinoma Reveals Tumor and Stroma Subtypes.,geo_field,exclude,Another organ
+GSE65253,2015,108,Prospective derivation of a 'Living Organoid Biobank' of colorectal cancer patients,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE64392,2015,37,Prospective derivation of a 'Living Organoid Biobank' of colorectal cancer patients,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE68468,2015,390,caArray_notte-00422: Molecular Dissection of Colon Cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE64192,2015,4,Response to TGFB in colon fibroblasts,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE48634,2014,171,Mucosal transcriptomics implicates under expression of FAM5C in the pathogenesis of ulcerative colitis,geo_field geo_segment,include,"S: healthy ascending 13, descending 17, rectum 26 donors"
+GSE50421,2014,49,Exon Array Data for Colerectal Tumor and Normal Samples,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE42690,2014,19,Exon-level expression profiling of normal colonic mucosa samples.,geo_field,exclude,"Normal mucosa of cancer patients, segment and distance not recorded"
+GSE46513,2014,15,RNA-sequencing analysis of 5' capped RNAs identifies novel differentially expressed genes in sessile serrated colon polyps (SSPs),geo_field geo_segment,exclude,Two people without polyps
+GSE56448,2014,8,Initiation of an inflammatory response in resident intestinal lamina propria cells -use of a human organ culture model,geo_field,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE44076,2014,246,"Gene expression data from healthy, adjacent normal and tumor colon cells",geo_field,include,"S: healthy right 23, left 27 donors; also one cohort of this study"
+GSE35834,2014,158,Impact of miRNAs modulation on regulatory networks and pathways involved in colon cancer and metastasis development,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE23194,2013,17,Mucosal biopsies from groups Normal (NOR) and patients who underwent curative large bowel resection for colorectal cancer (M-CRC),geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE23011,2013,12,"Transcription profile of colon biopsies from normal (NOR) donors, patients, underwent resection for CRC (M-CRC) and patients carriers of mutations predisposed to HNPCC (HNPC)",geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE52413,2013,3,lncRNAs expression signatures of colon cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE40928,2013,28,The influence of folate supplementation on global gene expression in normal colonic mucosa of subjects with colorectal adenoma,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE50746,2013,28,Time dependent changes of gene expression in surgical specimen of colorectal cancer,geo_field,include,"P: normal mucosa at 0 and 120 min, 4 patients"
+GSE50117,2013,18,Identification of a gene expression signature in colorectal adenocarcinoma in comparison with normal mucosa,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE50114,2013,46,Identification of a gene expression signature in colorectal adenoma in comparison with normal mucosa,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE46905,2013,16,"S100P, a calcium-binding protein, is associated with polypoid tumour growth in colorectal carcinogenesis",geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE35982,2013,32,Identifying microRNA-mRNA regulatory networks in colorectal cancer by a combination of expression profile and bioinformatics analysis,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE38713,2012,43,Expression data from intestinal mucosa of patients with UC,geo_field,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE30292,2012,43,Establishment of objective criteria for selecting relevant intestinal cell-based models,geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE37283,2012,20,Gene Expression Changes in Non-Dysplastic Mucosa from Patients with Ulcerative Colitis Harboring Remote Neoplastic Lesions,geo_field,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE32863,2012,116,Gene expression analysis of lung adenocarcinoma and matched adjacent non-tumor lung tissue,geo_field,exclude,Another organ
+GSE32323,2012,44,"Screening for Epigenetically Masked Genes in Colorectal Cancer using 5-aza-2’-deoxycytidine treatment, Microarray and Gene Expression Profile",geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE31737,2012,80,cis-Expression QTL Analysis of Established Risk Variants for Colorectal Cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE33114,2011,108,Methylation of Cancer Stem Cell-associated Wnt target genes predicts poor prognosis in colorectal cancer patients,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE33113,2011,96,AMC colon cancer AJCCII,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE31905,2011,67,Gene expression profiling of colorectal carcinoma,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE31927,2011,6,"To study colon cell line, HCT116, transfected with a candidate microsatellite instability (MSI) gene at one time point after induction",geo_field,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE25070,2011,52,Gene expression analysis of colorectal tumors and matched adjacent non-tumor colorectal tissues.,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE20970,2011,103,"Gene Expression Profiling Reveals a Massive, Aneuploidy-Dependent Transcriptional Deregulation and Distinct Differences between Lymph Node–Negative and Lymph Node–Positive Colon Carcinomas",geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE20842,2011,130,"Mutated KRAS induces overexpression of DUSP4, a MAP-kinase phosphatase, and SMYD3, a histone methyltransferase, in rectal carcinomas",geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE20916,2010,145,Modeling oncogenic signaling in colon tumors by multidirectional analyses of microarray data,geo_field geo_procurement geo_segment,background,Normal samples from surgery in cancer patients and from colonoscopy in others; collection and disease change together
+GSE21032,2010,743,Integrative genomic profiling of human prostate cancer,geo_field,exclude,Another organ
+GSE21962,2010,92,The transcriptome of nonpolypoid and polypoid preinvasive lesions of the human large intestine,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE17047,2010,61,Candidate driver genes in focal chromosomal aberrations of stage II colon cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE18105,2010,111,Stage II and stage III colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE19163,2009,12,Normal Colon Epithelial Cells,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE16879,2009,133,Mucosal expression profiling in patients with inflammatory bowel disease before and after first infliximab treatment,geo_field,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE17312,2009,633,BI Human Reference Epigenome Mapping Project,geo_field geo_procurement geo_segment,exclude,"No human large-bowel mucosa that could serve S, P or F"
+GSE10982,2009,84,Gene expression profiling of colorectal cancers to understand molecular changes and clinicopathological features,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE12236,2008,40,"Whole Genome Exon Arrays Identify Differential Expression of Alternatively Spliced, Cancer-related Genes in Lung Cancer",geo_field,exclude,Another organ
+GSE5364,2008,341,A Precisely Regulated Gene Expression Cassette Potently Modulates Metastasis and Survival in Multiple Solid Cancers,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE6988,2008,123,Whole genome analysis for liver metastasis gene signitures in colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE8671,2007,64,Transcriptome profile of human colorectal adenomas.,geo_field geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE4107,2007,22,Expression profiling in early onset colorectal cancer,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE6272,2006,36,House keeping gene analysis - carcinoids and normal mucosa,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE6064,2006,23,Microarray identification of PCa markers highlights HOXB13,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE3294,2006,24,Comparative study of gene expression in human colorectal cancer tissues and normal mucosa,geo_field,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE2461,2005,8,Control (IBS) & Ulcerative colitis (UC) subjects,geo_field,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE282405,2026,71,Serum leucine-rich α2-glycoprotein and Monocyte chemoattractant protein-1 as Novel Biomarkers for Predicting Vedolizumab Response in Ulcerative Colitis Patients,geo_procurement,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE344111,2026,236,Salivary proline-rich proteins are non-canonical serum biomarkers of chronic kidney disease,geo_procurement,exclude,Most samples are not human
+GSE300623,2026,17,Transcriptomic analyses of PDX tumors (QQX-17) to gain insight into the mechanisms underlying FOLFOXIRI-induced DTP state.,geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE300621,2026,15,Transcriptomic analyses of PDX tumors (QQX-09) to gain insight into the mechanisms underlying FOLFOXIRI-induced DTP state.,geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE310492,2025,13,ADH1C downregulation is a key hypoxia response in colon epithelium,geo_procurement,background,"Ischemic colitis vs normal tissue of the same patients, 3 and 2 samples; otherwise organoids without oxygen"
+GSE303377,2025,384,Colorectal Cancer cohort from the Geneva Cancer Registry,geo_procurement,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE309239,2025,28,"High-dimensional profiling uncovers heterogeneity, lineage-specific precursors and inflammation-induced changes in the mononuclear phagocyte compartment of the human intestine",geo_procurement,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE282383,2025,6,KLK1 prevents colorectal inflammation-cancer transformation via B1R-mediated ECM pathway,geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE284232,2025,113,Spatially Resolved Insights Into Fistulating Crohn’s Disease Pathogenesis,geo_procurement geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE282580,2025,60,Colon tissue gene expression associated with vedolizumab treatment effectiveness in ulcerative colitis.,geo_procurement,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE277387,2025,21,Single-Cell and Spatial Multi-omics Reveal Interferon Signaling in the Pathogenesis of Perianal Fistulizing Crohn’s Disease,geo_procurement,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE299043,2025,654,Multimodal profiling reveals tissue-directed signatures of human immune cells altered with age,geo_procurement,exclude,"Immune cells of organ donors, not mucosa"
+GSE298630,2025,5,A deep learning framework for the reconstruction of gene expression profiles derived from formalin-fixed paraffin-embedded samples,geo_procurement,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE266616,2024,85,Reveal the key mediators of inflammation in Crohn's disease undergoing biological treatments,geo_procurement geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE260461,2024,39,Sex-dependent APOE4 Neutrophil-microglia interactions drive cognitive impairment in Alzheimer's Disease,geo_procurement,exclude,Another organ
+GSE243750,2024,288,SEX-DEPENDENT APOE4 NEUTROPHIL-MICROGLIA INTERACTIONS DRIVE COGNITIVE IMPAIRMENT IN ALZHEIMER'S DISEASE,geo_procurement,exclude,Another organ
+GSE244404,2023,16,Effect of Hyperbaric Oxygen and Inflammation on Human Gingival Mesenchymal Stem/Progenitor Cells,geo_procurement,exclude,"No human large-bowel mucosa that could serve S, P or F"
+GSE154548,2023,40,Transcriptomic profiles of advanced colorectal adenomas from 40 Korean patients,geo_procurement,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE195994,2022,15,Elevated ATGL in colon cancer cells and cancer stem cells promotes metabolic and tumorigenic reprogramming reinforced by obesity,geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE186582,2021,489,Expression data from intestinal mucosa of patients with Crohn disease,geo_procurement,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE186344,2021,18,Cellular Architecture of Human Brain Metastases,geo_procurement,exclude,Another organ
+GSE152529,2021,237,Pharmacogenomic characterization of the MDM2 inhibitor MI-773 reveals candidate tumours and predictive biomarkers,geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE175994,2021,8,Gene expression changes by telomere shortening in human colonic organoids,geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE160310,2021,158,In-depth transcriptomic analyses investigating molecular mechanisms underlying diabetic retinopathy,geo_procurement,exclude,"No human large-bowel mucosa that could serve S, P or F"
+GSE160306,2021,79,In-depth transcriptomic analyses investigating molecular mechanisms underlying diabetic retinopathy (totalRNA),geo_procurement,exclude,"No human large-bowel mucosa that could serve S, P or F"
+GSE161533,2020,84,Expression data from esophageal squamous cell carcinoma patients,geo_procurement,exclude,Another organ
+GSE156806,2020,15,Gene expression of UC organoids and UC model organoids (long-term inflammation model) derived from human colonic organoids,geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE136717,2020,20,An advanced intestinal tissue model reveals host and pathogen strategies during Salmonella infection,geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE70170,2018,7,IDENTIFICATION OF A NOVEL GENETIC PROGRAM AT THE INITIATION OF COLON CANCER DEVELOPMENT.,geo_procurement,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE109304,2018,84,Efficacy of the highly selective focal adhesion kinase inhibitor BI 853520 in adenocarcinoma xenograft models is linked to a mesenchymal tumor phenotype,geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE109302,2018,47,Efficacy of the highly selective focal adhesion kinase inhibitor BI 853520 in adenocarcinoma xenograft models is linked to a mesenchymal tumor phenotype [mRNA],geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE81867,2016,12,miRNA-mediated expression switch of cell adhesion genes driven by microcirculation in chip,geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE78220,2016,28,mRNA expressions in pre-treatment melanomas undergoing anti-PD-1 checkpoint inhibition therapy,geo_procurement,exclude,Another organ
+GSE66749,2015,66,Cloning and Variation of Ground State Intestinal Stem Cells Super [expression & SNP studies],geo_procurement,exclude,"No human large-bowel mucosa that could serve S, P or F"
+GSE64018,2014,24,RNA-seq of autistic and control cortex,geo_procurement,exclude,"No human large-bowel mucosa that could serve S, P or F"
+GSE59651,2014,26,Divergent influence of microRNA-21 deletion on murine colitis phenotypes,geo_procurement,exclude,Most samples are not human
+GSE58233,2014,20,Genome-wide analysis in Human Colorectal Cells reveals Ischaemia-mediated expression of motility genes via DNA hypomethylation,geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE58049,2014,9,Genome-wide analysis in human colorectal cancer cells reveals ischemia-mediated expression of motility genes via DNA hypomethylation (expression),geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE57343,2014,575,Immune regulation by low doses of the DNA methyltransferase inhibitor 5-azacitidine in common human epithelial cancers,geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE57341,2014,237,"Effect of AZA on gene expression of multiple breast, colon, and ovarian cell lines [expression]",geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE46451,2013,12,Effects of Inflammation and 5-ASA on ex vivo cultured ulcerative colitis biopsies,geo_procurement,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE46862,2013,69,Predicting multi-class responses to preoperative chemoradiotherapy in rectal patients,geo_procurement,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE46517,2013,121,Human melanoma samples comparing nevi and primary and metastatic melanoma,geo_procurement,exclude,Another organ
+GSE37178,2013,84,Time course analysis of colon cancer samples (part 2),geo_procurement,background,Tumor half of GSE37175
+GSE37175,2013,88,Time course analysis of colon cancer samples (part 1),geo_procurement,include,"P: normal mucosa at four times after resection, 15 patients"
+GSE33126,2012,18,Comparison of microarray platforms for measuring differential microRNA expression (Gene Expression data),geo_procurement,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE20881,2010,172,Colon biopsies from Crohns patients and healthy controls,geo_procurement geo_segment,include,"S: healthy ascending 14, descending 11, sigmoid 17 donors; all donors also in GSE11223"
+GSE10028,2008,36,"Low-Fat, Low-Glycemic Load Diet, Surgical Manipulation and Prostate Gene Expression",geo_procurement,exclude,Another organ
+GSE11223,2008,202,Colon biopsies from UC patients and healthy controls,geo_procurement geo_segment,include,"S: healthy ascending 17, descending 22, sigmoid 23 donors"
+GSE4595,2007,20,Expression profiling of motor cortex in sporadic amyotrophic lateral sclerosis,geo_procurement,exclude,"No human large-bowel mucosa that could serve S, P or F"
+GSE6731,2007,36,Genome-wide gene expression differences between Crohn’s and ulcerative colitis from endoscopic pinch biopsies: ,geo_procurement geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE1935,2004,24,PGA_DogLung_regional_MV,geo_procurement,exclude,Most samples are not human
+GSE361136,2026,10,Single-cell RNA sequencing of human intestinal tissue in Crohn's disease and normal controls,geo_segment,exclude,"Three normal samples from three donors, two segments"
+GSE356360,2026,7,Single-cell profiling reveals immune and stromal transcriptional alterations in slow-transit constipation and acquired megacolon,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE308913,2026,11,Aberrant epithelial-stromal interactions drive aspects of fibrosis and inflammation in an engineered human intestinal tissue model [scRNA-seq],geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE281635,2026,15,Molecular Profiling of the Appendix in Pediatric Inflammatory Bowel Diseases,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE282757,2026,39,Evidence of a gut-adipose-liver axis: microbiota encroachment in metabolic dysfunction-associated steatotic liver disease,geo_segment,exclude,Another organ
+GSE289238,2026,3,In vivo co-cultures of colitis-associated cancer epithelial organoids alone or with matched proximal colon fibroblasts or with matched colitis-associated cancer fibroblasts,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE299477,2026,7,Biopsy-derived colonoid air-liquid interface monolayers reveal persistent mucosal defects in ulcerative colitis patients,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE312486,2025,6,scRNAseq data of healthy and agangionic colon whole-tissue samples from three Hirschsprung's disease patient,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE304649,2025,59,Myeloid Cell Adhesion Molecule 1 (CADM1) promotes pro-inflammatory signaling in human Inflammatory Bowel Diseases,geo_segment,exclude,"Donors without bowel disease: ascending colon 6, the other 10 samples without a segment"
+GSE267465,2025,35,Phagocyte-Associated Pathobionts in Crohn's Disease,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE296969,2025,13,Gene expression at single cell level of stromal cells from the distal colon of normal sites of colorectal cancer and inflamed sites of ulcerative colitis.,geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE266302,2025,20,Cell of origin and expression profiles of pseudomyxoma peritonei derived from the appendix,geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE15284,2025,56,The FISHGASTRO study: gene expression profiles in human colonic biopsies following a 6 month fish intervention,geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE285291,2024,53,Intestinal Mucosal Mitochondrial Oxidative Phosphorylation worsens with Cirrhosis Progression and is ameliorated with FMT,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE282122,2024,216,A longitudinal single-cell atlas of anti-tumour necrosis factor treatment in inflammatory bowel disease,geo_segment,include,"S: single cells of healthy ascending, descending, rectum; 3 donors, the minimum"
+GSE276837,2024,15,Type III interferons induce pyroptosis in gut epithelial cells and impair tissue repair upon intestinal injury.,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE266546,2024,170,Identification and multimodal characterization of a specialized epithelial cell type associated with Crohn's Disease,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE206171,2024,152,Gene expression profiling of sigmoid colonic tissue form patients with ulcerative colitis and healthy controls,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE261040,2024,48,Epithelial relay of microbial signals coordinates intestinal macrophage supported barrier repair,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE255775,2024,319,Transcriptomic Profiling of Plasma Extracellular Vesicles Enables Reliable Annotation of the Cancer-specific Transcriptome and Molecular Subtype,geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE236951,2023,34,Gene based immune profiling of vermiform appendix GALT of adult patients with pancreatic cancer or colon diseases.,geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE244031,2023,16,"Integrated characterization of cell types, states and molecular programs in disseinated appendiceal neoplasms",geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE230067,2023,15,Assessment of colorectal cancer risk factors through the application of network-based approaches in a biracial cohort of colon organoid stem cells,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE235236,2023,56,Bulk RNAseq expression data of colon biopsies from intestinal mucosa of non-IBD controls and patients with Crohn's disease or ulcerative colitis,geo_segment,exclude,"Eight healthy people, all sigmoid"
+GSE214695,2023,18,IBD single cell data from colonic mucosa,geo_segment,exclude,"Six healthy people, all sigmoid"
+GSE211222,2023,74,Multi-omic colon organoid analysis highlight MSH4 as a marker of Lynch syndrome and microsatellite instability,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE211221,2023,16,Multi-omic colon organoid analysis highlight MSH4 as a marker of Lynch syndrome and microsatellite instability [RNA-sequencing],geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE231993,2023,12,Selective oxidative protection leads to tissue topological changes orchestrated by macrophage during ulcerative colitis,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE197698,2023,211,Transcriptional and functional characterization of human intestinal organoid and monolayer models for IBD-therapeutic development,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE197106,2023,54,Comparative transcriptomics reveal highly conserved regional programs between porcine and human colonic enteric nervous system,geo_segment,exclude,Nerve and muscle layers of pig and human colon
+GSE221925,2022,62,PFKFB3 overexpression in monocytes of patients with colon but not rectal cancer programs pro-tumor macrophages and is indicative for higher risk of tumor relapse [RNAseq],geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE202778,2022,22,NOX1 is essential for TNFα-induced intestinal epithelial ROS secretion and inhibits M cell differentiation,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE202777,2022,14,NOX1 is essential for TNFα-induced intestinal epithelial ROS secretion and inhibits M cell differentiation [RNA-seq organoid],geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE221261,2022,21,Aberrant miR-29 is a predictive feature of severe phenotypes in pediatric Crohn’s disease,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE207398,2022,13,Seeking insights into early onset colorectal cancer through analysis of normal colon organoids of Familial Adenomatous Polyposis patients,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE196168,2022,72,Transcriptomic response to calcium in normal colon organoids is impacted by colon location and sex,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE206285,2022,568,Efficacy and safety of ustekinumab treatment in patients with ulcerative colitis,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE185224,2022,6,A proximal-to-distal survey of healthy adult human small intestine and colon epithelium by single-cell transcriptomics,geo_segment,include,"S: single cells of ascending, transverse, descending colon; 3 organ donors, the minimum"
+GSE190899,2021,35,"Transcriptional Responses of Human Intestinal Organoids to Interferon Types I, II, and III",geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE174650,2021,74,Single-cell deconvolution of colon organoids exposed to carcinogens reveals novel insights into the early molecular events defining the role of smoking in colorectal cancer,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE183069,2021,30,RNAseq of pedriatic IBD and XIAP-deficient biopsy samples,geo_segment,exclude,"Fifteen healthy children, one segment; fixed tissue"
+GSE180440,2021,190,NTRK1 fusions for the therapeutic intervention of Korean patients with colon cancer,geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE179285,2021,254,Embark cross-sectional study of inactive and active lesions from the ileum and colon of inflammatory bowel disease patients,geo_segment,include,"S: healthy sigmoid 11, ascending or descending 12 (not told apart)"
+GSE163282,2021,74,Transcriptome-wide in vitro effects of aspirin on patient-derived normal colon organoids,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE150050,2020,28,Tissue-specific transcriptional imprinting and heterogeneity in human innate lymphoid cells revealed by full-length single-cell RNA-sequencing,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE150027,2020,68,Ethanol exposure drives colon location-specific cell composition changes in a normal colon crypt 3D organoid model,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE160804,2020,6,Integrated analysis of DNA methylation and gene expression profiles identified S100A9 as a potential biomarker in ulcerative colitis,geo_segment,exclude,Three healthy samples
+GSE139179,2020,158,Differences in tissue populations following hematopoietic stem cell transplantation in Crohn’s disease patients,geo_segment,include,"S: healthy ascending 18, sigmoid 18 donors"
+GSE138297,2019,45,The host response of IBS patients to allogenic and autologous faecal microbiota transfer,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE123553,2019,95,Expression data of butyrate stimulated epithelial organoid cultures generated from intestinal mucosa,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE87473,2018,127,Gene expression profiling of mucosal biopsies from pediatric or adult patients with moderately to severely active ulcerative colitis,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE102746,2018,20,Transcriptome-analysis of patient-derived normal and ulcerative colitis intestinal epithelial organoids,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE111889,2018,251,Longitudinal Multi’omics of the Human Microbiome in Inflammatory Bowel Disease,geo_segment,include,"S: healthy rectum 23, transverse 4 samples; donors not named in the record"
+GSE97012,2017,68,Integrated Analysis Of Biopsies From Inflammatory Bowel Disease Patients Identifies SAA1 As A Link Between Mucosal Microbes With TH17 And TH22 Cells,geo_segment,background,Superseries that contains GSE55258
+GSE88710,2017,10,Diarrhoeal mechanisms of the Campylobacter jejuni enteritis,geo_segment,exclude,"No human large-bowel mucosa that could serve S, P or F"
+GSE83687,2017,134,A functional genomics predictive network model identifies regulators of inflammatory bowel disease: Mount Sinai Hospital (MSH) Population Specimen Collection and Profiling of Inflammatory Bowel Disease,geo_segment,exclude,Controls are surgical samples from cancer patients
+GSE90709,2016,172,"Methylation, expression, and SNP data of multi regional colorectal carcinoma",geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE77312,2016,44,Profiling of epithelial and stromal cells in early proximal colon preneoplasia with matched normals.,geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE75916,2016,36,Expression data of epithelial organoid cultures generated from intestinal mucosa of non-IBD controls and patients with ulcerative colitis,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE77955,2016,106,Global gene expression and methylation analysis of development and progression of colorectal carcinoma,geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE80013,2016,697,Rapid Inflammasome Activation Following Mucosal SIV infection of Rhesus Monkeys,geo_segment,exclude,Most samples are not human
+GSE77199,2016,24,"Development of gene expression profiles for tumour derived endothelium vs. matched healthy tissues (in renal cell carcinoma, colorectal cancer and colorectal metastasis to the liver)",geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE65114,2015,28,Expression data from colonic mucosal biopsies from healthy controls and patients with active ulcerative colitis,geo_segment,include,"S: healthy cecum, transverse, left, rectum; 3 donors each, the minimum"
+GSE62322,2014,114,"Gene expression signature in advanced colorectal cancer patients select drugs and response for the use of leucovorin, fluorouracil, and irinotecan",geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE62321,2014,57,Specific extracellular matrix remodeling signature of colon hepatic metastases [HG-U133B],geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE56789,2014,40,Enrichment of inflammatory bowel disease and colorectal cancer risk variants in colon expression quantitative trait loci,geo_segment,exclude,"Healthy people, rectosigmoid only"
+GSE55258,2014,21,"Th17, Th22 and Treg cells are enriched in the healthy human cecum",geo_segment,include,"S: healthy ileocecal valve, appendiceal orifice, sigmoid; 5 donors each"
+GSE49355,2013,57,Specific extracellular matrix remodeling signature of colon hepatic metastases [HG-U133A],geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE43841,2013,18,Gene expression analysis of microvesicular hyperplastic polyps and sessile serrated polyps/adenomas,geo_segment,background,Three normal samples each from proximal and rectosigmoid colon; whether the donors had cancer is not stated
+GSE41258,2012,390,Expression data from colorectal cancer patients,geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE22619,2012,20,"Genome wide expression data from discordant twins (ulcerative colitis, primary mucosal tissue)",geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE14297,2010,48,Expression Profile of Primary Colorectal Cancers and associated Liver Metastases,geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE10867,2010,20,Biomarkers of human gastro-intestinal tract regions,geo_segment,exclude,Healthy transverse colon only; other samples from the upper gut
+GSE20075,2010,20,Molecular signatures of mucosal immunity that distinguish HIV controllers from non-controllers,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE16256,2009,878,UCSD Human Reference Epigenome Mapping Project,geo_segment,exclude,"Cultured cells, organoids or grafts; tissue samples, if any, are tumor with matched normal"
+GSE10791,2009,2,Gene expression profiles in sigmoid colon biopsies from healthy and patients with ulcerative colitis,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
+GSE1476,2008,150,CWRU_Colon_Cancer,geo_segment,exclude,"The record shows no two segments from people without cancer, no change of collection and no second distance from a tumor"
+GSE9254,2007,19,"Normal human colorectal mucosa, cecum, ascending, transverse, sigmoid and rectum",geo_segment,include,"S: ascending 3, transverse 3, sigmoid 4, rectum 7 donors; cecum only 2"
+GSE1510,2004,5,Human UniGene Set RZPD 1 - Zipf's Normalization,geo_segment,exclude,"Bowel disease other than cancer; healthy donors, if any, not at two recorded large-bowel segments with three donors each"
