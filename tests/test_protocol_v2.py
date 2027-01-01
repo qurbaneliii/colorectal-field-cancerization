@@ -1,4 +1,5 @@
 """Protocol v2 code on synthetic data only. No test reads a real expression value."""
+import ast
 import gzip
 import hashlib
 import json
@@ -38,11 +39,10 @@ sys.addaudithook(lambda event, details: event == "open" and isinstance(details[0
 
 @contextmanager
 def only_bound_files(run):
-    """Fails if the program reads or imports a repository file that the freeze does not cover."""
+    """Fails if the program opens a repository file that the freeze does not cover."""
     OPENED.clear()
     yield
-    imported = {Path(module.__file__) for module in list(sys.modules.values()) if getattr(module, "__file__", None)}
-    used = {path.resolve() for path in OPENED | imported}
+    used = {path.resolve() for path in OPENED}
     used = {path.relative_to(ROOT).as_posix() for path in used if path.is_relative_to(ROOT) and path.is_file()}
     skipped = ("tests/", ".git/", ".pytest_cache/", ".venv/", "venv/")
     unbound = {name for name in used if not name.startswith(skipped) and "site-packages" not in name and not name.endswith(".pyc")} - set(run.bound_files())
@@ -60,6 +60,23 @@ def test_an_unbound_file_is_noticed(code):
                  "config/immediate_early_stress_genes.tsv", "config/sampling_depth_genes.tsv", "config/msigdb_hallmark_v7.5.1.csv",
                  "requirements-lock.txt", "results/phase_iv/FREEZE.json"):
         assert name in bound
+
+
+def test_every_imported_program_is_bound(code):
+    """Follows all imports in the source code, also those inside functions, so that it does not depend on other tests."""
+    bound, folders, seen = set(code["run"].bound_files()), [FOLDER, ROOT / "experiments/phase_iv", ROOT / "scripts", ROOT], set()
+    waiting = sorted(FOLDER.glob("*.py"))
+    while waiting:
+        path = waiting.pop()
+        seen.add(path.relative_to(ROOT).as_posix())
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""] if isinstance(node, ast.ImportFrom) else []
+            for name in names:
+                found = [f / (name.replace(".", "/") + ".py") for f in folders if (f / (name.replace(".", "/") + ".py")).is_file()]
+                assert found or not (ROOT / name.split(".")[0]).is_dir(), f"{path.name} imports {name}"
+                waiting += [f for f in found[:1] if f.relative_to(ROOT).as_posix() not in seen]
+    assert seen <= bound, sorted(seen - bound)
+    assert {"experiments/phase_iv/run_analysis.py", "experiments/phase_iv/core.py", "experiments/phase_iv/posthoc.py", "scripts/expected_precision.py"} <= seen
 
 
 def test_older_freeze_and_environment_are_checked(code, tmp_path):
