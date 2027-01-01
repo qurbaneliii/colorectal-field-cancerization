@@ -108,7 +108,7 @@ How each study dealt with the two problems:
 | Ikuta 2024 (reference 7) | **Matched:** endoscopic biopsies in patients and healthy people | **Compared within each side** | Still finds differences, mostly with advanced cancer |
 | PMID 38062443, 2023 | All surgical | Right colon only, both sides of the tumor pooled | 12 of 770 genes differ at 1 cm |
 | PMID 42891902, 2026 | All surgical | Not stated | No gene differs between 3-5 cm and 10 cm or more; a trend model finds some |
-| PMID 42325264, 2026 | Healthy biopsies against surgical tissue, batch correction only | GSE90627 by distance, without segment | Gene panels for "tumor-associated" normal tissue |
+| PMID 42325264, 2026 | Healthy and adjacent tissue from different studies; batch correction, collection not named as a limit | GSE90627 by distance, without segment | Gene panels for "tumor-associated" normal tissue |
 
 **Not new:** that site, delay and collection change expression; that adjacent and healthy mucosa differ; that the colon result depends on the
 healthy site (Aran); that a batch tied to class misleads a classifier (Soneson 2014).
@@ -120,7 +120,8 @@ healthy site (Aran); that a batch tied to class misleads a classifier (Soneson 2
 
 **Assessment.** The novelty is weak to modest. No single part is new; the contribution is the joint, quantitative test. Ikuta 2024 has the better
 design for the disease question, and its result limits ours: with matched collection, some difference between patients and healthy people
-remains. Recent papers still compare surgical with endoscopic tissue without naming it, which is the best argument for publishing.
+remains. A 2026 paper (PMID 42325264) still compares healthy and adjacent tissue from different studies without naming collection as a
+limit. That is the best argument for publishing.
 
 ## Results already known
 The protocol must disclose these, because they were seen before it was written.
