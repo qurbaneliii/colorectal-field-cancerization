@@ -7,6 +7,11 @@ healthy:            # healthy difference = near site minus far site, one value p
   replication: {dataset: SRP068609, layer: epithelium, far: sigmoid, label: SRP068609}
   left_colon:  {dataset: GSE319878, layer: mucosa,     far: left,    label: GSE319878}
   stroma:      {dataset: SRP068609, layer: stroma,     far: sigmoid, label: "SRP068609, stroma"}    # described only
+raw:                # the same arrays as `primary` and its anchor, from the raw files with one pipeline (arrays.py)
+  dataset: GSE66407
+  far: sigmoid
+  label: "GSE66407, raw arrays"
+  anchor: GSE44076
 margin: 0.0175      # half of the stored near-minus-far shift (0.0351)
 observed_shift: 0.0351226
 scale:
@@ -15,11 +20,17 @@ scale:
   anchor_acceptable: [0.67, 1.5]  # tumor minus normal mucosa on the platform, relative to GSE90627
   anchors: {near_far: [GSE90627], primary: [GSE44076], replication: [TCGA-COAD, TCGA-READ], left_colon: [TCGA-COAD, TCGA-READ],
             stroma: [TCGA-COAD, TCGA-READ]}
+  # The score genes were selected on GSE44076, which is also the HG-U219 anchor. That anchor is divided by this factor before the check.
+  # From anchor_inflation.py: genes selected again in random halves of the patients, scored in the other half.
+  anchor_inflation: {primary: 1.019, primary_raw: 1.019}
   factors: [0.5, 0.67, 0.8, 1.0, 1.25, 1.5, 2.0]
 distances:
   rectum_top_cm: 15
+  near_sample_cm: 1             # the near sample is 1 cm from the tumor
   tumor_heights_cm: [0, 3, 5, 8, 10, 12]
   healthy_gap_cm: 21.5          # 30-35 cm minus 10-12 cm, midpoints (PMC6669062)
+authors_reply:      # gse90627_reply.csv is empty at the freeze. One analysis at most, the first that the reply allows
+  minimum_patients: 10
 minimum_score_gene_coverage: 0.95
 minimum_reads: 1000000
 markers:
