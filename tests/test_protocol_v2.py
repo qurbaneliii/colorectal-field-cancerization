@@ -536,6 +536,15 @@ def test_protocol_text_matches_the_stored_results():
         assert f"{row['mean_difference']:+.3f} ({row['ci_low']:.3f} to {row['ci_high']:.3f}), with {share}%" in text and round(100 * row["coverage"]) == share
 
 
+def test_frozen_files_are_unchanged(code):
+    """The data files are not in the repository; the programs compare them before they open anything."""
+    run, stored = code["run"], json.loads((RESULTS / "FREEZE.json").read_text(encoding="utf-8"))
+    assert set(stored["files"]) == set(run.bound_files()) and set(stored["data"]) == set(code["freeze"].SOURCES)
+    amended = {run.REPLY} if (RESULTS / "FREEZE_REPLY.json").exists() else set()
+    assert [name for name, digest in stored["files"].items() if name not in amended and run.sha256(ROOT / name) != digest] == []
+    assert len(stored["commit_of_the_frozen_files"]) == 40 and all(len(entry["content_sha256"]) == 64 for entry in stored["data"].values())
+
+
 def test_no_result_exists_before_the_registration():
     text = (ROOT / "docs/PROTOCOL_V2.md").read_text(encoding="utf-8")
     assert "only if `results/protocol_v2/FREEZE.json` exists" in text

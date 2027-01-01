@@ -1,5 +1,7 @@
 # Changes to protocol v2
 
+Frozen on 1 January 2027 at 21:44 UTC (commit `0c5b855`).
+
 **After the freeze:** none.
 
 Rule: every change after the freeze gets one line before its result is read. The planned analysis is still run and reported.
