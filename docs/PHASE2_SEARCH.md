@@ -28,7 +28,8 @@ procurement, and near against far. Every record has a decision and a reason in
 **Check of the decisions.** A keyword rule was applied to all 1,267 abstracts and marked 148 papers. Of these, 23 were already
 chosen. The other 125 were read again, and four of them became background. The rule missed 24 of the 51 papers that we kept, so it
 is a weak check. One more paper was added when the reasons were checked. In a random sample of 60 exclusions, compared with the
-abstracts, none was wrong; that still allows up to 5% (one-sided 95% limit). In GEO the rule marked 127 of 364 series. After reading them again, 23 stay and 104 are excluded.
+abstracts, none was wrong; that still allows up to 5% (one-sided 95% limit). In GEO the rule marked 127 of 364 series. After
+reading them again, 23 stay and 104 are excluded.
 
 ## Datasets
 Collection method, platform, access, overlap and limits of all 26 entries are in
@@ -109,6 +110,8 @@ The protocol must disclose these, because they were seen before it was written.
 - Only PubMed and GEO were searched, not ArrayExpress, Embase or preprint servers. Reference lists of 17 key papers were read.
 - Reference 5 was read as an abstract. The full text and the supplement are NOT RUN. Table 3 of PMC5111881 is NOT RUN.
 - "No shared donor" means that none is visible in the public records.
+- Sealed cohort GSE161023: one command printed the public status and site label of a single sample. No outcome and no expression value
+  was opened, and the counts were already in the frozen registry.
 - GEO states no licence for its series. Terms for EGAD00001015661 were not read.
 
 **Repeat:** `python scripts/search_literature.py` runs the queries again and keeps the decisions;

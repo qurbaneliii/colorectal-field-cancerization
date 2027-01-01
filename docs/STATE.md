@@ -3,7 +3,7 @@
 Read this first in every session, then [FINDINGS.md](FINDINGS.md).
 
 **Phase:** 2 (literature and data). **Updated:** 1 January 2027.
-**Verdict:** not ready for submission. F1-F5 are open, and the audit added F10-F25.
+**Verdict:** not ready for submission. F1-F5 are open, the audit added F10-F25, and the search added F26-F29.
 
 ## Question
 How much of the transcriptomic difference attributed to field cancerization in normal-appearing colorectal mucosa can be
@@ -21,7 +21,7 @@ The main cohorts were already analyzed, so every new test on them is post hoc.
 |---|---|---|
 | 0 | Stabilize: merge open work, withdraw the readiness claim, register findings | Done |
 | 1 | Deep audit of every main claim ([PHASE1_AUDIT.md](PHASE1_AUDIT.md)) | Done |
-| 2 | Literature and data search, without outcome analysis | In progress |
+| 2 | Literature and data search, without outcome analysis ([PHASE2_SEARCH.md](PHASE2_SEARCH.md)) | Waiting for the owner at the gate |
 | 3 | Protocol v2, frozen before any new calculation | Not started |
 | 4 | Analyses A-F | Not started |
 | 5 | Engineering | Not started |
@@ -53,6 +53,7 @@ says "continue".
 - AI tools used in July, August and early December 2026, and what the owner reviewed personally.
 - Whether an ethics committee reviewed this study; ORCID, affiliation, supervisor and contributors.
 - Useful for F2: the full text of PMC5111881.
+- Needed for the anesthesia part of H2 (F29): the supplementary gene lists of reference 5 (doi 10.1101/2022.08.30.505238).
 
 ## Results of Phase 1
 - F2: near and far labels and probes are correct, and the marker shift is real. Anatomy and a tumor effect cannot be told
@@ -61,9 +62,15 @@ says "continue".
 - The two claims about bowel position (11 and 12 in the claim table) are not supported as written.
 - Fixed: the heatmaps of Figure S5 (F21) and the description of the interval method (F20).
 
+## Results of Phase 2
+- H1 can be tested with open data that this study has not used (F28). H2 can be tested only in part (F29).
+- The novelty is modest: a quantitative check of a known problem, not a discovery.
+- Results already known for H1-H3 are listed in PHASE2_SEARCH.md and belong in the protocol.
+
 ## Questions for the protocol (Phase 3)
+- Which datasets are primary and which only repeat the result, decided before any expression value is opened.
 - Which segments to compare: near and far samples seem to lie in the distal bowel, so sigmoid versus rectum (F14).
 - How to handle markers at the detection floor (F11), patient PX3 (F12) and the recorded distances (F17).
 
 ## Next step
-Phase 2: pull request and gate report.
+Phase 3, protocol v2, after the owner's "continue".

@@ -7,7 +7,7 @@ Opened on 1 January 2027. One row per finding; no row is ever removed.
 - `python scripts/reproduce_findings.py` recalculates the numbers for F1-F4 and F6 into
   [`results/audit_2027`](../results/audit_2027). It checks stated numbers and adds no analysis.
 - F2 and F10-F25 come from the Phase 1 audit. Its claim table, figure check and commands are in
-  [PHASE1_AUDIT.md](PHASE1_AUDIT.md).
+  [PHASE1_AUDIT.md](PHASE1_AUDIT.md). F26-F29 come from the search of Phase 2, in [PHASE2_SEARCH.md](PHASE2_SEARCH.md).
 
 F1-F5 must be closed before the study can be called ready for submission.
 
@@ -19,7 +19,7 @@ F1-F5 must be closed before the study can be called ready for submission.
 | F2 | **Marker validity.** The genes used to measure bowel position may not measure it near a tumor | Labels and probes are correct (Phase 1). Whether the shift is anatomy or a tumor effect is unresolved. See the details below | OPEN | Phase 4A |
 | F3 | **Influence.** The position-adjusted shift in GSE97689 depends on one patient | VERIFIED. All 23 patients: +0.023 (0.007 to 0.038), slope P = 0.078. Without PX3: +0.014 (-0.004 to 0.032), slope P = 0.018. In GSE90627 three of 32 patients hold 38% of the leverage | OPEN | Phase 4C |
 | F4 | **Omitted counter-evidence.** An independent delay signature from GSE37175 gives ROC-AUC 0.630 in Task B, far below the stress genes, and the manuscript does not report it. Tier 1 reaches 0.817 and 0.804 with unmatched collection but also 0.825 in the matched adenoma comparison | VERIFIED. The data support "not separable from collection", not "explained by collection" | OPEN | Phase 4B, 6 |
-| F5 | **Missing literature.** Dampier et al. 2020 (doi 10.14309/ctg.0000000000000210) and Soneson et al. 2014 (doi 10.1371/journal.pone.0100335) are not cited | VERIFIED. Both records were read in Europe PMC. Dampier pools 462 healthy and 61 tumor-adjacent samples and reports an intermediate state, so it bears directly on novelty | OPEN | Phase 2, 6 |
+| F5 | **Missing literature.** Dampier et al. 2020 (doi 10.14309/ctg.0000000000000210) and Soneson et al. 2014 (doi 10.1371/journal.pone.0100335) are not cited | VERIFIED. Both papers were read in full in Phase 2. Dampier compares 462 healthy biopsies with 61 adjacent samples, reports 1,701 genes as a field effect, and does not name anesthesia, ischemia, biopsy against surgery or bowel segment as limits. The novelty statement is written; the manuscript does not cite them yet | OPEN | Phase 6 |
 
 ### F2 in detail
 
@@ -59,13 +59,22 @@ F1-F5 must be closed before the study can be called ready for submission.
 | F16 | **Pooling hides opposite results.** The Tier 1 value of 0.553 for previous cancer combines 0.633 (GSE23194) and 0.250 (GSE23011). Both cohorts come from one program, so shared donors cannot be excluded. The registry says so; the manuscript does not | VERIFIED | OPEN | Phase 6 |
 | F17 | **Recorded distances were not used.** The supplement of reference 3 lists the distance of every resection end (6 to 30 cm). Our manifest says only "resection_end" | VERIFIED. Now stored in `gse90627_distances.csv`. In three patients the far sample is only 6 cm from the tumor | OPEN | Phase 3, 4C |
 | F18 | **Record slips in GSE97689.** The GEO description of GSM2575518 names the wrong crypt fraction, and the names inside two files of patient PX18 are exchanged between fractions. The arrays of PX5 are weak | VERIFIED. Near and far are not affected, because both fractions are averaged | OPEN | Phase 4C |
-| F19 | **Left and right colon in GSE76987 come from two separate data files** with no batch record, so batch may be part of the difference in F1. Sample codes suggest ascending and sigmoid colon | VERIFIED for the files; INFERRED for the segments | OPEN | Phase 2, 4A |
+| F19 | **Left and right colon in GSE76987 come from two separate data files** with no batch record, so batch may be part of the difference in F1. Sample codes suggest ascending and sigmoid colon | VERIFIED for the files. The paper (PMC4941619) defines right as cecum to splenic flexure and left as the rest. It names no finer segment and no batch, so the segments stay INFERRED | OPEN | Phase 4A |
 | F20 | **Wrong interval method in the text.** Every interval not called exact was described as a bootstrap interval. Those of the adjusted shifts are least-squares t intervals | VERIFIED. The text and the legend of Figure 3 are corrected, with a test. No number changed | FIXED | Phase 1 |
 | F21 | **Figure S5 did not show correlations.** The sample-correlation heatmaps were standardized by row, so they were not symmetric | VERIFIED. Code corrected, with a test. Both images were redrawn from the raw data in run 53172775038 | FIXED | Phase 1 |
 | F22 | **An empty sensitivity analysis.** In GSE41258 "all arrays" and "one array per patient and tissue" are the same 233 arrays, so Figure S21 compares a result with itself | VERIFIED | OPEN | Phase 6 |
 | F23 | **Figure defects.** S1: an arrow from Task B to Task C suggests a dependency that does not exist. S3: axis text is unreadable at print size. S5: the heatmap titles are cut at the top edge. S9: no class labels. S10 and S11: the legends mention content that is not shown. S16: error bars pass 1.0, which macro-F1 cannot. S17 and S21: raw variable names. Figure 2: the legend title does not hold for Tier 1 (F4) | VERIFIED at print size | OPEN | Phase 6 |
-| F24 | **Undisclosed links between cohorts.** GSE97689 and GSE4107 come from one group in Singapore, although the registry says "none known". GSE161023 and references 5 and 6 come from one program in Edinburgh | VERIFIED. No shared patient code and no duplicate array was found. Independence is still not shown | OPEN | Phase 2, 6 |
+| F24 | **Undisclosed links between cohorts.** GSE97689 and GSE4107 come from one group in Singapore, although the registry says "none known". GSE161023 and references 5 and 6 come from one program in Edinburgh | VERIFIED. No shared patient code and no duplicate array was found. Independence is still not shown | OPEN | Phase 6 |
 | F25 | **One sex mismatch in GSE41258** (GSM1012605, recorded male, female pattern) | VERIFIED. One of 233 arrays | OPEN | Phase 6 |
+
+## Found in Phase 2
+
+| ID | Finding | Evidence | Status | Resolved in |
+|---|---|---|---|---|
+| F26 | **Reference 4 already reports the site problem.** Aran et al. found that their colon result depends on whether the healthy tissue is sigmoid or transverse. The manuscript cites the paper only for the intermediate state of adjacent tissue | VERIFIED in the full text (PMC5651823) | OPEN | Phase 6 |
+| F27 | **Published evidence on the near-tumor gradient is missing, for and against.** For: 12 genes differ at 1 cm in right-colon cancer, with samples from both sides (PMID 38062443). Against: no relation with distance in a few genes (PMID 15150130), and no gene that differs between 3-5 cm and 10 cm or more (PMID 42891902) | VERIFIED from the full texts of the first and third, and the abstract of the second | OPEN | Phase 6 |
+| F28 | **Better anatomy data exist and were not used.** GSE319878 (57 people), SRP068609 (17) and GSE48634 (26) hold rectum and sigmoid or left colon from people without cancer. That is the contrast that matches a rectal tumor; right against left (F1) is not | VERIFIED from the records. No expression value was opened | OPEN | Phase 3, 4A |
+| F29 | **No open dataset measures anesthesia alone.** This part of H2 depends on the gene lists of reference 5 | VERIFIED for the records searched. The lists are NOT RUN: the site refuses automated reading | OPEN | Phase 3, 4B |
 
 ## Carried over from earlier audits
 
@@ -73,7 +82,7 @@ F1-F5 must be closed before the study can be called ready for submission.
 |---|---|---|---|
 | C1 | One random-panel pool excluded 101 genes, not 107 (item I11, low severity). The hosted run does not build the cache it needs, and the manuscript uses no number from it | Rerun NOT RUN | OPEN |
 | C2 | The raw archives of the first analysis are no longer available, so it cannot be matched byte for byte ([issue 5](https://github.com/qurbaneliii/colorectal-field-cancerization/issues/5)) | VERIFIED | DISCLOSED |
-| C3 | No open cohort allows a matched test of cancer versus healthy mucosa ([issue 6](https://github.com/qurbaneliii/colorectal-field-cancerization/issues/6)) | VERIFIED for the registry of December 2026 | DISCLOSED |
+| C3 | No open cohort allows a matched test of cancer versus healthy mucosa ([issue 6](https://github.com/qurbaneliii/colorectal-field-cancerization/issues/6)) | VERIFIED for the registry of December 2026. None of the 364 GEO series of Phase 2 adds one | DISCLOSED |
 | C4 | The single-array method was never compared with fRMA or SCAN | NOT RUN | OPEN |
-| C5 | Reference 5 links 851 genes to anesthesia and 14 to the sampling method. The manuscript gives neither number | 851 VERIFIED from the abstract; 14 NOT RUN, the site refused the full text | OPEN |
+| C5 | Reference 5 links 2,515 genes to bowel site, 851 to anesthesia and 14 to the sampling method. The manuscript gives none of these numbers | 2,515 and 851 VERIFIED from the abstract; 14 NOT RUN, the site refused the full text | OPEN |
 | C6 | Ethics, AI use, contributions and ORCID wait for the author's statements | VERIFIED. Marked in `config/plos_one` | OPEN |
