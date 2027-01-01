@@ -4,6 +4,9 @@ Frozen on 1 January 2027 at 21:44 UTC (commit `0c5b855`).
 
 **After the freeze:** none.
 
+Note: the first comment line of the frozen `config.yaml` still says "DRAFT: not frozen". That comment is out of date and changes no setting. The file stays as it was
+frozen.
+
 Rule: every change after the freeze gets one line before its result is read. The planned analysis is still run and reported.
 
 | Date | Section | Change | Reason | What was known at that time |
