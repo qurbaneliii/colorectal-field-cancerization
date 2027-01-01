@@ -38,6 +38,8 @@ def test_only_one_document_is_presented_as_the_manuscript(root: Path):
 def test_stage_list_covers_both_lines_and_replays_skip_unknown_stages(root: Path, tmp_path):
     stages = (root / "config/raw_stages.txt").read_text().split()
     assert stages.index("compact-panel") < stages.index("acquisition") < stages.index("tables")
+    # A full run rebuilds the metrics table from its own predictions before the inventory and the tests read it.
+    assert stages.index("validate") < stages.index("evaluation-figures") < stages.index("manuscript")
     # Run the real loop against an older Makefile that has no acquisition stage.
     script = (root / "scripts/execute_pinned_run.sh").read_text()
     loop = script[script.index("blocked=0"):]
