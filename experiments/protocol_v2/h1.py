@@ -180,6 +180,4 @@ def scale_table(responses: dict[str, float], anchors: dict[str, float], acceptab
 
 def final_outcome(outcome: str, rescaled_outcome: str, comparable: bool) -> str:
     """Without comparable units an outcome counts only when the rescaled analysis gives the same one."""
-    if comparable or outcome == rescaled_outcome:
-        return outcome
-    return "explained" if {outcome, rescaled_outcome} == {"explained", "over-explained"} else "inconclusive"
+    return outcome if comparable or outcome == rescaled_outcome else "inconclusive"

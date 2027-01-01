@@ -276,7 +276,7 @@ def test_score_scale_checks(code):
     assert corrected.loc["primary", ["tumor_ratio_uncorrected", "tumor_ratio"]].tolist() == pytest.approx([1.02, 1.0])
     assert corrected.loc["near_far", "tumor_ratio"] == 1
     assert h1.final_outcome("explained", "partly explained", False) == "inconclusive"
-    assert h1.final_outcome("over-explained", "explained", False) == "explained"
+    assert h1.final_outcome("over-explained", "explained", False) == "inconclusive"
     assert h1.final_outcome("explained", "explained", False) == h1.final_outcome("explained", "inconclusive", True) == "explained"
 
 

@@ -194,8 +194,7 @@ The differences of -0.010 and -0.019 stand for a score that falls toward the rec
 - **Primary analysis, position explains 0 to 100%:** "inconclusive" is the most likely outcome at the middle and high spread, with 64 to 98%.
 - **Primary analysis, score falls toward the rectum:** "not explained" is the most likely outcome at every spread. At the middle spread a true difference of
   -0.010 gives "not explained" in 83% of studies and -0.019 in 98%.
-- H1 is therefore reported as an estimate with its
-  interval. The label is added, but the abstract leads with the numbers.
+- H1 is therefore reported as an estimate with its interval. The label is added, but the abstract leads with the numbers.
 - "Partly explained" is almost out of reach for the primary analysis unless the spread is low.
 - The shift is known, so each outcome belongs to a range of the healthy difference
   ([`required_healthy_difference.csv`](../results/protocol_v2/required_healthy_difference.csv)). At the middle spread the primary analysis says "not explained" at -0.003 or
