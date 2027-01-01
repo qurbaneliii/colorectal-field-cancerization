@@ -3,6 +3,7 @@ import ast
 import gzip
 import hashlib
 import json
+import re
 import sys
 from contextlib import contextmanager
 from pathlib import Path
@@ -534,6 +535,29 @@ def test_protocol_text_matches_the_stored_results():
     for name, share in (("stress_genes", 75), ("sampling_depth_genes", 56)):
         row = stored.loc[name]
         assert f"{row['mean_difference']:+.3f} ({row['ci_low']:.3f} to {row['ci_high']:.3f}), with {share}%" in text and round(100 * row["coverage"]) == share
+
+
+def test_frozen_files_are_unchanged(code):
+    """The data files are not in the repository; the programs compare them before they open anything."""
+    run, stored = code["run"], json.loads((RESULTS / "FREEZE.json").read_text(encoding="utf-8"))
+    assert set(stored["files"]) == set(run.bound_files()) and set(stored["data"]) == set(code["freeze"].SOURCES)
+    amended = {run.REPLY} if (RESULTS / "FREEZE_REPLY.json").exists() else set()
+    assert [name for name, digest in stored["files"].items() if name not in amended and run.sha256(ROOT / name) != digest] == []
+    assert len(stored["commit_of_the_frozen_files"]) == 40 and all(len(entry["content_sha256"]) == 64 for entry in stored["data"].values())
+
+
+def test_registration_text_names_the_freeze_and_marks_the_fields_of_the_owner(code):
+    text = (ROOT / "docs/OSF_REGISTRATION.md").read_text(encoding="utf-8")
+    stored = json.loads((RESULTS / "FREEZE.json").read_text(encoding="utf-8"))
+    assert code["run"].sha256(RESULTS / "FREEZE.json") in text and stored["commit_of_the_frozen_files"] in text
+    assert f"{len(stored['files'])} files and {len(stored['data'])} data files" in text
+    answers = re.findall(r"^### (\d+)\. (.+?)\n\*.+?\*\n```text\n(.+?)\n```$", text, re.M | re.S)
+    assert [int(number) for number, _, _ in answers] == list(range(1, 27)) and all(answer.strip() for _, _, answer in answers)
+    marked = {title for _, title, answer in answers if "[OWNER: " in answer}
+    assert marked == {"Authors", "Date(s) data were accessed", "Previous work", "Prior knowledge", "Integrity statement"}
+    for part in ("NOT BLIND AND IS POST HOC", "+0.0351 (standard error 0.0072, 32 patients)", "would NOT confirm field cancerization", "0.0175", "83%", "98%"):
+        assert part in text
+    assert "@" not in text                                                                # no mail address
 
 
 def test_no_result_exists_before_the_registration():

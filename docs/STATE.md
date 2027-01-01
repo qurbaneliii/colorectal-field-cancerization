@@ -2,7 +2,7 @@
 
 Read this first in every session, then [FINDINGS.md](FINDINGS.md).
 
-**Phase:** 3 (protocol v2, approved; freeze and registration). **Updated:** 1 January 2027.
+**Phase:** 3 (protocol v2, frozen; registration). **Updated:** 1 January 2027.
 **Verdict:** not ready for submission. F1-F5 are open, the audit added F10-F25, the search F26-F30, and the protocol work F31.
 
 ## Question
@@ -22,7 +22,7 @@ The main cohorts were already analyzed, so every new test on them is post hoc.
 | 0 | Stabilize: merge open work, withdraw the readiness claim, register findings | Done |
 | 1 | Deep audit of every main claim ([PHASE1_AUDIT.md](PHASE1_AUDIT.md)) | Done |
 | 2 | Literature and data search, without outcome analysis ([PHASE2_SEARCH.md](PHASE2_SEARCH.md)) | Done |
-| 3 | Protocol v2 ([PROTOCOL_V2.md](PROTOCOL_V2.md)) | Approved on 1 January 2027. Frozen only if `results/protocol_v2/FREEZE.json` exists; then waiting for the OSF link |
+| 3 | Protocol v2 ([PROTOCOL_V2.md](PROTOCOL_V2.md)) | **Frozen** on 1 January 2027 (`results/protocol_v2/FREEZE.json`). Waiting for the OSF link |
 | 4 | Analyses A-F | Not started |
 | 5 | Engineering | Not started |
 | 6 | Manuscript | Not started |
@@ -51,7 +51,7 @@ says "continue".
 
 ## Limits that always apply
 - Never tune on or re-score sealed cohorts to choose a method. The left-colon outcomes of GSE161023 stay closed.
-- Files bound by `results/phase_iv/FREEZE.json` or by release hashes are never edited. Add a version instead.
+- Files bound by `results/phase_iv/FREEZE.json`, `results/protocol_v2/FREEZE.json` or release hashes are never edited. Add a version instead.
 - Unwelcome results are reported. Nothing is dropped.
 - Merge commits only. No force-push, squash or weakened test.
 - The owner decides on spending, contacting anyone, controlled data, publishing and submitting.
@@ -61,7 +61,7 @@ says "continue".
 - Whether an ethics committee reviewed this study; ORCID, affiliation, supervisor and contributors.
 - Useful for F2: PDFs of Illig 2013 (doi 10.1002/dvdy.23893) and LaPointe 2008 (doi 10.1152/physiolgenomics.00185.2006). Both
   publishers refuse automated reading.
-- The OSF registration and its link; the text is in `docs/OSF_REGISTRATION.md` once the protocol is frozen.
+- The OSF registration and its link; the text is in [OSF_REGISTRATION.md](OSF_REGISTRATION.md).
 
 ## Results of Phase 1
 - F2: near and far labels and probes are correct, and the marker shift is real. Anatomy and a tumor effect cannot be told
@@ -93,8 +93,10 @@ says "continue".
 - The H1 program runs on synthetic files from start to end and gives the planted answer in all eight cases. So does the program for H2, robustness and classifier.
   Both also ran on random numbers in the real file formats.
 - The HG-U219 anchor comes from the patients on whom the genes were selected; it is divided by 1.019. The processing of GSE66407 and GSE44076 differs, so both are also processed from raw arrays by one program.
-- The programs refuse real data until `results/protocol_v2/FREEZE.json` and `REGISTRATION.txt` (the OSF link) exist.
+- The programs refuse real data until `results/protocol_v2/REGISTRATION.txt` (the OSF link) exists.
+- **Never edit a file that `results/protocol_v2/FREEZE.json` lists.** A change after the freeze is a deviation and goes to PROTOCOL_V2_DEVIATIONS.md first.
+- The data files are not in the repository. `python experiments/protocol_v2/freeze.py download CACHE_DIR` fetches them and compares them with the freeze.
 
 ## Next step
-Freeze (hashes of all files and data), OSF text, gate. **Then stop:** Phase 4 starts when the owner sends the link of the registration. That link goes into
+**Stop.** The owner submits the registration. Phase 4 starts when the owner sends the link of the registration. That link goes into
 `results/protocol_v2/REGISTRATION.txt`.
