@@ -48,7 +48,7 @@ says "continue".
 | 1 Jan 2027 | Anesthesia (Supplementary Table 6 of reference 5) is left out | Owner |
 | 1 Jan 2027 | The owner writes to the authors of GSE90627. A reply adds at most one sensitivity analysis, and only before the data are opened | Owner |
 | 1 Jan 2027 | `run.py` and `run_other.py` do not run on real data until the owner sends the link of the OSF registration | Owner |
-| 2 Jan 2027 | The text of the OSF registration is the owner's version in [OSF_REGISTRATION.md](OSF_REGISTRATION.md). **Not submitted yet**; four statements need a more exact wording first (F32) | Owner |
+| 2 Jan 2027 | The text of the OSF registration is the owner's version in [OSF_REGISTRATION.md](OSF_REGISTRATION.md). **Not submitted yet**. Four statements were corrected first (F32). The owner submits exactly this file, SHA-256 `ad4b013032bf8a2d62e0fe2123d83a105a179da941aeecb266bcaa304c2ebd4d` | Owner |
 | 2 Jan 2027 | The affiliation stays "Independent researcher" | Owner |
 | 2 Jan 2027 | The corresponding email is qurbanelifeyzullayev24@gmail.com. The manuscript still has the old address; change it in Phase 6, not before | Owner |
 

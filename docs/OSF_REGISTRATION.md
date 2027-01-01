@@ -6,7 +6,7 @@
 How much of the near-tumor shift in colorectal mucosa can bowel position explain? A post hoc secondary analysis of public gene expression data (GSE90627, GSE66407, SRP068609, GSE319878)
 
 ### Description
-Post hoc secondary analysis of public data. We estimate how much of the known expression shift near rectal tumors (GSE90627) remains after subtracting the difference between healthy rectum and sigmoid colon in people without cancer (GSE66407; replication in SRP068609). The near-far shift was known before this registration; no expression value of the healthy datasets had been viewed or analyzed.
+Post hoc secondary analysis of public data. We estimate how much of the known expression shift near rectal tumors (GSE90627) remains after subtracting the difference between healthy rectum and sigmoid colon in people without cancer (GSE66407; replication in SRP068609). The near-far shift was known before this registration; apart from published results, no expression value of the healthy datasets had been viewed or analyzed.
 
 The full protocol is docs/PROTOCOL_V2.md in https://github.com/qurbaneliii/colorectal-field-cancerization. Commit of the frozen files: 0c5b85598285c06b048ed35d8c740b1e18d6831a. Commit that added the freeze: 4c77796a3d1accd6e8e5ab9192be994e541e3efc. SHA-256 of results/protocol_v2/FREEZE.json, which lists the hashes of 49 files and 20 data files: 7fc569527cb6b84dd99a140c46cd6dfb94f7d9c7d25ff34ed82b60f79ab59b1c. If this text and the protocol differ on the analysis, the protocol counts. Corrections of wording to the frozen files are listed in docs/PROTOCOL_V2_DEVIATIONS.md.
 
@@ -91,7 +91,7 @@ GSE90627 and GSE37175: first analyzed on 6 December 2026, in an exploratory stag
 
 GSE97689, GSE76987 and GSE315715: downloaded and analyzed from 29 December 2026.
 
-Files of the datasets not analyzed yet (GSE66407, SRP068609, GSE319878, TCGA from recount3): downloaded and hashed on 1 January 2027. Their expression values have not been viewed or analyzed. To test the programs on the real file formats, a script passed over these files and replaced every value with a random number. No real value was shown, stored or analyzed. The analysis programs refuse to run on the real values until the link of this registration is stored in the repository.
+Files of the datasets not analyzed yet (GSE66407, SRP068609, GSE319878, TCGA from recount3): downloaded and hashed on 1 January 2027 (UTC). Their expression values have not been viewed or analyzed. To test the programs on the real file formats, a script made temporary copies of these files with random numbers in place of the expression values. In the copies of 43 raw arrays of GSE66407 it replaced the intensities only; the other measurements of each array cell (standard deviation and number of pixels) stayed in the copies. No program used them, no real value was shown or analyzed, and the copies were deleted on the same day. The scripts and an account are in reports/protocol_v2_format_test in the repository. The analysis programs refuse to run on the real values until the link of this registration is stored in the repository.
 
 The downloads of 1 January 2027 were made by the AI assistant (Claude Code) that works on the repository under the author's direction.
 
@@ -132,7 +132,7 @@ Covariates: none in the primary analysis. We do not adjust for position genes, b
 Secondary outcomes: log2 expression of HOXB13, HOXD10, HOXD13 and PRAC1, set to the detection floor when below it. Floor on arrays: the 95th percentile of olfactory receptor genes in each array. Floor in RNA-seq: 10 reads.
 
 ### Missing data
-Gene values: the data tables hold no empty cells (checked by structure; no value was shown). A common gene that is missing in one dataset is dropped from all. If a dataset measures less than 95% of the score genes, its analysis stops and is reported as not possible.
+Gene values: the data tables for H1 and H2 hold no empty cells (checked by structure; no value was shown). A common gene that is missing in one dataset is dropped from all. If a dataset measures less than 95% of the score genes, its analysis stops and is reported as not possible.
 
 People: incomplete pairs are left out. Nothing is imputed. Expected sample sizes stay as above.
 
@@ -179,7 +179,7 @@ THE ANALYSIS IS NOT BLIND AND IS POST HOC. Known before this registration:
 
 6. Procurement: the gene statistics of adjacent against healthy mucosa (GSE44076) are known. A delay signature from GSE37175 (20 genes, 14 patients) separated these groups only weakly (AUC 0.630). A published study found one gene that changes with a delay of 45 to 90 minutes.
 
-7. SRP068609: a published table for 10 of its 17 people shows HOXD9 to HOXD12 five to six times higher in sigmoid than in rectum. We have seen no other expression value and no score of GSE66407, SRP068609 or GSE319878.
+7. SRP068609: we read a published table of the 20 genes that differ most between sigmoid and rectum, for 10 of its 17 people (PMC5111881). HOXD9 to HOXD12 are five to six times higher in sigmoid than in rectum, HOXA3 and HOXA5 about half as high. None of the 20 genes is in the score. Apart from published results, we have seen no expression value and no score of GSE66407, SRP068609 or GSE319878.
 
 8. Exploratory analysis of GSE90627 on 6 December 2026, 32 patients: the gene FOS ranked higher at 1 cm than at the proximal end (difference in rank 0.047, 95% CI 0.021 to 0.072, Holm P = 0.016), and so did a score of four genes (0.025, 0.005 to 0.044, Holm P = 0.12). DYNC1H1, VIP and SNORA12 showed no clear difference.
 
