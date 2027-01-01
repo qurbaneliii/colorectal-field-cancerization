@@ -3,7 +3,7 @@
 Read this first in every session, then [FINDINGS.md](FINDINGS.md).
 
 **Phase:** 3 (protocol v2, frozen; registration). **Updated:** 2 January 2027.
-**Verdict:** not ready for submission. F1-F5 are open, the audit added F10-F25, the search F26-F30, and the protocol work F31.
+**Verdict:** not ready for submission. F1-F5 are open, the audit added F10-F25, the search F26-F30, and the protocol work F31 and F32.
 
 ## Question
 How much of the transcriptomic difference attributed to field cancerization in normal-appearing colorectal mucosa can be
@@ -48,7 +48,7 @@ says "continue".
 | 1 Jan 2027 | Anesthesia (Supplementary Table 6 of reference 5) is left out | Owner |
 | 1 Jan 2027 | The owner writes to the authors of GSE90627. A reply adds at most one sensitivity analysis, and only before the data are opened | Owner |
 | 1 Jan 2027 | `run.py` and `run_other.py` do not run on real data until the owner sends the link of the OSF registration | Owner |
-| 2 Jan 2027 | The text of the OSF registration is the owner's version in [OSF_REGISTRATION.md](OSF_REGISTRATION.md). **Not submitted yet** | Owner |
+| 2 Jan 2027 | The text of the OSF registration is the owner's version in [OSF_REGISTRATION.md](OSF_REGISTRATION.md). **Not submitted yet**; four statements need a more exact wording first (F32) | Owner |
 | 2 Jan 2027 | The affiliation stays "Independent researcher" | Owner |
 | 2 Jan 2027 | The corresponding email is qurbanelifeyzullayev24@gmail.com. The manuscript still has the old address; change it in Phase 6, not before | Owner |
 

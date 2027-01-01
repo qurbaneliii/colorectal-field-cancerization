@@ -12,8 +12,11 @@ These are corrections of wording, not deviations. No analysis changes, and the f
   wrong date: the Phase IV protocol says that panel scores of GSE90627 "were seen before". Section 7 of PROTOCOL_V2.md does not mention the work of 6 December. Its results for
   GSE90627: FOS ranked higher at 1 cm than at the proximal end (0.047, 95% CI 0.021 to 0.072, Holm P = 0.016), and so did a score of the four measured panel genes (0.025, 0.005 to
   0.044, Holm P = 0.12).
-- **"No expression value was read"** (FREEZE.json, PROTOCOL_V2.md) needs one addition. To test the programs on the real file formats, a script passed over the files of GSE66407, SRP068609,
-  GSE319878 and TCGA and replaced every value by a random number. No value was shown, stored or analyzed.
+- **"No expression value was read"** (FREEZE.json, PROTOCOL_V2.md) needs one addition. To test the programs on the real file formats, a script made temporary copies of the files of GSE66407,
+  SRP068609, GSE319878 and TCGA with random numbers in place of the expression values. No real value was shown or analyzed.
+  **Correction:** an earlier version of this note also said that no real value was stored. That was wrong for the raw arrays. In the copies of 43 arrays of GSE66407 only the intensities were
+  replaced; the other measurements of each array cell (standard deviation and number of pixels) and the file headers stayed in. No program used them. The copies existed for 33 minutes and
+  were deleted on the same day. The scripts, their output and the full account are in [reports/protocol_v2_format_test](../reports/protocol_v2_format_test/README.md).
 - **GSE37175** has 15 patients, as section 10 of PROTOCOL_V2.md says, but only 14 of them have both the first and the last time. The program uses these 14.
 - The lock in `run.py` accepts any link that starts with `https://osf.io/`, also a placeholder. A placeholder is never written to `REGISTRATION.txt`, and a test in
   `tests/test_protocol_v2.py` fails if the stored link is one. It must pass before the programs run.

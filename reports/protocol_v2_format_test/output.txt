@@ -1,0 +1,20 @@
+GSE90627_series_matrix.txt.gz columns 129 cells 129 head ['"ID_REF"', '"GSM2409506"', '"GSM2409507"'] row "A_19_P00315506"
+GSE90627_series_matrix.txt.gz rows 14913 cells that are not numbers {}
+GSE97689_series_matrix.txt.gz columns 93 cells 93 head ['"ID_REF"', '"GSM2575473"', '"GSM2575474"'] row 7892501
+GSE97689_series_matrix.txt.gz rows 33297 cells that are not numbers {}
+GSE37175_series_matrix.txt.gz columns 89 cells 89 head ['"ID_REF"', '"GSM912936"', '"GSM912937"'] row "ILMN_1343291"
+GSE37175_series_matrix.txt.gz rows 48803 cells that are not numbers {}
+GSE66407_series_matrix.txt.gz columns 369 cells 369 head ['"ID_REF"', '"GSM1621586"', '"GSM1621587"'] row "ENSG00000000003_at"
+GSE66407_series_matrix.txt.gz rows 17708 cells that are not numbers {}
+GSE44076_series_matrix.txt.gz columns 247 cells 247 head ['"ID_REF"', '"GSM1077598"', '"GSM1077599"'] row "11715100_at"
+GSE44076_series_matrix.txt.gz rows 49386 cells that are not numbers {}
+GSE319878_countsNDI.csv.gz columns 172 cells 172 head ['Gene', 'Clev4048C_G4', 'Clev4048R_G4'] row ENSG00000000003
+GSE319878_countsNDI.csv.gz rows 47279 cells that are not numbers {}
+tcga.gene_sums.READ.G026.gz columns 178 cells 178 head ['gene_id', '22bf0cfe-78df-4b95-87e5-0a58206a1601', 'e332a10a-4fb0-4122-bb48-3050e0f73502'] row ENSG00000278704.1
+tcga.gene_sums.READ.G026.gz rows 63856 cells that are not numbers {}
+sra.gene_sums.SRP068609.G026.gz columns 279 cells 279 head ['gene_id', 'SRR7779400', 'SRR7779300'] row ENSG00000278704.1
+sra.gene_sums.SRP068609.G026.gz rows 63856 cells that are not numbers {}
+tcga.gene_sums.COAD.G026.gz columns 547 cells 547 head ['gene_id', '7ea484fa-6585-49ba-9831-8f79117ac000', '08a21f16-6573-4ac7-8697-11578f7cbd01'] row ENSG00000278704.1
+tcga.gene_sums.COAD.G026.gz rows 63856 cells that are not numbers {}
+sra.gene_sums.SRP068609.G026.gz columns 279 cells 279 head ['gene_id', 'SRR7779400', 'SRR7779300'] row ENSG00000278704.1
+sra.gene_sums.SRP068609.G026.gz rows 63856 cells that are not numbers {}
