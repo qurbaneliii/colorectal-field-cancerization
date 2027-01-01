@@ -1,88 +1,126 @@
 # Phase 2: literature and data
 
-1 January 2027. This phase read records and papers only. No expression value was opened or analyzed.
+1 January 2027, with a second search asked for by the owner on the same day. This phase read records and papers only. No expression
+value was opened, and no signature, marker or group difference was calculated.
 
 ## Result
-1. **H1 can be tested with open data.** GSE319878 has right colon, left colon and rectum from the same 57 people without
-   cancer. SRP068609 has sigmoid and rectum from 17 healthy people. Neither was used in this study before.
-2. **H2 can be tested only in part.** Open data measure delay after resection, and one pair of papers compares a biopsy before
-   surgery with the resected tissue of the same patients. No open dataset measures anesthesia alone. The gene lists of
-   reference 5 would, but its site refuses automated reading.
-3. **The novelty is modest.** That bowel site and handling change expression is already published, also for this comparison.
-   What we did not find is a study that measures both in people without cancer and with the same score as the tumor contrast.
+1. **Published evidence on the position markers conflicts.** Left against right colon is consistent. For sigmoid against rectum there
+   is one direct measurement (HOXD9 to HOXD12 higher in **sigmoid**), and staining suggests HOXD13 is strongest in the **rectum**. For upper
+   against lower rectum we found no measurement. F2 stays open in both directions.
+2. **H1 can be tested with open data, with limits.** Fourteen and 17 cancer-free people have both sigmoid and rectum. Together they
+   can tell "no difference" from "the full shift of 0.03", if the score varies there as it did in our cohorts.
+3. **H2 can be tested only in part:** delay, and biopsy against resection. Nothing open measures anesthesia alone.
+4. **H3 cannot be settled.** It can only be estimated for one rectal cohort, as what remains after H1.
+5. **The novelty is weak to modest.** It is a quantitative check of a known problem.
 
-## Flow of records
-| Source | Found | Included | Background | Excluded |
-|---|---|---|---|---|
-| PubMed, three queries | 1,267 | 23 | 28 | 1,216 |
-| GEO, three queries | 364 | 18 | 8 | 338 |
-| Other routes (reference lists, GEO links, owner) | 22 | 11 | 11 | 0 |
+## Marker direction
+Fifteen results from twelve sources are in [`marker_evidence.csv`](../results/search_2027/marker_evidence.csv), with sites, people, tissue layer,
+method, size, and how each source was read. Tissue that is not tumor only.
 
-Included papers: 7 on mucosa near tumors, 9 on procurement, 7 on bowel segments. Included series: 14, 2 and 2 for anatomy,
-procurement, and near against far. Every record has a decision and a reason in
-[`pubmed_screening.csv`](../results/search_2027/pubmed_screening.csv),
-[`geo_screening.csv`](../results/search_2027/geo_screening.csv) and
-[`other_sources.csv`](../results/search_2027/other_sources.csv). Queries, dates and counts are in
-[`queries.csv`](../results/search_2027/queries.csv).
+| Comparison | Genes | Higher in | People | Layer and method | Source |
+|---|---|---|---|---|---|
+| **Right against left colon** | HOXB13, HOXD11, HOXD12, HOXD13, PRAC1 | Left | 17 healthy | Mucosa, RNA-seq | Ikuta 2024, full text |
+| | PRAC1 (about 10-fold) | Left | 481, most with cancer | Mucosa, arrays | PMID 33937989, abstract |
+| | HOXB13 (7.2-fold) | Sigmoid or rectosigmoid, against cecum | 20 with cancer | Mucosa, arrays | PMC1774427, Table 1 |
+| | HOXD13, HOXB13 | Distal colon and rectum | Not stated | Epithelium, staining of RNA | Marra 2021, full text |
+| | HOXD10, HOXD11, HOXD13, HOXB13 | Rectum, against ascending colon | 8 and 6 healthy | Epithelium, single cells; **activity**, not expression | Preprint rs-7535904, full text |
+| **Sigmoid against rectum** | HOXD9, HOXD10, HOXD11, HOXD12 (5.1 to 6.0-fold) | **Sigmoid** | 10 healthy | Epithelium and stroma, RNA-seq | Knight 2016, Table 3 |
+| | HOXA3, HOXA5 (0.54 and 0.57) | Rectum | 10 healthy | As above | As above |
+| | HOXD13 | **Rectum** "in particular", against distal colon | Not stated | Epithelium, staining of RNA | Marra 2021, full text |
+| | HOXB13 | No substantial difference | 38 samples, cancer | Mucosa, PCR | PMC2361828, full text |
+| | None | No gene between neighboring segments | 184 specimens | Mucosa, arrays | LaPointe 2008, abstract |
+| **Upper against lower rectum** | HOXD12, HOXD13, HOXA11, HOXA13 | Not stated; differs by layer | Not stated | Layers apart, staining | Illig 2013, abstract |
 
-**Check of the decisions.** A keyword rule was applied to all 1,267 abstracts and marked 148 papers. Of these, 23 were already
-chosen. The other 125 were read again, and four of them became background. The rule missed 24 of the 51 papers that we kept, so it
-is a weak check. One more paper was added when the reasons were checked. In a random sample of 60 exclusions, compared with the
-abstracts, none was wrong; that still allows up to 5% (one-sided 95% limit). In GEO the rule marked 127 of 364 series. After
-reading them again, 23 stay and 104 are excluded.
+**What this means for F2**
+- The conflict is real but not head to head. No source measures HOXD13 or PRAC1 between healthy sigmoid and rectum with numbers.
+- HOXD10 and HOXD13 both rise toward the tumor in our cohorts. If Knight et al. are right, lower bowel position predicts a *fall* of
+  HOXD10. If Marra et al. are right, it predicts a *rise* of HOXD13. One marker average cannot stand for "position".
+- The far samples of GSE90627 lie 6 to 30 cm higher and may come from above the sigmoid. Then the left-right pattern applies instead,
+  and position could still explain the rise.
+- **Depth matters too.** HOXD10 is higher in the crypt bottom than in the rest of the crypt (PMID 23980595, abstract). GSE97689 samples are
+  crypt tops and bottoms, and a biopsy and a resection differ in depth.
+- Against all RNA studies, one antibody study calls HOXA13, HOXB13 and HOXD13 silent in normal tissue (PMC6292169).
 
-## Datasets
-Collection method, platform, access, overlap and limits of all 26 entries are in
-[`datasets.csv`](../results/search_2027/datasets.csv). The ones that matter most:
+**Corrections to the second-hand notes**
+- Knight et al.: the abstract says HOXA3 is higher in sigmoid, but Table 3 gives 0.54, which is lower. HOXD12 is in the table too.
+- Preprint rs-7535904 compares activity calculated from target genes, not expression, and different people at each site.
+- "HOXD13 in mucosa only in the caudal rectum" (Illig 2013) is not in the abstract. NOT RUN: the publisher refuses automated reading.
+- LaPointe 2008: the 184 specimens are not in GSE9254, which holds 19. The gene names are in the full text, also NOT RUN.
 
-| Question | Dataset | People | Use in Phase 4 |
-|---|---|---|---|
-| H1 | **GSE319878** (new) | 57, all with right colon, left colon and rectum | Main set for left colon against rectum |
-| H1 | **SRP068609** | 17 in epithelium, 14 in stroma, sigmoid and rectum | Closest match to a rectal tumor with its far sample in the sigmoid |
-| H1 | **GSE48634** (new) | 26; 12 with ascending, descending and rectum | Repeat on arrays |
-| H1 | GSE105074, GSE139179, GSE11223 (new) | 13, 17 and 13 with paired sites | Ascending against rectum or sigmoid |
-| H1 | GSE76987 | 10, right and left | Result already known (F1) |
-| H1 | GSE9254 | 19 samples over five segments | Too small for more than a check of direction |
-| H1 | GSE44076 healthy donors | 23 right, 27 left | Not independent: it is the cohort to be explained |
-| H1 | BarcUVa-Seq | 445, one site each | Controlled access; no sigmoid or rectum. Not needed |
-| H2 | Gene tables of PMID 25526028 and 26222051 (new) | 50 patients | Biopsy under anesthesia against resection, same patients |
-| H2 | GSE37175 | 15 patients, delay only | Result already known (F4) |
-| H2 | GSE50746 (new) | 4 patients, delay only | Small repeat |
-| H2 | Gene lists of reference 5 | 424 patients | Needed for anesthesia; not yet readable |
-| H3 | GSE90627, GSE97689 | 32 and 23 patients | Already analyzed. No new open cohort was found |
+## Data for H1 and their expected precision
+Platform, access, overlap and limits of all 30 entries are in [`datasets.csv`](../results/search_2027/datasets.csv).
 
-- **Right against left is the wrong contrast for a rectal tumor.** In GSE90627 the near sample is rectum, and the far sample lies 6
-  to 30 cm higher. Healthy sigmoid or left colon against rectum is the matching comparison.
-- **GSE319878 was listed in December among excluded cohorts** ("Lynch or risk cohorts, some organoids"), because that registry looked
-  for cancer patients. All its donors are free of cancer. The December file stays unchanged.
-- **Segments of GSE76987 (F19).** The paper defines right as cecum to splenic flexure and left as the rest. It names no finer segment
-  and no batch. Our reading of the sample codes as ascending and sigmoid stays unconfirmed.
-- **Shared donors.** All 30 healthy donors of GSE20881 are also in GSE11223. BarcUVa-Seq and GSE44076 recruited at the same hospital,
-  and no public key shows whether donors are shared.
-- **Matched cancer-against-healthy cohorts.** None of the 364 series adds an open cohort with the same collection in both groups
-  (C3). The queries were not written for that question, so this supports the December registry but does not replace it.
+The spread of the score in these datasets is unknown. We assume three values that this study has already published for paired
+differences: 0.016 (GSE76987), 0.027 (GSE90627, 1 cm against 5 cm) and 0.041 (GSE90627, near against far). "Separates" means that
+the 95% interval is narrower than 0.03, so it cannot hold both zero and the full shift. All values are in
+[`expected_precision.csv`](../results/search_2027/expected_precision.csv), written by `scripts/expected_precision.py`.
+
+| Contrast | Dataset | People without cancer | 95% interval, +/- (low, middle, high spread) | Detectable with 80% power, middle | Separates 0 from 0.03 |
+|---|---|---|---|---|---|
+| Sigmoid, rectum | **GSE66407** (new) | 14 pairs | 0.0093, 0.0155, 0.0236 | 0.0217 | Only if the spread is low |
+| Sigmoid, rectum | **SRP068609**, epithelium | 17 pairs | 0.0083, 0.0138, 0.0210 | 0.0194 | Low or middle spread |
+| Sigmoid, rectum | **Both together** | 31 pairs | 0.0059, 0.0098, 0.0150 | 0.0139 | Yes, barely with high spread |
+| Sigmoid, rectum | GSE9254 | 4 and 7, one site each | 0.0228, 0.0380, 0.0579 | 0.0529 | **No** |
+| Left colon, rectum | **GSE319878** | 57 pairs | 0.0043, 0.0071, 0.0108 | 0.0101 | Yes |
+| Left colon, rectum | GSE48634 | 12 pairs | 0.0102, 0.0170, 0.0259 | 0.0238 | Only if the spread is low |
+| Right colon, rectum | GSE193677 (new) | 91 pairs | 0.0033, 0.0056, 0.0085 | 0.0080 | Yes |
+| Right, left colon | GSE319878 | 57 pairs | 0.0043, 0.0071, 0.0108 | 0.0101 | Yes |
+| Right, left colon | GSE139179 | 17 pairs | 0.0083, 0.0138, 0.0210 | 0.0194 | Low or middle spread |
+| Right, left colon | GSE44076 healthy donors | 27 and 23, one site each | 0.0092, 0.0153, 0.0233 | 0.0218 | Only if the spread is low |
+| Right, left colon | GSE76987 | 10 pairs | 0.0115, 0.0192, 0.0292 | 0.0267 | Already known (F1) |
+
+- **GSE66407 is the closest match.** It has 14 controls with sigmoid and rectum, biopsies in RNAlater and raw arrays of the same type as
+  GSE44076. The controls had normal endoscopy, and malignant disease was excluded.
+- **GSE9254: verified.** 4 sigmoid and 7 rectum samples, one per person. It can show a direction at most.
+- **GSE44076 healthy donors: 23 left and 27 right**, balanced over the three array plates (8 and 8, 7 and 10, 8 and 9). Our first report had the
+  two numbers swapped; that is corrected. The cohort is not independent: the score was built from its tumors.
+- **GSE76987 (F19): sequencing batch is ruled out as the cause of F1.** The run records name the original files. The right and left sample of each
+  of the ten people have consecutive library numbers and were sequenced in the same flow cell and lane. The raw reads are open. The
+  date of RNA extraction and the exact segment are not recorded.
+- **The residual will be less precise than this table.** The near-far shift itself is uncertain: 0.033 (0.023 to 0.043) in GSE97689 and 0.035
+  (0.022 to 0.050) in GSE90627. Platform and tissue layer also differ between the healthy and the tumor data.
+- **What no dataset can do.** GSE97689 does not record where its far samples come from, so H1 can only be bounded there. No open data
+  compare upper and lower rectum. For one site per person the table assumes the same spread as for pairs.
+
+## Data for H2 and shared donors
+- **GSE37175: verified.** 15 patients, 88 arrays of normal mucosa at four times after surgery. It measures delay only, and its result is known (F4).
+- **Other delay data:** GSE50746 (4 patients), and EGAD00001015661 (9 patients, 0 to 60 minutes, 44 genes change).
+- **Biopsy against resection in the same patients:** gene tables of PMID 25526028 and 26222051 (50 patients). The biopsy was taken under
+  anesthesia, so anesthesia is not part of that difference.
+- **Reference 5:** the abstract confirms 851 genes for anesthesia and 2,515 for site. The figure of 14 genes for the sampling method and the
+  gene lists are NOT RUN; the site refuses automated reading. Without the lists, the anesthesia part of H2 cannot be tested.
+- **Storage time is one more difference in GSE44076 (F30).** The patients had surgery from 1996 to 2000. The healthy donors were
+  invited prospectively, and all arrays were scanned in August 2010 (PMC9526730 and the raw files). No dataset here measures storage time.
+- **Shared donors.** BarcUVa-Seq and GSE44076 both recruited at Bellvitge University Hospital. Shared *samples* are unlikely, because the
+  BarcUVa protocols were approved in 2011 and 2015, after the GSE44076 arrays. Whether the same *person* is in both is unknown; no donor key is
+  public. All 30 healthy donors of GSE20881 are in GSE11223, and GSE67106 uses donor numbers of GSE66407: each is counted once.
 
 ## What this study adds
-| Study | What it already shows | What it leaves open |
-|---|---|---|
-| Aran 2017 (reference 4) | Adjacent tissue lies between healthy and tumor. **The colon result changes with the site of the healthy tissue**: sigmoid and transverse give different pictures. Immediate-early genes are raised in many organs; in colon only in the second dataset, which the authors also relate to site | Healthy tissue comes from autopsies. The size of the site effect is not measured against a distance gradient |
-| Dampier 2020 | 462 healthy against 61 adjacent samples; 1,701 genes; called a field effect. The signature holds TNF signaling, EGR1 and AREG | Healthy samples are colonoscopy biopsies, adjacent ones mostly surgical. The paper names batch effects as a limit, but not anesthesia, ischemia, biopsy against surgery or bowel segment. Its distance analysis was inconclusive |
-| Reference 5 (preprint) | In 424 patients, 851 genes differ with anesthesia and 2,515 with bowel site | Does not apply this to a tumor contrast, as far as the abstract shows |
-| PMID 25526028, 26222051 | The same patients differ between a biopsy before surgery and the resected tissue | Not applied to adjacent against healthy mucosa |
-| Soneson 2014 | If batch and class coincide, cross-validation is too optimistic and batch removal does not repair it | General method, no bowel data |
-| PMID 38062443 | In right-colon cancer, 12 genes differ at 1 cm from farther tissue, with samples taken on both sides of the tumor | Panel of 770 genes, 27 patients; the two sides are pooled |
+How each study dealt with the two problems:
 
-**Not new:** that bowel site, delay and collection change expression; that adjacent mucosa differs from healthy mucosa; that a batch
-linked to class misleads a classifier.
+| Study | Collection method | Bowel segment | Result |
+|---|---|---|---|
+| Sanz-Pamplona 2014 (source of GSE44076) | Healthy by colonoscopy, adjacent from the resection margin; the difference is not discussed in the text we searched | Left and right recorded (2022 data paper); not discussed in the text we searched | Adjacent mucosa "activated" by the tumor |
+| Aran 2017 (reference 4) | Healthy tissue from autopsies, adjacent from surgery; joint normalization | **Shows that the colon result changes** between sigmoid and transverse | Adjacent tissue lies between healthy and tumor |
+| Dampier 2020 | Healthy by colonoscopy, adjacent mostly by surgery; unknown factors removed by surrogate variables; collection is not named as a limit | Not discussed as a cause; distance analysis inconclusive | 1,701 genes called a field effect, TNF, EGR1 and AREG among them |
+| Reference 5, 2022 (abstract) | **Measured:** 851 genes differ with anesthesia | **Measured:** 2,515 genes | Not applied to a tumor contrast, as far as the abstract shows |
+| PMID 25526028, 26222051 | **Measured** in the same patients | Not the question | Biopsy and resection differ |
+| Ikuta 2024 (reference 7) | **Matched:** endoscopic biopsies in patients and healthy people | **Compared within each side** | Still finds differences, mostly with advanced cancer |
+| PMID 38062443, 2023 | All surgical | Right colon only, both sides of the tumor pooled | 12 of 770 genes differ at 1 cm |
+| PMID 42891902, 2026 | All surgical | Not stated | No gene differs between 3-5 cm and 10 cm or more; a trend model finds some |
+| PMID 42325264, 2026 | Healthy biopsies against surgical tissue, batch correction only | GSE90627 by distance, without segment | Gene panels for "tumor-associated" normal tissue |
 
-**Possibly new (INFERRED, from the records found here):**
-1. Site and collection effects are measured in people without cancer **with the same fixed score** that is used for the tumor contrast,
-   so their direction and size can be compared with an interval.
+**Not new:** that site, delay and collection change expression; that adjacent and healthy mucosa differ; that the colon result depends on the
+healthy site (Aran); that a batch tied to class misleads a classifier (Soneson 2014).
+
+**Possibly new (INFERRED from the records found):**
+1. Site and collection effects are measured in people without cancer **with the same fixed score** as the tumor contrast, with intervals.
 2. The near-far gradient is compared with a prediction from healthy segments, not only adjusted with a few marker genes.
-3. A classifier that looks perfect is shown to rest on a design in which disease and collection are the same variable.
+3. The position markers used for such adjustments are shown to have conflicting published directions.
 
-**Assessment.** This is a quantitative check of a known problem, not a discovery. If healthy segments predict the opposite sign, as F1
-suggests, the second point becomes a negative result: position would not explain the gradient, and its cause would stay open.
+**Assessment.** The novelty is weak to modest. No single part is new; the contribution is the joint, quantitative test. Ikuta 2024 has the better
+design for the disease question, and its result limits ours: with matched collection, some difference between patients and healthy people
+remains. Recent papers still compare surgical with endoscopic tissue without naming it, which is the best argument for publishing.
 
 ## Results already known
 The protocol must disclose these, because they were seen before it was written.
@@ -92,30 +130,62 @@ The protocol must disclose these, because they were seen before it was written.
 | H1 | The tumor-direction score is lower in left than in right colon, -0.019, in 10 of 10 people | F1, GSE76987 |
 | H1 | HOXD10 (+1.85 and +4.13 log2) and HOXD13 (+0.78 and +5.17) rise toward the tumor, HOXB13 little (+0.36 and +0.47), PRAC1 not at all; in GSE90627 most of the HOXD rise lies beyond 5 cm | F2, F14 |
 | H1 | After adjustment for markers the shift is +0.023 in GSE97689 and not resolved in GSE90627; one patient carries much of the first | F3, F10, F12 |
-| H1 | HOXA3, HOXD9, HOXD10 and HOXD11 are higher in healthy sigmoid than in rectum | PMID 27401218, abstract |
+| H1 | HOXD9 to HOXD12 are 5 to 6 times higher in healthy sigmoid than in rectum, HOXA3 and HOXA5 about half as high | PMC5111881, Table 3 |
+| H1 | Near adenomas the tumor-direction score tends to be lower in rectum than in colon: AUC 0.30 (0.06 to 0.59), 8 against 8 samples | GSE315715, `bowel_position.csv` |
 | H1 | 219 probe sets differ between proximal and distal bowel, 115 between cecum and rectum, none between neighboring segments | PMID 18056783, abstract |
 | H1 | 1,261 genes differ between proximal and distal mucosa (PRAC1 most), 2,515 in the later preprint, 4,430 between three segments in BarcUVa-Seq | References 6 and 5; PMID 33601062 |
 | H2 | The delay signature of GSE37175 reaches only 0.630 in Task B; stress genes reach 0.825 when collection is matched | F4 |
 | H2 | About 10% of genes change between 30 and 120 minutes after resection, 10 to 15% within 15 minutes in another study | PMID 24573535, 15211754 |
 | H2 | CYR61, RGS1, DUSP1, DUOX2 and SLC6A14 are higher in resected normal mucosa than in the biopsy before surgery | PMID 26222051 |
-| H3 | From 5 cm to 1 cm the score rises by +0.021 while the position markers hardly move | F13 |
+| Near-far | From 5 cm to 1 cm the score rises by +0.021 while the position markers hardly move. Seen after the fact; no evidence for field cancerization | F13 |
 | H3 | Nine genes are higher and three lower at 1 cm than farther away; both sides of the tumor pooled | PMID 38062443 |
 | H3, against | No relation between altered expression and distance from the tumor in a small set of genes | PMID 15150130 |
 | H3, against | No gene differs between mucosa at 3 to 5 cm and at 10 cm or more in a direct comparison | PMID 42891902 |
 
+## Flow of records
+| Source | Found | Included | Background | Excluded |
+|---|---|---|---|---|
+| PubMed, three queries | 1,267 | 23 | 28 | 1,216 |
+| GEO, three queries | 364 | 18 | 8 | 338 |
+| Other routes (reference lists, GEO links, owner) | 22 | 11 | 11 | 0 |
+| Second search, nine queries | 663 | 31 | 27 | 605 |
+
+First search: included papers: 7 on mucosa near tumors, 9 on procurement, 7 on bowel segments. Included series: 14, 2 and 2 for anatomy,
+procurement, and near against far. Of the 663 records of the second search (PubMed 183, GEO 174, ArrayExpress 214, preprints 92), 106 had
+been in the first; 7 of the 31 included ones are ArrayExpress copies of GEO series or the preprint of a paper already included.
+
+Every record has a decision and a reason in [`pubmed_screening.csv`](../results/search_2027/pubmed_screening.csv),
+[`geo_screening.csv`](../results/search_2027/geo_screening.csv), [`other_sources.csv`](../results/search_2027/other_sources.csv) and
+[`second_screening.csv`](../results/search_2027/second_screening.csv). Queries, dates and counts are in
+[`queries.csv`](../results/search_2027/queries.csv) and [`second_queries.csv`](../results/search_2027/second_queries.csv).
+
+**Check of the first search.** A keyword rule was applied to all 1,267 abstracts and marked 148 papers. Of these, 23 were already
+chosen. The other 125 were read again, and four of them became background. The rule missed 24 of the 51 papers that we kept, so it
+is a weak check. One more paper was added when the reasons were checked. In a random sample of 60 exclusions, compared with the
+abstracts, none was wrong; that still allows up to 5% (one-sided 95% limit). In GEO the rule marked 127 of 364 series. After
+reading them again, 23 stay and 104 are excluded.
+
+**Check of the second search.** A keyword rule for bowel sites, marker genes and healthy people was applied to the text of 603 of the 605
+excluded records (two have no abstract). It marked 91. Reading them again changed no decision.
+
 ## Limits of this search
 - **One reader.** No second person screened the records. Papers were excluded from the title when it settled the question.
-- **The GEO queries missed GSE319878**, the best anatomy dataset, because GEO gives its sites only as sample codes. It was found through
-  its paper. Other series with coded sites may be missing. The queries were not changed after screening began.
-- Only PubMed and GEO were searched, not ArrayExpress, Embase or preprint servers. Reference lists of 17 key papers were read.
-- Reference 5 was read as an abstract. The full text and the supplement are NOT RUN. Table 3 of PMC5111881 is NOT RUN.
+- **Coded sites stay hidden.** The first GEO queries missed GSE319878, because GEO gives its sites only as sample codes, and they missed GSE66407
+  and GSE193677. Other such series may exist. Embase was not searched.
+- **Read only as abstracts:** reference 5, LaPointe 2008, Illig 2013, Noble 2008, PMID 15008896 and 11340635. Full texts are NOT RUN.
+- Knight 2016, PMC1774427 and PMC2361828 were read as web pages through a page reader. The tables were copied word for word; parts of the
+  discussion were only summarized.
 - "No shared donor" means that none is visible in the public records.
 - Sealed cohort GSE161023: one command printed the public status and site label of a single sample. No outcome and no expression value
   was opened, and the counts were already in the frozen registry.
 - GEO states no licence for its series. Terms for EGAD00001015661 were not read.
+- **Matched cancer-against-healthy cohorts.** None of the 364 series of the first search adds an open cohort with the same collection in both
+  groups (C3). The queries were not written for that question, so this supports the December registry but does not replace it.
+- GSE319878 was listed in December among excluded cohorts, because that registry looked for cancer patients. All its donors are free of
+  cancer. The December file stays unchanged.
 
-**Repeat:** `python scripts/search_literature.py` runs the queries again and keeps the decisions;
-`python scripts/search_literature.py --check` verifies the tables. New records after 1 January 2027 appear without a decision.
+**Repeat:** `python scripts/search_literature.py` runs the first queries again and keeps the decisions; `--second` does the same for the second
+search; `--check` verifies the tables. New records after 1 January 2027 appear without a decision.
 
 ## Rules, fixed before screening
 The queries are in [`scripts/search_literature.py`](../scripts/search_literature.py). They were widened twice, using only the
@@ -148,7 +218,8 @@ They were then compared with a keyword rule, and every disagreement was read aga
 
 ## Second search: rules, fixed before its records were read
 Asked for by the owner after the first report. Queries are in `SECOND` of the same script. Only their number of hits was seen when
-these rules were written. Preprints come from Europe PMC, array and sequencing studies also from ArrayExpress.
+these rules were written, with one exception: 53 abstracts from an earlier form of the marker query had been read. Preprints come
+from Europe PMC, array and sequencing studies also from ArrayExpress.
 
 | Use | A record is included when |
 |---|---|

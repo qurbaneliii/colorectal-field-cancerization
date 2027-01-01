@@ -52,7 +52,8 @@ def test_stored_queries_are_the_queries_in_the_script(search):
 
 @pytest.mark.parametrize("label, name", [("PubMed, three queries", "pubmed_screening.csv"),
                                          ("GEO, three queries", "geo_screening.csv"),
-                                         ("Other routes", "other_sources.csv")])
+                                         ("Other routes", "other_sources.csv"),
+                                         ("Second search, nine queries", "second_screening.csv")])
 def test_counts_in_the_text_match_the_tables(label, name):
     row = next(line for line in TEXT.splitlines() if line.startswith(f"| {label}"))
     stated = [int(cell.replace(",", "")) for cell in row.strip("| ").split(" | ")[1:]]
@@ -82,9 +83,69 @@ def test_every_dataset_has_all_fields_and_the_named_ones_are_there():
     assert all(" ".join(table["dataset"]).count(record) for record in included)
 
 
+def test_second_search_is_logged_and_its_new_series_are_evaluated(search):
+    log = read("second_queries.csv").set_index("query")["text"]
+    assert log.to_dict() == {name: " ".join(query.split()) for name, (_, query) in search.SECOND.items()}
+    table = read("second_screening.csv")
+    new = table[table["decision"].eq("include") & table["first_search"].eq("no") & table["source"].isin(["gds", "arrayexpress"])]
+    datasets = " ".join(read("datasets.csv")["dataset"])
+    assert len(new) == 5 and all(record in datasets for record in new["record"])
+
+
+def test_an_open_decision_in_the_second_search_is_caught(search, tmp_path, monkeypatch):
+    read("second_queries.csv").to_csv(tmp_path / "second_queries.csv", index=False)
+    table = read("second_screening.csv")
+    table.loc[5, "decision"] = ""
+    table.to_csv(tmp_path / "second_screening.csv", index=False)
+    monkeypatch.setattr(search, "FOLDER", tmp_path)
+    with pytest.raises(SystemExit, match="1 records have no decision or no reason"):
+        search.check_second()
+
+
+def test_marker_evidence_keeps_the_three_comparisons_apart():
+    table = read("marker_evidence.csv")
+    assert table.ne("").all(axis=None)
+    assert set(table["comparison"]) == {"right vs left colon", "sigmoid vs rectum", "upper vs lower rectum"}
+    sources = table["source"].str.extract(r"^((?:PMC|PMID |doi )[^ ,]+)")[0]
+    assert sources.notna().all()
+    assert (len(table), sources.nunique()) == (15, 12) and "Fifteen results from twelve sources" in TEXT
+    # The direction of HOXD genes between sigmoid and rectum must be shown from both sides.
+    pair = table[table["comparison"].eq("sigmoid vs rectum") & table["genes"].str.contains("HOXD")]
+    assert set(pair["higher_in"]) == {"sigmoid", "rectum"}
+
+
+def test_expected_precision_is_reproducible_and_matches_the_text():
+    before = list(sys.path)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        import expected_precision as precision
+    finally:
+        sys.path[:] = before
+    stored = pd.read_csv(FOLDER / "expected_precision.csv")
+    pd.testing.assert_frame_equal(precision.table(), stored, atol=1e-4, check_dtype=False)
+    contrasts = {"Sigmoid, rectum": "sigmoid vs rectum", "Left colon, rectum": "left colon vs rectum",
+                 "Right colon, rectum": "right colon or cecum vs rectum", "Right, left colon": "right vs left colon"}
+    rows = [line.strip("| ").split(" | ") for line in TEXT.splitlines() if line.startswith("| ") and line.count(" | ") == 5]
+    rows = [cells for cells in rows if cells[0] in contrasts]
+    assert len(rows) == 11
+    for contrast, name, _, widths, detectable, _ in rows:
+        match = stored[stored["contrast"].eq(contrasts[contrast])]
+        name = "together" if "together" in name else re.search(r"(GSE|SRP)\d+", name)[0]
+        match = match[match["dataset"].str.contains(name) & (match["dataset"].str.contains("together") == (name == "together"))]
+        assert len(match) == 1
+        row = match.iloc[0]
+        assert widths == ", ".join(f"{row[f'half_width_{level}']:.4f}" for level in ("low", "middle", "high"))
+        assert detectable == f"{row['detectable_middle']:.4f}"
+    small = stored.set_index("dataset").loc["GSE9254"]
+    assert small["separates_0_from_shift"] == "no"
+    # By hand: 14 pairs, spread 1: t(0.975, 13) / sqrt(14) = 2.1604 / 3.7417
+    assert precision.half_width(1.0, 14, None)[2] == pytest.approx(0.5774, abs=1e-4)
+
+
 def test_only_titles_and_identifiers_are_stored():
     """Abstracts belong to their publishers, and sample records can hold birth dates."""
     assert list(read("pubmed_screening.csv")) == ["record", "year", "title", "queries", "decision", "reason"]
     assert list(read("geo_screening.csv")) == ["record", "year", "samples", "title", "queries", "decision", "reason"]
+    assert list(read("second_screening.csv")) == ["record", "source", "year", "title", "first_search", "queries", "decision", "reason"]
     for path in FOLDER.glob("*.csv"):
         assert not re.search(r"\b\d{1,2}/\d{1,2}/(19|20)\d{2}\b", path.read_text(encoding="utf-8")), path.name

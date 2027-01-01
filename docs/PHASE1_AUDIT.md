@@ -21,7 +21,7 @@ Both state in their header which public files they need. Results are in [`result
 | Wrong probes | Rejected | One probe or cluster per gene, in the right gene and on the right strand, with no other match |
 | Anatomy | Possible | Most of the rise lies between the far end and 5 cm, and grows with distance. In the tumor itself both HOXD genes are low again |
 | Tumor effect | Possible | An effect that reaches beyond 5 cm would look the same in these cohorts |
-| Wrong direction in Table 3 of PMC5111881 | Not excluded | The abstract reports HOXD9, HOXD10 and HOXD11 higher in sigmoid than in rectum. That is opposite to the anatomical reading. The table was not available |
+| Wrong direction in Table 3 of PMC5111881 | Not excluded | The abstract reports HOXD9, HOXD10 and HOXD11 higher in sigmoid than in rectum. That is opposite to the anatomical reading. The table was not available in Phase 1. Read in Phase 2, it confirms the direction (HOXD10 6.03) |
 
 These cohorts cannot separate anatomy from a tumor effect. Healthy sigmoid and rectal samples can (Phase 4A).
 
@@ -85,5 +85,5 @@ One stored value differs from both runs: the median ROC-AUC of 200 random five-g
 
 ## Not done
 - Bootstrap intervals, pathway results, the GSE76987 left-right difference and the first-stage models were checked by reading the code, not by a second calculation.
-- Table 3 of PMC5111881 was not read.
+- Table 3 of PMC5111881 was not read in Phase 1. It was read in Phase 2, see [PHASE2_SEARCH.md](PHASE2_SEARCH.md).
 - No signature or marker difference between healthy bowel segments was calculated. That waits for the frozen protocol.
