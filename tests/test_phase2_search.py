@@ -142,6 +142,30 @@ def test_expected_precision_is_reproducible_and_matches_the_text():
     assert precision.half_width(1.0, 14, None)[2] == pytest.approx(0.5774, abs=1e-4)
 
 
+def test_residual_precision_is_reproducible_and_limits_h1(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    import expected_precision as precision
+    stored = pd.read_csv(FOLDER / "expected_residual_precision.csv")
+    pd.testing.assert_frame_equal(precision.residual_table(), stored, atol=1e-4, check_dtype=False)
+    levels = ("low", "middle", "high")
+    lines = TEXT[TEXT.index("### Precision of the residual"):].splitlines()
+    shown = [line.strip("| ").split(" | ")[3] for line in lines if line.startswith(("| Known exactly", "| Rectum against"))]
+    assert shown == [", ".join(f"{row[f'half_width_{level}']:.4f}" for level in levels) for _, row in stored.iterrows()]
+    # The owner's independent values, normal quantile.
+    owner = {"GSE66407": (0.016, 0.020, 0.026), "SRP068609, epithelium": (0.016, 0.019, 0.024),
+             "GSE66407 and SRP068609 together": (0.015, 0.017, 0.020), "GSE319878": (0.014, 0.015, 0.017)}
+    for dataset, values in owner.items():
+        row = stored.set_index("dataset").loc[dataset]
+        assert all(abs(row[f"half_width_normal_{level}"] - value) < 0.001 for level, value in zip(levels, values, strict=True))
+    # By hand for 14 pairs and the middle spread: 1.96 * sqrt(0.0072126**2 + 0.0268089**2 / 14) = 0.0199
+    assert stored.set_index("dataset").loc["GSE66407", "half_width_normal_middle"] == pytest.approx(0.0199, abs=1e-4)
+    # No healthy dataset can push the interval below the floor set by GSE90627.
+    assert stored[[f"half_width_{level}" for level in levels]].min(axis=None) == stored.loc[0, "half_width_low"]
+    for path in ("docs/PHASE2_SEARCH.md", "docs/STATE.md", "docs/FINDINGS.md"):
+        text = (ROOT / path).read_text(encoding="utf-8")
+        assert "**H1 can be tested with open data" not in text and "**H1** can be tested with open data" not in text
+
+
 def test_only_titles_and_identifiers_are_stored():
     """Abstracts belong to their publishers, and sample records can hold birth dates."""
     assert list(read("pubmed_screening.csv")) == ["record", "year", "title", "queries", "decision", "reason"]

@@ -7,9 +7,10 @@ value was opened, and no signature, marker or group difference was calculated.
 1. **Published evidence on the position markers conflicts.** Left against right colon is consistent. For sigmoid against rectum there
    is one direct measurement (HOXD9 to HOXD12 higher in **sigmoid**), and staining suggests HOXD13 is strongest in the **rectum**. For upper
    against lower rectum we found no measurement. F2 stays open in both directions.
-2. **H1 can be tested with open data, with limits.** Fourteen and 17 cancer-free people have both sigmoid and rectum. Together they
-   can tell "no difference" from "the full shift of 0.03", if the score varies there as it did in our cohorts.
-3. **H2 can be tested only in part:** delay, and biopsy against resection. Nothing open measures anesthesia alone.
+2. **H1 can be estimated with open data, but probably not decided.** The healthy difference between sigmoid and rectum can be measured
+   well (14 and 17 people). The residual cannot: its 95% interval is about +/-0.02, against an observed shift of 0.035. GSE90627
+   alone sets a floor of +/-0.015 that no healthy dataset can lower. An earlier version of this report said that H1 "can be tested".
+3. **H2 can be estimated only in part:** delay, and biopsy against resection. Nothing open measures anesthesia alone.
 4. **H3 cannot be settled.** It can only be estimated for one rectal cohort, as what remains after H1.
 5. **The novelty is weak to modest.** It is a quantitative check of a known problem.
 
@@ -77,8 +78,32 @@ the 95% interval is narrower than 0.03, so it cannot hold both zero and the full
 - **GSE76987 (F19): sequencing batch is ruled out as the cause of F1.** The run records name the original files. The right and left sample of each
   of the ten people have consecutive library numbers and were sequenced in the same flow cell and lane. The raw reads are open. The
   date of RNA extraction and the exact segment are not recorded.
-- **The residual will be less precise than this table.** The near-far shift itself is uncertain: 0.033 (0.023 to 0.043) in GSE97689 and 0.035
-  (0.022 to 0.050) in GSE90627. Platform and tissue layer also differ between the healthy and the tumor data.
+- **SRP068609: 10 and 17 people are both right.** The samples come from a crossover trial with 42 people (PMC6669062); its 219 biopsy
+  samples equal the 219 biopsy records. Knight et al. report a subset of 10. Rectal epithelium exists for 17, for 16 of them at both visits.
+- **SRP068609 is not the lower rectum.** The trial took rectal biopsies at 10 to 12 cm and sigmoid biopsies at 30 to 35 cm from the anus
+  (Methods of PMC6669062). That is middle to upper rectum. The 15 cm in Knight et al. is a remark on the rectum in general, seen only in a summary
+  of that page, not the biopsy site. GSE66407 and GSE319878 record no height.
+- **GSE319878: "left colon" may be the sigmoid.** The sample codes are C, S and R, while the phenotype file and the paper say right, left and rectum.
+  INFERRED from the code only.
+
+### Precision of the residual, which is what H1 asks
+H1 is about the residual: the near-far shift of GSE90627 (0.035, standard error 0.0072, 32 patients) minus the healthy-segment difference. Both are
+uncertain, so the interval is wider than in the table above. "Separates" now means that it cannot hold both zero and 0.035. Values are in
+[`expected_residual_precision.csv`](../results/search_2027/expected_residual_precision.csv). The owner calculated the same half-widths
+independently with the normal quantile; they agree within 0.001. The t intervals used here are up to 0.002 wider.
+
+| Healthy contrast | Dataset | Pairs | Residual, +/- (low, middle, high spread) | Separates 0 from 0.035 |
+|---|---|---|---|---|
+| Known exactly | Floor set by GSE90627 | - | 0.0147, 0.0147, 0.0147 | Yes |
+| Rectum against sigmoid | GSE66407 | 14 | 0.0169, 0.0206, 0.0269 | Only if the spread is low |
+| Rectum against sigmoid | SRP068609, epithelium | 17 | 0.0165, 0.0196, 0.0249 | Only if the spread is low |
+| Rectum against sigmoid | GSE66407 and SRP068609 together | 14 + 17 | 0.0157, 0.0174, 0.0206 | Low or middle spread, barely |
+| Rectum against left colon | GSE319878 | 57 | 0.0152, 0.0162, 0.0180 | Low or middle spread |
+| Rectum against left colon | GSE48634 | 12 | 0.0173, 0.0216, 0.0288 | Only if the spread is low |
+
+Platform and tissue layer also differ between the healthy and the tumor data, which these intervals do not include.
+
+### Other limits of these datasets
 - **What no dataset can do.** GSE97689 does not record where its far samples come from, so H1 can only be bounded there. No open data
   compare upper and lower rectum. For one site per person the table assumes the same spread as for pairs.
 

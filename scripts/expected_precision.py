@@ -1,9 +1,12 @@
-"""Expected precision of a healthy-segment difference in the tumor-direction score (H1).
+"""Expected precision for H1: of a healthy-segment difference in the tumor-direction score, and of the residual.
 
 Uses sample sizes from public records and the spread of paired differences that this study has already published.
 It opens no expression value. The spread in the candidate datasets is an assumption, so three values are used.
 
-    python scripts/expected_precision.py            write results/search_2027/expected_precision.csv
+The residual is the near-minus-far shift of GSE90627 minus the healthy-segment difference. Its interval carries both
+uncertainties, so it is always wider than the shift alone.
+
+    python scripts/expected_precision.py            write expected_precision.csv and expected_residual_precision.csv
 """
 from __future__ import annotations
 
@@ -15,6 +18,7 @@ from scipy import optimize, stats
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "results/search_2027/expected_precision.csv"
+RESIDUAL = ROOT / "results/search_2027/expected_residual_precision.csv"
 SHIFT = 0.03  # observed near-minus-far shift, rounded (0.033 in GSE97689, 0.035 in GSE90627)
 
 # contrast, dataset, pairs, (people in group 1, people in group 2) when one site was taken from each person
@@ -33,6 +37,17 @@ DESIGNS = [
     ("right vs left colon", "GSE11223, ascending vs sigmoid", 13, None),
     ("right vs left colon", "GSE76987", 10, None),
     ("right vs left colon", "GSE44076 healthy donors", None, (27, 23)),
+]
+
+
+# Only contrasts that can match a rectal tumor: the near sample is rectum, the far sample is rectum, sigmoid or left colon.
+RESIDUAL_DESIGNS = [
+    ("none: healthy difference known exactly", "floor set by GSE90627", ()),
+    ("sigmoid vs rectum", "GSE66407", (14,)),
+    ("sigmoid vs rectum", "SRP068609, epithelium", (17,)),
+    ("sigmoid vs rectum", "GSE66407 and SRP068609 together", (14, 17)),
+    ("left colon vs rectum", "GSE319878", (57,)),
+    ("left colon vs rectum", "GSE48634, all three sites", (12,)),
 ]
 
 
@@ -85,7 +100,44 @@ def table() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def near_far_shift() -> tuple[float, float, int]:
+    """Mean, standard error and number of patients of the stored near-minus-far shift of GSE90627."""
+    main = pd.read_csv(ROOT / "results/phase_iv/comparison_results.csv")
+    row = main[main["comparison"].eq("near_vs_far_rectum") & main["signature"].eq("tumor_direction")].iloc[0]
+    people = int(row["n_pairs"])
+    return float(row["mean_difference"]), float(row["mean_difference"] / row["effect_dz"] / np.sqrt(people)), people
+
+
+def welch(parts: list[tuple[float, int]]) -> float:
+    """Half-width of the 95% interval of a sum of independent means, given (standard error, degrees of freedom) of each."""
+    variance = sum(error**2 for error, _ in parts)
+    freedom = variance**2 / sum(error**4 / degrees for error, degrees in parts)
+    return float(stats.t.ppf(0.975, freedom) * np.sqrt(variance))
+
+
+def residual_table() -> pd.DataFrame:
+    """Two datasets count as the plain average of two studies, which does not assume one common effect."""
+    shift, error, people = near_far_shift()
+    rows = []
+    for contrast, dataset, pairs in RESIDUAL_DESIGNS:
+        row = {"contrast": contrast, "dataset": dataset, "pairs": " + ".join(map(str, pairs)) or "not applicable"}
+        wide = []
+        for name, spread in published_spreads().items():
+            parts = [(error, people - 1)] + [(spread / np.sqrt(n) / len(pairs), n - 1) for n in pairs]
+            half = welch(parts)
+            row[f"half_width_{name}"] = round(half, 4)
+            row[f"half_width_normal_{name}"] = round(1.959964 * np.sqrt(sum(e**2 for e, _ in parts)), 4)
+            wide.append(half < shift / 2)
+        row["separates_0_from_observed_shift"] = ("in all three cases" if all(wide) else "if the spread is low or middle" if wide[1]
+                                                  else "only if the spread is low" if wide[0] else "no")
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
 if __name__ == "__main__":
     table().to_csv(OUTPUT, index=False)
+    residual_table().to_csv(RESIDUAL, index=False)
     print({name: round(value, 4) for name, value in published_spreads().items()})
     print(table().to_string(index=False))
+    print("near-minus-far shift, standard error, patients:", near_far_shift())
+    print(residual_table().to_string(index=False))

@@ -68,9 +68,10 @@ says "continue".
 ## Results of Phase 2
 - **F2:** published evidence on the position markers conflicts for sigmoid against rectum, and is missing for upper against lower
   rectum. It agrees for left against right colon.
-- **H1** can be tested with open data that this study has not used (F28). Two sets with sigmoid and rectum from the same people (14 and 17)
-  together can tell zero from the full shift, under an assumed spread. GSE97689 has no recorded segment, so H1 can only be bounded there.
-- **H2** can be tested only in part: delay, and biopsy against resection. Anesthesia needs the lists of reference 5 (F29). Storage time
+- **H1** can be estimated with open data that this study has not used (F28), but probably not decided: the residual is known to about +/-0.02
+  at best with one sigmoid-rectum set, against a shift of 0.035. GSE90627 alone sets a floor of +/-0.015. GSE97689 has no recorded segment,
+  so H1 can only be bounded there.
+- **H2** can be estimated only in part: delay, and biopsy against resection. Anesthesia needs the lists of reference 5 (F29). Storage time
   also differs between the groups of GSE44076 and cannot be tested (F30).
 - **H3** cannot be settled with open data. What remains after H1 can be estimated for GSE90627 only, and its cause would stay open.
 - The novelty is weak to modest: a joint, quantitative check of a known problem, not a discovery.
