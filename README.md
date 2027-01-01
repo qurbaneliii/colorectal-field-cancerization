@@ -1,5 +1,9 @@
 # Transcriptomic field cancerization in colorectal cancer
 
+> **Status, 1 January 2027: not ready for submission.** Five critical findings are open, including the direction and the
+> marker genes of the bowel-position analysis. See the [project state](docs/STATE.md) and the
+> [findings register](docs/FINDINGS.md).
+
 > **Current focus.** The [manuscript](manuscript/manuscript.md) now asks how much of the reported field signal in normal
 > colorectal mucosa survives when collection method and bowel position are taken into account. No open cohort allows a
 > matched cancer-versus-healthy test, so the Task B panel is retired as a predictor and kept as a negative
