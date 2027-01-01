@@ -1,0 +1,53 @@
+item,topic,requirement,where,comment
+1,Title,"Identify the study as developing or evaluating a prediction model, the target population and the outcome",Title,"Partly. The title names a reanalysis of confounding, because no model is proposed for use."
+2,Abstract,See TRIPOD+AI for Abstracts,Abstract,"Data, outcome, performance with intervals, interpretation and lack of registration are given."
+3a,Background,Healthcare context and rationale,Introduction,
+3b,Background,"Target population, intended purpose and users",Introduction; Conclusions,Not applicable as a tool: the study concludes that no diagnostic panel is supported.
+3c,Background,Known health inequalities,-,Not reported.
+4,Objectives,"Study objectives, including development or validation",Introduction (last paragraph),
+5a,Data,Sources of data for development and evaluation,Methods: GSE44076 and the first-stage analysis; Search for eligible cohorts; Table 1,
+5b,Data,Dates of participant accrual,-,Not reported.
+6a,Participants,Setting and centers,Table 1; references of the cohorts,"Partly. Setting is given by collection method, centers are not listed."
+6b,Participants,Eligibility criteria,Methods: Search for eligible cohorts; S1 Appendix: Cohort definitions,
+6c,Participants,Treatments received,Limitations,Treatment is missing from the public record of GSE97689 and GSE90627.
+7,Data preparation,Preprocessing and quality checking,"Methods: GSE44076 and the first-stage analysis; S1 Appendix: Raw-data audit, preprocessing, and quality control",Not compared across sociodemographic groups.
+8a,Outcome,Definition of the outcome,Methods: Study design and order of events; Tumor-detection benchmarks,Tissue class or donor group as recorded by the original studies.
+8b,Outcome,Qualifications of outcome assessors,-,Not reported. Tissue labels come from the original studies.
+8c,Outcome,Blinding of outcome assessment,-,Not reported. Tissue labels come from the original studies.
+9a,Predictors,Choice and pre-selection of predictors,Methods: GSE44076 and the first-stage analysis; S1 Appendix: Predictive modeling and internal validation,
+9b,Predictors,Definition and measurement of predictors,Methods: GSE44076 and the first-stage analysis; Signatures and scores,Array expression values.
+9c,Predictors,Qualifications of predictor assessors,-,Not applicable: predictors are measured by array.
+10,Sample size,How the study size was arrived at,Methods: Statistical analysis; Limitations,No calculation was made in advance. All eligible public samples were used.
+11,Missing data,Handling of missing data,Methods: Signatures and scores; Limitations,"Partly. Genes missing from a platform are covered by the 80% coverage rule, and missing metadata are listed."
+12a,Analytical methods,Use and partition of the data,S1 Appendix: Predictive modeling and internal validation,
+12b,Analytical methods,Handling of predictors,Methods: Signatures and scores; S1 Appendix: Predictive modeling and internal validation,
+12c,Analytical methods,"Model type, building steps, tuning and internal validation",Methods: Classifier for a related endpoint; S1 Appendix: Predictive modeling and internal validation,
+12d,Analytical methods,Heterogeneity across clusters,Results: Disease and collection method are inseparable in GSE44076,Array plates were held out in turn. Hospitals are not recorded.
+12e,Analytical methods,Performance measures and plots,Methods: Statistical analysis; S1 Appendix: Predictive modeling and internal validation,
+12f,Analytical methods,Model updating,S1 Appendix: Locked threshold and external evaluation,None was done.
+12g,Analytical methods,How predictions were calculated,S1 Appendix: Locked Task C threshold and external evaluation; code repository,
+13,Class imbalance,Methods for class imbalance,S1 Appendix: Predictive modeling and internal validation,Class weights. Calibration was assessed and not corrected.
+14,Fairness,Approaches to model fairness,-,Not done. No model is proposed for use.
+15,Model output,Output and thresholds,Methods: Tumor-detection benchmarks; S1 Appendix: Locked Task C threshold and external evaluation,
+16,Training versus evaluation,Differences between development and evaluation data,Table 1; S1 Appendix: Cohort definitions; Locked Task C threshold and external evaluation,
+17,Ethical approval,Ethics committee and consent,Methods: Ethics,
+18a,Funding,Source of funding,Financial disclosure in the submission form,
+18b,Conflicts of interest,Conflicts of interest,Competing interests in the submission form,
+18c,Protocol,Where the protocol can be accessed,Methods: Study design and order of events; Data and code availability,The second-stage protocol is in the repository. The first stage had none.
+18d,Registration,Registration,Methods: Study design and order of events,Not registered.
+18e,Data sharing,Availability of data,Data and code availability,
+18f,Code sharing,Availability of code,Data and code availability,
+19,Patient and public involvement,Involvement in the study,Methods: Ethics,None.
+20a,Participants,Flow of participants,Table 1; S1 Appendix: Cohort and raw-CEL audit and Figure S2,
+20b,Participants,Characteristics,Table 1; Results: Unmatched collection gives large and inconsistent differences; Limitations,"Partly. Numbers, tissue and collection method are given for each cohort, and age differences where recorded."
+20c,Participants,Comparison of development and evaluation data,Table 1,"Partly. Groups and collection methods are compared, but predictor distributions are not."
+21,Model development,Participants and events in each analysis,Tables 1 to 3; S1 Appendix: Internal predictive performance,
+22,Model specification,Full prediction model,Results: Disease and collection method are inseparable in GSE44076; code repository,"Partly. Gene lists are in the text and coefficient sizes in the repository. The fitted models are rebuilt by the workflow, not deposited."
+23a,Model performance,Performance with intervals,Results; Tables 2 and 3; S1 Appendix: Internal predictive performance; Locked threshold and external evaluation,Not reported for sociodemographic subgroups.
+23b,Model performance,Heterogeneity across clusters,Results: Disease and collection method are inseparable in GSE44076,By array plate only.
+24,Model updating,Results of updating,-,Not applicable: no model was updated.
+25,Interpretation,Overall interpretation,Discussion,Fairness is not discussed.
+26,Limitations,Limitations,Discussion: Limitations,
+27a,Usability,Poor-quality or missing input data,-,Not applicable: no model is proposed for use.
+27b,Usability,User interaction and expertise,-,Not applicable: no model is proposed for use.
+27c,Usability,Next steps,Discussion: What a decisive study needs,

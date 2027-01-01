@@ -14,43 +14,35 @@ Running title: Confounding in colorectal field cancerization
 
 ## Background
 
-Normal-looking mucosa near a colorectal cancer is reported to carry a molecular "field" signal.
-Many public comparisons take cancer-patient mucosa from surgical specimens and healthy mucosa from
-colonoscopy biopsies, so disease and collection method cannot be told apart. We asked how much
-of the signal remains when collection method and bowel position are taken into account.
+Normal-looking mucosa near a colorectal cancer is reported to carry a molecular "field" signal. Many public
+comparisons take cancer-patient mucosa from surgical specimens and healthy mucosa from biopsies, so
+disease and collection method cannot be told apart. We asked how much of the signal remains when
+collection method and bowel position are considered.
 
 ## Methods
 
-We reprocessed GSE44076 (50 healthy donors, 98 patients with paired adjacent mucosa and tumor) and
-measured how well collection-related genes alone separate healthy from adjacent mucosa. We then
-searched public archives for cohorts in which collection method could not explain the
-comparison. Two rank-based signatures were tested in four such comparisons: the GSE44076 field
-signature and a tumor-direction signature learned only from surgical samples. Code, inputs and
-eight primary tests were fixed before scoring, but the study was not preregistered and followed an
-earlier classification analysis of GSE44076.
+We reanalyzed GSE44076 (50 healthy donors, 98 patients) and measured how well collection-related genes
+alone separate healthy from adjacent mucosa. We then tested two rank-based signatures in four public
+comparisons that collection method could not explain. Eight primary tests were fixed before scoring, but the
+study was not preregistered.
 
 ## Results
 
 In GSE44076 a five-gene panel separated the groups almost perfectly (macro-F1 1.000, or 0.850
-after adjustment for cell composition and demographics), but 24 handling-stress genes
-did nearly as well (macro-F1 0.992). We found no open cohort comparing mucosa from patients with
-active cancer and healthy donors collected by the same recorded method. One of eight primary tests
-met the fixed criteria: mucosa next to the tumor was shifted toward the tumor profile compared with mucosa at least
-20 cm away in 22 of 23 patients (GSE97689; Holm-adjusted P <0.001). The shift had the same
-direction in 27 of 32 rectal cancer patients (GSE90627), but near samples in both cohorts also expressed more lower-bowel genes. With
-position held constant the shift was +0.023 (0.007 to 0.038) in GSE97689 and
--0.022 (-0.056 to 0.013) in GSE90627. A classifier for a related adenoma/polyp endpoint fell from a
-cross-validated ROC-AUC of 0.860 to 0.613 (0.312-0.887) in a new cohort.
-A secondary tumor classifier ranked samples well in GSE41258 (ROC-AUC 0.983), but its fixed threshold and
-probabilities did not transfer: specificity 0.558 (29 of 52 normal samples), calibration slope 2.62 and intercept -2.07.
+after adjustment for cell composition and demographics), but 24 handling-stress genes did
+nearly as well (0.992). In GSE161023 the panel gave a ROC-AUC of 0.476
+(0.261 to 0.709) with only seven controls without colorectal cancer, which is inconclusive. One of eight primary tests met
+its criteria: mucosa next to the tumor was shifted toward the tumor profile in 22 of 23 patients
+(GSE97689). With bowel position held constant the shift was +0.023 (0.007 to 0.038) there, but
+-0.022 (-0.056 to 0.013) in GSE90627. A secondary tumor classifier ranked samples well in GSE41258
+(ROC-AUC 0.983), but its fixed threshold and probabilities did not transfer: specificity 0.558 (29 of 52 normal samples), calibration slope 2.62 and intercept -2.07.
 
 ## Conclusions
 
-Collection method and bowel position can each produce what looks like a field signal in public colorectal
-data. A gradient toward the tumor profile remained in one cohort after adjustment but was not
-independently confirmed. These data neither establish nor exclude field cancerization, and they do not
-support a mucosal test for cancer. Studies need the same collection method and matched bowel
-segments in both groups.
+Collection method and bowel position can each produce what looks like a field signal. A gradient toward
+the tumor profile remained in one cohort but was not independently confirmed. These data neither
+establish nor exclude field cancerization and do not support a mucosal test for cancer. Studies need the
+same collection method and matched bowel segments in both groups.
 
 # Keywords
 
@@ -204,11 +196,21 @@ model and threshold fixed in GSE44076 were evaluated in GSE41258 [20] (233 array
 earlier version of this work, so this is not a first look. The tumor-direction score, with its
 threshold fixed in GSE44076, was applied to GSE106582, which had not been used before.
 
+## Statistical analysis
+
+The unit of analysis was the donor or patient. Where a patient gave both tumor and normal samples (GSE41258 and GSE106582), each
+sample was scored and patients were resampled as clusters. The primary tests were two-sided with a significance level of 0.05 after
+Holm adjustment. Gene and pathway analyses controlled the FDR. All other P values are descriptive and not adjusted for the
+number of tests. Permutation tests of classifiers counted shuffled runs that scored at least as high as the
+observed one. Intervals are 95% percentile bootstrap intervals over donors or patients unless they are called exact, which means Clopper-Pearson.
+All eligible public samples were used, and no sample size was calculated in advance. The locked environment uses Python 3.12 with
+scikit-learn 1.8.0 and SciPy 1.17.1, and R 4.5.1 with limma 3.64.3, oligo 1.71.7 and affy 1.86.0.
+
 ## Reproducibility and reporting
 
 Software versions are locked, seeds and settings are in configuration files, and result values in the
 text are read from stored result tables when the manuscript is built. Search counts and
-cohort descriptions come from the registry. Reporting follows TRIPOD principles where they apply [21].
+cohort descriptions come from the registry. Reporting follows TRIPOD+AI where it applies to a study that proposes no model for use [21, 22].
 
 # Results
 
@@ -275,7 +277,7 @@ CRC, colorectal cancer.
 
 In two further cohorts with surgical cases and colonoscopy controls, the same scores behaved erratically
 (Figure 2). In GSE315715 the stress genes separated 6 cancer patients from 10 healthy donors
-completely (ROC-AUC 1.000, exact 95% interval 0.541-1.000). The five-gene panel gave 0.933 there but 0.491 in GSE20916 [22].
+completely (ROC-AUC 1.000, exact 95% interval 0.541-1.000). The five-gene panel gave 0.933 there but 0.491 in GSE20916 [23, 24].
 The tumor-direction signature was reversed in the first cohort (0.167) and strongly positive in the second
 (0.911). In GSE315715 the 95th percentile for random sets of 24 genes was 0.950, so a high value
 is weak evidence for any particular gene set. These groups are small and age also differed (ROC-AUC of age alone 0.833 and 0.817).
@@ -382,7 +384,7 @@ independent cohort confirms.
 ## Relation to earlier work
 
 The confounding is not specific to one dataset. A study of early-onset colorectal cancer reported seven genes raised in patient
-mucosa, including FOS, FOSB, EGR1 and VIP [23]. FOS and VIP are also in our
+mucosa, including FOS, FOSB, EGR1 and VIP [25]. FOS and VIP are also in our
 panel. In that dataset, GSE4107, the public record describes patient samples as surgical and control samples
 as colonoscopy biopsies. FOS and EGR1 respond within minutes to stimulation [15], and VIP
 marks nerve tissue. Two independent studies with the same design can agree on
@@ -393,7 +395,7 @@ reported expression differences in normal mucosa of patients with colorectal can
 avoids the main problem described here. Its individual-level data are under controlled access, so we could not test our signatures in it.
 
 Single-cell data do not remove the problem by themselves. When healthy and tumor-adjacent cells are taken from separate
-studies, as in a recent comparison that combined several datasets [24], study, collection method and disease status can again coincide.
+studies, as in a recent comparison that combined several datasets [26], study, collection method and disease status can again coincide.
 
 ## The within-patient gradient
 
@@ -510,35 +512,38 @@ the maintainers of GEO, Bioconductor and the open-source scientific Python ecosy
 
 # References
 
-1. Hawthorn L, Lan L, Mojica W. Evidence for field effect cancerization in colorectal cancer. Genomics. 2014;103(2-3):211-221. doi:10.1016/j.ygeno.2013.11.003. PMID:24316131.
-2. Sanz-Pamplona R, Berenguer A, Cordero D, et al. Aberrant gene expression in mucosa adjacent to tumor reveals a molecular crosstalk in colon cancer. Molecular Cancer. 2014;13:46. doi:10.1186/1476-4598-13-46. PMID:24597571.
-3. Guo H, Zeng W, Feng L, et al. Integrated transcriptomic analysis of distance-related field cancerization in rectal cancer patients. Oncotarget. 2017;8(37):61107-61117. doi:10.18632/oncotarget.17864. PMID:28977850.
-4. Aran D, Camarda R, Odegaard J, et al. Comprehensive analysis of normal adjacent to tumor transcriptomes. Nature Communications. 2017;8:1077. doi:10.1038/s41467-017-01027-z. PMID:29057876.
-5. Vaughan-Shaw P, Ooi L, Timofeeva M, et al. Factors influencing patterns of gene expression in large bowel mucosa. bioRxiv [preprint]. 2022. doi:10.1101/2022.08.30.505238.
-6. Vaughan-Shaw PG, Timofeeva M, Ooi LY, et al. Differential genetic influences over colorectal cancer risk and gene expression in large bowel mucosa. International Journal of Cancer. 2021;149(5):1100-1108. doi:10.1002/ijc.33616. PMID:33937989.
-7. Ikuta S, Saito Y, Takata S, et al. Variability in non-tumor areas of colorectal cancer patients as revealed by endoscopic intestinal step biopsies. Molecular Cancer. 2024;23(1):249. doi:10.1186/s12943-024-02159-9. PMID:39511621.
-8. Irizarry RA, Hobbs B, Collin F, et al. Exploration, normalization, and summaries of high density oligonucleotide array probe level data. Nucleic Acids Research. 2003;31(4):e15. doi:10.1093/nar/gng015. PMID:12582260.
-9. Ritchie ME, Phipson B, Wu D, et al. limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Research. 2015;43(7):e47. doi:10.1093/nar/gkv007. PMID:25605792.
-10. Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. Journal of the Royal Statistical Society Series B. 1995;57(1):289-300. doi:10.1111/j.2517-6161.1995.tb02031.x.
-11. Friedman J, Hastie T, Tibshirani R. Regularization paths for generalized linear models via coordinate descent. Journal of Statistical Software. 2010;33(1):1-22. doi:10.18637/jss.v033.i01. PMID:20808728.
-12. Varma S, Simon R. Bias in error estimation when using cross-validation for model selection. BMC Bioinformatics. 2006;7:91. doi:10.1186/1471-2105-7-91. PMID:16504092.
-13. Roberts DR, Bahn V, Ciuti S, et al. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography. 2017;40(8):913-929. doi:10.1111/ecog.02881.
-14. Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: machine learning in Python. Journal of Machine Learning Research. 2011;12:2825-2830.
-15. Tullai JW, Schaffer ME, Mullenbrock S, Sholder G, Kasif S, Cooper GM. Immediate-early and delayed primary response genes are distinct in function and genomic architecture. Journal of Biological Chemistry. 2007;282(33):23981-23995. doi:10.1074/jbc.M702044200. PMID:17575275.
-16. Hong Y, Liew SC, Thean LF, Tang CL, Cheah PY. Human colorectal cancer initiation is bidirectional, and cell growth, metabolic genes and transporter genes are early drivers of tumorigenesis. Cancer Letters. 2018;431:213-218. doi:10.1016/j.canlet.2018.06.005. PMID:29885515.
-17. Balounova K, Uttarilli A, Horak J, et al. CEMIP1 and TACSTD2 as circulating mRNA biomarkers for early detection and tumor burden assessment in colorectal neoplasia. Molecular Medicine. 2026;32(1):241. doi:10.1186/s10020-026-01537-x. PMID:42350952.
-18. Kanth P, Bronner MP, Boucher KM, et al. Gene signature in sessile serrated polyps identifies colon cancer subtype. Cancer Prevention Research. 2016;9(6):456-465. doi:10.1158/1940-6207.CAPR-15-0363. PMID:27026680.
-19. Liberzon A, Birger C, Thorvaldsdóttir H, et al. The Molecular Signatures Database hallmark gene set collection. Cell Systems. 2015;1(6):417-425. doi:10.1016/j.cels.2015.12.004. PMID:26771021.
-20. Sheffer M, Bacolod MD, Zuk O, et al. Association of survival and disease progression with chromosomal instability: a genomic exploration of colorectal cancer. Proceedings of the National Academy of Sciences USA. 2009;106(17):7131-7136. doi:10.1073/pnas.0902232106. PMID:19359472.
-21. Collins GS, Reitsma JB, Altman DG, Moons KGM. Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis (TRIPOD): the TRIPOD statement. Annals of Internal Medicine. 2015;162(1):55-63. doi:10.7326/M14-0697. PMID:25560714.
-22. Skrzypczak M, Goryca K, Rubel T, et al. Modeling oncogenic signaling in colon tumors by multidirectional analyses of microarray data directed for maximization of analytical reliability. PLoS ONE. 2010;5(10):e13091. doi:10.1371/journal.pone.0013091. PMID:20957034.
-23. Hong Y, Ho KS, Eu KW, Cheah PY. A susceptibility gene set for early onset colorectal cancer that integrates diverse signaling pathways: implication for tumorigenesis. Clinical Cancer Research. 2007;13(4):1107-1114. doi:10.1158/1078-0432.CCR-06-1633. PMID:17317818.
-24. Raude P, Batmaz OM, Sundaram SM, et al. Challenging the control through a single-cell perspective on normal adjacent tissue in colorectal cancer. iScience. 2026;29(6):115671. doi:10.1016/j.isci.2026.115671. PMID:42325264.
-25. Kauffmann A, Gentleman R, Huber W. arrayQualityMetrics—a Bioconductor package for quality assessment of microarray data. Bioinformatics. 2009;25(3):415-416. doi:10.1093/bioinformatics/btn647. PMID:19106121.
-26. Becht E, Giraldo NA, Lacroix L, et al. Estimating the population abundance of tissue-infiltrating immune and stromal cell populations using gene expression. Genome Biology. 2016;17:218. doi:10.1186/s13059-016-1070-5. PMID:27765066.
-27. Yu G, Wang LG, Han Y, He QY. clusterProfiler: an R package for comparing biological themes among gene clusters. OMICS. 2012;16(5):284-287. doi:10.1089/omi.2011.0118. PMID:22455463.
-28. Jassal B, Matthews L, Viteri G, et al. The Reactome pathway knowledgebase. Nucleic Acids Research. 2020;48(D1):D498-D503. doi:10.1093/nar/gkz1031. PMID:31691815.
-29. Van Calster B, Nieboer D, Vergouwe Y, et al. A calibration hierarchy for risk models was defined: from utopia to empirical data. Journal of Clinical Epidemiology. 2016;74:167-176. doi:10.1016/j.jclinepi.2015.12.005. PMID:26772608.
+1. Hawthorn L, Lan L, Mojica W. Evidence for field effect cancerization in colorectal cancer. Genomics. 2014;103(2-3):211-221. doi: 10.1016/j.ygeno.2013.11.003. PMID: 24316131.
+2. Sanz-Pamplona R, Berenguer A, Cordero D, Molleví DG, Crous-Bou M, Sole X, et al. Aberrant gene expression in mucosa adjacent to tumor reveals a molecular crosstalk in colon cancer. Mol Cancer. 2014;13:46. doi: 10.1186/1476-4598-13-46. PMID: 24597571.
+3. Guo H, Zeng W, Feng L, Yu X, Li P, Zhang K, et al. Integrated transcriptomic analysis of distance-related field cancerization in rectal cancer patients. Oncotarget. 2017;8(37):61107-61117. doi: 10.18632/oncotarget.17864. PMID: 28977850.
+4. Aran D, Camarda R, Odegaard J, Paik H, Oskotsky B, Krings G, et al. Comprehensive analysis of normal adjacent to tumor transcriptomes. Nat Commun. 2017;8:1077. doi: 10.1038/s41467-017-01027-z. PMID: 29057876.
+5. Vaughan-Shaw P, Ooi L, Timofeeva M, Grimes G, Din F, Farrington S, et al. Factors influencing patterns of gene expression in large bowel mucosa. bioRxiv [Preprint]. 2022. doi: 10.1101/2022.08.30.505238.
+6. Vaughan-Shaw PG, Timofeeva M, Ooi LY, Svinti V, Grimes G, Smillie C, et al. Differential genetic influences over colorectal cancer risk and gene expression in large bowel mucosa. Int J Cancer. 2021;149(5):1100-1108. doi: 10.1002/ijc.33616. PMID: 33937989.
+7. Ikuta S, Saito Y, Takata S, Nakatani Y, Nagatomo I, Shiba S, et al. Variability in non-tumor areas of colorectal cancer patients as revealed by endoscopic intestinal step biopsies. Mol Cancer. 2024;23(1):249. doi: 10.1186/s12943-024-02159-9. PMID: 39511621.
+8. Irizarry RA, Bolstad BM, Collin F, Cope LM, Hobbs B, Speed TP. Summaries of Affymetrix GeneChip probe level data. Nucleic Acids Res. 2003;31(4):e15. doi: 10.1093/nar/gng015. PMID: 12582260.
+9. Ritchie ME, Phipson B, Wu D, Hu Y, Law CW, Shi W, et al. limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Res. 2015;43(7):e47. doi: 10.1093/nar/gkv007. PMID: 25605792.
+10. Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. J R Stat Soc Series B Stat Methodol. 1995;57(1):289-300. doi: 10.1111/j.2517-6161.1995.tb02031.x.
+11. Friedman J, Hastie T, Tibshirani R. Regularization paths for generalized linear models via coordinate descent. J Stat Softw. 2010;33(1):1-22. doi: 10.18637/jss.v033.i01. PMID: 20808728.
+12. Varma S, Simon R. Bias in error estimation when using cross-validation for model selection. BMC Bioinformatics. 2006;7:91. doi: 10.1186/1471-2105-7-91. PMID: 16504092.
+13. Roberts DR, Bahn V, Ciuti S, Boyce MS, Elith J, Guillera-Arroita G, et al. Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography. 2017;40(8):913-929. doi: 10.1111/ecog.02881.
+14. Pedregosa F, Varoquaux G, Gramfort A, Michel V, Thirion B, Grisel O, et al. Scikit-learn: machine learning in Python. J Mach Learn Res. 2011;12:2825-2830.
+15. Tullai JW, Schaffer ME, Mullenbrock S, Sholder G, Kasif S, Cooper GM. Immediate-early and delayed primary response genes are distinct in function and genomic architecture. J Biol Chem. 2007;282(33):23981-23995. doi: 10.1074/jbc.M702044200. PMID: 17575275.
+16. Hong Y, Liew SC, Thean LF, Tang CL, Cheah PY. Human colorectal cancer initiation is bidirectional, and cell growth, metabolic genes and transporter genes are early drivers of tumorigenesis. Cancer Lett. 2018;431:213-218. doi: 10.1016/j.canlet.2018.06.005. PMID: 29885515.
+17. Balounova K, Uttarilli A, Horak J, Makajevova V, Sojka L, Simsa J, et al. CEMIP1 and TACSTD2 as circulating mRNA biomarkers for early detection and tumor burden assessment in colorectal neoplasia. Mol Med. 2026;32(1):241. doi: 10.1186/s10020-026-01537-x. PMID: 42350952.
+18. Kanth P, Bronner MP, Boucher KM, Burt RW, Neklason DW, Hagedorn CH, et al. Gene signature in sessile serrated polyps identifies colon cancer subtype. Cancer Prev Res (Phila). 2016;9(6):456-465. doi: 10.1158/1940-6207.CAPR-15-0363. PMID: 27026680.
+19. Liberzon A, Birger C, Thorvaldsdóttir H, Ghandi M, Mesirov JP, Tamayo P. The Molecular Signatures Database (MSigDB) hallmark gene set collection. Cell Syst. 2015;1(6):417-425. doi: 10.1016/j.cels.2015.12.004. PMID: 26771021.
+20. Sheffer M, Bacolod MD, Zuk O, Giardina SF, Pincas H, Barany F, et al. Association of survival and disease progression with chromosomal instability: a genomic exploration of colorectal cancer. Proc Natl Acad Sci U S A. 2009;106(17):7131-7136. doi: 10.1073/pnas.0902232106. PMID: 19359472.
+21. Collins GS, Moons KGM, Dhiman P, Riley RD, Beam AL, Van Calster B, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ. 2024;385:e078378. doi: 10.1136/bmj-2023-078378. PMID: 38626948.
+22. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods [Correction]. BMJ. 2024;385:q902. doi: 10.1136/bmj.q902. PMID: 38636956.
+23. Skrzypczak M, Goryca K, Rubel T, Paziewska A, Mikula M, Jarosz D, et al. Modeling oncogenic signaling in colon tumors by multidirectional analyses of microarray data directed for maximization of analytical reliability. PLoS One. 2010;5(10):e13091. doi: 10.1371/journal.pone.0013091. PMID: 20957034.
+24. Skrzypczak M, Goryca K, Rubel T, Paziewska A, Mikula M, Jarosz D, et al. Correction: Modeling oncogenic signaling in colon tumors by multidirectional analyses of microarray data directed for maximization of analytical reliability. PLoS One. 2010;5(12). doi: 10.1371/annotation/8c585739-a354-4fc9-a7d0-d5ae26fa06ca.
+25. Hong Y, Ho KS, Eu KW, Cheah PY. A susceptibility gene set for early onset colorectal cancer that integrates diverse signaling pathways: implication for tumorigenesis. Clin Cancer Res. 2007;13(4):1107-1114. doi: 10.1158/1078-0432.CCR-06-1633. PMID: 17317818.
+26. Raude P, Batmaz OM, Sundaram SM, Parpoulas C, Wang X, Aggrey Fynn J, et al. Challenging the control through a single-cell perspective on normal adjacent tissue in colorectal cancer. iScience. 2026;29(6):115671. doi: 10.1016/j.isci.2026.115671. PMID: 42325264.
+27. Kauffmann A, Gentleman R, Huber W. arrayQualityMetrics—a Bioconductor package for quality assessment of microarray data. Bioinformatics. 2009;25(3):415-416. doi: 10.1093/bioinformatics/btn647. PMID: 19106121.
+28. Becht E, Giraldo NA, Lacroix L, Buttard B, Elarouci N, Petitprez F, et al. Estimating the population abundance of tissue-infiltrating immune and stromal cell populations using gene expression. Genome Biol. 2016;17:218. doi: 10.1186/s13059-016-1070-5. PMID: 27765066.
+29. Becht E, Giraldo NA, Lacroix L, Buttard B, Elarouci N, Petitprez F, et al. Erratum to: Estimating the population abundance of tissue-infiltrating immune and stromal cell populations using gene expression. Genome Biol. 2016;17(1):249. doi: 10.1186/s13059-016-1113-y. PMID: 27908289.
+30. Yu G, Wang LG, Han Y, He QY. clusterProfiler: an R package for comparing biological themes among gene clusters. OMICS. 2012;16(5):284-287. doi: 10.1089/omi.2011.0118. PMID: 22455463.
+31. Jassal B, Matthews L, Viteri G, Gong C, Lorente P, Fabregat A, et al. The Reactome pathway knowledgebase. Nucleic Acids Res. 2020;48(D1):D498-D503. doi: 10.1093/nar/gkz1031. PMID: 31691815.
+32. Van Calster B, Nieboer D, Vergouwe Y, De Cock B, Pencina MJ, Steyerberg EW. A calibration hierarchy for risk models was defined: from utopia to empirical data. J Clin Epidemiol. 2016;74:167-176. doi: 10.1016/j.jclinepi.2015.12.005. PMID: 26772608.
 
 # Figure legends
 
@@ -568,45 +573,52 @@ GSE97689, and 1 cm away and the proximal resection end in GSE90627. Panels B and
 supporting Task A, and Task C development; GSE41258 supplies 233
 eligible HG-U133A patient-tissue arrays for secondary tumor-normal evaluation.
 Arrows distinguish inference, internal validation, and external transfer; no
-error bars or statistical tests are used. Abbreviations: CV, cross-validation.
+error bars or statistical tests are used. Abbreviations: CV, cross-validation. File: `study_objectives_and_dataset_roles`.
 
 **Figure S2. Sample inclusion flow.** Audited GEO arrays, tissue classes, paired
 structure, exclusions, and the 190-patient external estimand are
 shown. Counts follow CEL/metadata reconciliation; no inferential test or interval
-is displayed.
+is displayed. File: `sample_count_flowchart`.
 
-**Figure S3. Raw-array quality control.** Cohort-wide boxplot, relative log
-expression, MA, PCA, correlation, clustering, arrayQualityMetrics, and GPL96 NUSE
-summaries are based on independently RMA-preprocessed CEL files. Samples required
+**Figure S3. Raw-array quality control.** Arrays flagged by arrayQualityMetrics (AQM) and by the custom
+checks, then boxplots, relative log expression and MA plots (first six arrays) for each cohort, and NUSE for GPL96. All
+are based on CEL files processed by RMA within each cohort. Samples required
 two severe independent custom failures for exclusion; PCA separation alone did
 not qualify. NUSE, normalized unscaled standard error; RLE, relative log expression.
+Files: `raw_array_qc_summary`, `GSE44076_post_rma_boxplot`, `GSE41258_post_rma_boxplot`, `GSE44076_rle`, `GSE41258_rle`, `GSE44076_ma_diagnostic`, `GSE41258_ma_diagnostic`, `GSE41258_nuse`.
 
 **Figure S4. Pre- and post-RMA signal distributions.** Semi-transparent density
 curves represent every array in GSE44076 (n=246) and GSE41258 (n=390), before and
 after cohort-specific RMA. Curves are descriptive; no hypothesis test or error
 bar is used. RMA, robust multi-array average.
+Files: `GSE44076_pre_rma_density_all_arrays`, `GSE44076_post_rma_density_all_arrays`, `GSE41258_pre_rma_density_all_arrays`, `GSE41258_post_rma_density_all_arrays`.
 
 **Figure S5. PCA, correlation, and clustering.** Unsupervised views use RMA
-gene-expression values with samples colored by audited tissue class. PCA was a
+gene-expression values; the PCA plots are colored by audited tissue class. PCA was a
 diagnostic and not an exclusion criterion; no confidence intervals are shown.
+Files: `GSE44076_pca`, `GSE41258_pca`, `GSE44076_sample_correlation`, `GSE41258_sample_correlation`, `GSE44076_hierarchical_clustering`, `GSE41258_hierarchical_clustering`.
 
 **Figure S6. Adjacent-normal versus healthy differential expression.** Volcano
 plots show U0 tissue-only and U1 age/sex-adjusted limma estimates for 18,490 genes
 from 98 adjacent-normal and 50 healthy samples. Dashed lines mark BH FDR 0.05 and
 absolute log2 fold change 0.5; red points satisfy both. BH, Benjamini-Hochberg.
+Files: `unadjusted_adjacent_vs_healthy_volcano`, `adjusted_adjacent_vs_healthy_volcano`.
 
 **Figure S7. Unadjusted-adjusted concordance.** Each point is one gene; axes show
 U0 and U1 log2 fold changes from the same 148 GSE44076 samples. The diagonal is
 identity. The reported Pearson coefficient is descriptive; no error bars are used.
+File: `unadjusted_vs_adjusted_field_logfc`.
 
 **Figure S8. Paired tumor versus adjacent-normal differential expression.** limma
 patient fixed effects compare 98 complete pairs (196 arrays). Thresholds are BH
 FDR 0.05 and absolute log2 fold change 0.5; no longitudinal interpretation is made.
+File: `paired_tumor_vs_adjacent_volcano`.
 
 **Figure S9. High-confidence field signature and gene distributions.** Heatmap
 and representative distributions use GSE44076 RMA expression across 50 healthy,
 98 adjacent-normal, and 98 tumor arrays. Tier 1 status comes from the configured
 multi-evidence rule, not clustering; group summaries are cross-sectional.
+Files: `final_field_signature_heatmap`, `top_field_gene_group_distributions`.
 
 **Figure S10. Tissue composition and evidence tiers.** MCP-counter 1.2.0 scores
 for eight immune and two stromal populations are compared between 50 healthy and
@@ -614,11 +626,13 @@ for eight immune and two stromal populations are compared between 50 healthy and
 Boxplots show medians and interquartile ranges; whiskers follow the standard
 1.5-IQR definition. Tier bars count genes after U0/U1/U2, QC, subgroup,
 preprocessing, trajectory, and composition checks.
+Files: `tissue_composition_by_group`, `field_gene_evidence_tier_summary`.
 
 **Figure S11. Pathway enrichment.** Nonredundant GO Biological Process and
 Reactome terms are shown for high-confidence and composition-stratified field
 sets. Bar length is -log10 BH FDR. Over-representation used the tested mapped
 gene universe; ranked panels are explicitly labeled separately.
+File: `high_confidence_field_enrichment`.
 
 **Figure S12. Overview of the classification results.** ROC-AUC, sensitivity and specificity with 95% intervals. Filled circles are
 held-out folds in GSE44076 and open diamonds are other cohorts. Task A shows the macro-average of one class against the rest.
@@ -663,10 +677,10 @@ nested selection was repeated. The line is the result with true labels. P = 0.00
 For Task B the test shows that the classes differ, not why: collection method differs with them. File: `evaluation_permutation_null`.
 
 **Figure S21. External patient-structure and signature-intersection sensitivity.**
-The primary all-canonical-tissue estimand is contrasted with one-array-per-patient
-and threshold-0.5 sensitivities. The intersection identifies CEMIP, ETV4
+The primary analysis (one array per patient and tissue) is compared with all arrays and with one array per
+patient, all at the locked threshold of 0.41. The intersection identifies CEMIP, ETV4
 as present on GPL96 and FOXQ1 as missing. No external result influenced
-gene, representation, panel-size, or threshold selection.
+gene, representation, panel-size, or threshold selection. Files: `external_patient_structure_sensitivity`, `signature_intersection`.
 
 # Supplementary materials
 
@@ -703,7 +717,7 @@ in supplementary mapping tables.
 Quality assessment comprised pre/post-RMA all-array density distributions,
 boxplots, relative log expression, MA diagnostics, PCA, sample correlations,
 hierarchical clustering, robust sample median/IQR diagnostics, and executed
-arrayQualityMetrics reports [25]. For GPL96, probe-level models supplied NUSE;
+arrayQualityMetrics reports [27]. For GPL96, probe-level models supplied NUSE;
 no surrogate NUSE was generated for the oligo platform. A sample could be
 excluded only after at least two independent severe custom technical failures;
 PCA separation alone was never sufficient. Borderline arrays remained in the
@@ -730,15 +744,15 @@ provisional. Model coefficients did not define biological evidence tiers.
 ### Composition, stress, and enrichment sensitivity
 
 MCP-counter 1.2.0 estimated eight immune and two stromal population scores from
-human gene symbols [26]. The U3 sensitivity model added two composition principal
+human gene symbols [28, 29]. The U3 sensitivity model added two composition principal
 components learned from these scores. Genes retaining significance and direction
 were called composition robust; attenuation was reported rather than interpreted
 as proof of cell-intrinsic or cell-extrinsic causality. A 24-gene literature-based
 immediate-early/stress set [15] was audited against measured symbols and removed
 in a sensitivity enrichment analysis.
 
-GO Biological Process and Reactome analyses used `clusterProfiler` [27] and the
-Reactome knowledgebase [28]. Over-representation analyses used the tested mapped
+GO Biological Process and Reactome analyses used `clusterProfiler` [30] and the
+Reactome knowledgebase [31]. Over-representation analyses used the tested mapped
 gene universe, direction-specific gene sets, and BH correction. Ranked analyses
 used signed limma statistics. Redundant GO terms were reduced by semantic
 similarity; every output records the set, direction, database, universe, and
@@ -785,7 +799,8 @@ splitting. Internal estimates therefore describe cohort-processed expression
 and do not estimate performance after frozen-reference preprocessing of a new
 array. For the SVM comparator, variance filtering, supervised selection and
 scaling were refitted separately inside each group-disjoint calibration training
-partition. Sigmoid calibration used the corresponding held-out groups.
+partition. Sigmoid calibration used the corresponding held-out groups. Every
+fitted classifier weighted the classes inversely to their size.
 
 Internal performance used three deterministic repetitions of five-fold outer
 cross-validation with donor/patient groups kept intact. Four-fold grouped inner
@@ -798,7 +813,7 @@ predictions describe a separate estimand. These intervals are conditional on the
 fitted models. They have no width when no error occurs, so counts with exact
 Clopper-Pearson 95% intervals are given for per-class recall, with each donor counted once.
 No interval covers confounding or transport to a new cohort. Calibration was assessed with curves,
-Brier score, log loss, intercept, and slope where estimable [29].
+Brier score, log loss, intercept, and slope where estimable [32].
 
 Stability used all repeat-fold opportunities in its denominator. A gene was
 strictly stable only with selection frequency >=0.65 and sign consistency >=0.80;
@@ -962,7 +977,7 @@ Task C was secondary. The nested policy selected a median of
 3 genes and mean outer-fold
 macro-F1 was 0.990 (fold SD
 0.016). The final panel was
-FOXQ1, CEMIP, ETV4. FOXQ1: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000; CEMIP: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000; ETV4: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000. Patient-bootstrap medians and
+FOXQ1, CEMIP, ETV4. FOXQ1: strictly stable, selection frequency 1.000, sign consistency 1.000; CEMIP: strictly stable, selection frequency 1.000, sign consistency 1.000; ETV4: strictly stable, selection frequency 1.000, sign consistency 1.000. Patient-bootstrap medians and
 intervals for aggregated OOF predictions were ROC-AUC
 0.991 (0.963-1.000) and Brier score 0.021 (0.014-0.033). Correct calls were
 97/98 (exact 95% CI 0.944-1.000) for tumor and 98/98 (exact 95% CI 0.963-1.000) for adjacent-normal samples.

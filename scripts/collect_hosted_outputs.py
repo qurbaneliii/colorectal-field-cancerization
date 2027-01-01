@@ -75,6 +75,14 @@ PUBLICATION_FIGURES = (
     "tumor_vs_adjacent_paired_ranked_go_bp",
     *EVALUATION_FIGURES,
 )
+# The raw-array quality figures that the supplement shows. R draws them during preprocessing.
+QUALITY_FIGURES = (
+    "GSE41258_nuse",
+    *(f"{cohort}_{stem}" for cohort in ("GSE44076", "GSE41258") for stem in (
+        "post_rma_boxplot", "rle", "ma_diagnostic", "pre_rma_density_all_arrays",
+        "post_rma_density_all_arrays", "pca", "sample_correlation", "hierarchical_clustering",
+    )),
+)
 REQUIRED_OUTPUTS = {
     MANIFEST.as_posix(),
     "manuscript/manuscript.md",
@@ -100,6 +108,7 @@ REQUIRED_OUTPUTS = {
     *(f"results/figure_data/{stem}.csv" for stem in EVALUATION_FIGURES),
     *(f"results/tables/{name}" for name in MAIN_TABLES),
     *(f"results/figures/{stem}.{ext}" for stem in PUBLICATION_FIGURES for ext in ("png", "pdf", "svg")),
+    *(f"results/figures/{stem}.{ext}" for stem in QUALITY_FIGURES for ext in ("png", "pdf")),
 }
 
 

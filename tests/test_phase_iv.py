@@ -315,7 +315,7 @@ def test_freeze_check_tolerates_regenerated_tables_but_not_edited_code(tmp_path)
 
 
 def test_main_figures_exist_have_legends_and_are_collected():
-    from scripts.collect_hosted_outputs import PUBLICATION_FIGURES
+    from scripts.collect_hosted_outputs import PUBLICATION_FIGURES, QUALITY_FIGURES
 
     legends = (ROOT / "manuscript/figure_legends.md").read_text(encoding="utf-8")
     main, supplementary = legends.split("## Supplementary figures")
@@ -323,7 +323,8 @@ def test_main_figures_exist_have_legends_and_are_collected():
                for name in re.findall(r"`(\w+)`", " ".join(re.findall(r"Files?: (.*)", supplementary))))
     figures = re.findall(r"File: `(\w+)`", main)
     assert len(figures) == 3 and set(figures) <= set(PUBLICATION_FIGURES)
-    assert set(re.findall(r"`(\w+)`", " ".join(re.findall(r"Files?: (.*)", legends)))) <= set(PUBLICATION_FIGURES)
+    named = set(re.findall(r"`(\w+)`", " ".join(re.findall(r"Files?: (.*)", legends))))
+    assert named <= {*PUBLICATION_FIGURES, *QUALITY_FIGURES} and set(QUALITY_FIGURES) <= named
     for name in figures:
         for suffix in ("png", "svg", "pdf"):
             assert (ROOT / f"results/figures/{name}.{suffix}").stat().st_size > 1000

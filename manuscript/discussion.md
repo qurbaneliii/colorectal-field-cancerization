@@ -10,7 +10,7 @@ independent cohort confirms.
 ## Relation to earlier work
 
 The confounding is not specific to one dataset. A study of early-onset colorectal cancer reported seven genes raised in patient
-mucosa, including FOS, FOSB, EGR1 and VIP [23]. FOS and VIP are also in our
+mucosa, including FOS, FOSB, EGR1 and VIP [25]. FOS and VIP are also in our
 panel. In that dataset, GSE4107, the public record describes patient samples as surgical and control samples
 as colonoscopy biopsies. FOS and EGR1 respond within minutes to stimulation [15], and VIP
 marks nerve tissue. Two independent studies with the same design can agree on
@@ -21,7 +21,7 @@ reported expression differences in normal mucosa of patients with colorectal can
 avoids the main problem described here. Its individual-level data are under controlled access, so we could not test our signatures in it.
 
 Single-cell data do not remove the problem by themselves. When healthy and tumor-adjacent cells are taken from separate
-studies, as in a recent comparison that combined several datasets [24], study, collection method and disease status can again coincide.
+studies, as in a recent comparison that combined several datasets [26], study, collection method and disease status can again coincide.
 
 ## The within-patient gradient
 

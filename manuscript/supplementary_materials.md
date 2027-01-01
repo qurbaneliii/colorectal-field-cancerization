@@ -33,7 +33,7 @@ in supplementary mapping tables.
 Quality assessment comprised pre/post-RMA all-array density distributions,
 boxplots, relative log expression, MA diagnostics, PCA, sample correlations,
 hierarchical clustering, robust sample median/IQR diagnostics, and executed
-arrayQualityMetrics reports [25]. For GPL96, probe-level models supplied NUSE;
+arrayQualityMetrics reports [27]. For GPL96, probe-level models supplied NUSE;
 no surrogate NUSE was generated for the oligo platform. A sample could be
 excluded only after at least two independent severe custom technical failures;
 PCA separation alone was never sufficient. Borderline arrays remained in the
@@ -60,15 +60,15 @@ provisional. Model coefficients did not define biological evidence tiers.
 ### Composition, stress, and enrichment sensitivity
 
 MCP-counter 1.2.0 estimated eight immune and two stromal population scores from
-human gene symbols [26]. The U3 sensitivity model added two composition principal
+human gene symbols [28, 29]. The U3 sensitivity model added two composition principal
 components learned from these scores. Genes retaining significance and direction
 were called composition robust; attenuation was reported rather than interpreted
 as proof of cell-intrinsic or cell-extrinsic causality. A 24-gene literature-based
 immediate-early/stress set [15] was audited against measured symbols and removed
 in a sensitivity enrichment analysis.
 
-GO Biological Process and Reactome analyses used `clusterProfiler` [27] and the
-Reactome knowledgebase [28]. Over-representation analyses used the tested mapped
+GO Biological Process and Reactome analyses used `clusterProfiler` [30] and the
+Reactome knowledgebase [31]. Over-representation analyses used the tested mapped
 gene universe, direction-specific gene sets, and BH correction. Ranked analyses
 used signed limma statistics. Redundant GO terms were reduced by semantic
 similarity; every output records the set, direction, database, universe, and
@@ -115,7 +115,8 @@ splitting. Internal estimates therefore describe cohort-processed expression
 and do not estimate performance after frozen-reference preprocessing of a new
 array. For the SVM comparator, variance filtering, supervised selection and
 scaling were refitted separately inside each group-disjoint calibration training
-partition. Sigmoid calibration used the corresponding held-out groups.
+partition. Sigmoid calibration used the corresponding held-out groups. Every
+fitted classifier weighted the classes inversely to their size.
 
 Internal performance used three deterministic repetitions of five-fold outer
 cross-validation with donor/patient groups kept intact. Four-fold grouped inner
@@ -128,7 +129,7 @@ predictions describe a separate estimand. These intervals are conditional on the
 fitted models. They have no width when no error occurs, so counts with exact
 Clopper-Pearson 95% intervals are given for per-class recall, with each donor counted once.
 No interval covers confounding or transport to a new cohort. Calibration was assessed with curves,
-Brier score, log loss, intercept, and slope where estimable [29].
+Brier score, log loss, intercept, and slope where estimable [32].
 
 Stability used all repeat-fold opportunities in its denominator. A gene was
 strictly stable only with selection frequency >=0.65 and sign consistency >=0.80;
@@ -292,7 +293,7 @@ Task C was secondary. The nested policy selected a median of
 3 genes and mean outer-fold
 macro-F1 was 0.990 (fold SD
 0.016). The final panel was
-FOXQ1, CEMIP, ETV4. FOXQ1: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000; CEMIP: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000; ETV4: strictly_stable_gene, selection frequency 1.000, sign consistency 1.000. Patient-bootstrap medians and
+FOXQ1, CEMIP, ETV4. FOXQ1: strictly stable, selection frequency 1.000, sign consistency 1.000; CEMIP: strictly stable, selection frequency 1.000, sign consistency 1.000; ETV4: strictly stable, selection frequency 1.000, sign consistency 1.000. Patient-bootstrap medians and
 intervals for aggregated OOF predictions were ROC-AUC
 0.991 (0.963-1.000) and Brier score 0.021 (0.014-0.033). Correct calls were
 97/98 (exact 95% CI 0.944-1.000) for tumor and 98/98 (exact 95% CI 0.963-1.000) for adjacent-normal samples.
