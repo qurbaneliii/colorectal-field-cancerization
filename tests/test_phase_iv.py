@@ -318,7 +318,10 @@ def test_main_figures_exist_have_legends_and_are_collected():
     from scripts.collect_hosted_outputs import PUBLICATION_FIGURES
 
     legends = (ROOT / "manuscript/figure_legends.md").read_text(encoding="utf-8")
-    figures = re.findall(r"File: `(\w+)`", legends)
+    main, supplementary = legends.split("## Supplementary figures")
+    assert all((ROOT / f"results/figures/{name}.png").is_file()
+               for name in re.findall(r"`(\w+)`", " ".join(re.findall(r"Files?: (.*)", supplementary))))
+    figures = re.findall(r"File: `(\w+)`", main)
     assert len(figures) == 3 and set(figures) <= set(PUBLICATION_FIGURES)
     for name in figures:
         for suffix in ("png", "svg", "pdf"):

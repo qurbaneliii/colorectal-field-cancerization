@@ -2,7 +2,7 @@
 
 This supplement gives the full methods and results of the first-stage analysis. In it, "field"
 gene tiers are names for a surgical-versus-biopsy contrast and do not imply that a field effect was shown.
-Figures S1 to S18 accompany it.
+Figures S1 to S21 accompany it.
 
 ## Supplementary methods
 

@@ -16,6 +16,7 @@ threshold
 validate
 tables
 figures
+evaluation-figures
 manuscript
 quality
 full-data-test
