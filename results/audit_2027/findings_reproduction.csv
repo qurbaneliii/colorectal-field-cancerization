@@ -1,0 +1,17 @@
+finding,quantity,cohort,value,ci_low,ci_high,stated,agrees,source
+F1,"tumor-direction score, left minus right colon",GSE76987,-0.0193608,-0.0291135,-0.0103369,-0.019,True,results/phase_iv/posthoc/bowel_position.csv
+F1,"people with a higher score on the left, of 10",GSE76987,0,,,0,True,results/phase_iv/posthoc/bowel_position.csv
+F2,"HOXB13, tumor minus adjacent (log2)",GSE44076,-1.07478,,,,,results/tables/supplementary_full_raw_cel_de_results.csv
+F2,"HOXD8, tumor minus adjacent (log2)",GSE44076,-0.917001,,,,,results/tables/supplementary_full_raw_cel_de_results.csv
+F2,"PRAC1, tumor minus adjacent (log2)",GSE44076,-1.61695,,,,,results/tables/supplementary_full_raw_cel_de_results.csv
+F3,"position-adjusted shift, all patients",GSE97689,0.0225129,0.00709849,0.0379274,0.023,True,results/phase_iv/posthoc/paired_shifts.csv
+F3,"P of the position slope, all patients",GSE97689,0.0784208,,,0.078,True,results/phase_iv/posthoc/paired_shifts.csv
+F3,"position-adjusted shift, without patient PX3",GSE97689,0.0140875,-0.00389493,0.0320699,0.014,True,results/phase_iv/posthoc/paired_shifts.csv
+F3,"P of the position slope, without patient PX3",GSE97689,0.0183886,,,0.018,True,results/phase_iv/posthoc/paired_shifts.csv
+F3,share of leverage held by three patients,GSE90627,0.375171,,,0.38,True,results/phase_iv/posthoc/paired_shifts.csv
+F4,ROC-AUC of the independent delay signature in Task B,GSE37175 to GSE44076,0.629898,,,0.63,True,results/HANDLE-B-02/handling_association.csv
+F4,"Tier 1 ROC-AUC, unmatched collection",GSE315715,0.816667,0.5,1,0.817,True,results/phase_iv/comparison_results.csv
+F4,"Tier 1 ROC-AUC, unmatched collection",GSE20916,0.803571,0.607143,0.955357,0.804,True,results/phase_iv/comparison_results.csv
+F4,"Tier 1 ROC-AUC, matched collection",GSE315715,0.825,0.5875,1,0.825,True,results/phase_iv/comparison_results.csv
+F6,"cross-validated ROC-AUC, mean of 20 repeats",training cohorts,0.859667,0.713333,0.986667,0.86,True,results/phase_iv/classifier_metrics.csv
+F6,"permutation P, one repeat, selected model only",training cohorts,0.00995025,,,0.01,True,results/phase_iv/classifier_metrics.csv
