@@ -2,8 +2,8 @@
 
 Read this first in every session, then [FINDINGS.md](FINDINGS.md).
 
-**Phase:** 0 (stabilize). **Updated:** 1 January 2027.
-**Verdict:** not ready for submission. F1-F5 are open.
+**Phase:** 1 (deep audit). **Updated:** 1 January 2027.
+**Verdict:** not ready for submission. F1-F5 are open, and the audit added F10-F25.
 
 ## Question
 How much of the transcriptomic difference attributed to field cancerization in normal-appearing colorectal mucosa can be
@@ -19,8 +19,8 @@ The main cohorts were already analyzed, so every new test on them is post hoc.
 ## Phases
 | Phase | Content | State |
 |---|---|---|
-| 0 | Stabilize: merge open work, withdraw the readiness claim, register findings | Waiting for the owner at the gate |
-| 1 | Deep audit of every main claim. First task: near and far labels and probe mapping (F2) | Not started |
+| 0 | Stabilize: merge open work, withdraw the readiness claim, register findings | Done |
+| 1 | Deep audit of every main claim ([PHASE1_AUDIT.md](PHASE1_AUDIT.md)) | Waiting for the owner at the gate |
 | 2 | Literature and data search, without outcome analysis | Not started |
 | 3 | Protocol v2, frozen before any new calculation | Not started |
 | 4 | Analyses A-F | Not started |
@@ -53,5 +53,16 @@ says "continue".
 - Whether an ethics committee reviewed this study; ORCID, affiliation, supervisor and contributors.
 - Useful for F2: the full text of PMC5111881.
 
+## Results of Phase 1
+- F2: near and far labels and probes are correct, and the marker shift is real. Anatomy and a tumor effect cannot be told
+  apart in these cohorts.
+- 66 numbers were calculated a second time with separate code, and all agree.
+- The two claims about bowel position (11 and 12 in the claim table) are not supported as written.
+- Fixed: the heatmaps of Figure S5 (F21) and the description of the interval method (F20).
+
+## Questions for the protocol (Phase 3)
+- Which segments to compare: near and far samples seem to lie in the distal bowel, so sigmoid versus rectum (F14).
+- How to handle markers at the detection floor (F11), patient PX3 (F12) and the recorded distances (F17).
+
 ## Next step
-Phase 1, after the owner's "continue".
+Phase 2, after the owner's "continue".

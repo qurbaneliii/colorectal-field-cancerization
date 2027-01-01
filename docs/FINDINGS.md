@@ -6,6 +6,8 @@ Opened on 1 January 2027. One row per finding; no row is ever removed.
 - **Status:** OPEN, FIXED, DISCLOSED (in the manuscript as a limit), or REJECTED (shown to be wrong).
 - `python scripts/reproduce_findings.py` recalculates the numbers for F1-F4 and F6 into
   [`results/audit_2027`](../results/audit_2027). It checks stated numbers and adds no analysis.
+- F2 and F10-F25 come from the Phase 1 audit. Its claim table, figure check and commands are in
+  [PHASE1_AUDIT.md](PHASE1_AUDIT.md).
 
 F1-F5 must be closed before the study can be called ready for submission.
 
@@ -14,7 +16,7 @@ F1-F5 must be closed before the study can be called ready for submission.
 | ID | Finding | Evidence | Status | Resolved in |
 |---|---|---|---|---|
 | F1 | **Anatomy direction.** In polyp-free people the tumor-direction score is lower in the left than in the right colon (-0.019, -0.029 to -0.010; 10 of 10 people, GSE76987). The position model assumes that a more distal site raises the score | VERIFIED. Right versus left is not sigmoid versus rectum, so the comparison with the near-far shift is indirect | OPEN | Phase 4A |
-| F2 | **Marker validity.** The genes used to measure bowel position may not measure it near a tumor | See the details below | OPEN | Phase 1, then 4A |
+| F2 | **Marker validity.** The genes used to measure bowel position may not measure it near a tumor | Labels and probes are correct (Phase 1). Whether the shift is anatomy or a tumor effect is unresolved. See the details below | OPEN | Phase 4A |
 | F3 | **Influence.** The position-adjusted shift in GSE97689 depends on one patient | VERIFIED. All 23 patients: +0.023 (0.007 to 0.038), slope P = 0.078. Without PX3: +0.014 (-0.004 to 0.032), slope P = 0.018. In GSE90627 three of 32 patients hold 38% of the leverage | OPEN | Phase 4C |
 | F4 | **Omitted counter-evidence.** An independent delay signature from GSE37175 gives ROC-AUC 0.630 in Task B, far below the stress genes, and the manuscript does not report it. Tier 1 reaches 0.817 and 0.804 with unmatched collection but also 0.825 in the matched adenoma comparison | VERIFIED. The data support "not separable from collection", not "explained by collection" | OPEN | Phase 4B, 6 |
 | F5 | **Missing literature.** Dampier et al. 2020 (doi 10.14309/ctg.0000000000000210) and Soneson et al. 2014 (doi 10.1371/journal.pone.0100335) are not cited | VERIFIED. Both records were read in Europe PMC. Dampier pools 462 healthy and 61 tumor-adjacent samples and reports an intermediate state, so it bears directly on novelty | OPEN | Phase 2, 6 |
@@ -27,8 +29,13 @@ F1-F5 must be closed before the study can be called ready for submission.
 | PRAC1 does not change: +0.02 and +0.01 | VERIFIED |
 | HOXB13, HOXD8 and PRAC1 are lower in tumor than in adjacent mucosa (-1.07, -0.92, -1.62 log2, GSE44076), so a tumor can move the markers itself | VERIFIED |
 | In healthy biopsies HOXD9, HOXD10 and HOXD11 are higher in sigmoid than in rectum (Knight et al. 2016, PMC5111881) | VERIFIED from the abstract |
-| HOXD12 behaves the same way, and the differences are 5 to 6 fold (Table 3 of that article) | NOT RUN. The site blocks automated reading and the article is not open access |
-| The near and far labels and the probe mapping are correct | NOT RUN. First task of Phase 1 |
+| The 5 to 6 fold sizes in Table 3 of that article (second-hand copy: HOXD10 6.03, HOXD9 5.84, HOXD12 5.32, HOXD11 5.11) | NOT RUN. Not verified from the article: the site blocks automated reading and the full text is not open access. A wrong direction in that table is not excluded |
+| **Near and far labels are correct.** All 220 samples of both cohorts agree between our manifest, the GEO title, source and characteristics, and the raw file name. Every deposited column matches its own raw file best (220 of 220) | VERIFIED, sample by sample in `label_audit.csv` |
+| **A swap is rejected.** In GSE90627 the gap between the 5 cm sample and the resection end grows with the recorded distance of that end (HOXD13 rank correlation 0.73, P = 2e-6; HOXD10 0.51, P = 0.003). The gap between 1 cm and 5 cm does not (-0.23, -0.17). A swap would reverse this | VERIFIED |
+| **The probes are correct.** HOXD10, HOXD13, HOXB13 and PRAC1 each have one probe or probe cluster on both arrays, on the right chromosome and strand. Choosing the brightest probe therefore changes nothing. 101 of 104 HuGene probes and all four Agilent probes lie fully in the gene, and no other RefSeq gene matches on the same strand | VERIFIED in `marker_probes.csv` against 186,716 transcripts |
+| **The shift is real, but its size in GSE90627 is inflated by a floor.** At the resection end HOXD10 and HOXD13 are above background in only 47% and 50% of arrays, against 100% at 1 cm. With a floor of 32 raw units the shifts fall from +4.03 to +3.22 and from +5.04 to +3.94 log2. No array is saturated or flagged, and quantile normalization gives the same size | VERIFIED in `marker_summary.csv` |
+| **The rise happens far from the tumor.** Of the HOXD10 rise of +4.13, +3.72 lies between the resection end and 5 cm and +0.41 between 5 cm and 1 cm (HOXD13: +5.17, +4.49, +0.68). The 5 cm sample lies between the other two in 18 of 32 patients for HOXD10 and 27 of 32 for HOXD13. In the tumor both genes are low again | VERIFIED. This fits position better than a short-range tumor effect, but a long-range effect is not excluded |
+| Tissue mixture does not explain the shift: epithelial and muscle genes change by about 0.6 log2 or less | VERIFIED |
 
 ## Major
 
@@ -38,6 +45,27 @@ F1-F5 must be closed before the study can be called ready for submission.
 | F7 | **Engineering.** Few tests cover the main pipeline, and CI is not hardened | VERIFIED. Line coverage of `src` and `scripts` is 40% in the data-independent tests; `run_modeling.py` and `run_external_validation.py` are at 0%. The CI workflow runs no R check and sets no permissions. Actions are pinned to tags, not commits | OPEN | Phase 5 |
 | F8 | **Structure.** Overlapping or superseded narratives | VERIFIED. 139 Markdown files in `reports`, 25 files in `manuscript` outside its evidence folder | OPEN | Phase 5 |
 | F9 | **Figure 1.** Stems start from an axis cut at 0.5, and no uncertainty is shown | VERIFIED in `scripts/build_confounding_figures.py` | OPEN | Phase 1, 6 |
+
+## Found in Phase 1
+
+| ID | Finding | Evidence | Status | Resolved in |
+|---|---|---|---|---|
+| F10 | **The position score rests on four of eight genes in GSE90627** (HOXB13, HOXD10, HOXD13, PRAC1), below the 80% limit that the manuscript sets for signatures. The text says only "where measured" | VERIFIED. The deposited table leaves out weak probes. With every probe of the raw files seven genes are available, and the adjusted shift is -0.005 (-0.024 to 0.013) instead of -0.022 (-0.056 to 0.013). Both intervals include zero | OPEN | Phase 4C, 6 |
+| F11 | **Position markers at the detection floor.** A linear adjustment treats the floor as a real level | VERIFIED, see F2. The protocol must say how low signals are handled | OPEN | Phase 3, 4C |
+| F12 | **Patient PX3 is reversed.** In GSE97689 all four markers fall toward the tumor in this patient (HOXD10 -1.23, HOXB13 -1.87 log2), who also carries the leverage of F3 | VERIFIED. Either the far sample lies more distal or the two samples were exchanged. The public record cannot decide | OPEN | Phase 4C |
+| F13 | **The last step is not what position predicts.** From 5 cm to 1 cm the tumor-direction score rises by +0.021 while the markers hardly move (F2). The manuscript says that position would predict this step too | VERIFIED. It is a sign of a residual gradient (H3), seen after the results were known | OPEN | Phase 4A, 6 |
+| F14 | **PRAC1 is silent.** The manuscript calls PRAC1 the gene that differs most between proximal and distal mucosa and adds that lower-bowel genes rose toward the tumor. PRAC1 itself did not rise in either cohort | VERIFIED (+0.02 and +0.01). INFERRED: near and far samples both lie in the distal bowel, so sigmoid versus rectum is the relevant comparison, not left versus right | OPEN | Phase 3, 4A, 6 |
+| F15 | **Results stated without their weak side.** (a) "Patients with a larger position difference also had a larger tumor-direction shift" omits slope P = 0.078 in GSE97689. (b) The gene-by-gene agreement of 0.69 is given without its chance level, 0.55 at the 95th percentile. (c) The GSE90627 change does not follow the tumor profile of GSE44076 beyond chance (0.40, P = 0.12), which is not mentioned | VERIFIED | OPEN | Phase 6 |
+| F16 | **Pooling hides opposite results.** The Tier 1 value of 0.553 for previous cancer combines 0.633 (GSE23194) and 0.250 (GSE23011). Both cohorts come from one program, so shared donors cannot be excluded. The registry says so; the manuscript does not | VERIFIED | OPEN | Phase 6 |
+| F17 | **Recorded distances were not used.** The supplement of reference 3 lists the distance of every resection end (6 to 30 cm). Our manifest says only "resection_end" | VERIFIED. Now stored in `gse90627_distances.csv`. In three patients the far sample is only 6 cm from the tumor | OPEN | Phase 3, 4C |
+| F18 | **Record slips in GSE97689.** The GEO description of GSM2575518 names the wrong crypt fraction, and the names inside two files of patient PX18 are exchanged between fractions. The arrays of PX5 are weak | VERIFIED. Near and far are not affected, because both fractions are averaged | OPEN | Phase 4C |
+| F19 | **Left and right colon in GSE76987 come from two separate data files** with no batch record, so batch may be part of the difference in F1. Sample codes suggest ascending and sigmoid colon | VERIFIED for the files; INFERRED for the segments | OPEN | Phase 2, 4A |
+| F20 | **Wrong interval method in the text.** Every interval not called exact was described as a bootstrap interval. Those of the adjusted shifts are least-squares t intervals | VERIFIED. The text and the legend of Figure 3 are corrected, with a test. No number changed | FIXED | Phase 1 |
+| F21 | **Figure S5 did not show correlations.** The sample-correlation heatmaps were standardized by row, so they were not symmetric | VERIFIED. Code corrected, with a test. The stored images are not yet replaced | OPEN | Phase 1 |
+| F22 | **An empty sensitivity analysis.** In GSE41258 "all arrays" and "one array per patient and tissue" are the same 233 arrays, so Figure S21 compares a result with itself | VERIFIED | OPEN | Phase 6 |
+| F23 | **Figure defects.** S1: an arrow from Task B to Task C suggests a dependency that does not exist. S3: axis text is unreadable at print size. S9: no class labels. S10 and S11: the legends mention content that is not shown. S16: error bars pass 1.0, which macro-F1 cannot. S17 and S21: raw variable names. Figure 2: the legend title does not hold for Tier 1 (F4) | VERIFIED at print size | OPEN | Phase 6 |
+| F24 | **Undisclosed links between cohorts.** GSE97689 and GSE4107 come from one group in Singapore, although the registry says "none known". GSE161023 and references 5 and 6 come from one program in Edinburgh | VERIFIED. No shared patient code and no duplicate array was found. Independence is still not shown | OPEN | Phase 2, 6 |
+| F25 | **One sex mismatch in GSE41258** (GSM1012605, recorded male, female pattern) | VERIFIED. One of 233 arrays | OPEN | Phase 6 |
 
 ## Carried over from earlier audits
 
