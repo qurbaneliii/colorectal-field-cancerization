@@ -60,3 +60,6 @@ Thumbs.db
 
 # Built submission files (scripts/build_submission_package.py)
 dist/
+
+# Written by pip install -e .
+*.egg-info/
