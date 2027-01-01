@@ -589,6 +589,13 @@ def test_stored_registration_link_is_real():
     assert not stored.exists() or is_registration_link(stored.read_text(encoding="utf-8"))
 
 
+def test_scripts_of_the_format_test_are_kept_as_they_ran(code):
+    folder = ROOT / "reports/protocol_v2_format_test"
+    account = (folder / "README.md").read_text(encoding="utf-8")
+    scripts = sorted(folder.glob("*.py"))
+    assert len(scripts) == 4 and all(code["run"].sha256(script) in account for script in scripts)
+
+
 def test_no_result_exists_before_the_registration():
     text = (ROOT / "docs/PROTOCOL_V2.md").read_text(encoding="utf-8")
     assert "only if `results/protocol_v2/FREEZE.json` exists" in text

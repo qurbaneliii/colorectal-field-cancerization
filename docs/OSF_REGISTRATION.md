@@ -6,9 +6,9 @@
 How much of the near-tumor shift in colorectal mucosa can bowel position explain? A post hoc secondary analysis of public gene expression data (GSE90627, GSE66407, SRP068609, GSE319878)
 
 ### Description
-Post hoc secondary analysis of public data. We estimate how much of the known expression shift near rectal tumors (GSE90627) remains after subtracting the difference between healthy rectum and sigmoid colon in people without cancer (GSE66407; replication in SRP068609). The near-far shift was known before this registration; the healthy datasets had not been opened.
+Post hoc secondary analysis of public data. We estimate how much of the known expression shift near rectal tumors (GSE90627) remains after subtracting the difference between healthy rectum and sigmoid colon in people without cancer (GSE66407; replication in SRP068609). The near-far shift was known before this registration; apart from published results, no expression value of the healthy datasets had been viewed or analyzed.
 
-The full protocol is docs/PROTOCOL_V2.md in https://github.com/qurbaneliii/colorectal-field-cancerization. Commit of the frozen files: 0c5b85598285c06b048ed35d8c740b1e18d6831a. Commit that added the freeze: 4c77796a3d1accd6e8e5ab9192be994e541e3efc. SHA-256 of results/protocol_v2/FREEZE.json, which lists the hashes of 49 files and 20 data files: 7fc569527cb6b84dd99a140c46cd6dfb94f7d9c7d25ff34ed82b60f79ab59b1c. If this text and the protocol differ, the protocol counts.
+The full protocol is docs/PROTOCOL_V2.md in https://github.com/qurbaneliii/colorectal-field-cancerization. Commit of the frozen files: 0c5b85598285c06b048ed35d8c740b1e18d6831a. Commit that added the freeze: 4c77796a3d1accd6e8e5ab9192be994e541e3efc. SHA-256 of results/protocol_v2/FREEZE.json, which lists the hashes of 49 files and 20 data files: 7fc569527cb6b84dd99a140c46cd6dfb94f7d9c7d25ff34ed82b60f79ab59b1c. If this text and the protocol differ on the analysis, the protocol counts. Corrections of wording to the frozen files are listed in docs/PROTOCOL_V2_DEVIATIONS.md.
 
 Use of AI: the protocol, the programs and this text were prepared with an AI assistant (Claude, by Anthropic) under the direction of the author. The author read the full protocol and this registration text before submission and takes responsibility for them.
 
@@ -55,13 +55,13 @@ All data are public, de-identified gene expression data from human colorectal ti
 
 1. GSE90627 (tumor cohort, analyzed before): 32 patients with rectal cancer, Agilent array. Used: mucosa 1 cm from the tumor (near) and at the proximal resection end, 6 to 30 cm away (far). Tumor samples are used only for a check of the score scale.
 
-2. GSE66407 (primary healthy dataset, unopened): people with normal endoscopy, whole mucosa biopsies, Affymetrix HG-U219. Used: 43 arrays of 15 people; 14 people have both rectum and sigmoid. Arrays of patients with inflammatory bowel disease are not used.
+2. GSE66407 (primary healthy dataset, not analyzed yet): people with normal endoscopy, whole mucosa biopsies, Affymetrix HG-U219. Used: 43 arrays of 15 people; 14 people have both rectum and sigmoid. Arrays of patients with inflammatory bowel disease are not used.
 
-3. SRP068609 (replication, unopened): healthy people in a crossover trial of lignan and placebo, RNA-seq of separated epithelium. 17 people with rectum (10 to 12 cm) and sigmoid (30 to 35 cm). Stroma of 14 people is described only.
+3. SRP068609 (replication, not analyzed yet): healthy people in a crossover trial of lignan and placebo, RNA-seq of separated epithelium. 17 people with rectum (10 to 12 cm) and sigmoid (30 to 35 cm). Stroma of 14 people is described only.
 
-4. GSE319878 (third scenario, unopened): 57 people without cancer, whole mucosa biopsies, RNA-seq of rectum and left colon.
+4. GSE319878 (third scenario, not analyzed yet): 57 people without cancer, whole mucosa biopsies, RNA-seq of rectum and left colon.
 
-5. For checks and secondary analyses: GSE44076 (98 patients with tumor and adjacent mucosa, healthy donors; analyzed before), TCGA COAD and READ tumor and normal samples from recount3 (41 and 9 patients; unopened), GSE37175 (15 patients, delay after resection; signature used before), GSE97689, GSE76987 and GSE315715 (analyzed before).
+5. For checks and secondary analyses: GSE44076 (98 patients with tumor and adjacent mucosa, healthy donors; analyzed before), TCGA COAD and READ tumor and normal samples from recount3 (41 and 9 patients; not analyzed yet), GSE37175 (delay after resection; 15 patients, 14 of them with both the first and the last time, and only these 14 are used; a gene signature from it was used before), GSE97689, GSE76987 and GSE315715 (analyzed before).
 
 ### Data availability
 The dataset is publicly available
@@ -91,7 +91,7 @@ GSE90627 and GSE37175: first analyzed on 6 December 2026, in an exploratory stag
 
 GSE97689, GSE76987 and GSE315715: downloaded and analyzed from 29 December 2026.
 
-Files of the unopened datasets (GSE66407, SRP068609, GSE319878, TCGA from recount3): downloaded and hashed on 1 January 2027. Their expression values have not been read. The programs refuse to open them until the link of this registration is stored in the repository.
+Files of the datasets not analyzed yet (GSE66407, SRP068609, GSE319878, TCGA from recount3): downloaded and hashed on 1 January 2027 (UTC). Their expression values have not been viewed or analyzed. To test the programs on the real file formats, a script made temporary copies of these files with random numbers in place of the expression values. In the copies of 43 raw arrays of GSE66407 it replaced the intensities only; the other measurements of each array cell (standard deviation and number of pixels) stayed in the copies. No program used them, no real value was shown or analyzed, and the copies were deleted on the same day. The scripts and an account are in reports/protocol_v2_format_test in the repository. The analysis programs refuse to run on the real values until the link of this registration is stored in the repository.
 
 The downloads of 1 January 2027 were made by the AI assistant (Claude Code) that works on the repository under the author's direction.
 
@@ -132,7 +132,7 @@ Covariates: none in the primary analysis. We do not adjust for position genes, b
 Secondary outcomes: log2 expression of HOXB13, HOXD10, HOXD13 and PRAC1, set to the detection floor when below it. Floor on arrays: the 95th percentile of olfactory receptor genes in each array. Floor in RNA-seq: 10 reads.
 
 ### Missing data
-Gene values: the data tables hold no empty cells (checked by structure; no value was looked at). A common gene that is missing in one dataset is dropped from all. If a dataset measures less than 95% of the score genes, its analysis stops and is reported as not possible.
+Gene values: the data tables for H1 and H2 hold no empty cells (checked by structure; no value was shown). A common gene that is missing in one dataset is dropped from all. If a dataset measures less than 95% of the score genes, its analysis stops and is reported as not possible.
 
 People: incomplete pairs are left out. Nothing is imputed. Expected sample sizes stay as above.
 
@@ -177,9 +177,11 @@ THE ANALYSIS IS NOT BLIND AND IS POST HOC. Known before this registration:
 
 5. Stress genes (+0.036, 95% CI 0.013 to 0.060) and genes of sampling depth (+0.036, 0.007 to 0.066) also rise toward the tumor in GSE90627.
 
-6. Procurement: the gene statistics of adjacent against healthy mucosa (GSE44076) are known. The delay signature of GSE37175 separated these groups only weakly (AUC 0.630). A published study found one gene that changes with a delay of 45 to 90 minutes.
+6. Procurement: the gene statistics of adjacent against healthy mucosa (GSE44076) are known. A delay signature from GSE37175 (20 genes, 14 patients) separated these groups only weakly (AUC 0.630). A published study found one gene that changes with a delay of 45 to 90 minutes.
 
-7. SRP068609: a published table for 10 of its 17 people shows HOXD9 to HOXD12 five to six times higher in sigmoid than in rectum. We have seen no other expression value and no score of GSE66407, SRP068609 or GSE319878.
+7. SRP068609: we read a published table of the 20 genes that differ most between sigmoid and rectum, for 10 of its 17 people (PMC5111881). HOXD9 to HOXD12 are five to six times higher in sigmoid than in rectum, HOXA3 and HOXA5 about half as high. None of the 20 genes is in the score. Apart from published results, we have seen no expression value and no score of GSE66407, SRP068609 or GSE319878.
+
+8. Exploratory analysis of GSE90627 on 6 December 2026, 32 patients: the gene FOS ranked higher at 1 cm than at the proximal end (difference in rank 0.047, 95% CI 0.021 to 0.072, Holm P = 0.016), and so did a score of four genes (0.025, 0.005 to 0.044, Holm P = 0.12). DYNC1H1, VIP and SNORA12 showed no clear difference.
 
 The full list is in docs/PHASE2_SEARCH.md, section "Results already known".
 
@@ -196,7 +198,7 @@ Scenarios, because the height of the tumors is unknown: far sample in the rectum
 
 Comparable units: (a) a known change of 0.5 log2 in every score gene must move the score 0.80 to 1.25 times as much as in GSE90627; (b) the difference between tumor and normal mucosa on the same platform (GSE44076 for HG-U219, TCGA for RNA-seq) must be 0.67 to 1.5 times that of GSE90627. The score genes were selected on GSE44076, so that difference is first divided by 1.019, the inflation estimated by selecting the genes again in random halves of its patients. If a check fails, the healthy difference is also rescaled, and the outcome counts only if both versions agree.
 
-H2. Mean moderated t of adjacent against healthy mucosa (GSE44076, stored), signed by the expected direction of each gene, compared with 10,000 random gene sets of similar average expression, with a correction for correlation between genes (CAMERA). Two sets: 50 genes up and 50 down with delay (GSE37175), and ten published genes that differ between resection and biopsy. Anesthesia is not analyzed, because no open data separate it from surgery.
+H2. Mean moderated t of adjacent against healthy mucosa (GSE44076, stored), signed by the expected direction of each gene, compared with 10,000 random gene sets of similar average expression, with a correction for correlation between genes (CAMERA). Two sets: 50 genes up and 50 down with delay (GSE37175, the 14 patients with both the first and the last time), and ten published genes that differ between resection and biopsy. Anesthesia is not analyzed, because no open data separate it from surgery.
 
 Position genes. Paired t interval, rectum minus sigmoid, in GSE66407.
 

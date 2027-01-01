@@ -45,7 +45,7 @@ def test_reproduction_flags_a_number_that_differs(findings):
 def test_every_finding_has_one_status():
     found = statuses()
     assert set(CRITICAL) <= set(found)
-    assert [name for name in found if name.startswith("F")] == [f"F{n}" for n in range(1, 32)]
+    assert [name for name in found if name.startswith("F")] == [f"F{n}" for n in range(1, 33)]
 
 
 def test_no_readiness_claim_while_a_critical_finding_is_open():

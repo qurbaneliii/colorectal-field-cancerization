@@ -161,7 +161,7 @@ The protocol must disclose these, because they were seen before it was written.
 | H1 | The tumor-direction score is lower in left than in right colon, -0.019, in 10 of 10 people | F1, GSE76987 |
 | H1 | HOXD10 (+1.85 and +4.13 log2) and HOXD13 (+0.78 and +5.17) rise toward the tumor, HOXB13 little (+0.36 and +0.47), PRAC1 not at all; in GSE90627 most of the HOXD rise lies beyond 5 cm | F2, F14 |
 | H1 | After adjustment for markers the shift is +0.023 in GSE97689 and not resolved in GSE90627; one patient carries much of the first | F3, F10, F12 |
-| H1 | HOXD9 to HOXD12 are 5 to 6 times higher in healthy sigmoid than in rectum, HOXA3 and HOXA5 about half as high | PMC5111881, Table 3 |
+| H1 | HOXD9 to HOXD12 are 5 to 6 times higher in healthy sigmoid than in rectum, HOXA3 and HOXA5 about half as high. The table lists 20 genes, none of them in the score; the paper counts 491 genes that differ | PMC5111881, Table 3 and text |
 | H1 | Near adenomas the tumor-direction score tends to be lower in rectum than in colon: AUC 0.30 (0.06 to 0.59), 8 against 8 samples | GSE315715, `bowel_position.csv` |
 | H1 | 219 probe sets differ between proximal and distal bowel, 115 between cecum and rectum, none between neighboring segments | PMID 18056783, abstract |
 | H1 | 1,261 genes differ between proximal and distal mucosa (PRAC1 most), 2,515 in the later preprint, 4,430 between three segments in BarcUVa-Seq | References 6 and 5; PMID 33601062 |
