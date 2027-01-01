@@ -16,7 +16,7 @@ Numbers of cases and controls are given in the row labels. File: `confounding_me
 **Figure 3. The within-patient gradient and bowel position.** (A) Difference in tumor-direction score between mucosa near the
 tumor and far from it, one point per patient; bars show means. (B) The same difference against the difference in
 lower-bowel genes, with least-squares lines. (C) Mean shift before adjustment, and the expected shift when the
-near-far difference in stress genes, bowel position or both is zero, with 95% intervals. Near and far are next to the tumor and at least 20 cm away in
+near-far difference in stress genes, bowel position or both is zero, with 95% intervals (bootstrap before adjustment, least squares after). Near and far are next to the tumor and at least 20 cm away in
 GSE97689, and 1 cm away and the proximal resection end in GSE90627. Panels B and C are post hoc. File: `confounding_gradient_position`.
 
 ## Supplementary figures

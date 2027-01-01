@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import yaml
+from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
 CODE = ROOT / "experiments/phase_iv"
@@ -291,6 +292,23 @@ def test_saved_patient_shifts_give_the_reported_adjustments():
         assert intercept == pytest.approx(row.adjusted, abs=1e-4)
         reported = table.loc[(row.comparison, "tumor_direction"), "mean_difference"]
         assert part["tumor_direction"].mean() == pytest.approx(reported, abs=1e-5)
+
+
+def test_manuscript_names_the_method_behind_the_adjusted_intervals():
+    """The text once called every interval a bootstrap interval. These two are least-squares t intervals."""
+    shifts = pd.read_csv(RESULTS / "posthoc/paired_shifts.csv")
+    held = pd.read_csv(RESULTS / "posthoc/position_adjusted.csv").query("signature == 'tumor_direction'")
+    assert len(held) == 2
+    for row in held.itertuples():
+        part = shifts[shifts["comparison"].eq(row.comparison)]
+        x, y = part["position_genes"], part["tumor_direction"]
+        fit = stats.linregress(x, y)
+        margin = stats.t.ppf(0.975, len(part) - 2) * fit.intercept_stderr
+        assert fit.intercept - margin == pytest.approx(row.adjusted_ci_low, abs=1e-4)
+        assert fit.intercept + margin == pytest.approx(row.adjusted_ci_high, abs=1e-4)
+    text = " ".join((ROOT / "manuscript/manuscript.md").read_text(encoding="utf-8").split())
+    assert "those of regression-adjusted shifts are least-squares intervals" in text
+    assert "(bootstrap before adjustment, least squares after)" in text
 
 
 def test_freeze_check_tolerates_regenerated_tables_but_not_edited_code(tmp_path):
