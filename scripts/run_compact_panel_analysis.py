@@ -47,7 +47,34 @@ MODEL_SOURCE_FILES = [
     "src/modeling/pipelines.py",
     "src/modeling/splitters.py",
     "src/modeling/stability.py",
+    "src/data/provenance.py",
 ]
+
+# What each model is for. scripts/build_model_cards.py applies the same text to the published cards.
+MODEL_ROLES = {
+    "task_b_field_effect": {
+        "study_role": "First-stage primary endpoint; now a retired predictor kept as a negative benchmark",
+        "intended_use": (
+            "Benchmark for confounding by collection method. Not for prediction, for claims about "
+            "field cancerization or for clinical use."
+        ),
+        "validation_boundary": (
+            "Internal nested cross-validation only, and the label is also the collection method. An exploratory "
+            "check in GSE161023 with 7 controls did not show the signal and is inconclusive "
+            "(results/gse161023/README.md)."
+        ),
+    },
+    "task_c_tumor_vs_adjacent": {
+        "study_role": "Secondary endpoint",
+        "intended_use": (
+            "Retrospective study of how a tumor-versus-normal score transfers between platforms. "
+            "Not for clinical use."
+        ),
+        "validation_boundary": (
+            "External evaluation is performed only after a label-independent common-gene transport refit."
+        ),
+    },
+}
 
 
 def fit_panel_model(
@@ -313,16 +340,7 @@ def write_model_artifact(
             "pandas": pd.__version__,
             "numpy": np.__version__,
         },
-        "intended_use": (
-            "Internally validated retrospective field-effect biomarker discovery."
-            if is_task_b
-            else "Secondary retrospective tumor-normal cross-platform biomarker discovery."
-        ),
-        "validation_boundary": (
-            "Internally validated only; no independent healthy-versus-adjacent cohort."
-            if is_task_b
-            else "External evaluation is performed only after a label-independent common-gene transport refit."
-        ),
+        **MODEL_ROLES[task],
         "acquisition_confounding": ACQUISITION_ALIAS if is_task_b else "not_applicable",
         "clinical_readiness": "not clinically ready",
     }
@@ -734,7 +752,8 @@ def main() -> None:
     ]
     task_b_report = f"""# Task B field-effect model report
 
-Task B (healthy versus adjacent-normal) is the primary predictive endpoint.
+Task B (healthy versus adjacent-normal) was the primary predictive endpoint of the first stage.
+It is now a retired predictor, kept as a negative benchmark, because its label is also the collection method.
 Every outer split preserved donor/patient groups. Within each outer-training
 partition, feature ranking and panel-size evaluation were repeated in grouped
 inner folds; the smallest panel satisfying the configured macro-F1 tolerance,
@@ -746,9 +765,9 @@ outer test fold was evaluated once.
 - Mean nested-policy outer-fold macro-F1: {task_b_rows['f1_macro'].mean():.4f}
 - Final full-development panel: {', '.join(task_b_signature['gene_symbol'])}
 - Panel-size origin: GSE44076 grouped inner CV only
-- Independent healthy-versus-adjacent validation: unavailable
+- Independent healthy-versus-adjacent validation: unavailable. An exploratory check in GSE161023 was inconclusive
 - Acquisition confounding: {ACQUISITION_ALIAS}
-- Intended use: retrospective biomarker discovery; not clinically ready
+- Intended use: {MODEL_ROLES['task_b_field_effect']['intended_use']}
 
 Correct calls per class with exact Clopper-Pearson 95% intervals, each donor counted once:
 
@@ -774,7 +793,9 @@ None covers confounding by collection method or transport to a new cohort.
 - Final panel: {', '.join(task_b_signature['gene_symbol'])}
 - Panel size selected with grouped inner CV only
 - Internal validation: repeated patient/donor-grouped nested CV
-- External validation: none available for the field-effect task
+- Study role: {MODEL_ROLES['task_b_field_effect']['study_role']}
+- Intended use: {MODEL_ROLES['task_b_field_effect']['intended_use']}
+- External validation: none. An exploratory check in GSE161023 was inconclusive
 - Acquisition confounding: {ACQUISITION_ALIAS}
 - Status: internally validated only; not clinically ready
 """
@@ -792,7 +813,8 @@ None covers confounding by collection method or transport to a new cohort.
 - Threshold: selected later from GSE44076 repeated OOF rank-transport probabilities
 - Exact primary artifact: `models/task_c_primary_full_signature_model.joblib`
 - Cross-platform transport artifact: created separately during external validation
-- Status: retrospective biomarker-discovery model; not clinically ready
+- Intended use: {MODEL_ROLES['task_c_tumor_vs_adjacent']['intended_use']}
+- Status: not clinically ready
 """
     (reports_root / "task_c_model_card.md").write_text(task_c_report, encoding="utf-8")
 

@@ -14,11 +14,13 @@ import pytest
 import yaml
 
 from scripts.build_manuscript_outputs import interval
+from scripts.build_model_cards import FOLDER, SOURCES, build_card
 from scripts.run_compact_panel_analysis import average_repeated_predictions, exact_intervals
 from scripts.run_nested_permutation_test import merge, nested_policy_score, read_result, summarize
 from scripts.run_task_b_confounding_sensitivity import add_adjusted_headline
 from src.modeling.evaluation import class_probability, classification_metrics, positive_label
 from src.modeling.external_validation import locked_binary_predictions
+from src.modeling.small_sample import perfect_auc_interval
 from src.modeling.nested_cv import run_nested_cv
 
 ARCHIVE = "results/HOSTED-METRICS-03"
@@ -149,9 +151,19 @@ def test_d1_bundle_verifier_requires_a_declared_case_class(root: Path, tmp_path)
     refused = run()
     assert refused.returncode != 0 and "Stored case class None disagrees" in refused.stderr
     assert run("--legacy-sorted-order").returncode == 0
-    shutil.copyfile(root / "results/metrics/nested_cv_metrics.csv", metrics / "nested_cv_metrics.csv")
+    # The published table belongs to the archived predictions. A full run replaces the working copy with its own
+    # results, which differ in the last digits on another processor.
+    published = subprocess.check_output(["git", "show", "HEAD:results/metrics/nested_cv_metrics.csv"], cwd=root)
+    (metrics / "nested_cv_metrics.csv").write_bytes(published)
     assert run().returncode == 0
     assert run("--legacy-sorted-order").returncode != 0
+
+
+@pytest.mark.full_data
+def test_d1_metrics_of_a_full_run_follow_from_its_own_predictions(root: Path, tmp_path):
+    result = subprocess.run([sys.executable, "scripts/verify_phase_ii.py", str(root), str(tmp_path / "out.csv")],
+                            cwd=root, capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr[-2000:]
 
 
 # ---- D2: a p value stays with the procedure that was permuted ----
@@ -410,3 +422,31 @@ def test_d5_manuscript_headlines_match_committed_predictions(root: Path):
     assert f"0.5 gave specificity {result['default_0_5']['specificity']:.3f}" in tumor
     assert (f"specificity {primary['specificity']:.3f} (29 of 52 normal samples), calibration slope "
             f"{primary['calibration_slope']:.2f} and intercept {primary['calibration_intercept']:.2f}") in abstract
+
+
+def test_perfect_auc_interval_uses_the_smaller_group(root: Path):
+    low, high = perfect_auc_interval(6, 10)
+    assert high == 1 and low == pytest.approx(0.025 ** (1 / 6))
+    assert perfect_auc_interval(98, 50) == pytest.approx((0.928878, 1), abs=1e-6)
+    legend = " ".join((root / "manuscript/figure_legends.md").read_text(encoding="utf-8").split())
+    assert "exact interval instead (0.541-1.000)" in legend
+
+
+def test_model_cards_v2_1_describe_the_unchanged_published_models(root: Path):
+    for name, (task, source) in SOURCES.items():
+        card = json.loads((root / FOLDER / name).read_text(encoding="utf-8"))
+        original = json.loads((root / source).read_text(encoding="utf-8"))
+        assert card == json.loads(json.dumps(build_card(root, name)))
+        assert card["feature_genes"] == original["feature_genes"]
+        assert card["threshold"] == original["threshold"]
+        assert card["model_version"] == original["model_version"]
+        assert "biomarker discovery" not in json.dumps(card)
+    task_b = json.loads((root / FOLDER / "task_b_model_card.json").read_text(encoding="utf-8"))
+    assert "negative benchmark" in task_b["study_role"]
+
+
+def test_current_text_does_not_call_task_b_the_primary_endpoint_of_the_study(root: Path):
+    for name in ("manuscript/manuscript.md", "reports/final_analysis_report.md"):
+        text = " ".join((root / name).read_text(encoding="utf-8").split())
+        assert "Task B is the primary" not in text and "Task B was primary." not in text
+        assert "negative benchmark" in text

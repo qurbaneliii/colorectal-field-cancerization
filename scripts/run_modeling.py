@@ -247,7 +247,7 @@ def main() -> None:
     rationale = f"""# Model selection rationale
 
 Elastic Net is the designated primary model because the study is a sparse,
-interpretable biomarker-discovery analysis. Linear SVM and Random Forest are
+interpretable retrospective analysis. Linear SVM and Random Forest are
 benchmarks, not candidates selected by their external-cohort behavior. All
 models used the same repeated nested patient/donor-group folds, and all learned
 preprocessing and calibration occurred inside training data.

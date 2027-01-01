@@ -93,6 +93,7 @@ tables:
 	$(PYTHON) scripts/build_publication_tables.py
 
 manuscript:
+	$(PYTHON) scripts/build_model_cards.py
 	$(PYTHON) scripts/build_manuscript_outputs.py
 
 quality:

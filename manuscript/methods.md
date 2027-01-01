@@ -5,7 +5,7 @@
 This is a retrospective secondary analysis of public, de-identified expression data. The work
 had two stages, and the order matters for interpretation.
 
-The first stage developed classifiers in GSE44076. Task B (healthy versus adjacent-normal) was the
+The first stage developed classifiers in GSE44076. Task B (healthy versus adjacent-normal) was its
 primary endpoint, Task C was secondary (tumor versus adjacent-normal) and a three-class Task A was
 supporting. This analysis was not preregistered. The near-perfect Task B result and its confounding were
 known before the second stage was designed.
@@ -80,7 +80,7 @@ patients versus polyp-free controls (GSE76987 [18]), and mucosa after curative r
 asymptomatic controls (GSE23194 and GSE23011, combined within study). Only the first concerns mucosa from patients
 with active cancer.
 
-Unpaired comparisons used ROC-AUC, a donor bootstrap interval and label permutation. Paired
+Unpaired comparisons used ROC-AUC, a donor bootstrap interval (an exact interval when separation was complete) and label permutation. Paired
 comparisons used the mean within-patient difference, after averaging the two crypt fractions in GSE97689, with a patient bootstrap and sign-flip test
 (10,000 draws each). A result was called supported only if the adjusted P value was below 0.05, the direction was as
 expected, the interval excluded no effect and the value exceeded the 95th percentile of 1,000

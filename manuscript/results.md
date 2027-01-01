@@ -63,7 +63,7 @@ CRC, colorectal cancer.
 
 In two further cohorts with surgical cases and colonoscopy controls, the same scores behaved erratically
 (Figure 2). In GSE315715 the stress genes separated 6 cancer patients from 10 healthy donors
-completely (ROC-AUC 1.000). The five-gene panel gave 0.933 there but 0.491 in GSE20916 [22].
+completely (ROC-AUC 1.000, exact 95% interval 0.541-1.000). The five-gene panel gave 0.933 there but 0.491 in GSE20916 [22].
 The tumor-direction signature was reversed in the first cohort (0.167) and strongly positive in the second
 (0.911). In GSE315715 the 95th percentile for random sets of 24 genes was 0.950, so a high value
 is weak evidence for any particular gene set. These groups are small and age also differed (ROC-AUC of age alone 0.833 and 0.817).

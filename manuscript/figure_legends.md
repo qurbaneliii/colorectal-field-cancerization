@@ -7,7 +7,10 @@ predictions. The axis starts at 0.5. File: `confounding_internal_proxies`.
 
 **Figure 2. Scores behave differently when collection method is matched.** ROC-AUC with 95% donor bootstrap intervals for four scores in five
 comparisons. Orange squares: all cases surgical and all controls from colonoscopy, so the value cannot be attributed to
-disease. Blue circles: same recorded method in both groups. The dashed line marks no discrimination.
+disease. Blue circles: same recorded method in both groups. The vertical dashed line marks no discrimination.
+The stress genes completely separated the 6 cancer and 10 healthy samples of GSE315715. A bootstrap then has zero width, because every
+resample is also separated, so the dashed bar shows an exact interval instead (0.541-1.000): the Clopper-Pearson interval for
+6 of 6 case-control pairs that share no sample. It uses only those pairs and is conservative.
 Numbers of cases and controls are given in the row labels. File: `confounding_method_contrast`.
 
 **Figure 3. The within-patient gradient and bowel position.** (A) Difference in tumor-direction score between mucosa near the
@@ -81,7 +84,7 @@ nested CV on 246 GSE44076 samples. Feature selection and tuning used the
 training partitions after cohort-wide RMA. Bootstrap intervals are reported in
 the text.
 
-**Figure S13. Primary Task B discrimination and calibration.** ROC, precision-
+**Figure S13. First-stage Task B discrimination and calibration.** ROC, precision-
 recall, and calibration curves use aggregated repeated OOF predictions from 50
 healthy and 98 adjacent-normal samples under grouped nested CV. The positive
 class is adjacent-normal; confidence intervals use 1,000 donor/patient bootstrap

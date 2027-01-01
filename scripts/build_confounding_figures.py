@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.modeling.small_sample import perfect_auc_interval
 from src.visualization.publication_figures import save_figure
 
 TABLES = ROOT / "results/tables"
@@ -77,7 +78,12 @@ def method_contrast() -> None:
             y = len(comparisons) - 1 - position - (0.35 if matched else 0)
             row = table.loc[(comparison, signature)]
             color = BLUE if matched else ORANGE
-            ax.plot([row["ci_low"], row["ci_high"]], [y, y], color=color, lw=2)
+            low, high, line = row["ci_low"], row["ci_high"], "-"
+            if low == high:
+                # Perfect separation: the bootstrap has no width, so draw the exact interval.
+                low, high = perfect_auc_interval(int(row["n_case"]), int(row["n_control"]))
+                line = (0, (2, 1.5))
+            ax.plot([low, high], [y, y], color=color, lw=2, ls=line)
             ax.scatter(row["auc"], y, s=55, color=color, marker="o" if matched else "s", zorder=3)
             ax.text(row["auc"], y + 0.2, f"{row['auc']:.3f}", ha="center", fontsize=8,
                     bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.8})

@@ -1,0 +1,45 @@
+{
+  "card_version": "2.1.0",
+  "supersedes_text_of": {
+    "path": "models/task_c_cross_platform_transport_model_card.json",
+    "sha256": "d63d4a7c270e8f07f0abdf99796640e94bb4a6e5a156f0a85b41edc945087c4f"
+  },
+  "fields_only_in_original": [
+    "common_gene_universe"
+  ],
+  "model_version": "2.0.0-transport",
+  "task": "task_c_tumor_vs_normal_colon_cross_platform_transport",
+  "training_accession": "GSE44076",
+  "training_representation": "within_sample_percentile_rank",
+  "feature_genes": [
+    "CEMIP",
+    "ETV4"
+  ],
+  "excluded_genes": [
+    "FOXQ1"
+  ],
+  "exclusion_reason": "absent from label-independent cross-platform common-gene set",
+  "common_gene_universe_count": 12039,
+  "refitting_occurred": true,
+  "refitting_description": "Locked feature specification, family, hyperparameters, representation, and threshold; refitted on GSE44076 common signature before GSE41258 evaluation",
+  "external_labels_used_for_training_selection_or_threshold": false,
+  "external_labels_used": false,
+  "threshold": 0.41,
+  "threshold_origin": "GSE44076 grouped OOF rank-transport scores conditional on a full-development signature and hyperparameters. maximize_balanced_accuracy.",
+  "threshold_selection_scope": "fixed_full_development_panel_and_hyperparameters",
+  "analysis_provenance": "raw_cel_rma",
+  "analysis_source_files": [
+    "config/analysis.yaml",
+    "scripts/run_external_validation.py",
+    "src/data/cross_platform.py",
+    "src/modeling/evaluation.py",
+    "src/modeling/external_result.py",
+    "src/modeling/external_validation.py",
+    "src/modeling/pipelines.py"
+  ],
+  "analysis_source_sha256": "90a22f32d21f99aea56b2f5c7052f68d2198eece47adac3afa02d144cdd182b7",
+  "clinical_readiness": "not clinically ready",
+  "study_role": "Secondary endpoint",
+  "intended_use": "Retrospective study of how a tumor-versus-normal score transfers between platforms. Not for clinical use.",
+  "validation_boundary": "External evaluation is performed only after a label-independent common-gene transport refit."
+}

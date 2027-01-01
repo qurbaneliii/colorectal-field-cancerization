@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-29T13:40:53.143061</dc:date>
+    <dc:date>2026-12-31T21:32:21.675642</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -970,9 +970,9 @@ z
     </g>
    </g>
    <g id="line2d_10">
-    <path d="M 295.937914 41.894296 
+    <path d="M 235.746488 41.894296 
 L 295.937914 41.894296 
-" clip-path="url(#p808eaef0ff)" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: square"/>
+" clip-path="url(#p808eaef0ff)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #f47230; stroke-width: 2"/>
    </g>
    <g id="line2d_11">
     <path d="M 240.938538 76.923852 

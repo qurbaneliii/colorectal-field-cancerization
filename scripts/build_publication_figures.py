@@ -33,7 +33,7 @@ def study_design() -> None:
     ax.axis("off")
     boxes = [
         (0.03, 0.58, 0.25, 0.27, "GSE44076 development\n246 arrays\n50 healthy | 98 adjacent\n98 tumor"),
-        (0.37, 0.58, 0.25, 0.27, "Primary Task B\nhealthy vs adjacent-normal\ngrouped nested CV\ninternal validation only"),
+        (0.37, 0.58, 0.25, 0.27, "First-stage Task B\nhealthy vs adjacent-normal\ngrouped nested CV\ninternal validation only"),
         (0.72, 0.58, 0.25, 0.27, "Secondary Task C\ntumor vs adjacent-normal\nlocked on GSE44076"),
         (0.20, 0.10, 0.27, 0.25, "Biological inference\nU0/U1/U2 limma\nfield evidence tiers\ncomposition + stress sensitivity"),
         (0.59, 0.10, 0.30, 0.25, "GSE41258 external transfer\n233 canonical patient-tissue arrays\nnormal_colon vs primary_tumor\n2-gene rank transport refit"),

@@ -9,4 +9,5 @@
 - Threshold: selected later from GSE44076 repeated OOF rank-transport probabilities
 - Exact primary artifact: `models/task_c_primary_full_signature_model.joblib`
 - Cross-platform transport artifact: created separately during external validation
-- Status: retrospective biomarker-discovery model; not clinically ready
+- Intended use: Retrospective study of how a tumor-versus-normal score transfers between platforms. Not for clinical use.
+- Status: not clinically ready
