@@ -1,193 +1,289 @@
-near_far_shift,margin,dataset,spread,percent_truly_explained,explained,partly explained,not explained,inconclusive,most_likely
-fixed at the known value,half of the shift (protocol),GSE66407 (primary),low,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,half of the shift (protocol),GSE66407 (primary),low,0,0.0,0.026,0.559,0.415,not explained
-fixed at the known value,half of the shift (protocol),GSE66407 (primary),low,50,0.0,0.521,0.0,0.479,partly explained
-fixed at the known value,half of the shift (protocol),GSE66407 (primary),low,100,0.553,0.0,0.0,0.447,explained
-fixed at the known value,half of the shift (protocol),GSE66407 (primary),middle,-50,0.0,0.0,0.974,0.026,not explained
-fixed at the known value,half of the shift (protocol),GSE66407 (primary),middle,0,0.0,0.016,0.349,0.635,inconclusive
-fixed at the known value,half of the shift (protocol),GSE66407 (primary),middle,50,0.002,0.084,0.003,0.911,inconclusive
-fixed at the known value,half of the shift (protocol),GSE66407 (primary),middle,100,0.341,0.002,0.0,0.657,inconclusive
-fixed at the known value,half of the shift (protocol),GSE66407 (primary),high,-50,0.0,0.0,0.768,0.232,not explained
-fixed at the known value,half of the shift (protocol),GSE66407 (primary),high,0,0.0,0.002,0.217,0.782,inconclusive
-fixed at the known value,half of the shift (protocol),GSE66407 (primary),high,50,0.009,0.002,0.01,0.979,inconclusive
-fixed at the known value,half of the shift (protocol),GSE66407 (primary),high,100,0.212,0.0,0.0,0.788,inconclusive
-fixed at the known value,half of the shift (protocol),SRP068609 (replication),low,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,half of the shift (protocol),SRP068609 (replication),low,0,0.0,0.026,0.609,0.365,not explained
-fixed at the known value,half of the shift (protocol),SRP068609 (replication),low,50,0.0,0.594,0.0,0.406,partly explained
-fixed at the known value,half of the shift (protocol),SRP068609 (replication),low,100,0.597,0.0,0.0,0.403,explained
-fixed at the known value,half of the shift (protocol),SRP068609 (replication),middle,-50,0.0,0.0,0.991,0.009,not explained
-fixed at the known value,half of the shift (protocol),SRP068609 (replication),middle,0,0.0,0.02,0.391,0.588,inconclusive
-fixed at the known value,half of the shift (protocol),SRP068609 (replication),middle,50,0.001,0.148,0.002,0.85,inconclusive
-fixed at the known value,half of the shift (protocol),SRP068609 (replication),middle,100,0.38,0.002,0.0,0.619,inconclusive
-fixed at the known value,half of the shift (protocol),SRP068609 (replication),high,-50,0.0,0.0,0.843,0.157,not explained
-fixed at the known value,half of the shift (protocol),SRP068609 (replication),high,0,0.0,0.001,0.244,0.755,inconclusive
-fixed at the known value,half of the shift (protocol),SRP068609 (replication),high,50,0.009,0.004,0.008,0.979,inconclusive
-fixed at the known value,half of the shift (protocol),SRP068609 (replication),high,100,0.237,0.001,0.0,0.763,inconclusive
-fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",low,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",low,0,0.0,0.026,0.739,0.236,not explained
-fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",low,50,0.0,0.737,0.0,0.263,partly explained
-fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",low,100,0.73,0.0,0.0,0.27,explained
-fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,0,0.0,0.025,0.522,0.453,not explained
-fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,50,0.0,0.447,0.0,0.553,inconclusive
-fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,100,0.502,0.0,0.0,0.498,explained
-fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",high,-50,0.0,0.0,0.974,0.026,not explained
-fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",high,0,0.0,0.01,0.347,0.643,inconclusive
-fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",high,50,0.003,0.056,0.003,0.938,inconclusive
-fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",high,100,0.341,0.001,0.0,0.658,inconclusive
-fixed at the known value,half of the shift (protocol),GSE319878 (left colon),low,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,half of the shift (protocol),GSE319878 (left colon),low,0,0.0,0.022,0.868,0.11,not explained
-fixed at the known value,half of the shift (protocol),GSE319878 (left colon),low,50,0.0,0.861,0.0,0.139,partly explained
-fixed at the known value,half of the shift (protocol),GSE319878 (left colon),low,100,0.859,0.0,0.0,0.141,explained
-fixed at the known value,half of the shift (protocol),GSE319878 (left colon),middle,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,half of the shift (protocol),GSE319878 (left colon),middle,0,0.0,0.025,0.66,0.315,not explained
-fixed at the known value,half of the shift (protocol),GSE319878 (left colon),middle,50,0.0,0.656,0.0,0.344,partly explained
-fixed at the known value,half of the shift (protocol),GSE319878 (left colon),middle,100,0.651,0.0,0.0,0.349,explained
-fixed at the known value,half of the shift (protocol),GSE319878 (left colon),high,-50,0.0,0.0,0.999,0.001,not explained
-fixed at the known value,half of the shift (protocol),GSE319878 (left colon),high,0,0.0,0.024,0.477,0.499,inconclusive
-fixed at the known value,half of the shift (protocol),GSE319878 (left colon),high,50,0.001,0.358,0.001,0.641,inconclusive
-fixed at the known value,half of the shift (protocol),GSE319878 (left colon),high,100,0.465,0.001,0.0,0.535,inconclusive
-fixed at the known value,a third of the shift,GSE66407 (primary),low,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,a third of the shift,GSE66407 (primary),low,0,0.0,0.02,0.929,0.05,not explained
-fixed at the known value,a third of the shift,GSE66407 (primary),low,50,0.0,0.53,0.005,0.465,partly explained
-fixed at the known value,a third of the shift,GSE66407 (primary),low,100,0.115,0.0,0.0,0.885,inconclusive
-fixed at the known value,a third of the shift,GSE66407 (primary),middle,-50,0.0,0.0,0.997,0.003,not explained
-fixed at the known value,a third of the shift,GSE66407 (primary),middle,0,0.0,0.014,0.652,0.334,not explained
-fixed at the known value,a third of the shift,GSE66407 (primary),middle,50,0.0,0.086,0.023,0.89,inconclusive
-fixed at the known value,a third of the shift,GSE66407 (primary),middle,100,0.117,0.002,0.0,0.881,inconclusive
-fixed at the known value,a third of the shift,GSE66407 (primary),high,-50,0.0,0.0,0.892,0.108,not explained
-fixed at the known value,a third of the shift,GSE66407 (primary),high,0,0.0,0.001,0.388,0.611,inconclusive
-fixed at the known value,a third of the shift,GSE66407 (primary),high,50,0.002,0.003,0.033,0.962,inconclusive
-fixed at the known value,a third of the shift,GSE66407 (primary),high,100,0.096,0.0,0.0,0.903,inconclusive
-fixed at the known value,a third of the shift,SRP068609 (replication),low,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,a third of the shift,SRP068609 (replication),low,0,0.0,0.018,0.961,0.022,not explained
-fixed at the known value,a third of the shift,SRP068609 (replication),low,50,0.0,0.59,0.004,0.406,partly explained
-fixed at the known value,a third of the shift,SRP068609 (replication),low,100,0.109,0.0,0.0,0.891,inconclusive
-fixed at the known value,a third of the shift,SRP068609 (replication),middle,-50,0.0,0.0,0.999,0.001,not explained
-fixed at the known value,a third of the shift,SRP068609 (replication),middle,0,0.0,0.018,0.723,0.259,not explained
-fixed at the known value,a third of the shift,SRP068609 (replication),middle,50,0.0,0.15,0.021,0.828,inconclusive
-fixed at the known value,a third of the shift,SRP068609 (replication),middle,100,0.122,0.001,0.0,0.877,inconclusive
-fixed at the known value,a third of the shift,SRP068609 (replication),high,-50,0.0,0.0,0.944,0.056,not explained
-fixed at the known value,a third of the shift,SRP068609 (replication),high,0,0.0,0.001,0.443,0.555,inconclusive
-fixed at the known value,a third of the shift,SRP068609 (replication),high,50,0.002,0.004,0.033,0.961,inconclusive
-fixed at the known value,a third of the shift,SRP068609 (replication),high,100,0.103,0.0,0.0,0.897,inconclusive
-fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",low,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",low,0,0.0,0.004,0.996,0.0,not explained
-fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",low,50,0.0,0.735,0.0,0.265,partly explained
-fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",low,100,0.089,0.0,0.0,0.911,inconclusive
-fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",middle,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",middle,0,0.0,0.026,0.888,0.086,not explained
-fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",middle,50,0.0,0.452,0.01,0.538,inconclusive
-fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",middle,100,0.119,0.0,0.0,0.881,inconclusive
-fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",high,-50,0.0,0.0,0.996,0.004,not explained
-fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",high,0,0.0,0.011,0.647,0.342,not explained
-fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",high,50,0.0,0.055,0.024,0.92,inconclusive
-fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",high,100,0.116,0.001,0.0,0.882,inconclusive
-fixed at the known value,a third of the shift,GSE319878 (left colon),low,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,a third of the shift,GSE319878 (left colon),low,0,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,a third of the shift,GSE319878 (left colon),low,50,0.0,0.861,0.0,0.139,partly explained
-fixed at the known value,a third of the shift,GSE319878 (left colon),low,100,0.049,0.0,0.0,0.951,inconclusive
-fixed at the known value,a third of the shift,GSE319878 (left colon),middle,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,a third of the shift,GSE319878 (left colon),middle,0,0.0,0.019,0.978,0.003,not explained
-fixed at the known value,a third of the shift,GSE319878 (left colon),middle,50,0.0,0.646,0.002,0.352,partly explained
-fixed at the known value,a third of the shift,GSE319878 (left colon),middle,100,0.103,0.0,0.0,0.897,inconclusive
-fixed at the known value,a third of the shift,GSE319878 (left colon),high,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,a third of the shift,GSE319878 (left colon),high,0,0.0,0.024,0.843,0.132,not explained
-fixed at the known value,a third of the shift,GSE319878 (left colon),high,50,0.0,0.359,0.013,0.628,inconclusive
-fixed at the known value,a third of the shift,GSE319878 (left colon),high,100,0.121,0.001,0.0,0.878,inconclusive
-fixed at the known value,two thirds of the shift,GSE66407 (primary),low,-50,0.0,0.0,0.998,0.002,not explained
-fixed at the known value,two thirds of the shift,GSE66407 (primary),low,0,0.0,0.024,0.123,0.853,inconclusive
-fixed at the known value,two thirds of the shift,GSE66407 (primary),low,50,0.004,0.52,0.0,0.475,partly explained
-fixed at the known value,two thirds of the shift,GSE66407 (primary),low,100,0.93,0.0,0.0,0.07,explained
-fixed at the known value,two thirds of the shift,GSE66407 (primary),middle,-50,0.0,0.0,0.877,0.123,not explained
-fixed at the known value,two thirds of the shift,GSE66407 (primary),middle,0,0.0,0.015,0.12,0.866,inconclusive
-fixed at the known value,two thirds of the shift,GSE66407 (primary),middle,50,0.024,0.084,0.0,0.892,inconclusive
-fixed at the known value,two thirds of the shift,GSE66407 (primary),middle,100,0.652,0.001,0.0,0.347,explained
-fixed at the known value,two thirds of the shift,GSE66407 (primary),high,-50,0.0,0.0,0.593,0.407,not explained
-fixed at the known value,two thirds of the shift,GSE66407 (primary),high,0,0.0,0.001,0.099,0.9,inconclusive
-fixed at the known value,two thirds of the shift,GSE66407 (primary),high,50,0.034,0.003,0.002,0.96,inconclusive
-fixed at the known value,two thirds of the shift,GSE66407 (primary),high,100,0.389,0.001,0.0,0.61,inconclusive
-fixed at the known value,two thirds of the shift,SRP068609 (replication),low,-50,0.0,0.0,0.999,0.001,not explained
-fixed at the known value,two thirds of the shift,SRP068609 (replication),low,0,0.0,0.026,0.112,0.862,inconclusive
-fixed at the known value,two thirds of the shift,SRP068609 (replication),low,50,0.003,0.588,0.0,0.409,partly explained
-fixed at the known value,two thirds of the shift,SRP068609 (replication),low,100,0.961,0.0,0.0,0.039,explained
-fixed at the known value,two thirds of the shift,SRP068609 (replication),middle,-50,0.0,0.0,0.928,0.072,not explained
-fixed at the known value,two thirds of the shift,SRP068609 (replication),middle,0,0.0,0.018,0.124,0.858,inconclusive
-fixed at the known value,two thirds of the shift,SRP068609 (replication),middle,50,0.018,0.153,0.0,0.828,inconclusive
-fixed at the known value,two thirds of the shift,SRP068609 (replication),middle,100,0.719,0.002,0.0,0.279,explained
-fixed at the known value,two thirds of the shift,SRP068609 (replication),high,-50,0.0,0.0,0.67,0.33,not explained
-fixed at the known value,two thirds of the shift,SRP068609 (replication),high,0,0.0,0.002,0.1,0.897,inconclusive
-fixed at the known value,two thirds of the shift,SRP068609 (replication),high,50,0.035,0.004,0.002,0.96,inconclusive
-fixed at the known value,two thirds of the shift,SRP068609 (replication),high,100,0.446,0.001,0.0,0.553,inconclusive
-fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",low,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",low,0,0.0,0.024,0.083,0.893,inconclusive
-fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",low,50,0.0,0.737,0.0,0.263,partly explained
-fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",low,100,0.997,0.0,0.0,0.003,explained
-fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",middle,-50,0.0,0.0,0.994,0.006,not explained
-fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",middle,0,0.0,0.026,0.119,0.855,inconclusive
-fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",middle,50,0.009,0.45,0.0,0.541,inconclusive
-fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",middle,100,0.893,0.0,0.0,0.107,explained
-fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",high,-50,0.0,0.0,0.877,0.123,not explained
-fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",high,0,0.0,0.01,0.117,0.873,inconclusive
-fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",high,50,0.026,0.053,0.0,0.921,inconclusive
-fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",high,100,0.646,0.001,0.0,0.353,explained
-fixed at the known value,two thirds of the shift,GSE319878 (left colon),low,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,two thirds of the shift,GSE319878 (left colon),low,0,0.0,0.025,0.048,0.926,inconclusive
-fixed at the known value,two thirds of the shift,GSE319878 (left colon),low,50,0.0,0.856,0.0,0.144,partly explained
-fixed at the known value,two thirds of the shift,GSE319878 (left colon),low,100,1.0,0.0,0.0,0.0,explained
-fixed at the known value,two thirds of the shift,GSE319878 (left colon),middle,-50,0.0,0.0,1.0,0.0,not explained
-fixed at the known value,two thirds of the shift,GSE319878 (left colon),middle,0,0.0,0.024,0.108,0.868,inconclusive
-fixed at the known value,two thirds of the shift,GSE319878 (left colon),middle,50,0.002,0.645,0.0,0.353,partly explained
-fixed at the known value,two thirds of the shift,GSE319878 (left colon),middle,100,0.977,0.0,0.0,0.023,explained
-fixed at the known value,two thirds of the shift,GSE319878 (left colon),high,-50,0.0,0.0,0.981,0.019,not explained
-fixed at the known value,two thirds of the shift,GSE319878 (left colon),high,0,0.0,0.025,0.126,0.849,inconclusive
-fixed at the known value,two thirds of the shift,GSE319878 (left colon),high,50,0.011,0.36,0.0,0.629,inconclusive
-fixed at the known value,two thirds of the shift,GSE319878 (left colon),high,100,0.842,0.001,0.0,0.157,explained
-drawn anew,half of the shift (protocol),GSE66407 (primary),low,-50,0.0,0.0,0.984,0.016,not explained
-drawn anew,half of the shift (protocol),GSE66407 (primary),low,0,0.0,0.018,0.545,0.437,not explained
-drawn anew,half of the shift (protocol),GSE66407 (primary),low,50,0.026,0.488,0.024,0.462,partly explained
-drawn anew,half of the shift (protocol),GSE66407 (primary),low,100,0.527,0.024,0.0,0.449,explained
-drawn anew,half of the shift (protocol),GSE66407 (primary),middle,-50,0.0,0.0,0.919,0.081,not explained
-drawn anew,half of the shift (protocol),GSE66407 (primary),middle,0,0.0,0.013,0.392,0.595,inconclusive
-drawn anew,half of the shift (protocol),GSE66407 (primary),middle,50,0.026,0.149,0.026,0.799,inconclusive
-drawn anew,half of the shift (protocol),GSE66407 (primary),middle,100,0.386,0.024,0.0,0.59,inconclusive
-drawn anew,half of the shift (protocol),GSE66407 (primary),high,-50,0.0,0.0,0.734,0.266,not explained
-drawn anew,half of the shift (protocol),GSE66407 (primary),high,0,0.001,0.003,0.258,0.738,inconclusive
-drawn anew,half of the shift (protocol),GSE66407 (primary),high,50,0.025,0.014,0.024,0.936,inconclusive
-drawn anew,half of the shift (protocol),GSE66407 (primary),high,100,0.252,0.007,0.0,0.74,inconclusive
-drawn anew,half of the shift (protocol),SRP068609 (replication),low,-50,0.0,0.0,0.987,0.013,not explained
-drawn anew,half of the shift (protocol),SRP068609 (replication),low,0,0.0,0.018,0.56,0.422,not explained
-drawn anew,half of the shift (protocol),SRP068609 (replication),low,50,0.023,0.517,0.026,0.434,partly explained
-drawn anew,half of the shift (protocol),SRP068609 (replication),low,100,0.547,0.025,0.0,0.428,explained
-drawn anew,half of the shift (protocol),SRP068609 (replication),middle,-50,0.0,0.0,0.941,0.059,not explained
-drawn anew,half of the shift (protocol),SRP068609 (replication),middle,0,0.0,0.015,0.428,0.556,inconclusive
-drawn anew,half of the shift (protocol),SRP068609 (replication),middle,50,0.023,0.223,0.025,0.729,inconclusive
-drawn anew,half of the shift (protocol),SRP068609 (replication),middle,100,0.421,0.025,0.0,0.554,inconclusive
-drawn anew,half of the shift (protocol),SRP068609 (replication),high,-50,0.0,0.0,0.794,0.206,not explained
-drawn anew,half of the shift (protocol),SRP068609 (replication),high,0,0.0,0.004,0.288,0.708,inconclusive
-drawn anew,half of the shift (protocol),SRP068609 (replication),high,50,0.025,0.024,0.025,0.926,inconclusive
-drawn anew,half of the shift (protocol),SRP068609 (replication),high,100,0.281,0.01,0.001,0.708,inconclusive
-drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",low,-50,0.0,0.0,0.994,0.006,not explained
-drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",low,0,0.0,0.016,0.598,0.387,not explained
-drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",low,50,0.024,0.577,0.025,0.374,partly explained
-drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",low,100,0.596,0.025,0.0,0.379,explained
-drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,-50,0.0,0.0,0.979,0.021,not explained
-drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,0,0.0,0.019,0.514,0.468,not explained
-drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,50,0.024,0.442,0.024,0.51,inconclusive
-drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,100,0.508,0.025,0.0,0.468,explained
-drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",high,-50,0.0,0.0,0.917,0.083,not explained
-drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",high,0,0.0,0.011,0.395,0.594,inconclusive
-drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",high,50,0.025,0.141,0.024,0.809,inconclusive
-drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",high,100,0.384,0.023,0.0,0.593,inconclusive
-drawn anew,half of the shift (protocol),GSE319878 (left colon),low,-50,0.0,0.0,0.995,0.005,not explained
-drawn anew,half of the shift (protocol),GSE319878 (left colon),low,0,0.0,0.014,0.622,0.364,not explained
-drawn anew,half of the shift (protocol),GSE319878 (left colon),low,50,0.026,0.597,0.027,0.351,partly explained
-drawn anew,half of the shift (protocol),GSE319878 (left colon),low,100,0.615,0.025,0.0,0.36,explained
-drawn anew,half of the shift (protocol),GSE319878 (left colon),middle,-50,0.0,0.0,0.988,0.012,not explained
-drawn anew,half of the shift (protocol),GSE319878 (left colon),middle,0,0.0,0.017,0.576,0.407,not explained
-drawn anew,half of the shift (protocol),GSE319878 (left colon),middle,50,0.025,0.546,0.024,0.404,partly explained
-drawn anew,half of the shift (protocol),GSE319878 (left colon),middle,100,0.574,0.024,0.0,0.402,explained
-drawn anew,half of the shift (protocol),GSE319878 (left colon),high,-50,0.0,0.0,0.972,0.028,not explained
-drawn anew,half of the shift (protocol),GSE319878 (left colon),high,0,0.0,0.016,0.488,0.496,inconclusive
-drawn anew,half of the shift (protocol),GSE319878 (left colon),high,50,0.025,0.376,0.027,0.573,inconclusive
-drawn anew,half of the shift (protocol),GSE319878 (left colon),high,100,0.482,0.025,0.0,0.492,inconclusive
+near_far_shift,margin,dataset,spread,healthy_difference,percent_truly_explained,over-explained,explained,partly explained,not explained,inconclusive,most_likely
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),low,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),low,0.0,0,0.0,0.0,0.026,0.559,0.415,not explained
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),low,0.0176,50,0.0,0.0,0.521,0.0,0.479,partly explained
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),low,0.0351,100,0.0,0.553,0.0,0.0,0.447,explained
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),low,-0.01,-28,0.0,0.0,0.0,0.993,0.007,not explained
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),low,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),middle,-0.0176,-50,0.0,0.0,0.0,0.974,0.026,not explained
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),middle,0.0,0,0.0,0.0,0.016,0.349,0.635,inconclusive
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),middle,0.0176,50,0.0,0.002,0.084,0.003,0.911,inconclusive
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),middle,0.0351,100,0.003,0.338,0.002,0.0,0.657,inconclusive
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),middle,-0.01,-28,0.0,0.0,0.0,0.829,0.17,not explained
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),middle,-0.019,-54,0.0,0.0,0.0,0.984,0.016,not explained
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),high,-0.0176,-50,0.0,0.0,0.0,0.768,0.232,not explained
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),high,0.0,0,0.0,0.0,0.002,0.217,0.782,inconclusive
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),high,0.0176,50,0.0,0.009,0.002,0.01,0.979,inconclusive
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),high,0.0351,100,0.011,0.201,0.0,0.0,0.788,inconclusive
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),high,-0.01,-28,0.0,0.0,0.0,0.534,0.466,not explained
+fixed at the known value,half of the shift (protocol),GSE66407 (primary),high,-0.019,-54,0.0,0.0,0.0,0.803,0.197,not explained
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),low,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),low,0.0,0,0.0,0.0,0.026,0.609,0.365,not explained
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),low,0.0176,50,0.0,0.0,0.594,0.0,0.406,partly explained
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),low,0.0351,100,0.0,0.597,0.0,0.0,0.403,explained
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),low,-0.01,-28,0.0,0.0,0.0,0.998,0.002,not explained
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),low,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),middle,-0.0176,-50,0.0,0.0,0.0,0.991,0.009,not explained
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),middle,0.0,0,0.0,0.0,0.02,0.391,0.588,inconclusive
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),middle,0.0176,50,0.0,0.001,0.148,0.002,0.85,inconclusive
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),middle,0.0351,100,0.001,0.378,0.002,0.0,0.619,inconclusive
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),middle,-0.01,-28,0.0,0.0,0.0,0.885,0.115,not explained
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),middle,-0.019,-54,0.0,0.0,0.0,0.994,0.006,not explained
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),high,-0.0176,-50,0.0,0.0,0.0,0.843,0.157,not explained
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),high,0.0,0,0.0,0.0,0.001,0.244,0.755,inconclusive
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),high,0.0176,50,0.0,0.009,0.004,0.008,0.979,inconclusive
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),high,0.0351,100,0.008,0.229,0.001,0.0,0.763,inconclusive
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),high,-0.01,-28,0.0,0.0,0.0,0.608,0.391,not explained
+fixed at the known value,half of the shift (protocol),SRP068609 (replication),high,-0.019,-54,0.0,0.0,0.0,0.874,0.126,not explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",low,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",low,0.0,0,0.0,0.0,0.026,0.739,0.236,not explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",low,0.0176,50,0.0,0.0,0.737,0.0,0.263,partly explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",low,0.0351,100,0.0,0.73,0.0,0.0,0.27,explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",low,-0.01,-28,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",low,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,0.0,0,0.0,0.0,0.025,0.522,0.453,not explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,0.0176,50,0.0,0.0,0.447,0.0,0.553,inconclusive
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,0.0351,100,0.0,0.502,0.0,0.0,0.498,explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,-0.01,-28,0.0,0.0,0.0,0.982,0.018,not explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",high,-0.0176,-50,0.0,0.0,0.0,0.974,0.026,not explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",high,0.0,0,0.0,0.0,0.01,0.347,0.643,inconclusive
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",high,0.0176,50,0.0,0.003,0.056,0.003,0.938,inconclusive
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",high,0.0351,100,0.003,0.338,0.001,0.0,0.658,inconclusive
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",high,-0.01,-28,0.0,0.0,0.0,0.827,0.173,not explained
+fixed at the known value,half of the shift (protocol),"GSE66407 and SRP068609, average",high,-0.019,-54,0.0,0.0,0.0,0.983,0.017,not explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),low,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),low,0.0,0,0.0,0.0,0.022,0.868,0.11,not explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),low,0.0176,50,0.0,0.0,0.861,0.0,0.139,partly explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),low,0.0351,100,0.0,0.859,0.0,0.0,0.141,explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),low,-0.01,-28,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),low,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),middle,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),middle,0.0,0,0.0,0.0,0.025,0.66,0.315,not explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),middle,0.0176,50,0.0,0.0,0.656,0.0,0.344,partly explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),middle,0.0351,100,0.0,0.651,0.0,0.0,0.349,explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),middle,-0.01,-28,0.0,0.0,0.0,0.999,0.001,not explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),middle,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),high,-0.0176,-50,0.0,0.0,0.0,0.999,0.001,not explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),high,0.0,0,0.0,0.0,0.024,0.477,0.499,inconclusive
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),high,0.0176,50,0.0,0.001,0.358,0.001,0.641,inconclusive
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),high,0.0351,100,0.0,0.464,0.001,0.0,0.535,inconclusive
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),high,-0.01,-28,0.0,0.0,0.0,0.962,0.038,not explained
+fixed at the known value,half of the shift (protocol),GSE319878 (left colon),high,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,GSE66407 (primary),low,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,GSE66407 (primary),low,0.0,0,0.0,0.0,0.02,0.929,0.05,not explained
+fixed at the known value,a third of the shift,GSE66407 (primary),low,0.0176,50,0.0,0.0,0.53,0.005,0.465,partly explained
+fixed at the known value,a third of the shift,GSE66407 (primary),low,0.0351,100,0.0,0.115,0.0,0.0,0.885,inconclusive
+fixed at the known value,a third of the shift,GSE66407 (primary),low,-0.01,-28,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,GSE66407 (primary),low,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,GSE66407 (primary),middle,-0.0176,-50,0.0,0.0,0.0,0.997,0.003,not explained
+fixed at the known value,a third of the shift,GSE66407 (primary),middle,0.0,0,0.0,0.0,0.014,0.652,0.334,not explained
+fixed at the known value,a third of the shift,GSE66407 (primary),middle,0.0176,50,0.0,0.0,0.086,0.023,0.89,inconclusive
+fixed at the known value,a third of the shift,GSE66407 (primary),middle,0.0351,100,0.003,0.115,0.002,0.0,0.881,inconclusive
+fixed at the known value,a third of the shift,GSE66407 (primary),middle,-0.01,-28,0.0,0.0,0.0,0.958,0.042,not explained
+fixed at the known value,a third of the shift,GSE66407 (primary),middle,-0.019,-54,0.0,0.0,0.0,0.998,0.002,not explained
+fixed at the known value,a third of the shift,GSE66407 (primary),high,-0.0176,-50,0.0,0.0,0.0,0.892,0.108,not explained
+fixed at the known value,a third of the shift,GSE66407 (primary),high,0.0,0,0.0,0.0,0.001,0.388,0.611,inconclusive
+fixed at the known value,a third of the shift,GSE66407 (primary),high,0.0176,50,0.0,0.002,0.003,0.033,0.962,inconclusive
+fixed at the known value,a third of the shift,GSE66407 (primary),high,0.0351,100,0.01,0.086,0.0,0.0,0.903,inconclusive
+fixed at the known value,a third of the shift,GSE66407 (primary),high,-0.01,-28,0.0,0.0,0.0,0.717,0.283,not explained
+fixed at the known value,a third of the shift,GSE66407 (primary),high,-0.019,-54,0.0,0.0,0.0,0.913,0.087,not explained
+fixed at the known value,a third of the shift,SRP068609 (replication),low,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,SRP068609 (replication),low,0.0,0,0.0,0.0,0.018,0.961,0.022,not explained
+fixed at the known value,a third of the shift,SRP068609 (replication),low,0.0176,50,0.0,0.0,0.59,0.004,0.406,partly explained
+fixed at the known value,a third of the shift,SRP068609 (replication),low,0.0351,100,0.0,0.109,0.0,0.0,0.891,inconclusive
+fixed at the known value,a third of the shift,SRP068609 (replication),low,-0.01,-28,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,SRP068609 (replication),low,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,SRP068609 (replication),middle,-0.0176,-50,0.0,0.0,0.0,0.999,0.001,not explained
+fixed at the known value,a third of the shift,SRP068609 (replication),middle,0.0,0,0.0,0.0,0.018,0.723,0.259,not explained
+fixed at the known value,a third of the shift,SRP068609 (replication),middle,0.0176,50,0.0,0.0,0.15,0.021,0.828,inconclusive
+fixed at the known value,a third of the shift,SRP068609 (replication),middle,0.0351,100,0.002,0.12,0.001,0.0,0.877,inconclusive
+fixed at the known value,a third of the shift,SRP068609 (replication),middle,-0.01,-28,0.0,0.0,0.0,0.98,0.02,not explained
+fixed at the known value,a third of the shift,SRP068609 (replication),middle,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,SRP068609 (replication),high,-0.0176,-50,0.0,0.0,0.0,0.944,0.056,not explained
+fixed at the known value,a third of the shift,SRP068609 (replication),high,0.0,0,0.0,0.0,0.001,0.443,0.555,inconclusive
+fixed at the known value,a third of the shift,SRP068609 (replication),high,0.0176,50,0.0,0.002,0.004,0.033,0.961,inconclusive
+fixed at the known value,a third of the shift,SRP068609 (replication),high,0.0351,100,0.007,0.095,0.0,0.0,0.897,inconclusive
+fixed at the known value,a third of the shift,SRP068609 (replication),high,-0.01,-28,0.0,0.0,0.0,0.8,0.2,not explained
+fixed at the known value,a third of the shift,SRP068609 (replication),high,-0.019,-54,0.0,0.0,0.0,0.958,0.042,not explained
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",low,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",low,0.0,0,0.0,0.0,0.004,0.996,0.0,not explained
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",low,0.0176,50,0.0,0.0,0.735,0.0,0.265,partly explained
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",low,0.0351,100,0.0,0.089,0.0,0.0,0.911,inconclusive
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",low,-0.01,-28,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",low,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",middle,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",middle,0.0,0,0.0,0.0,0.026,0.888,0.086,not explained
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",middle,0.0176,50,0.0,0.0,0.452,0.01,0.538,inconclusive
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",middle,0.0351,100,0.0,0.119,0.0,0.0,0.881,inconclusive
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",middle,-0.01,-28,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",middle,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",high,-0.0176,-50,0.0,0.0,0.0,0.996,0.004,not explained
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",high,0.0,0,0.0,0.0,0.011,0.647,0.342,not explained
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",high,0.0176,50,0.0,0.0,0.055,0.024,0.92,inconclusive
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",high,0.0351,100,0.004,0.113,0.001,0.0,0.882,inconclusive
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",high,-0.01,-28,0.0,0.0,0.0,0.958,0.042,not explained
+fixed at the known value,a third of the shift,"GSE66407 and SRP068609, average",high,-0.019,-54,0.0,0.0,0.0,0.998,0.002,not explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),low,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),low,0.0,0,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),low,0.0176,50,0.0,0.0,0.861,0.0,0.139,partly explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),low,0.0351,100,0.0,0.049,0.0,0.0,0.951,inconclusive
+fixed at the known value,a third of the shift,GSE319878 (left colon),low,-0.01,-28,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),low,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),middle,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),middle,0.0,0,0.0,0.0,0.019,0.978,0.003,not explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),middle,0.0176,50,0.0,0.0,0.646,0.002,0.352,partly explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),middle,0.0351,100,0.0,0.103,0.0,0.0,0.897,inconclusive
+fixed at the known value,a third of the shift,GSE319878 (left colon),middle,-0.01,-28,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),middle,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),high,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),high,0.0,0,0.0,0.0,0.024,0.843,0.132,not explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),high,0.0176,50,0.0,0.0,0.359,0.013,0.628,inconclusive
+fixed at the known value,a third of the shift,GSE319878 (left colon),high,0.0351,100,0.0,0.121,0.001,0.0,0.878,inconclusive
+fixed at the known value,a third of the shift,GSE319878 (left colon),high,-0.01,-28,0.0,0.0,0.0,0.997,0.002,not explained
+fixed at the known value,a third of the shift,GSE319878 (left colon),high,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,two thirds of the shift,GSE66407 (primary),low,-0.0176,-50,0.0,0.0,0.0,0.998,0.002,not explained
+fixed at the known value,two thirds of the shift,GSE66407 (primary),low,0.0,0,0.0,0.0,0.024,0.123,0.853,inconclusive
+fixed at the known value,two thirds of the shift,GSE66407 (primary),low,0.0176,50,0.0,0.004,0.52,0.0,0.475,partly explained
+fixed at the known value,two thirds of the shift,GSE66407 (primary),low,0.0351,100,0.0,0.93,0.0,0.0,0.07,explained
+fixed at the known value,two thirds of the shift,GSE66407 (primary),low,-0.01,-28,0.0,0.0,0.0,0.868,0.132,not explained
+fixed at the known value,two thirds of the shift,GSE66407 (primary),low,-0.019,-54,0.0,0.0,0.0,0.999,0.001,not explained
+fixed at the known value,two thirds of the shift,GSE66407 (primary),middle,-0.0176,-50,0.0,0.0,0.0,0.877,0.123,not explained
+fixed at the known value,two thirds of the shift,GSE66407 (primary),middle,0.0,0,0.0,0.0,0.015,0.12,0.866,inconclusive
+fixed at the known value,two thirds of the shift,GSE66407 (primary),middle,0.0176,50,0.0,0.024,0.084,0.0,0.892,inconclusive
+fixed at the known value,two thirds of the shift,GSE66407 (primary),middle,0.0351,100,0.003,0.648,0.001,0.0,0.347,explained
+fixed at the known value,two thirds of the shift,GSE66407 (primary),middle,-0.01,-28,0.0,0.0,0.001,0.566,0.434,not explained
+fixed at the known value,two thirds of the shift,GSE66407 (primary),middle,-0.019,-54,0.0,0.0,0.0,0.913,0.087,not explained
+fixed at the known value,two thirds of the shift,GSE66407 (primary),high,-0.0176,-50,0.0,0.0,0.0,0.593,0.407,not explained
+fixed at the known value,two thirds of the shift,GSE66407 (primary),high,0.0,0,0.0,0.0,0.001,0.099,0.9,inconclusive
+fixed at the known value,two thirds of the shift,GSE66407 (primary),high,0.0176,50,0.0,0.034,0.003,0.002,0.96,inconclusive
+fixed at the known value,two thirds of the shift,GSE66407 (primary),high,0.0351,100,0.01,0.379,0.001,0.0,0.61,inconclusive
+fixed at the known value,two thirds of the shift,GSE66407 (primary),high,-0.01,-28,0.0,0.0,0.0,0.334,0.665,inconclusive
+fixed at the known value,two thirds of the shift,GSE66407 (primary),high,-0.019,-54,0.0,0.0,0.0,0.638,0.362,not explained
+fixed at the known value,two thirds of the shift,SRP068609 (replication),low,-0.0176,-50,0.0,0.0,0.0,0.999,0.001,not explained
+fixed at the known value,two thirds of the shift,SRP068609 (replication),low,0.0,0,0.0,0.0,0.026,0.112,0.862,inconclusive
+fixed at the known value,two thirds of the shift,SRP068609 (replication),low,0.0176,50,0.0,0.003,0.588,0.0,0.409,partly explained
+fixed at the known value,two thirds of the shift,SRP068609 (replication),low,0.0351,100,0.0,0.961,0.0,0.0,0.039,explained
+fixed at the known value,two thirds of the shift,SRP068609 (replication),low,-0.01,-28,0.0,0.0,0.0,0.906,0.094,not explained
+fixed at the known value,two thirds of the shift,SRP068609 (replication),low,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,two thirds of the shift,SRP068609 (replication),middle,-0.0176,-50,0.0,0.0,0.0,0.928,0.072,not explained
+fixed at the known value,two thirds of the shift,SRP068609 (replication),middle,0.0,0,0.0,0.0,0.018,0.124,0.858,inconclusive
+fixed at the known value,two thirds of the shift,SRP068609 (replication),middle,0.0176,50,0.0,0.018,0.153,0.0,0.828,inconclusive
+fixed at the known value,two thirds of the shift,SRP068609 (replication),middle,0.0351,100,0.002,0.718,0.002,0.0,0.279,explained
+fixed at the known value,two thirds of the shift,SRP068609 (replication),middle,-0.01,-28,0.0,0.0,0.0,0.628,0.372,not explained
+fixed at the known value,two thirds of the shift,SRP068609 (replication),middle,-0.019,-54,0.0,0.0,0.0,0.954,0.046,not explained
+fixed at the known value,two thirds of the shift,SRP068609 (replication),high,-0.0176,-50,0.0,0.0,0.0,0.67,0.33,not explained
+fixed at the known value,two thirds of the shift,SRP068609 (replication),high,0.0,0,0.0,0.0,0.002,0.1,0.897,inconclusive
+fixed at the known value,two thirds of the shift,SRP068609 (replication),high,0.0176,50,0.0,0.035,0.004,0.002,0.96,inconclusive
+fixed at the known value,two thirds of the shift,SRP068609 (replication),high,0.0351,100,0.008,0.438,0.001,0.0,0.553,inconclusive
+fixed at the known value,two thirds of the shift,SRP068609 (replication),high,-0.01,-28,0.0,0.0,0.0,0.38,0.62,inconclusive
+fixed at the known value,two thirds of the shift,SRP068609 (replication),high,-0.019,-54,0.0,0.0,0.0,0.716,0.284,not explained
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",low,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",low,0.0,0,0.0,0.0,0.024,0.083,0.893,inconclusive
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",low,0.0176,50,0.0,0.0,0.737,0.0,0.263,partly explained
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",low,0.0351,100,0.0,0.997,0.0,0.0,0.003,explained
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",low,-0.01,-28,0.0,0.0,0.0,0.979,0.021,not explained
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",low,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",middle,-0.0176,-50,0.0,0.0,0.0,0.994,0.006,not explained
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",middle,0.0,0,0.0,0.0,0.026,0.119,0.855,inconclusive
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",middle,0.0176,50,0.0,0.009,0.45,0.0,0.541,inconclusive
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",middle,0.0351,100,0.0,0.892,0.0,0.0,0.107,explained
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",middle,-0.01,-28,0.0,0.0,0.0,0.814,0.186,not explained
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",middle,-0.019,-54,0.0,0.0,0.0,0.997,0.003,not explained
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",high,-0.0176,-50,0.0,0.0,0.0,0.877,0.123,not explained
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",high,0.0,0,0.0,0.0,0.01,0.117,0.873,inconclusive
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",high,0.0176,50,0.0,0.026,0.053,0.0,0.921,inconclusive
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",high,0.0351,100,0.003,0.643,0.001,0.0,0.353,explained
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",high,-0.01,-28,0.0,0.0,0.0,0.557,0.443,not explained
+fixed at the known value,two thirds of the shift,"GSE66407 and SRP068609, average",high,-0.019,-54,0.0,0.0,0.0,0.907,0.093,not explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),low,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),low,0.0,0,0.0,0.0,0.025,0.048,0.926,inconclusive
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),low,0.0176,50,0.0,0.0,0.856,0.0,0.144,partly explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),low,0.0351,100,0.0,1.0,0.0,0.0,0.0,explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),low,-0.01,-28,0.0,0.0,0.0,0.999,0.001,not explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),low,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),middle,-0.0176,-50,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),middle,0.0,0,0.0,0.0,0.024,0.108,0.868,inconclusive
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),middle,0.0176,50,0.0,0.002,0.645,0.0,0.353,partly explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),middle,0.0351,100,0.0,0.977,0.0,0.0,0.023,explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),middle,-0.01,-28,0.0,0.0,0.0,0.941,0.059,not explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),middle,-0.019,-54,0.0,0.0,0.0,1.0,0.0,not explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),high,-0.0176,-50,0.0,0.0,0.0,0.981,0.019,not explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),high,0.0,0,0.0,0.0,0.025,0.126,0.849,inconclusive
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),high,0.0176,50,0.0,0.011,0.36,0.0,0.629,inconclusive
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),high,0.0351,100,0.0,0.842,0.001,0.0,0.157,explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),high,-0.01,-28,0.0,0.0,0.0,0.753,0.247,not explained
+fixed at the known value,two thirds of the shift,GSE319878 (left colon),high,-0.019,-54,0.0,0.0,0.0,0.99,0.01,not explained
+drawn anew,half of the shift (protocol),GSE66407 (primary),low,-0.0176,-50,0.0,0.0,0.0,0.984,0.016,not explained
+drawn anew,half of the shift (protocol),GSE66407 (primary),low,0.0,0,0.0,0.0,0.018,0.545,0.437,not explained
+drawn anew,half of the shift (protocol),GSE66407 (primary),low,0.0176,50,0.0,0.026,0.488,0.024,0.462,partly explained
+drawn anew,half of the shift (protocol),GSE66407 (primary),low,0.0351,100,0.025,0.502,0.024,0.0,0.449,explained
+drawn anew,half of the shift (protocol),GSE66407 (primary),low,-0.01,-28,0.0,0.0,0.0,0.897,0.103,not explained
+drawn anew,half of the shift (protocol),GSE66407 (primary),low,-0.019,-54,0.0,0.0,0.0,0.989,0.011,not explained
+drawn anew,half of the shift (protocol),GSE66407 (primary),middle,-0.0176,-50,0.0,0.0,0.0,0.919,0.081,not explained
+drawn anew,half of the shift (protocol),GSE66407 (primary),middle,0.0,0,0.0,0.0,0.013,0.392,0.595,inconclusive
+drawn anew,half of the shift (protocol),GSE66407 (primary),middle,0.0176,50,0.0,0.026,0.149,0.026,0.799,inconclusive
+drawn anew,half of the shift (protocol),GSE66407 (primary),middle,0.0351,100,0.026,0.361,0.024,0.0,0.59,inconclusive
+drawn anew,half of the shift (protocol),GSE66407 (primary),middle,-0.01,-28,0.0,0.0,0.0,0.75,0.25,not explained
+drawn anew,half of the shift (protocol),GSE66407 (primary),middle,-0.019,-54,0.0,0.0,0.0,0.938,0.062,not explained
+drawn anew,half of the shift (protocol),GSE66407 (primary),high,-0.0176,-50,0.0,0.0,0.0,0.734,0.266,not explained
+drawn anew,half of the shift (protocol),GSE66407 (primary),high,0.0,0,0.0,0.001,0.003,0.258,0.738,inconclusive
+drawn anew,half of the shift (protocol),GSE66407 (primary),high,0.0176,50,0.0,0.025,0.014,0.024,0.936,inconclusive
+drawn anew,half of the shift (protocol),GSE66407 (primary),high,0.0351,100,0.025,0.227,0.007,0.0,0.74,inconclusive
+drawn anew,half of the shift (protocol),GSE66407 (primary),high,-0.01,-28,0.0,0.0,0.0,0.525,0.474,not explained
+drawn anew,half of the shift (protocol),GSE66407 (primary),high,-0.019,-54,0.0,0.0,0.0,0.76,0.24,not explained
+drawn anew,half of the shift (protocol),SRP068609 (replication),low,-0.0176,-50,0.0,0.0,0.0,0.987,0.013,not explained
+drawn anew,half of the shift (protocol),SRP068609 (replication),low,0.0,0,0.0,0.0,0.018,0.56,0.422,not explained
+drawn anew,half of the shift (protocol),SRP068609 (replication),low,0.0176,50,0.0,0.023,0.517,0.026,0.434,partly explained
+drawn anew,half of the shift (protocol),SRP068609 (replication),low,0.0351,100,0.025,0.522,0.025,0.0,0.428,explained
+drawn anew,half of the shift (protocol),SRP068609 (replication),low,-0.01,-28,0.0,0.0,0.0,0.911,0.089,not explained
+drawn anew,half of the shift (protocol),SRP068609 (replication),low,-0.019,-54,0.0,0.0,0.0,0.992,0.008,not explained
+drawn anew,half of the shift (protocol),SRP068609 (replication),middle,-0.0176,-50,0.0,0.0,0.0,0.941,0.059,not explained
+drawn anew,half of the shift (protocol),SRP068609 (replication),middle,0.0,0,0.0,0.0,0.015,0.428,0.556,inconclusive
+drawn anew,half of the shift (protocol),SRP068609 (replication),middle,0.0176,50,0.0,0.023,0.223,0.025,0.729,inconclusive
+drawn anew,half of the shift (protocol),SRP068609 (replication),middle,0.0351,100,0.025,0.396,0.025,0.0,0.554,inconclusive
+drawn anew,half of the shift (protocol),SRP068609 (replication),middle,-0.01,-28,0.0,0.0,0.0,0.791,0.209,not explained
+drawn anew,half of the shift (protocol),SRP068609 (replication),middle,-0.019,-54,0.0,0.0,0.0,0.957,0.043,not explained
+drawn anew,half of the shift (protocol),SRP068609 (replication),high,-0.0176,-50,0.0,0.0,0.0,0.794,0.206,not explained
+drawn anew,half of the shift (protocol),SRP068609 (replication),high,0.0,0,0.0,0.0,0.004,0.288,0.708,inconclusive
+drawn anew,half of the shift (protocol),SRP068609 (replication),high,0.0176,50,0.001,0.024,0.024,0.025,0.926,inconclusive
+drawn anew,half of the shift (protocol),SRP068609 (replication),high,0.0351,100,0.028,0.253,0.01,0.001,0.708,inconclusive
+drawn anew,half of the shift (protocol),SRP068609 (replication),high,-0.01,-28,0.0,0.0,0.0,0.585,0.415,not explained
+drawn anew,half of the shift (protocol),SRP068609 (replication),high,-0.019,-54,0.0,0.0,0.0,0.83,0.17,not explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",low,-0.0176,-50,0.0,0.0,0.0,0.994,0.006,not explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",low,0.0,0,0.0,0.0,0.016,0.598,0.387,not explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",low,0.0176,50,0.0,0.024,0.577,0.025,0.374,partly explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",low,0.0351,100,0.025,0.571,0.025,0.0,0.379,explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",low,-0.01,-28,0.0,0.0,0.0,0.933,0.067,not explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",low,-0.019,-54,0.0,0.0,0.0,0.995,0.005,not explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,-0.0176,-50,0.0,0.0,0.0,0.979,0.021,not explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,0.0,0,0.0,0.0,0.019,0.514,0.468,not explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,0.0176,50,0.0,0.024,0.442,0.024,0.51,inconclusive
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,0.0351,100,0.025,0.483,0.025,0.0,0.468,explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,-0.01,-28,0.0,0.0,0.0,0.877,0.123,not explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",middle,-0.019,-54,0.0,0.0,0.0,0.986,0.014,not explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",high,-0.0176,-50,0.0,0.0,0.0,0.917,0.083,not explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",high,0.0,0,0.0,0.0,0.011,0.395,0.594,inconclusive
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",high,0.0176,50,0.0,0.025,0.141,0.024,0.809,inconclusive
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",high,0.0351,100,0.025,0.359,0.023,0.0,0.593,inconclusive
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",high,-0.01,-28,0.0,0.0,0.0,0.75,0.25,not explained
+drawn anew,half of the shift (protocol),"GSE66407 and SRP068609, average",high,-0.019,-54,0.0,0.0,0.0,0.934,0.066,not explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),low,-0.0176,-50,0.0,0.0,0.0,0.995,0.005,not explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),low,0.0,0,0.0,0.0,0.014,0.622,0.364,not explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),low,0.0176,50,0.0,0.026,0.597,0.027,0.351,partly explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),low,0.0351,100,0.024,0.591,0.025,0.0,0.36,explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),low,-0.01,-28,0.0,0.0,0.0,0.947,0.053,not explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),low,-0.019,-54,0.0,0.0,0.0,0.997,0.003,not explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),middle,-0.0176,-50,0.0,0.0,0.0,0.988,0.012,not explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),middle,0.0,0,0.0,0.0,0.017,0.576,0.407,not explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),middle,0.0176,50,0.0,0.025,0.546,0.024,0.404,partly explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),middle,0.0351,100,0.026,0.549,0.024,0.0,0.402,explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),middle,-0.01,-28,0.0,0.0,0.0,0.922,0.078,not explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),middle,-0.019,-54,0.0,0.0,0.0,0.994,0.006,not explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),high,-0.0176,-50,0.0,0.0,0.0,0.972,0.028,not explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),high,0.0,0,0.0,0.0,0.016,0.488,0.496,inconclusive
+drawn anew,half of the shift (protocol),GSE319878 (left colon),high,0.0176,50,0.0,0.024,0.376,0.027,0.573,inconclusive
+drawn anew,half of the shift (protocol),GSE319878 (left colon),high,0.0351,100,0.023,0.459,0.025,0.0,0.493,inconclusive
+drawn anew,half of the shift (protocol),GSE319878 (left colon),high,-0.01,-28,0.0,0.0,0.0,0.854,0.146,not explained
+drawn anew,half of the shift (protocol),GSE319878 (left colon),high,-0.019,-54,0.0,0.0,0.0,0.977,0.023,not explained

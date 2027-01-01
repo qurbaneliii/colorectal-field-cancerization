@@ -13,6 +13,7 @@ import core  # noqa: E402
 
 OUTCOMES = ["explained", "partly explained", "not explained", "inconclusive"]
 NEAR = {"near", "rectum"}
+FEWEST = 5                          # people or patients. With fewer, a comparison has no interval and its outcome is "inconclusive"
 
 
 # ---- Score ----
@@ -30,7 +31,7 @@ def person_differences(values: pd.Series, samples: pd.DataFrame, far: str) -> pd
     table["value"] = values.reindex(table["sample"]).to_numpy()
     if table["value"].isna().any():
         raise ValueError("A planned sample has no value")
-    sites = table.groupby(["person", "visit", "side"])["value"].mean().unstack("side").dropna()
+    sites = table.groupby(["person", "visit", "side"])["value"].mean().unstack("side").reindex(columns=["near", "far"]).dropna()
     return (sites["near"] - sites["far"]).groupby("person").mean()
 
 
@@ -67,10 +68,12 @@ def healthy_part(differences: list[pd.Series]) -> tuple[list, list[float]]:
 
 
 def decide(residual: dict, healthy: dict, margin: float) -> str:
-    """Four outcomes, checked in this order, so that exactly one applies. All intervals are 95%, two-sided.
+    """Outcomes, checked in this order, so that exactly one applies. All intervals are 95%, two-sided.
 
-    not explained: more than half of the shift remains. partly explained: a healthy difference and a residual are both above
+    over-explained: position predicts more than the whole observed shift. not explained: more than half of the shift remains. partly explained: a healthy difference and a residual are both above
     zero. explained: less than half remains, and not both are above zero. inconclusive: everything else."""
+    if residual["ci_high"] < 0:
+        return "over-explained"
     if residual["ci_low"] > margin:
         return "not explained"
     if residual["ci_low"] > 0 and healthy["ci_low"] > 0:
@@ -80,13 +83,17 @@ def decide(residual: dict, healthy: dict, margin: float) -> str:
     return "inconclusive"
 
 
-def overall_outcome(primary: str, replication: str) -> str:
-    """The primary result counts, unless the second healthy dataset says the opposite."""
-    return "inconclusive" if {primary, replication} == {"explained", "not explained"} else primary
+def overall_outcome(primary: str, *others: str) -> str:
+    """The primary result counts, unless the second healthy dataset or the analysis from raw arrays says the opposite."""
+    opposite = {"explained": {"not explained"}, "over-explained": {"not explained"}, "not explained": {"explained", "over-explained"}}
+    return "inconclusive" if opposite.get(primary, set()) & set(others) else primary
 
 
 def compare(shift: pd.Series, differences: list[pd.Series], margin: float, factor: float = 1.0) -> dict:
     """Residual = near-minus-far shift minus factor x healthy difference. An empty list means a difference of zero."""
+    if min(len(d) for d in [shift, *differences]) < FEWEST:
+        return {"patients": len(shift), "healthy_people": "+".join(str(len(d)) for d in differences) or "0", "factor": factor,
+                "outcome": "inconclusive"}
     parts, weights = healthy_part(differences)
     near_far = interval([mean_and_error(shift)], [1.0])
     if not parts:
@@ -100,7 +107,6 @@ def compare(shift: pd.Series, differences: list[pd.Series], margin: float, facto
     row["healthy_p"] = healthy["p"]
     row |= dict(zip(("percent_explained", "percent_low", "percent_high"), percent(shift, parts, weights, factor), strict=True))
     row["outcome"] = decide(residual, healthy, margin)
-    row["position_predicts_more_than_observed"] = residual["ci_high"] < 0
     row["healthy_difference_has_opposite_sign"] = healthy["ci_high"] < 0
     return row
 
@@ -127,9 +133,24 @@ def above_rectum(distance: pd.Series, heights: list[float], top: float) -> pd.Da
                          for h in heights])
 
 
-def linear_factor(distance: pd.Series, gap: float) -> float:
-    """Mean share of the healthy sigmoid-rectum distance that separates a patient's two samples."""
-    return float((distance / gap).clip(upper=1).mean())
+def linear_factor(distance: pd.Series, near: float, gap: float) -> float:
+    """Mean share of the healthy sigmoid-rectum distance that separates a patient's two samples.
+
+    `distance` and `near` are the distances of the far and the near sample from the tumor."""
+    return float(((distance - near) / gap).clip(upper=1).mean())
+
+
+def reply_patients(reply: pd.DataFrame, distance: pd.Series, top: float, minimum: int) -> tuple[str, list[str]] | None:
+    """Patients of the one analysis that a reply of the GSE90627 authors allows: untreated, or else far sample above the rectum."""
+    reply = reply.set_index("patient")
+    treatment, height = reply["neoadjuvant"].str.lower(), pd.to_numeric(reply["tumor_height_cm"])
+    if treatment.isin(["yes", "no"]).any():
+        label, chosen = "patients without neoadjuvant treatment", reply.index[treatment.eq("no")]
+    elif height.notna().any():
+        label, chosen = "far sample above the rectum by the reported tumor height", reply.index[height + distance.reindex(reply.index) > top]
+    else:
+        return None
+    return (label, chosen.tolist()) if len(chosen) >= minimum else None
 
 
 # ---- Score scale ----
@@ -143,11 +164,15 @@ def response(expression: pd.DataFrame, genes: pd.DataFrame, log2_change: float, 
 
 
 def scale_table(responses: dict[str, float], anchors: dict[str, float], acceptable: list[float], anchor_acceptable: list[float],
-                reference: str = "near_far") -> pd.DataFrame:
-    """Two checks: a known change added to the data, and a real large change (tumor minus normal) on the same platform."""
+                inflation: dict[str, float] | None = None, reference: str = "near_far") -> pd.DataFrame:
+    """Two checks: a known change added to the data, and a real large change (tumor minus normal) on the same platform.
+
+    An anchor from the patients on whom the genes were selected is first divided by its `inflation`."""
     table = pd.DataFrame({"known_change": responses, "tumor_minus_normal": anchors})
     table["known_change_ratio"] = table["known_change"] / responses[reference]
-    table["tumor_ratio"] = table["tumor_minus_normal"] / anchors[reference]
+    table["anchor_inflation"] = pd.Series(inflation or {}).reindex(table.index).fillna(1.0).astype(float)
+    table["tumor_ratio_uncorrected"] = table["tumor_minus_normal"] / anchors[reference]
+    table["tumor_ratio"] = table["tumor_ratio_uncorrected"] / table["anchor_inflation"]
     table["comparable"] = table["known_change_ratio"].between(*acceptable) & table["tumor_ratio"].between(*anchor_acceptable)
     table["factor_to_near_far_scale"] = 1 / table["tumor_ratio"]
     return table.rename_axis("dataset")
@@ -155,4 +180,6 @@ def scale_table(responses: dict[str, float], anchors: dict[str, float], acceptab
 
 def final_outcome(outcome: str, rescaled_outcome: str, comparable: bool) -> str:
     """Without comparable units an outcome counts only when the rescaled analysis gives the same one."""
-    return outcome if comparable or outcome == rescaled_outcome else "inconclusive"
+    if comparable or outcome == rescaled_outcome:
+        return outcome
+    return "explained" if {outcome, rescaled_outcome} == {"explained", "over-explained"} else "inconclusive"

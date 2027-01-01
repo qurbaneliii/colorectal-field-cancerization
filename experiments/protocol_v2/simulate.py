@@ -1,4 +1,4 @@
-"""Protocol v2: how often would each of the four H1 outcomes occur? Uses sample sizes and published spreads only.
+"""Protocol v2: how often would each H1 outcome occur? Uses sample sizes and published spreads only.
 
 Usage: python experiments/protocol_v2/simulate.py
 Two designs: the near-minus-far shift of GSE90627 is fixed at its known value (what will happen now), or drawn anew
@@ -25,7 +25,8 @@ DRAWS = 20000
 DESIGNS = {"GSE66407 (primary)": (14,), "SRP068609 (replication)": (17,), "GSE66407 and SRP068609, average": (14, 17),
            "GSE319878 (left colon)": (57,)}
 EXPLAINED = [-50, 0, 50, 100]
-OUTCOMES = ["explained", "partly explained", "not explained", "inconclusive"]
+FALLING = [-0.010, -0.019]           # the score falls toward the rectum; -0.019 is the known left-minus-right colon difference (F1)
+OUTCOMES = ["over-explained", "explained", "partly explained", "not explained", "inconclusive"]
 
 
 def draw(rng: np.random.Generator, mean: float, spread: float, n: int, heavy: bool = False) -> tuple[np.ndarray, np.ndarray]:
@@ -55,15 +56,16 @@ def simulate(rng: np.random.Generator, pairs: tuple[int, ...], spread: float, he
     _, low, high = welch([(*near_far, people), *parts], [1.0, *(-w for w in weights)])
     absent = low > margin
     partly = ~absent & (low > 0) & (healthy_low > 0)
-    full = ~partly & (high < margin)
-    share = [full.mean(), partly.mean(), absent.mean()]
+    over = high < 0
+    full = ~partly & ~over & (high < margin)
+    share = [over.mean(), full.mean(), partly.mean(), absent.mean()]
     truth = shift - healthy
     return dict(zip(OUTCOMES, [*share, 1 - sum(share)], strict=True)) | {"covered": float(((low < truth) & (truth < high)).mean())}
 
 
 def probabilities(config: dict) -> pd.DataFrame:
     shift, rows = near_far_shift()[0], []
-    rng = np.random.default_rng(config["seed"])
+    rng, falling = np.random.default_rng(config["seed"]), np.random.default_rng(config["seed"] + 2)
     margins = {"half of the shift (protocol)": config["margin"], "a third of the shift": round(shift / 3, 4), "two thirds of the shift": round(2 * shift / 3, 4)}
     for fixed in (True, False):
         for margin_name, margin in margins.items():
@@ -71,11 +73,13 @@ def probabilities(config: dict) -> pd.DataFrame:
                 continue
             for dataset, pairs in DESIGNS.items():
                 for spread_name, spread in published_spreads().items():
-                    for percent in EXPLAINED:
-                        result = simulate(rng, pairs, spread, shift * percent / 100, margin, fixed)
+                    truths = [(rng, shift * p / 100, p) for p in EXPLAINED] + [(falling, h, 100 * h / shift) for h in FALLING]
+                    for generator, healthy, percent in truths:
+                        result = simulate(generator, pairs, spread, healthy, margin, fixed)
                         result.pop("covered")
                         rows.append({"near_far_shift": "fixed at the known value" if fixed else "drawn anew", "margin": margin_name,
-                                     "dataset": dataset, "spread": spread_name, "percent_truly_explained": percent,
+                                     "dataset": dataset, "spread": spread_name, "healthy_difference": round(healthy, 4),
+                                     "percent_truly_explained": round(percent),
                                      **{name: round(float(value), 3) for name, value in result.items()},
                                      "most_likely": max(result, key=result.get)})
     return pd.DataFrame(rows)
@@ -97,7 +101,7 @@ def required_differences(config: dict) -> pd.DataFrame:
             partly = grid[found == "partly explained"]
             rows.append({"dataset": dataset, "spread": spread_name, "not_explained_up_to": grid[found == "not explained"].max(),
                          "partly_explained_from": partly.min() if len(partly) else np.nan, "partly_explained_to": partly.max() if len(partly) else np.nan,
-                         "explained_from": grid[found == "explained"].min()})
+                         "explained_from": grid[found == "explained"].min(), "over_explained_from": grid[found == "over-explained"].min()})
     return pd.DataFrame(rows)
 
 
