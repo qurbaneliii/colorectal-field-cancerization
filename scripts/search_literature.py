@@ -1,6 +1,7 @@
-"""Run the documented Phase 2 searches of PubMed and GEO and keep the screening tables complete.
+"""Run the documented Phase 2 searches and keep the screening tables complete.
 
-Usage: python scripts/search_literature.py            run the searches and add new records
+Usage: python scripts/search_literature.py            run the first search (PubMed, GEO) and add new records
+       python scripts/search_literature.py --second   run the second search (also preprints and ArrayExpress)
        python scripts/search_literature.py --check    only verify the stored tables
 
 Only identifiers, titles, years and sample counts are stored. No expression value is downloaded. The
@@ -60,6 +61,43 @@ QUERIES = {
         AND (ascending OR sigmoid OR cecum OR transverse OR "proximal colon" OR "distal colon"
         OR "colon segments")"""),
 }
+# The second search looks for marker direction, sigmoid against rectum, levels within the rectum, and preprints.
+PROFILE = ('(transcriptom*[tiab] OR "gene expression"[tiab] OR "RNA-seq"[tiab] OR "RNA sequencing"[tiab] '
+           'OR microarray*[tiab] OR "expression profiling"[tiab] OR "in situ hybridization"[tiab])')
+NORMAL = "(healthy[tiab] OR normal[tiab] OR mucosa[tiab] OR mucosal[tiab])"
+PERSON = "(human[tiab] OR humans[mh] OR patients[tiab] OR participants[tiab] OR volunteers[tiab])"
+HUMAN_SERIES = ('"Homo sapiens"[Organism] AND gse[Entry Type] AND ("expression profiling by array"[DataSet Type] '
+                'OR "expression profiling by high throughput sequencing"[DataSet Type])')
+PREPRINT = ('SRC:PPR AND (TITLE_ABS:transcriptom* OR TITLE_ABS:"gene expression" OR TITLE_ABS:"RNA-seq" '
+            'OR TITLE_ABS:"RNA sequencing" OR TITLE_ABS:"single-cell")')
+SECOND = {
+    "pubmed_marker": ("pubmed", """(HOXD13[tiab] OR HOXD12[tiab] OR HOXD11[tiab] OR HOXD10[tiab] OR HOXD9[tiab]
+        OR HOXD8[tiab] OR HOXB13[tiab] OR PRAC1[tiab] OR PRAC[tiab] OR "HOX genes"[tiab] OR "homeobox genes"[tiab])
+        AND (colon[tiab] OR colonic[tiab] OR rectum[tiab] OR rectal[tiab] OR colorectal[tiab] OR hindgut[tiab]
+        OR bowel[tiab] OR sigmoid[tiab] OR "large intestine"[tiab]) AND (segment*[tiab] OR region*[tiab]
+        OR proximal[tiab] OR distal[tiab] OR "left-sided"[tiab] OR "right-sided"[tiab] OR sigmoid[tiab]
+        OR rectum[tiab] OR location[tiab] OR axis[tiab] OR "site-specific"[tiab])"""),
+    "pubmed_sigmoid_rectum": ("pubmed", f"""sigmoid[tiab] AND (rectum[tiab] OR rectal[tiab]) AND {PROFILE} AND {NORMAL}
+        AND {PERSON}"""),
+    "pubmed_rectum_level": ("pubmed", f"""("upper rectum"[tiab] OR "lower rectum"[tiab] OR "distal rectum"[tiab]
+        OR "proximal rectum"[tiab] OR "middle rectum"[tiab] OR "mid-rectum"[tiab] OR "caudal rectum"[tiab]
+        OR rectosigmoid[tiab] OR "anal transition"[tiab] OR anorectal[tiab]) AND {PROFILE} AND {NORMAL} AND {PERSON}"""),
+    "geo_sigmoid_rectum": ("gds", f"sigmoid AND (rectum OR rectal) AND {HUMAN_SERIES}"),
+    "geo_endoscopy": ("gds", f"""(colonoscopy OR sigmoidoscopy) AND (healthy OR "cancer-free" OR screening
+        OR "normal mucosa") AND {HUMAN_SERIES}"""),
+    "preprint_field": ("preprints", f"""{PREPRINT} AND (TITLE_ABS:"field cancerization" OR TITLE_ABS:"field effect"
+        OR TITLE_ABS:"normal-appearing" OR TITLE_ABS:"tumor-adjacent" OR TITLE_ABS:"adjacent normal"
+        OR TITLE_ABS:"normal adjacent" OR TITLE_ABS:"normal mucosa") AND (TITLE_ABS:colorectal OR TITLE_ABS:colon
+        OR TITLE_ABS:rectal)"""),
+    "preprint_segment": ("preprints", f"""{PREPRINT} AND (TITLE_ABS:sigmoid OR TITLE_ABS:rectum
+        OR TITLE_ABS:"proximal colon" OR TITLE_ABS:"distal colon" OR TITLE_ABS:"ascending colon"
+        OR TITLE_ABS:"descending colon") AND (TITLE_ABS:healthy OR TITLE_ABS:normal) AND (TITLE_ABS:human
+        OR TITLE_ABS:patients OR TITLE_ABS:individuals)"""),
+    "preprint_procurement": ("preprints", f"""{PREPRINT} AND (TITLE_ABS:ischemia OR TITLE_ABS:ischaemia
+        OR TITLE_ABS:anesthe* OR TITLE_ABS:anaesthe* OR TITLE_ABS:"sampling method" OR TITLE_ABS:"tissue handling"
+        OR TITLE_ABS:"biopsy method") AND (TITLE_ABS:colorectal OR TITLE_ABS:colon OR TITLE_ABS:rectal)"""),
+    "arrayexpress_sigmoid_rectum": ("arrayexpress", "sigmoid rectum"),
+}
 # Papers and series known before the search. A query that misses many of them is too narrow.
 KNOWN = {
     "pubmed": {
@@ -109,6 +147,38 @@ def describe(database: str, identifiers: list[str]) -> pd.DataFrame:
     return pd.DataFrame(rows).replace(r"\s+", " ", regex=True)
 
 
+def read_json(address: str, fields: dict) -> dict:
+    """One GET request to a service of the European Bioinformatics Institute, repeated when it is busy."""
+    for attempt in range(5):
+        time.sleep(0.3 + 2 * attempt)
+        try:
+            with urllib.request.urlopen(f"{address}?{urllib.parse.urlencode(fields)}", timeout=60) as reply:
+                return json.load(reply)
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+            continue
+    raise RuntimeError(f"No usable answer from {address}")
+
+
+def preprints(query: str) -> pd.DataFrame:
+    answer = read_json("https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+                       {"query": " ".join(query.split()), "format": "json", "pageSize": 1000})
+    hits = answer["resultList"]["result"]
+    if answer["hitCount"] != len(hits):
+        raise RuntimeError("The list of preprints is incomplete")
+    return pd.DataFrame([{"record": h["id"], "year": h["pubYear"], "title": h["title"]} for h in hits])
+
+
+def arrayexpress(query: str) -> pd.DataFrame:
+    rows, page = [], 1
+    while True:
+        answer = read_json("https://www.ebi.ac.uk/biostudies/api/v1/arrayexpress/search",
+                           {"query": query, "pageSize": 100, "page": page})
+        rows += [{"record": h["accession"], "year": h["release_date"][:4], "title": h["title"]} for h in answer["hits"]]
+        if len(rows) >= answer["totalHits"]:
+            return pd.DataFrame(rows)
+        page += 1
+
+
 def table_path(database: str) -> Path:
     return FOLDER / ("pubmed_screening.csv" if database == "pubmed" else "geo_screening.csv")
 
@@ -139,6 +209,38 @@ def run() -> None:
         print(f"{database}: {len(table)} different records; known records missed: {', '.join(missed) or 'none'}")
 
 
+def run_second() -> None:
+    """Every record gets its own decision here, also when the first search found it, because the rules differ."""
+    known = {row for name in ("pubmed", "gds") for row in pd.read_csv(table_path(name), dtype=str)["record"]}
+    log, found = [], {}
+    for name, (source, query) in SECOND.items():
+        if source in ("pubmed", "gds"):
+            records = describe(source, search(source, query))
+        else:
+            records = preprints(query) if source == "preprints" else arrayexpress(query)
+        records["title"] = records["title"].replace(r"\s+", " ", regex=True).str.strip()
+        for row in records[["record", "year", "title"]].to_dict("records"):
+            # ArrayExpress copies GEO series under the same number.
+            twin = row["record"].replace("E-GEOD-", "GSE")
+            entry = found.setdefault(row["record"], {**row, "source": source, "first_search": "yes" if twin in known else "no",
+                                                     "queries": []})
+            entry["queries"].append(name)
+        log.append({"query": name, "database": source, "date": datetime.date.today().isoformat(), "records": len(records),
+                    "text": " ".join(query.split())})
+        print(f"{name}: {len(records)} records")
+    pd.DataFrame(log).to_csv(FOLDER / "second_queries.csv", index=False, lineterminator="\n")
+    table = pd.DataFrame(found.values()).assign(decision="", reason="")
+    table["queries"] = table["queries"].str.join(" ")
+    path = FOLDER / "second_screening.csv"
+    if path.exists():
+        old = pd.read_csv(path, dtype=str, keep_default_na=False).set_index("record")
+        for column in ("decision", "reason"):
+            table[column] = table["record"].map(old[column]).fillna("")
+    table = table[["record", "source", "year", "title", "first_search", "queries", "decision", "reason"]]
+    table.to_csv(path, index=False, lineterminator="\n")
+    print(f"{len(table)} different records, {table['first_search'].eq('no').sum()} not in the first search")
+
+
 def check() -> None:
     log = pd.read_csv(FOLDER / "queries.csv").set_index("query")
     for database in ("pubmed", "gds"):
@@ -152,9 +254,27 @@ def check() -> None:
             if source == database and table["queries"].str.split().map(lambda q, n=name: n in q).sum() != log.loc[name, "records"]:
                 raise SystemExit(f"{name}: the number of records differs from the log")
         print(f"{database}: {len(table)} records, {table['decision'].value_counts().to_dict()}")
+    if (FOLDER / "second_screening.csv").exists():
+        check_second()
+
+
+def check_second() -> None:
+    log = pd.read_csv(FOLDER / "second_queries.csv").set_index("query")
+    table = pd.read_csv(FOLDER / "second_screening.csv", dtype=str, keep_default_na=False)
+    if table["record"].duplicated().any():
+        raise SystemExit("second search: a record appears twice")
+    open_rows = table[~table["decision"].isin(DECISIONS) | table["reason"].eq("")]
+    if len(open_rows):
+        raise SystemExit(f"second search: {len(open_rows)} records have no decision or no reason")
+    for name in SECOND:
+        if table["queries"].str.split().map(lambda q, n=name: n in q).sum() != log.loc[name, "records"]:
+            raise SystemExit(f"{name}: the number of records differs from the log")
+    print(f"second search: {len(table)} records, {table['decision'].value_counts().to_dict()}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true")
-    check() if parser.parse_args().check else run()
+    parser.add_argument("--second", action="store_true")
+    options = parser.parse_args()
+    check() if options.check else run_second() if options.second else run()

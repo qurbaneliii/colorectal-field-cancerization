@@ -145,3 +145,17 @@ Series with donors who have inflammatory bowel disease count for S only through 
 
 **Decisions** were made by one reader from title and, where the title did not settle it, from the abstract or the GEO record.
 They were then compared with a keyword rule, and every disagreement was read again.
+
+## Second search: rules, fixed before its records were read
+Asked for by the owner after the first report. Queries are in `SECOND` of the same script. Only their number of hits was seen when
+these rules were written. Preprints come from Europe PMC, array and sequencing studies also from ArrayExpress.
+
+| Use | A record is included when |
+|---|---|
+| M, marker direction | It compares HOXD8 to HOXD13, HOXB13, PRAC1 or a HOXA gene between two sites of the human large bowel in tissue that is not tumor, by any method, and gives the direction |
+| S, anatomy | As above, and the donors have no cancer |
+| P and F | As in the first search |
+
+Three comparisons are kept apart: right against left colon, sigmoid against rectum, and upper against lower rectum. "Background" means
+that a record helps the interpretation but fails a rule. Tumor tissue, other species and cell lines never count as marker evidence.
+Sources named by the owner are read whatever the search finds. A source that was read only as an abstract is marked so.
