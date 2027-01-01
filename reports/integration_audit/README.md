@@ -16,6 +16,10 @@ fixed before they were joined. Findings A01 to A19 are described in the
 > - The raw-CEL pipeline ran on `main` at `b307c4f` with all 28 `full_data` tests
 >   ([run 52749429563](https://github.com/qurbaneliii/colorectal-field-cancerization/actions/runs/52749429563)): 21 stages and
 >   204 tests passed.
+> - It ran again on the consistency fixes at `80517ba` on 31 December 2026
+>   ([run 53051776451](https://github.com/qurbaneliii/colorectal-field-cancerization/actions/runs/53051776451)): 209 tests
+>   passed, including 29 `full_data` tests, and the results were unchanged. A first attempt (run 53041810149) failed one
+>   test that compared archived predictions with a rebuilt table. The test was corrected at the same numerical limit.
 
 ## 1. Inventory and decisions
 
