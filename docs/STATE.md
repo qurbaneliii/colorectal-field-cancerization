@@ -2,7 +2,7 @@
 
 Read this first in every session, then [FINDINGS.md](FINDINGS.md).
 
-**Phase:** 3 (protocol v2, frozen; registration). **Updated:** 1 January 2027.
+**Phase:** 3 (protocol v2, frozen; registration). **Updated:** 2 January 2027.
 **Verdict:** not ready for submission. F1-F5 are open, the audit added F10-F25, the search F26-F30, and the protocol work F31.
 
 ## Question
@@ -48,6 +48,9 @@ says "continue".
 | 1 Jan 2027 | Anesthesia (Supplementary Table 6 of reference 5) is left out | Owner |
 | 1 Jan 2027 | The owner writes to the authors of GSE90627. A reply adds at most one sensitivity analysis, and only before the data are opened | Owner |
 | 1 Jan 2027 | `run.py` and `run_other.py` do not run on real data until the owner sends the link of the OSF registration | Owner |
+| 2 Jan 2027 | The text of the OSF registration is the owner's version in [OSF_REGISTRATION.md](OSF_REGISTRATION.md). **Not submitted yet** | Owner |
+| 2 Jan 2027 | The affiliation stays "Independent researcher" | Owner |
+| 2 Jan 2027 | The corresponding email is qurbanelifeyzullayev24@gmail.com. The manuscript still has the old address; change it in Phase 6, not before | Owner |
 
 ## Limits that always apply
 - Never tune on or re-score sealed cohorts to choose a method. The left-colon outcomes of GSE161023 stay closed.
@@ -58,10 +61,11 @@ says "continue".
 
 ## Waiting for the owner
 - AI tools used in July, August and early December 2026, and what the owner reviewed personally.
-- Whether an ethics committee reviewed this study; ORCID, affiliation, supervisor and contributors.
+- Whether an ethics committee reviewed this study; ORCID and supervisor.
 - Useful for F2: PDFs of Illig 2013 (doi 10.1002/dvdy.23893) and LaPointe 2008 (doi 10.1152/physiolgenomics.00185.2006). Both
   publishers refuse automated reading.
-- The OSF registration and its link; the text is in [OSF_REGISTRATION.md](OSF_REGISTRATION.md).
+- The OSF registration and its link.
+- A reply of the GSE90627 authors, who were contacted on 1 January 2027 (UTC). We do not wait for it.
 
 ## Results of Phase 1
 - F2: near and far labels and probes are correct, and the marker shift is real. Anatomy and a tumor effect cannot be told
@@ -98,5 +102,7 @@ says "continue".
 - The data files are not in the repository. `python experiments/protocol_v2/freeze.py download CACHE_DIR` fetches them and compares them with the freeze.
 
 ## Next step
-**Stop.** The owner submits the registration. Phase 4 starts when the owner sends the link of the registration. That link goes into
-`results/protocol_v2/REGISTRATION.txt`.
+**Stop.** The owner submits the registration. Phase 4 starts when the owner sends the link of the registration. Then, in this order:
+1. Write the real link, and nothing else, to `results/protocol_v2/REGISTRATION.txt`. **Never a placeholder**: the lock in `run.py` would accept `https://osf.io/XXXXX`.
+2. Run `pytest tests/test_protocol_v2.py -k registration`. It fails for a placeholder.
+3. Only then run `run.py` and `run_other.py`.
