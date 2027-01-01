@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import gzip
+import json
 import sys
 import warnings
 from pathlib import Path
@@ -16,7 +17,7 @@ import pandas as pd
 import secondary
 import yaml
 from h1 import core
-from run import HERE, OUTPUT, ROOT, check_freeze
+from run import HERE, OUTPUT, ROOT, check_environment, check_freeze, probe_genes, record_opening, sha256
 from scipy import stats
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.metrics import roc_auc_score
@@ -71,9 +72,7 @@ def group_residuals(cache: Path, universe: pd.Index) -> pd.DataFrame:
     """Healthy and adjacent arrays of GSE44076 after removing each group's mean, for the correlation between genes."""
     metadata = pd.read_csv(ROOT / "data/metadata/gse44076_samples.csv", dtype=str).set_index("geo_accession")["tissue_class"]
     metadata = metadata[metadata.isin(["healthy", "adjacent_normal"])]
-    probes = pd.read_csv(ROOT / "data/metadata/GSE44076_probe_gene_mapping_raw_cel_rma.csv", dtype=str)
-    probes = probes[probes["mapping_status"].eq("mapped_unique")].set_index("probe_id")["entrez_id"]
-    values = core.collapse(core.series_matrix(cache / "GSE44076_series_matrix.txt.gz")[metadata.index], probes, universe)
+    values = core.collapse(core.series_matrix(cache / "GSE44076_series_matrix.txt.gz")[metadata.index], probe_genes(), universe)
     return values - values.T.groupby(metadata.to_numpy()).transform("mean").T
 
 
@@ -165,10 +164,14 @@ def analyze(cache: Path, data, field: pd.DataFrame, h1_tests: dict[str, float], 
 
 
 def main(cache: Path) -> None:
+    check_environment(("openpyxl",))             # reads the two workbooks of GSE76987
     check_freeze(cache)
     from run_analysis import Data
 
-    h1_tests = pd.read_csv(OUTPUT / "h1_secondary_tests.csv").set_index("test")["p"].to_dict()      # written by run.py
+    written = OUTPUT / "h1_secondary_tests.csv"           # by run.py, after the freeze; its hash is in OPENED.json
+    if json.loads(record_opening().read_text(encoding="utf-8"))["h1_tables"]["h1_secondary_tests"] != sha256(written):
+        raise SystemExit("h1_secondary_tests.csv is not the table that run.py wrote.")
+    h1_tests = pd.read_csv(written).set_index("test")["p"].to_dict()
     for name, table in analyze(cache, Data(cache, False), field_statistics(), h1_tests, settings()).items():
         table.to_csv(OUTPUT / f"{name}.csv", index=False)
 
