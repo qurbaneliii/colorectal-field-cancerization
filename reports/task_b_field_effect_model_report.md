@@ -1,6 +1,7 @@
 # Task B field-effect model report
 
-Task B (healthy versus adjacent-normal) is the primary predictive endpoint.
+Task B (healthy versus adjacent-normal) was the primary predictive endpoint of the first stage.
+It is now a retired predictor, kept as a negative benchmark, because its label is also the collection method.
 Every outer split preserved donor/patient groups. Within each outer-training
 partition, feature ranking and panel-size evaluation were repeated in grouped
 inner folds; the smallest panel satisfying the configured macro-F1 tolerance,
@@ -13,9 +14,9 @@ outer test fold was evaluated once.
 - Fixed panel after composition and demographic adjustment, macro-F1: 0.8497
 - Final full-development panel: CLC, DYNC1H1, FOS, VIP, SNORA12
 - Panel-size origin: GSE44076 grouped inner CV only
-- Independent healthy-versus-adjacent validation: unavailable
+- Independent healthy-versus-adjacent validation: unavailable. An exploratory check in GSE161023 was inconclusive
 - Acquisition confounding: Every healthy training sample is a colonoscopy biopsy and every adjacent-normal sample is a surgical margin. The class cannot be separated from the collection method, so the score must not be read as a cancer-specific field effect.
-- Intended use: retrospective biomarker discovery; not clinically ready
+- Intended use: Benchmark for confounding by collection method. Not for prediction, for claims about field cancerization or for clinical use.
 
 Correct calls per class with exact Clopper-Pearson 95% intervals, each donor counted once:
 
