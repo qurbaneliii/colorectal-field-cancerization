@@ -1,0 +1,8 @@
+gene,raw_median_proximal,above_background_proximal,raw_median_n5,above_background_n5,raw_median_n1,above_background_n1,raw_median_tumor,above_background_tumor,near_minus_far_raw_log2,near_minus_far_floored,near_minus_far_median,near_minus_far_trimmed,patients_higher_near,patients,n5_between_far_and_near,near_minus_far,near_minus_far_spearman_with_cm,near_minus_far_spearman_p,n5_minus_far,n5_minus_far_spearman_with_cm,n5_minus_far_spearman_p,near_minus_n5,near_minus_n5_spearman_with_cm,near_minus_n5_spearman_p
+HOXB13,10105.5,1,12915,1,11810.8,1,2742.75,0.96875,0.357582,0.357582,0.44375,0.464235,29,32,18,0.470447,0.572575,0.000615842,0.406059,0.529581,0.00182724,0.0643875,0.0105178,0.95444
+HOXD10,73.5,0.46875,403,0.96875,495.5,1,107.75,0.75,4.033,3.22241,4.56893,4.34933,31,32,18,4.13083,0.469796,0.00666892,3.71658,0.507623,0.00302015,0.414243,-0.166809,0.361513
+HOXD11,62.5,0.1875,155.25,0.875,171,0.9375,71.5,0.5,3.34253,1.58204,,,,,,,,,,,,,,
+HOXD12,52.25,0,56,0.03125,57,0,54,0,0.228156,0,,,,,,,,,,,,,,
+HOXD13,71,0.5,800.25,0.96875,1021.25,1,108.5,0.875,5.03915,3.93665,6.00873,5.45669,30,32,27,5.16897,0.659485,4.03633e-05,4.48822,0.729604,2.1609e-06,0.680753,-0.228993,0.207426
+HOXD8,129,1,120,1,125.5,1,73,0.5625,-0.00635478,-0.0086218,,,,,,,,,,,,,,
+PRAC1,7912,1,7155.5,1,7318.5,1,3389,0.9375,-0.112949,-0.112949,0.04055,0.00806538,17,32,9,0.0122344,-0.0728866,0.691786,-0.0446,0.0352439,0.848136,0.0568344,-0.21294,0.241951

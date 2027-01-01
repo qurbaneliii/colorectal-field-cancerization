@@ -1,0 +1,73 @@
+cohort,quantity,committed,recomputed,agrees,source,note
+GSE97689,tumor_direction: shift,0.0329895,0.0329895,True,comparison_results.csv,
+GSE97689,tumor_direction: share_up,0.956522,0.956522,True,comparison_results.csv,
+GSE97689,tumor_direction: p,9.999e-05,0,True,comparison_results.csv,
+GSE97689,tumor_direction: adjusted,0.0225129,0.0225129,True,posthoc/position_adjusted.csv,7 of 8 position genes measured
+GSE97689,tumor_direction: adjusted_ci_low,0.00709846,0.00709846,True,posthoc/position_adjusted.csv,
+GSE97689,tumor_direction: adjusted_ci_high,0.0379274,0.0379274,True,posthoc/position_adjusted.csv,
+GSE97689,tier1_field: shift,0.00563624,0.00563624,True,comparison_results.csv,
+GSE97689,tier1_field: share_up,0.565217,0.565217,True,comparison_results.csv,
+GSE97689,tier1_field: p,0.394261,0.389,True,comparison_results.csv,
+GSE97689,tier1_field: adjusted,0.00196694,0.00196694,True,posthoc/position_adjusted.csv,7 of 8 position genes measured
+GSE97689,tier1_field: adjusted_ci_low,-0.0192179,-0.0192179,True,posthoc/position_adjusted.csv,
+GSE97689,tier1_field: adjusted_ci_high,0.0231518,0.0231518,True,posthoc/position_adjusted.csv,
+GSE90627,tumor_direction: shift,0.0351226,0.0351226,True,comparison_results.csv,
+GSE90627,tumor_direction: share_up,0.84375,0.84375,True,comparison_results.csv,
+GSE90627,tumor_direction: p,9.999e-05,5e-05,True,comparison_results.csv,
+GSE90627,tumor_direction: adjusted,-0.0215964,-0.0215964,True,posthoc/position_adjusted.csv,4 of 8 position genes measured
+GSE90627,tumor_direction: adjusted_ci_low,-0.0557139,-0.0557139,True,posthoc/position_adjusted.csv,
+GSE90627,tumor_direction: adjusted_ci_high,0.012521,0.012521,True,posthoc/position_adjusted.csv,
+GSE90627,tier1_field: shift,0.0224089,0.0224089,True,comparison_results.csv,
+GSE90627,tier1_field: share_up,0.59375,0.59375,True,comparison_results.csv,
+GSE90627,tier1_field: p,0.0059994,0.0062,True,comparison_results.csv,
+GSE90627,tier1_field: adjusted,-0.00576304,-0.00576304,True,posthoc/position_adjusted.csv,4 of 8 position genes measured
+GSE90627,tier1_field: adjusted_ci_low,-0.047208,-0.047208,True,posthoc/position_adjusted.csv,
+GSE90627,tier1_field: adjusted_ci_high,0.0356819,0.0356819,True,posthoc/position_adjusted.csv,
+GSE97689 and GSE90627,shared genes,9467,9467,True,genome_wide_concordance.csv,
+GSE97689 and GSE90627,rank correlation of near-far changes,0.689184,0.679211,True,genome_wide_concordance.csv,"ordinary t here, moderated t in the analysis; 0.02 allowed"
+GSE315715,adenoma_adjacent_vs_healthy: tumor_direction ROC-AUC,0.7375,0.7375,True,comparison_results.csv,
+GSE315715,adenoma_adjacent_vs_healthy: tumor_direction p,0.105489,0.1034,True,comparison_results.csv,
+GSE315715,adenoma_adjacent_vs_healthy: tier1_field ROC-AUC,0.825,0.825,True,comparison_results.csv,
+GSE315715,adenoma_adjacent_vs_healthy: tier1_field p,0.0228977,0.02075,True,comparison_results.csv,
+GSE315715,adenoma_adjacent_vs_healthy: stress_genes ROC-AUC,0.825,0.825,True,comparison_results.csv,
+GSE315715,adenoma_adjacent_vs_healthy: historical_five_gene ROC-AUC,0.7875,0.7875,True,comparison_results.csv,
+GSE315715,crc_adjacent_vs_healthy_gse315715: tumor_direction ROC-AUC,0.166667,0.166667,True,comparison_results.csv,
+GSE315715,crc_adjacent_vs_healthy_gse315715: tier1_field ROC-AUC,0.816667,0.816667,True,comparison_results.csv,
+GSE315715,crc_adjacent_vs_healthy_gse315715: stress_genes ROC-AUC,1,1,True,comparison_results.csv,
+GSE315715,crc_adjacent_vs_healthy_gse315715: historical_five_gene ROC-AUC,0.933333,0.933333,True,comparison_results.csv,
+GSE76987,polyp_uninvolved_vs_healthy: tumor_direction ROC-AUC,0.666667,0.666667,True,comparison_results.csv,
+GSE76987,polyp_uninvolved_vs_healthy: tumor_direction p,0.181382,0.17795,True,comparison_results.csv,
+GSE76987,polyp_uninvolved_vs_healthy: tier1_field ROC-AUC,0.72,0.72,True,comparison_results.csv,
+GSE76987,polyp_uninvolved_vs_healthy: tier1_field p,0.0732927,0.0701,True,comparison_results.csv,
+GSE76987,polyp_uninvolved_vs_healthy: stress_genes ROC-AUC,0.706667,0.706667,True,comparison_results.csv,
+GSE76987,polyp_uninvolved_vs_healthy: historical_five_gene ROC-AUC,0.62,0.62,True,comparison_results.csv,
+GSE20916,crc_adjacent_vs_healthy_gse20916: tumor_direction ROC-AUC,0.910714,0.910714,True,comparison_results.csv,
+GSE20916,crc_adjacent_vs_healthy_gse20916: tier1_field ROC-AUC,0.803571,0.803571,True,comparison_results.csv,
+GSE20916,crc_adjacent_vs_healthy_gse20916: stress_genes ROC-AUC,0.830357,0.830357,True,comparison_results.csv,
+GSE20916,crc_adjacent_vs_healthy_gse20916: historical_five_gene ROC-AUC,0.491071,0.491071,True,comparison_results.csv,
+GSE23194,prior_crc_vs_healthy_affymetrix: tumor_direction ROC-AUC,0.566667,0.566667,True,comparison_results.csv,
+GSE23194,prior_crc_vs_healthy_affymetrix: tier1_field ROC-AUC,0.633333,0.633333,True,comparison_results.csv,
+GSE23194,prior_crc_vs_healthy_affymetrix: stress_genes ROC-AUC,0.483333,0.483333,True,comparison_results.csv,
+GSE23194,prior_crc_vs_healthy_affymetrix: historical_five_gene ROC-AUC,0.466667,0.466667,True,comparison_results.csv,
+GSE23011,prior_crc_vs_healthy_illumina: tumor_direction ROC-AUC,0.5625,0.5625,True,comparison_results.csv,
+GSE23011,prior_crc_vs_healthy_illumina: tier1_field ROC-AUC,0.25,0.25,True,comparison_results.csv,
+GSE23011,prior_crc_vs_healthy_illumina: stress_genes ROC-AUC,0.375,0.375,True,comparison_results.csv,
+GSE23011,prior_crc_vs_healthy_illumina: historical_five_gene ROC-AUC,0.375,0.375,True,comparison_results.csv,
+GSE23194 and GSE23011,pooled: tumor_direction ROC-AUC,0.565789,0.565789,True,comparison_results.csv,
+GSE23194 and GSE23011,pooled: tumor_direction p,0.659434,0.6643,True,comparison_results.csv,
+GSE23194 and GSE23011,pooled: tier1_field ROC-AUC,0.552632,0.552632,True,comparison_results.csv,
+GSE23194 and GSE23011,pooled: tier1_field p,0.739526,0.74155,True,comparison_results.csv,
+GSE106582,"tumor-direction score, tumor versus mucosa: ROC-AUC",0.983017,0.98335,True,task_c_portable_metrics.csv,
+GSE106582,sensitivity at the locked cutoff,0.961039,0.961039,True,task_c_portable_metrics.csv,
+GSE106582,specificity at the locked cutoff,0.957265,0.957265,True,task_c_portable_metrics.csv,
+GSE44076,"stress-gene score, adjacent versus healthy: ROC-AUC",0.991224,0.99102,True,acquisition_proxy_scores_by_tissue.csv,"deposited matrix here, raw files in the analysis"
+GSE44076,"stress-gene score, tumor versus healthy: ROC-AUC",0.926939,0.927755,True,acquisition_proxy_scores_by_tissue.csv,"deposited matrix here, raw files in the analysis"
+GSE41258,tumor versus normal: ROC-AUC,0.982894,0.982894,True,external_validation_metrics.csv,from the stored predictions
+GSE41258,sensitivity,1,1,True,external_validation_metrics.csv,from the stored predictions
+GSE41258,specificity,0.557692,0.557692,True,external_validation_metrics.csv,from the stored predictions
+"GSE90627 raw, unfiltered",tumor_direction: shift,,0.0231309,,GSE90627_RAW.tar,"audit check, not in the manuscript: every probe kept, 7 of 8 position genes, 18134 genes"
+"GSE90627 raw, unfiltered",tumor_direction: share_up,,0.875,,GSE90627_RAW.tar,"audit check, not in the manuscript: every probe kept, 7 of 8 position genes, 18134 genes"
+"GSE90627 raw, unfiltered",tumor_direction: adjusted,,-0.00534944,,GSE90627_RAW.tar,"audit check, not in the manuscript: every probe kept, 7 of 8 position genes, 18134 genes"
+"GSE90627 raw, unfiltered",tumor_direction: adjusted_ci_low,,-0.0239626,,GSE90627_RAW.tar,"audit check, not in the manuscript: every probe kept, 7 of 8 position genes, 18134 genes"
+"GSE90627 raw, unfiltered",tumor_direction: adjusted_ci_high,,0.0132637,,GSE90627_RAW.tar,"audit check, not in the manuscript: every probe kept, 7 of 8 position genes, 18134 genes"
+"GSE90627 raw, unfiltered",tumor_direction: p,,0,,GSE90627_RAW.tar,"audit check, not in the manuscript: every probe kept, 7 of 8 position genes, 18134 genes"

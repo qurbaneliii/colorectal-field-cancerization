@@ -575,7 +575,8 @@ The unit of analysis was the donor or patient. Where a patient gave both tumor a
 sample was scored and patients were resampled as clusters. The primary tests were two-sided with a significance level of 0.05 after
 Holm adjustment. Gene and pathway analyses controlled the FDR. All other P values are descriptive and not adjusted for the
 number of tests. Permutation tests of classifiers counted shuffled runs that scored at least as high as the
-observed one. Intervals are 95% percentile bootstrap intervals over donors or patients unless they are called exact, which means Clopper-Pearson.
+observed one. Intervals are 95% percentile bootstrap intervals over donors or patients, with two exceptions: those called exact are Clopper-Pearson
+intervals, and those of regression-adjusted shifts are least-squares intervals from the t distribution.
 All eligible public samples were used, and no sample size was calculated in advance. The locked environment uses Python 3.12 with
 scikit-learn 1.8.0 and SciPy 1.17.1, and R 4.5.1 with limma 3.64.3, oligo 1.71.7 and affy 1.86.0.
 
@@ -1005,7 +1006,7 @@ Numbers of cases and controls are given in the row labels. File: `confounding_me
 **Figure 3. The within-patient gradient and bowel position.** (A) Difference in tumor-direction score between mucosa near the
 tumor and far from it, one point per patient; bars show means. (B) The same difference against the difference in
 lower-bowel genes, with least-squares lines. (C) Mean shift before adjustment, and the expected shift when the
-near-far difference in stress genes, bowel position or both is zero, with 95% intervals. Near and far are next to the tumor and at least 20 cm away in
+near-far difference in stress genes, bowel position or both is zero, with 95% intervals (bootstrap before adjustment, least squares after). Near and far are next to the tumor and at least 20 cm away in
 GSE97689, and 1 cm away and the proximal resection end in GSE90627. Panels B and C are post hoc. File: `confounding_gradient_position`.
 
 ## Supplementary figures

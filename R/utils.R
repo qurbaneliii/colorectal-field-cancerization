@@ -155,6 +155,14 @@ robust_z <- function(x) {
   0.67448975 * (x - center) / spread
 }
 
+# heatmap() standardizes each row unless told otherwise. The picture would then show z-scores, not
+# correlations, and would not be symmetric. heatmap() draws no key, so the label gives the range.
+draw_sample_correlation <- function(correlation, prefix) {
+  heatmap(correlation, Rowv = NA, Colv = NA, scale = "none", symm = TRUE, labRow = NA, labCol = NA,
+          main = paste(prefix, "sample correlation"),
+          xlab = sprintf("Pearson r: lightest %.2f, darkest %.2f", min(correlation), max(correlation)))
+}
+
 save_qc_bundle <- function(raw_object, normalized_expr, metadata, prefix,
                            robust_z_threshold = 5) {
   figure_dir <- "results/figures"
@@ -238,8 +246,7 @@ save_qc_bundle <- function(raw_object, normalized_expr, metadata, prefix,
     legend("topright", levels(cls), col = seq_along(levels(cls)), pch = 19)
   })
   correlation <- cor(normalized_values[variable, , drop = FALSE], method = "pearson")
-  draw(stems[[8]], function() heatmap(correlation, Rowv = NA, Colv = NA, labRow = NA,
-                                      labCol = NA, main = paste(prefix, "sample correlation")))
+  draw(stems[[8]], function() draw_sample_correlation(correlation, prefix))
   draw(stems[[9]], function() plot(hclust(as.dist(1 - correlation)), labels = FALSE,
                                    main = paste(prefix, "hierarchical clustering"),
                                    xlab = "Samples"))
