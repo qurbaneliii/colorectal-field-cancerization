@@ -12,6 +12,8 @@ from pathlib import Path
 
 MANIFEST = Path("reports/result_artifact_manifest.csv")
 RUN_INVENTORY = Path("reports/run_artifact_inventory.csv")
+STAGE_LIST = Path(__file__).resolve().parents[1] / "config/raw_stages.txt"
+# The minimum for any commit. A replay of an older commit skips stages that its Makefile lacks.
 REQUIRED_STAGES = set(
     "audit extract preprocess convert differential-expression sensitivity composition stress "
     "train compact-panel enrichment confounding permutation threshold validate tables figures "
@@ -28,6 +30,15 @@ MAIN_TABLES = (
     "table_8_task_c_compact_signature.csv",
     "table_9_external_validation.csv",
     "table_10_sensitivity_analyses.csv",
+)
+EVALUATION_FIGURES = (
+    "evaluation_overview",
+    "evaluation_models_by_fold",
+    "evaluation_task_b_confounding",
+    "evaluation_task_b_transfer",
+    "evaluation_task_c_external",
+    "evaluation_threshold_transfer",
+    "evaluation_permutation_null",
 )
 PUBLICATION_FIGURES = (
     "confounding_internal_proxies",
@@ -62,6 +73,7 @@ PUBLICATION_FIGURES = (
     "biological_predictive_gene_intersection",
     "adjacent_vs_healthy_u1_ranked_go_bp",
     "tumor_vs_adjacent_paired_ranked_go_bp",
+    *EVALUATION_FIGURES,
 )
 REQUIRED_OUTPUTS = {
     MANIFEST.as_posix(),
@@ -84,6 +96,8 @@ REQUIRED_OUTPUTS = {
     "results/metrics/fold_assignments.csv",
     "results/metrics/external_validation_predictions.csv",
     "results/figures/internal_validation_figure_data.json",
+    "results/metrics/metrics_latest.csv",
+    *(f"results/figure_data/{stem}.csv" for stem in EVALUATION_FIGURES),
     *(f"results/tables/{name}" for name in MAIN_TABLES),
     *(f"results/figures/{stem}.{ext}" for stem in PUBLICATION_FIGURES for ext in ("png", "pdf", "svg")),
 }
@@ -113,16 +127,18 @@ def main() -> None:
         raise ValueError("Publication inventory belongs to a different analysis commit")
     with (args.evidence / "stages.csv").open(encoding="utf-8", newline="") as handle:
         stages = list(csv.DictReader(handle))
-    missing = REQUIRED_STAGES.difference(row["stage"] for row in stages)
+    workflow_revision = os.environ.get("GITHUB_SHA")
+    current = workflow_revision in (None, revision)
+    required = REQUIRED_STAGES | set(STAGE_LIST.read_text(encoding="utf-8").split() if current else ())
+    missing = required.difference(row["stage"] for row in stages)
     if missing or any(row["status"] != "PASS" or row["exit_code"] != "0" for row in stages):
         raise ValueError("Publication evidence requires every scientific stage to pass")
 
-    workflow_revision = os.environ.get("GITHUB_SHA")
     stale = sorted(
         name for name in REQUIRED_OUTPUTS
         if not (root / name).is_file() or (root / name).stat().st_mtime_ns < started
     )
-    if stale and workflow_revision in (None, revision):
+    if stale and current:
         raise ValueError("Required publication outputs were not regenerated: " + ", ".join(stale))
     selected = REQUIRED_OUTPUTS.difference(stale)
     for pattern in (
