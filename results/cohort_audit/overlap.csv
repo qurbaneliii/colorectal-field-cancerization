@@ -1,0 +1,17 @@
+pair,test,shared,of,result
+GSE11223 / GSE20881,patient number and birth date of the control donors,30,30 and 30,same people: count once
+GSE11223 / GSE20881,GSM named in the title of each control array,73,73 and 73,same arrays
+GSE11223 / GSE20881,bowel segment of the same control array in both series,73,73 arrays,agrees
+GSE11223 / GSE20881,patient number of the same control array in both series,3,73 arrays,DISAGREES: donor keys are wrong in one of the two series
+GSE11223,control donors with two or more arrays of one segment,1,30,plausible donor keys
+GSE20881,control donors with two or more arrays of one segment,18,30,implausible donor keys
+GSE11223 / GSE20881,patient number of the people with bowel disease,0,63 and 48,none shared
+GSE66407 / GSE67106,"patient number, diagnosis and age",42,109 and 45,"same people: count once; B11, B57 and G3 not found"
+GSE66407 / GSE67106,"the same, control donors only",10,28 and 12,count once
+GSE44076 / GSE166427,GSM,246,246 and 486,subseries; the other 240 samples are methylation (GSE131013)
+GSE41258 / GSE68468,raw file name without first letter and zeros,390,390 and 390,same arrays deposited twice
+GSE106582 / GSE101764,patient number,126,126 and 155,"same patients, methylation"
+GSE48634 / GSE105074,donor code (control),0,27 and 17,"codes of two lists, P and HC: not comparable"
+GSE23194 / GSE23011,donor code (any),0,17 and 12,"no shared label; same programme, so not excluded"
+GSE4107 / GSE97689,donor code (any),0,22 and 23,codes of two lists: not comparable
+TCGA-COAD / TCGA-READ,donor code (any),0,458 and 167,no case in both
