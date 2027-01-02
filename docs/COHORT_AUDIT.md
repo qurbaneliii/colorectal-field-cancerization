@@ -9,8 +9,9 @@ All roles are proposals. The reviewer has not checked them, and the owner has ap
 1. **Position can be learned from open data, but mostly as right colon against rectum.** GSE319878 (57 people, three sites each) and
    GSE193677 (91 people with both) carry that contrast. Sigmoid and rectum from the same person exist in only 33 people: 17 in SRP068609,
    14 in GSE66407 and 2 in GSE193677. The 3 in GSE67106 are among the 14.
-2. **The cancer side is the weak point.** No open cancer cohort we read states the segment of the normal sample itself. GSE41258, GSE44076
-   and TCGA give a tumor segment or side [INFERRED for the first two]. So "position recorded" means "tumor position recorded".
+2. **The cancer side is the weak point.** None of the cancer cohorts we read is usable and also states a clear segment for the normal sample
+   itself. GSE41258, GSE44076 and TCGA give the segment or side of the tumor [INFERRED for the first two]. GSE20916 lists a segment for 17
+   normal samples, but has no person key and does not say whose segment it is. GSE161023 gives left or right only, and left is closed.
 3. **Some control numbers in the brief are too high for a position model.** GSE66407 has 28 controls, but only 16 gave a colorectal sample.
    GSE20881 adds nobody to GSE11223, and its donor numbers are unreliable. GSE179285 cannot be used for position.
 4. **"Adjacent" in GSE44076 means distant mucosa.** Numbers do not change, but several statements need other words (see below).
@@ -108,7 +109,7 @@ as left [INFERRED]. Transverse colon is left out. Cohorts without any pair are n
 | Are some controls inflamed? | GSE11223: the abstract counts 8 of 31 controls with inflamed biopsies; the record flags 4 arrays of 3 people. GSE193677: the highest histology score of the person is above 0 for 9 of 461 control samples and missing for 362. GSE179285: controls "with or without infectious colitis" | VERIFIED |
 | Are the sites even? | Only in GSE319878. GSE193677 has 225 rectal samples and 2 sigmoid ones | VERIFIED |
 | Do GSE11223 and GSE20881 have the same donors? | Yes: same 30 numbers, same birth dates, same 73 control arrays. But 70 of the 73 arrays carry another person in GSE20881 | VERIFIED. That GSE11223 is the correct one is INFERRED |
-| Is there a cancer cohort with recorded position? | GSE41258: seven segments for 45 of 54 normal arrays. GSE44076: left or right. TCGA: tumor site for 39 of 41 and 9 of 10 normal samples. No new open one was found among the cohorts read here; a new search is NOT RUN | VERIFIED for the fields |
+| Is there a cancer cohort with recorded position? | GSE41258: seven segments for 45 of 54 normal arrays. GSE44076: left or right. TCGA: tumor site for 39 of 41 and 9 of 10 normal samples. All three describe the tumor, not the normal sample [INFERRED for the first two]. A new search is NOT RUN | VERIFIED for the fields |
 | Do the array types match? | GSE193677 and GSE319878 are RNA-seq. GSE44076 and GSE41258 are Affymetrix arrays. GSE66407 is the only candidate on the array type of GSE44076 (HG-U219) | VERIFIED |
 
 ## Distance from the tumor, and the word "adjacent"
