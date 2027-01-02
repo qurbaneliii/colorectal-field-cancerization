@@ -2,8 +2,16 @@
 
 Read this first in every session, then [FINDINGS.md](FINDINGS.md).
 
-**Phase:** 3 (protocol v2, frozen; registration). **Updated:** 2 January 2027.
-**Verdict:** not ready for submission. F1-F5 are open, the audit added F10-F25, the search F26-F30, and the protocol work F31 and F32.
+**Phase:** full audit under the owner's master brief, before Gate 1. Protocol v2 is frozen and kept as the reserve plan. **Updated:** 2 January 2027.
+**Verdict:** not ready for submission. F1-F5 are open, the audit added F10-F25, the search F26-F30, the protocol work F31 and F32, and
+the cohort audit F33-F36.
+
+## New way of working since 2 January 2027
+- The master brief is `docs/MASTER_BRIEF.md` ([pull request 30](https://github.com/qurbaneliii/colorectal-field-cancerization/pull/30), not
+  merged yet). GPT leads and reviews in `docs/reviews/`, Claude Code executes, and the owner approves three gates. All rules are in [AGENTS.md](../AGENTS.md).
+- **No gate is approved.** Until Gate 2, cohorts with closed expression data are used through their metadata only.
+- Done by Claude Code, waiting for the review: [COHORT_AUDIT.md](COHORT_AUDIT.md), one row per cohort with a proposed role.
+- The phases 4 to 8 below belong to the earlier plan. They wait until the owner chooses a direction at Gate 1.
 
 ## Question
 How much of the transcriptomic difference attributed to field cancerization in normal-appearing colorectal mucosa can be
@@ -22,8 +30,8 @@ The main cohorts were already analyzed, so every new test on them is post hoc.
 | 0 | Stabilize: merge open work, withdraw the readiness claim, register findings | Done |
 | 1 | Deep audit of every main claim ([PHASE1_AUDIT.md](PHASE1_AUDIT.md)) | Done |
 | 2 | Literature and data search, without outcome analysis ([PHASE2_SEARCH.md](PHASE2_SEARCH.md)) | Done |
-| 3 | Protocol v2 ([PROTOCOL_V2.md](PROTOCOL_V2.md)) | **Frozen** on 1 January 2027, and again on 2 January with Zenodo as the registry (`results/protocol_v2/FREEZE.json`). Waiting for the DOI |
-| 4 | Analyses A-F | Not started |
+| 3 | Protocol v2 ([PROTOCOL_V2.md](PROTOCOL_V2.md)) | **Frozen** on 1 January 2027, and again on 2 January with Zenodo as the registry (`results/protocol_v2/FREEZE.json`). Reserve plan; not registered |
+| 4 | Analyses A-F | Not started. On hold until Gate 1 |
 | 5 | Engineering | Not started |
 | 6 | Manuscript | Not started |
 | 7 | Release, prepared but not published | Not started |
@@ -53,6 +61,7 @@ says "continue".
 | 2 Jan 2027 | The owner publishes the Zenodo record. Before any data are opened, the MD5 values on Zenodo are compared with the stored ones | Owner |
 | 2 Jan 2027 | The affiliation stays "Independent researcher" | Owner |
 | 2 Jan 2027 | The corresponding email is qurbanelifeyzullayev24@gmail.com. The manuscript still has the old address; change it in Phase 6, not before | Owner |
+| 2 Jan 2027 | Master brief with new roles and three gates. Protocol v2 stays unchanged as the reserve plan: "Registration on OSF or Zenodo is not needed now." | Owner, in the brief (pull request 30) |
 
 ## Limits that always apply
 - Never tune on or re-score sealed cohorts to choose a method. The left-colon outcomes of GSE161023 stay closed.
@@ -66,7 +75,7 @@ says "continue".
 - Whether an ethics committee reviewed this study; ORCID and supervisor.
 - Useful for F2: PDFs of Illig 2013 (doi 10.1002/dvdy.23893) and LaPointe 2008 (doi 10.1152/physiolgenomics.00185.2006). Both
   publishers refuse automated reading.
-- The Zenodo record, published by the owner, and its DOI.
+- The Zenodo record and its DOI, only if Protocol v2 is used. The package is ready and the brief does not ask for it now.
 - A reply of the GSE90627 authors, who were contacted on 1 January 2027 (UTC). We do not wait for it.
 
 ## Results of Phase 1
@@ -104,7 +113,11 @@ says "continue".
 - The data files are not in the repository. `python experiments/protocol_v2/freeze.py download CACHE_DIR` fetches them and compares them with the freeze.
 
 ## Next step
-**Stop.** The owner publishes the Zenodo record and sends its DOI. Then, in this order:
+1. GPT reviews the cohort audit and sets each point to VERIFIED or reports it. Claude Code fixes what is accepted.
+2. GPT finishes its own audit and the search for a direction, and writes the report for Gate 1. **Then stop** for the owner.
+
+## If Protocol v2 is used after all
+Nothing below starts without the owner. The owner publishes the Zenodo record and sends its DOI. Then, in this order:
 1. Compare the MD5 value of each of the four files on Zenodo with [checksums.csv](../reports/zenodo_package/checksums.csv). If one differs, stop and report. Compare them again at the end of
    Phase 4, because Zenodo lets the owner change files for some weeks. The DOI must be the one of this version, not the one for all versions.
 2. Write `https://doi.org/10.5281/zenodo.NUMBER`, and nothing else, to `results/protocol_v2/REGISTRATION.txt`.
