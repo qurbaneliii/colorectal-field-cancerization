@@ -596,6 +596,21 @@ def test_the_lock_accepts_a_complete_doi(code):
     assert not stored.exists() or accepts(stored.read_text(encoding="utf-8"))
 
 
+def test_zenodo_package_matches_the_stored_files():
+    """The zip is not in the repository, so only its entry is checked."""
+    folder = ROOT / "reports/zenodo_package"
+    table = pd.read_csv(folder / "checksums.csv").set_index("file")
+    sources = {"REGISTRATION.pdf": folder / "REGISTRATION.pdf", "PROTOCOL_V2.md": ROOT / "docs/PROTOCOL_V2.md", "FREEZE.json": RESULTS / "FREEZE.json"}
+    for name, path in sources.items():
+        content, row = path.read_bytes(), table.loc[name]
+        assert (row["bytes"], row["sha256"], row["md5"]) == (len(content), hashlib.sha256(content).hexdigest(), hashlib.md5(content).hexdigest())
+    archive, = set(table.index) - set(sources)
+    account, text = (path.read_text(encoding="utf-8") for path in (folder / "README.md", ROOT / "docs/REGISTRATION.md"))
+    commit = re.search(r"Commit that added the freeze: ([0-9a-f]{40})\.", text)[1]
+    assert archive == f"colorectal-field-cancerization_{commit[:7]}.zip" and account.count(commit) == 2
+    assert table.loc["FREEZE.json", "sha256"] in account and "@" not in account
+
+
 def test_second_freeze_changed_only_the_registry_and_the_wording(code):
     """The registry changed before any data were opened. The data and every other frozen file are those of the first freeze."""
     first, second = (json.loads((RESULTS / name).read_text(encoding="utf-8")) for name in ("FREEZE_2027-01-01.json", "FREEZE.json"))

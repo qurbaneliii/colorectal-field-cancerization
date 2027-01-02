@@ -105,7 +105,8 @@ says "continue".
 
 ## Next step
 **Stop.** The owner publishes the Zenodo record and sends its DOI. Then, in this order:
-1. Compare the MD5 value of each of the four files on Zenodo with the stored values. If one differs, stop and report.
+1. Compare the MD5 value of each of the four files on Zenodo with [checksums.csv](../reports/zenodo_package/checksums.csv). If one differs, stop and report. Compare them again at the end of
+   Phase 4, because Zenodo lets the owner change files for some weeks. The DOI must be the one of this version, not the one for all versions.
 2. Write `https://doi.org/10.5281/zenodo.NUMBER`, and nothing else, to `results/protocol_v2/REGISTRATION.txt`.
 3. Run `pytest tests/test_protocol_v2.py -k "lock or freeze"`.
 4. Start Phase 4 with a short plan. Only then run `run.py` and `run_other.py`.
