@@ -1,4 +1,6 @@
-# OSF registration text (Secondary Data Preregistration)
+# Registration text
+
+This registration is deposited on Zenodo. It follows the questions of the OSF template "Secondary Data Preregistration".
 
 ## Metadata
 
@@ -8,7 +10,7 @@ How much of the near-tumor shift in colorectal mucosa can bowel position explain
 ### Description
 Post hoc secondary analysis of public data. We estimate how much of the known expression shift near rectal tumors (GSE90627) remains after subtracting the difference between healthy rectum and sigmoid colon in people without cancer (GSE66407; replication in SRP068609). The near-far shift was known before this registration; apart from published results, no expression value of the healthy datasets had been viewed or analyzed.
 
-The full protocol is docs/PROTOCOL_V2.md in https://github.com/qurbaneliii/colorectal-field-cancerization. Commit of the frozen files: 0c5b85598285c06b048ed35d8c740b1e18d6831a. Commit that added the freeze: 4c77796a3d1accd6e8e5ab9192be994e541e3efc. SHA-256 of results/protocol_v2/FREEZE.json, which lists the hashes of 49 files and 20 data files: 7fc569527cb6b84dd99a140c46cd6dfb94f7d9c7d25ff34ed82b60f79ab59b1c. If this text and the protocol differ on the analysis, the protocol counts. Corrections of wording to the frozen files are listed in docs/PROTOCOL_V2_DEVIATIONS.md.
+The full protocol is docs/PROTOCOL_V2.md in https://github.com/qurbaneliii/colorectal-field-cancerization. Commit of the frozen files: 30284ff5e34e67ca5fbef41f6113306b79f8699d. Commit that added the freeze: 6598cbe43852c29c05e6d10ef80f06aae2cdad7e. SHA-256 of results/protocol_v2/FREEZE.json, which lists the hashes of 49 files and 20 data files: d00aba52a8c54ed5f812cf8060916a64bc1b5925d82a831b994e6f5fd0c467aa. If this text and the protocol differ on the analysis, the protocol counts. Corrections of wording to the frozen files are listed in docs/PROTOCOL_V2_DEVIATIONS.md.
 
 Use of AI: the protocol, the programs and this text were prepared with an AI assistant (Claude, by Anthropic) under the direction of the author. The author read the full protocol and this registration text before submission and takes responsibility for them.
 
