@@ -107,11 +107,18 @@ def check_freeze(cache: Path, freeze: Path = OUTPUT / "FREEZE.json") -> None:
                 raise SystemExit(f"{name} changed after the freeze. Record a deviation first.")
 
 
+def is_registration_link(text: str) -> bool:
+    """One complete line with the DOI of a Zenodo record. Numbers that people write as an example (1234567, 9999999, 0000000) are refused."""
+    found = re.fullmatch(r"https://doi\.org/10\.5281/zenodo\.([1-9][0-9]*)\n?", text)
+    return bool(found) and len(set(found[1])) > 1 and found[1] not in "1234567890"
+
+
 def record_opening(freeze: Path = OUTPUT / "FREEZE.json") -> Path:
     """Write down the first opening of the data. Later runs must use the same freeze and the same reply."""
     log, link = freeze.with_name("OPENED.json"), freeze.with_name("REGISTRATION.txt")
-    if not link.exists() or not re.match(r"https://osf\.io/\w+", link.read_text(encoding="utf-8")):
-        raise SystemExit("No link to the OSF registration. The data stay closed until the owner sends it.")
+    if not link.exists() or not is_registration_link(link.read_text(encoding="utf-8")):
+        raise SystemExit("No DOI of the Zenodo registration. REGISTRATION.txt must hold one line, https://doi.org/10.5281/zenodo.NUMBER, "
+                         "and nothing else. The data stay closed until the owner sends it.")
     now = {"freeze_sha256": sha256(freeze), "reply_sha256": sha256(ROOT / REPLY)}
     if not log.exists():
         log.write_text(json.dumps({"opened_at_utc": datetime.now(UTC).isoformat(timespec="seconds"),

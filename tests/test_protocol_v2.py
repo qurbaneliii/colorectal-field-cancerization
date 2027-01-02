@@ -17,6 +17,7 @@ from scipy import stats
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "experiments/protocol_v2"
 RESULTS = ROOT / "results/protocol_v2"
+DOI = "https://doi.org/10.5281/zenodo.18273645"                    # the form of a real one; the record itself does not matter here
 
 
 @pytest.fixture(scope="module")
@@ -108,11 +109,16 @@ def test_reply_of_the_authors_counts_only_before_the_data_are_opened(code, tmp_p
     with pytest.raises(SystemExit, match="once"):
         tool.record_reply(freeze, source)
     (tmp_path / "FREEZE_REPLY.json").unlink()
-    with pytest.raises(SystemExit, match="OSF registration"):
+    with pytest.raises(SystemExit, match="Zenodo registration"):
         run.record_opening(freeze)
-    (tmp_path / "REGISTRATION.txt").write_text("https://osf.io/abcde\n", encoding="utf-8")
+    for wrong in ("https://osf.io/7kq3d\n", "https://doi.org/10.5281/zenodo.XXXXXXXX\n", f"{DOI}\nsecond line\n"):
+        (tmp_path / "REGISTRATION.txt").write_text(wrong, encoding="utf-8")
+        with pytest.raises(SystemExit, match="Zenodo registration"):
+            run.record_opening(freeze)
+        assert not (tmp_path / "OPENED.json").exists()
+    (tmp_path / "REGISTRATION.txt").write_text(f"{DOI}\n", encoding="utf-8")
     log = run.record_opening(freeze)
-    assert json.loads(log.read_text())["registration"] == "https://osf.io/abcde"
+    assert json.loads(log.read_text())["registration"] == DOI
     assert json.loads(log.read_text())["freeze_sha256"] == run.sha256(freeze)
     with pytest.raises(SystemExit, match="before the data are opened"):
         tool.record_reply(freeze, source)
@@ -554,7 +560,7 @@ OSF_QUESTIONS = ("Title", "Description", "Contributors", "License", "Subject", "
 
 
 def test_registration_text_is_complete_and_names_the_freeze(code):
-    text = (ROOT / "docs/OSF_REGISTRATION.md").read_text(encoding="utf-8")
+    text = (ROOT / "docs/REGISTRATION.md").read_text(encoding="utf-8")
     stored = json.loads((RESULTS / "FREEZE.json").read_text(encoding="utf-8"))
     assert code["run"].sha256(RESULTS / "FREEZE.json") in text and stored["commit_of_the_frozen_files"] in text
     assert f"{len(stored['files'])} files and {len(stored['data'])} data files" in text
@@ -567,26 +573,36 @@ def test_registration_text_is_complete_and_names_the_freeze(code):
     for part in ("NOT BLIND AND IS POST HOC", "+0.0351 (standard error 0.0072, 32 patients)", "would NOT confirm field cancerization", "0.0175", "83%", "98%"):
         assert part in text
     assert "@" not in text                                                                # no mail address
+    assert "deposited on Zenodo" in text and "osf.io" not in text
 
 
-def is_registration_link(text: str) -> bool:
-    """One line with the address of an OSF page: five small letters or digits. The frozen lock in run.py accepts any word, also a placeholder."""
-    found = re.fullmatch(r"https://osf\.io/([a-z0-9]{5})/?\n?", text)
-    return bool(found) and len(set(found[1])) > 2 and found[1] not in {"abcde", "12345"}
+@pytest.mark.parametrize("text", [
+    "", "\n", "TODO\n", "<link>\n", "https://doi.org/10.5281/zenodo.\n", "https://doi.org/10.5281/zenodo.XXXXXXXX\n", "https://doi.org/10.5281/zenodo.<digits>\n",
+    "https://doi.org/10.5281/zenodo.NUMBER\n", "https://doi.org/10.5281/zenodo.1234567\n", "https://doi.org/10.5281/zenodo.12345678\n",
+    "https://doi.org/10.5281/zenodo.00000000\n", "https://doi.org/10.5281/zenodo.99999999\n", "https://doi.org/10.5281/zenodo.01827364\n",                 # placeholders
+    "https://osf.io/7kq3d\n", "https://doi.org/10.17605/OSF.IO/7KQ3D\n",                                                                                # OSF
+    f"{DOI} \n", f" {DOI}\n", f"{DOI}\n\n", f"{DOI}\n{DOI}\n", f"see {DOI}\n", f"{DOI}.\n", f"{DOI}/\n", f"{DOI}v1\n", f"# {DOI}\n",                   # extra text
+    "http://doi.org/10.5281/zenodo.18273645\n", "https://zenodo.org/records/18273645\n", "10.5281/zenodo.18273645\n", "https://doi.org/10.5072/zenodo.18273645\n",
+    "https://doi.org/10.5281/zenodo.१८२७३६४५\n", "https://doiXorg/10.5281/zenodo.18273645\n", "https://doi.org/10.5281/ZENODO.18273645\n"])
+def test_the_lock_refuses_everything_but_one_complete_doi(code, text):
+    assert not code["run"].is_registration_link(text)
 
 
-@pytest.mark.parametrize("text", ["https://osf.io/XXXXX\n", "https://osf.io/xxxxx\n", "https://osf.io/abcde\n", "https://osf.io/12345\n", "https://osf.io/00000\n",
-                                  "https://osf.io/<id>\n", "https://osf.io/\n", "https://osf.io/registries\n", "https://osf.io/TODO1\n", "", "TODO\n",
-                                  "https://example.org/7kq3d\n", "https://osf.io/7kq3d\nhttps://osf.io/xxxxx\n", "see https://osf.io/7kq3d\n"])
-def test_a_placeholder_is_not_a_registration_link(text):
-    assert not is_registration_link(text)
-
-
-def test_stored_registration_link_is_real():
-    """Fails if REGISTRATION.txt holds a placeholder. Run it after the link is stored and before run.py."""
-    assert is_registration_link("https://osf.io/7kq3d\n") and is_registration_link("https://osf.io/7kq3d/")
+def test_the_lock_accepts_a_complete_doi(code):
+    """Also fails if the stored REGISTRATION.txt holds anything else. Run it after the DOI is stored and before run.py."""
+    accepts = code["run"].is_registration_link
+    assert accepts(DOI) and accepts(f"{DOI}\n")
     stored = RESULTS / "REGISTRATION.txt"
-    assert not stored.exists() or is_registration_link(stored.read_text(encoding="utf-8"))
+    assert not stored.exists() or accepts(stored.read_text(encoding="utf-8"))
+
+
+def test_second_freeze_changed_only_the_registry_and_the_wording(code):
+    """The registry changed before any data were opened. The data and every other frozen file are those of the first freeze."""
+    first, second = (json.loads((RESULTS / name).read_text(encoding="utf-8")) for name in ("FREEZE_2027-01-01.json", "FREEZE.json"))
+    assert code["run"].sha256(RESULTS / "FREEZE_2027-01-01.json") == "7fc569527cb6b84dd99a140c46cd6dfb94f7d9c7d25ff34ed82b60f79ab59b1c"
+    assert second["data"] == first["data"] and set(second["files"]) == set(first["files"])
+    changed = {name for name, digest in second["files"].items() if digest != first["files"][name]}
+    assert changed == {"docs/PROTOCOL_V2.md", "experiments/protocol_v2/config.yaml", "experiments/protocol_v2/run.py"}
 
 
 def test_scripts_of_the_format_test_are_kept_as_they_ran(code):

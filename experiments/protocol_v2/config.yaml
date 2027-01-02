@@ -1,4 +1,4 @@
-# Protocol v2 settings. DRAFT: not frozen. Hashed in results/protocol_v2/FREEZE.json after the owner's approval.
+# Protocol v2 settings. Approved by the owner on 1 January 2027. Hashed in results/protocol_v2/FREEZE.json.
 seed: 20270101
 draws: 10000
 near_far: GSE90627

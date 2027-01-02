@@ -1,7 +1,8 @@
 # Protocol v2
 
 Status: approved by the owner on 1 January 2027, with the corrections in [PROTOCOL_V2_DEVIATIONS.md](PROTOCOL_V2_DEVIATIONS.md). It is frozen
-only if `results/protocol_v2/FREEZE.json` exists. No expression value of a new dataset was opened to write it. The programs refuse real data
+only if `results/protocol_v2/FREEZE.json` exists. No expression value of a new dataset was opened to write it. The file formats were tested on copies with random
+numbers in place of the expression values (section 13). The programs refuse real data
 without that file and without the link to the public registration. Title and thesis of the manuscript stay unchanged.
 
 **In one sentence:** we estimate how much of the near-minus-far tumor shift in GSE90627 remains after subtracting the difference between healthy
@@ -206,6 +207,8 @@ outcome is "inconclusive". Opposite means "not explained" on one side and "expla
 ## 7. What we already know (G)
 This protocol is not blind. The main cohorts were analyzed before, so **every test here is post hoc**.
 
+- GSE90627 and GSE37175 were first analyzed on **6 December 2026**, in the exploratory Task B work (`results/SPATIAL-B-02`, `results/HANDLE-B-02`). In GSE90627, FOS
+  ranked higher at 1 cm than at the proximal end (0.047, 95% CI 0.021 to 0.072, Holm P = 0.016), and so did a score of the four measured panel genes (0.025, 0.005 to 0.044, Holm P = 0.12).
 - F1: the score is lower in healthy left than right colon (-0.019, 10 of 10 people). GSE315715: near adenomas the score tends to be lower in rectum than in
   colon (AUC 0.30, 0.06 to 0.59). Both suggest that the score **falls** toward the rectum, while it rises toward the tumor.
 - **"Not explained" is therefore partly expected.** If the score falls toward the rectum by 0.010 or 0.019, the rule gives it in 83% or 98% of simulated
@@ -252,8 +255,8 @@ for HOXD8, HOXD9 and HOXD12 (described).
 ## 10. Procurement, H2 (J), and the remaining analyses
 - **Statistic.** Mean moderated t of adjacent against healthy mucosa in GSE44076 (stored), signed by the published direction of each gene. It is compared with
   10,000 random sets of genes with similar average expression. Genes are correlated, so the reported P value includes that correlation (CAMERA).
-- **Delay:** the 50 most increased and 50 most decreased genes between the first and last time after resection in normal mucosa of 15 patients
-  (GSE37175). Reported whatever it shows.
+- **Delay:** the 50 most increased and 50 most decreased genes between the first and last time after resection in normal mucosa
+  (GSE37175: 15 patients, of whom the 14 with both times are used). Reported whatever it shows.
 - **Biopsy against resection:** ten genes with a published direction (PMC4294341, PMC4519187). Ten genes give little power, and the biopsy was already taken under
   anesthesia. A weak result is no evidence of absence.
 - **Anesthesia is left out** (decision of the owner). The gene list of reference 5 cannot separate it from surgery: all 298 stripped samples come from surgery and all 126
@@ -335,6 +338,11 @@ correct label is then partly luck, as section 6 shows.
 The program for H2, robustness, bias and classifier also runs from start to end on synthetic files (`tests/test_protocol_v2.py`). It finds a planted delay effect of the
 right size and calls no random set significant. There the stored statistics of GSE44076 were replaced by random numbers, so no real H2 result exists yet.
 
+**Format test, 1 January 2027.** To test the programs on the real file formats, a script made temporary copies of the files of GSE66407, SRP068609, GSE319878 and TCGA with random numbers in
+place of the expression values. In the copies of 43 raw arrays of GSE66407 only the intensities were replaced; the other measurements of each array cell (standard deviation and number of
+pixels) and the file headers stayed in. No program used them, and no real value was shown or analyzed. The copies existed for 33 minutes and were deleted on the same day. The scripts, their output
+and the full account are in [reports/protocol_v2_format_test](../reports/protocol_v2_format_test/README.md).
+
 ## 14. Public registration
-The protocol is registered on OSF after the freeze and before any data are opened, with the template "Secondary Data Preregistration". The registration says that the near-far
-shift was known and that the analysis is post hoc. Only the owner can submit it. The programs need its link in `results/protocol_v2/REGISTRATION.txt`.
+The registration is deposited on Zenodo after the freeze and before any data are opened. It follows the questions of the OSF template "Secondary Data Preregistration". It says that the near-far
+shift was known and that the analysis is post hoc. Only the owner can publish it. The programs need its DOI in `results/protocol_v2/REGISTRATION.txt`.
