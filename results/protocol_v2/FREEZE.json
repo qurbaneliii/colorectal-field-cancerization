@@ -1,0 +1,178 @@
+{
+ "frozen_at_utc": "2027-01-02T13:43:42+00:00",
+ "commit_of_the_frozen_files": "30284ff5e34e67ca5fbef41f6113306b79f8699d",
+ "statement": "Written before any expression value of GSE66407, SRP068609 or GSE319878 was read. Only headers, row names, sample records and runs on random numbers were used. GSE90627 and GSE44076 were analyzed before, so every test is post hoc.",
+ "files": {
+  "docs/PROTOCOL_V2.md": "5a0198d4d4427e33ed005c45dce5644efd6496f45010c96b8e6fcd1b6d1eab1d",
+  "experiments/protocol_v2/anchor_inflation.py": "ec7fe49cafe3817cbfe58fe1d581bd88f9bb93ecb54991e16cbac6b6311dbf70",
+  "experiments/protocol_v2/anchors.csv": "a0a1c7162d1325e2126ad110f76160d250cb326c7fc93efd25daac64de0c654a",
+  "experiments/protocol_v2/arrays.py": "d5919e3c80aee8780edd3ae60245a8f1cbf9eae8cd7e125333e5856441473b6a",
+  "experiments/protocol_v2/config.yaml": "084b6d0466bd89dffa802d4a58223a9a4804087897f2ee84e4f1bf5d9260fae8",
+  "experiments/protocol_v2/dry_run.py": "e004fd51b9663855c394b147bad3a6d2ad6ed8447cd9a1baaad4ef3d39bde53c",
+  "experiments/protocol_v2/freeze.py": "37a52f5539e00c81626bff156d240ffdbfccb26e722fccff8f412505c5d8dc99",
+  "experiments/protocol_v2/genes.csv": "2e6163c72a8d0dc01e70b9cf80409f46f1882bc7fd52ff8afb335c41d48c7a24",
+  "experiments/protocol_v2/gse90627_reply.csv": "19f56a0115738f0a295c3f703607400522c65a0d9f4bbe4686a3794a2b25a911",
+  "experiments/protocol_v2/gse90627_stage.csv": "7e181ec823c35165502c89641d7ac8033716801b908496c8457062c2adb0fe04",
+  "experiments/protocol_v2/h1.py": "b42da127b5634192caffa07c57820daef9f67dc5af384c89f19866162af47080",
+  "experiments/protocol_v2/prepare.py": "6a2f4ce93fe493466ed969ed66be8f1565275438ed5dced5aefaa2071ce5d988",
+  "experiments/protocol_v2/run.py": "16e30a4a475c8b71935ba0b26eca51776858783351524ffee01673492af503df",
+  "experiments/protocol_v2/run_other.py": "8ab311fe3c4bdb38a728a73915b42a56f9713309636f8645a83d514019cc39a7",
+  "experiments/protocol_v2/samples.csv": "de1637558f730731cfb1068131b2bca826d25f09b1ebf4ac31d3a7f77d12559a",
+  "experiments/protocol_v2/secondary.py": "6fb4251d727f6c0d3a539c510ff7c1cc1a292e5233f32dbe1efd2b69e91d0765",
+  "experiments/protocol_v2/simulate.py": "b000085eab4f9f86b923e5aeaa87a2a87317c158f1e7998bdbe81c36c5e4c4b9",
+  "experiments/phase_iv/config.yaml": "a5ce57c527da157d2f58dede60b2384654d0c12c3951942ab4431b732f17f54f",
+  "experiments/phase_iv/core.py": "2be6b4a38adece0b391effdaa1ff458ce092fcfd87a7a248f729292600f5ae05",
+  "experiments/phase_iv/posthoc.py": "5d0322787e7a703778081f57348b8fef7cbadfae8105450e1dd208d47eb25e1f",
+  "experiments/phase_iv/run_analysis.py": "584fe81c4f8dc38ea2c06729226b39df1035f34e6ab5fea71119a1122ba3c538",
+  "scripts/expected_precision.py": "1aa25163776ff0bc2e8d831427cb3da285e133fbc0d809beee26dc9fb959c5ac",
+  "requirements-lock.txt": "bd7ad0dda11e7eb3fc0e325f93ec3a790e42abbaf2b8d09a69357f0db0b41c7c",
+  "pyproject.toml": "bcb6f0c59878776d251904a53c82e0be0635fd197317ddd448675c5961a79f72",
+  "data/metadata/GSE44076_probe_gene_mapping_raw_cel_rma.csv": "cf7fa37fd4e8a41c1b7228ccf4a7d265a796b27306cc581bcd7fe11fff515c24",
+  "data/metadata/gse44076_samples.csv": "ef866c70f52adcf094fa56f211fd5d80519aee05d72715b1e779233ad6231dd9",
+  "data/metadata/phase_iv_sample_manifest.csv": "8d493bcd7f6566536eee4a58ba2107eae4767e4d88480ed5f4da902d81e53d77",
+  "config/immediate_early_stress_genes.tsv": "a49c1ec904de81b9a634d4d259f30db45e9e28c439dbb3ef5ff2813e3ead625d",
+  "config/sampling_depth_genes.tsv": "416d0d0855493cccceb9da96a1df2c38cf9d52cfe46ff90846ee7fc2af604396",
+  "config/msigdb_hallmark_v7.5.1.csv": "d21eef227000124e2eb0864e8ccb6865e743cdc0a967af379a88e7acc1cce572",
+  "results/tables/supplementary_full_raw_cel_de_results.csv": "cbfc125c5cb044e8b4fd45f748da867b0c4e5c58b60f141b288ed4c6ace705f7",
+  "results/tables/supplementary_sample_metadata.csv": "dc3ee1cd3bd5dde85e33922776bf105d9ff5f96c0fbf006a2344863f7a68b6bc",
+  "results/tables/final_high_confidence_field_signature.csv": "f133a3648ca15bf4b84dbcf4c1bfd21d702a5420c63125ba14b6eeb922502255",
+  "results/phase_iv/FREEZE.json": "18710e2ff7d174527da06b4a1b17824f4ceeac791c6584f018deb47034e69a88",
+  "results/phase_iv/comparison_results.csv": "c6bbfed3a2b077daf86807c51d7470291acc1f3be7a3ec1511d0a25275174128",
+  "results/phase_iv/gene_contrasts.csv.gz": "9cdfc47dd0bb198406d9cc8990fa238d66f4ba6584c0415d6982729e15c9ff3d",
+  "results/phase_iv/signature_genes.csv": "f9235fac33a2a780a201995aa04deaea2bc9eb6ab56be5c98f0685d18fdfb49e",
+  "results/phase_iv/posthoc/bowel_position.csv": "b672ba43cf0a2fdc4866bc9aca636a0d1c9e58581e556d7ad07b0b72088ab165",
+  "results/phase_iv/posthoc/distance_steps.csv": "9f1e027692ac523f5b77da3fbf9ed7fd4410a1d1cde38b01a00ce76a72a31075",
+  "results/audit_2027/gse90627_distances.csv": "f039822993ae45d1439393dde140e0876b4ab4c1875c76915c59926fdda52306",
+  "experiments/phase_iv/build_manifest.py": "ab5b44d44cebb4cb85ae93b1d7acaa1cf3b153affd47268a9789312c079d3cee",
+  "reports/phase_iv/03_ANALYSIS_PROTOCOL.md": "6d4ce694a7f4b612109796fc01c111f6737aa60b184fbc3e7e7c2df83fa0935f",
+  "reports/phase_iv/dataset_registry.csv": "3e64c9ae220e21bba3cbe98eeb931fed4adaca431cef727ad148cdcca59b5d9b",
+  "results/protocol_v2/anchor_inflation.csv": "a4377defaf8ff707c57bcb1114d35569f839c547a155a3d6e752e004b7b290f7",
+  "results/protocol_v2/decision_probabilities.csv": "c6a5dd1eaca40d5241550af83005ab0d46e09f0c3b47bb2e7802b37bb9db530b",
+  "results/protocol_v2/interval_coverage.csv": "9010636572803c4614a27542d51a17e67a9937370b7104f24ac788ee1fb8dfb6",
+  "results/protocol_v2/raw_array_check.csv": "3044f8693292c7f7da4e272e1fdce661417a749be12714d48d305a8e17ea8051",
+  "results/protocol_v2/required_healthy_difference.csv": "18ad7be7f021705ab00a6c3be9959823cc0a2b2b41e2f6e54c32019e0b1dc68f",
+  "results/protocol_v2/synthetic_dry_run.csv": "2fa434b2e42c1da82e3d4d6ed907c9d96b9c080a1d2e4a8e1bb8f7537d14054b"
+ },
+ "data": {
+  "GPL17077.txt": {
+   "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL17077&targ=self&form=text&view=data",
+   "bytes": 27746964,
+   "sha256": "3f967e8c265fe56343f5b79e21b522128d987804fae8a4245ed2e69b03b037f1",
+   "content_sha256": "3f967e8c265fe56343f5b79e21b522128d987804fae8a4245ed2e69b03b037f1"
+  },
+  "GPL6244.annot.gz": {
+   "source": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6244/annot/GPL6244.annot.gz",
+   "bytes": 7193437,
+   "sha256": "99ee70f87e02c75ff1c8dc57b6c40c0482c7ef2760e004301315ac34344ac6dc",
+   "content_sha256": "07e5f7fd7d3a14f690b22dafeb9816e9cc20c80775d672a23d634e8edd6d90c8"
+  },
+  "GPL6947.annot.gz": {
+   "source": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6947/annot/GPL6947.annot.gz",
+   "bytes": 6956785,
+   "sha256": "244c4ef6394abd8c87309318f3f27e9e63c45d2d1c3e89303818f1f63a290824",
+   "content_sha256": "2a93c6956db99becb60c423e197b460407cbadb48774bb1a19cca33ea1843d64"
+  },
+  "GSE315715_RAW.tar": {
+   "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE315nnn/GSE315715/suppl/GSE315715_RAW.tar",
+   "bytes": 372695040,
+   "sha256": "13b9c3cb6c0ab3b01ecda3aae9619f9732f248fac7f095f229b3940550d3c082",
+   "content_sha256": "13b9c3cb6c0ab3b01ecda3aae9619f9732f248fac7f095f229b3940550d3c082"
+  },
+  "GSE319878_countsNDI.csv.gz": {
+   "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE319nnn/GSE319878/suppl/GSE319878_countsNDI.csv.gz",
+   "bytes": 6883307,
+   "sha256": "d9e6ad3d579704c9ce91dd7fc34cf4f7d106c92fc53bca54c46f75f3326138a0",
+   "content_sha256": "bb7081c54dfed69f60fdf9a1020d9cf187f0b524175ab5b2d3dd4a04d1dc0d73"
+  },
+  "GSE37175_series_matrix.txt.gz": {
+   "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE37nnn/GSE37175/matrix/GSE37175_series_matrix.txt.gz",
+   "bytes": 22244542,
+   "sha256": "28682187fc1b8bee8cb2ff7865ed02de7ff63bffa85e7864adb77019a023eb81",
+   "content_sha256": "f3417b69561e9b7690b68f0f3d62e29d9004d400c7fba24d93985b19087321c3"
+  },
+  "GSE44076_RAW.tar": {
+   "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE44nnn/GSE44076/suppl/GSE44076_RAW.tar",
+   "bytes": 532213760,
+   "sha256": "059abdaa76f731c9d1af116875bb60663fb875c296bbf01e353de48eeed0a030",
+   "content_sha256": "059abdaa76f731c9d1af116875bb60663fb875c296bbf01e353de48eeed0a030"
+  },
+  "GSE44076_series_matrix.txt.gz": {
+   "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE44nnn/GSE44076/matrix/GSE44076_series_matrix.txt.gz",
+   "bytes": 32596137,
+   "sha256": "096db6c83516d01e39a8c1e3b84b2b3759d9edb133e0ce40807251a69b2671bb",
+   "content_sha256": "ae736e93934b03f561473d16fe64d555569eaa12be6c48dbe92b36b0d267bf47"
+  },
+  "GSE66407_RAW.tar": {
+   "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE66nnn/GSE66407/suppl/GSE66407_RAW.tar",
+   "bytes": 846028800,
+   "sha256": "85da3dfda607537d2658a803e84d86675970923d21affcea485c9ec61188ce00",
+   "content_sha256": "85da3dfda607537d2658a803e84d86675970923d21affcea485c9ec61188ce00"
+  },
+  "GSE66407_series_matrix.txt.gz": {
+   "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE66nnn/GSE66407/matrix/GSE66407_series_matrix.txt.gz",
+   "bytes": 21366411,
+   "sha256": "b6800f891025a446135e506d762dc994332854449fa5312f68f57730797c509c",
+   "content_sha256": "acdc0723aab7853bd590cfcd6d0e47405d263e8ae260663b58a093bde4571570"
+  },
+  "GSE76987_LeftColonProcessed.xlsx": {
+   "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE76nnn/GSE76987/suppl/GSE76987_LeftColonProcessed.xlsx",
+   "bytes": 11593550,
+   "sha256": "c8e4f5bc1b92e764fc18aac0dc2442c8dd4f755214b6f5ceca59e0d1349beb3e",
+   "content_sha256": "c8e4f5bc1b92e764fc18aac0dc2442c8dd4f755214b6f5ceca59e0d1349beb3e"
+  },
+  "GSE76987_RightColonProcessed.xlsx": {
+   "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE76nnn/GSE76987/suppl/GSE76987_RightColonProcessed.xlsx",
+   "bytes": 28222388,
+   "sha256": "e73e82a07b6a5fdd53aab3855a840e28335fad4058ce0eb8800a4cd6860071b9",
+   "content_sha256": "e73e82a07b6a5fdd53aab3855a840e28335fad4058ce0eb8800a4cd6860071b9"
+  },
+  "GSE90627_series_matrix.txt.gz": {
+   "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE90nnn/GSE90627/matrix/GSE90627_series_matrix.txt.gz",
+   "bytes": 9661044,
+   "sha256": "f464e9c6f1d95194789f603c7b53795c32f416aceef01c192961fa2ebfcec86f",
+   "content_sha256": "b412eded8bdd1325222695a4d6ef78e97008e1eae7115a87387126c3e2bb9caa"
+  },
+  "GSE97689_series_matrix.txt.gz": {
+   "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97689/matrix/GSE97689_series_matrix.txt.gz",
+   "bytes": 10329196,
+   "sha256": "7f49d3970681ed3f74c04de859ac73d092949633af9233f132f141b6f97c9ae2",
+   "content_sha256": "f8901840d3c654ab74fd94282d33cf1144ff8357d16a5179ebe88f05893435ef"
+  },
+  "Homo_sapiens.gene_info.gz": {
+   "source": "data/reference/Homo_sapiens.gene_info.gz",
+   "bytes": 5186697,
+   "sha256": "53aa5776707e8ba17d3a5e4d4599e8cfe464c07ca761aab62adacaa7d305caaf",
+   "content_sha256": "33046ed83fa06737fbcfaa71e6ae663658ab1924ed04d3407b4321e11ba712cf"
+  },
+  "human.gene_sums.G026.gtf.gz": {
+   "source": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/annotations/gene_sums/human.gene_sums.G026.gtf.gz",
+   "bytes": 1842619,
+   "sha256": "2d1bdff8d91e08f1291fd47850d9d61cfa6768cc3a4cb8516775a873b007d0f6",
+   "content_sha256": "3278c1a4919d92b5d13291b14fef739d0af81d9bcb997e7b9f3e1940fa589716"
+  },
+  "pd.hg.u219.sqlite": {
+   "source": "https://bioconductor.org/packages/release/data/annotation/src/contrib/pd.hg.u219_3.12.0.tar.gz",
+   "bytes": 23887872,
+   "sha256": "509ad38eba47a07fe4ffea9593fc533551d63ea6c5ac07054721493417010662",
+   "content_sha256": "509ad38eba47a07fe4ffea9593fc533551d63ea6c5ac07054721493417010662"
+  },
+  "sra.gene_sums.SRP068609.G026.gz": {
+   "source": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/sra/gene_sums/09/SRP068609/sra.gene_sums.SRP068609.G026.gz",
+   "bytes": 18962835,
+   "sha256": "da6e6b26a4a8f74e92456f5f7a4d2e7fa056ebaf05d280fc0725196e9fb35d6e",
+   "content_sha256": "f36b7250babf093ebd0e75d699b35670719eaf04dc079c0c518fa9b6f8afee67"
+  },
+  "tcga.gene_sums.COAD.G026.gz": {
+   "source": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/gene_sums/AD/COAD/tcga.gene_sums.COAD.G026.gz",
+   "bytes": 52693891,
+   "sha256": "83ce4a984a233fe81346a42bfc5b9189e81c3c40e8f68fe718bd434cd8bd5b5d",
+   "content_sha256": "56c694c50befb5647155cee4e1bcf0a649c75ff3f957a7eea2400b6138839210"
+  },
+  "tcga.gene_sums.READ.G026.gz": {
+   "source": "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/tcga/gene_sums/AD/READ/tcga.gene_sums.READ.G026.gz",
+   "bytes": 17482298,
+   "sha256": "5d22a6810d691dfd0a2057c1131753e9db0f1e100fe48e7403f1f76f3de2d703",
+   "content_sha256": "b45ede085a6a9f0080edf5896652f2b8ec4a87c2b7f712a77ed5bec5e393defd"
+  }
+ }
+}

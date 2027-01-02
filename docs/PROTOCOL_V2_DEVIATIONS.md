@@ -1,11 +1,26 @@
 # Changes to protocol v2
 
-Frozen on 1 January 2027 at 21:44 UTC (commit `0c5b855`).
+Frozen on 2 January 2027 at 13:43 UTC (commit `30284ff`). This freeze replaces the first one of 1 January 2027, 21:44 UTC (commit `0c5b855`).
 
-**After the freeze:** none.
+**After the freeze of 2 January:** none.
+
+## Why there are two freezes
+**The registry changed from OSF to Zenodo before any data were opened, and the analysis did not change.** OSF did not work for the owner. The lock in `run.py` accepted only an OSF link, so a
+frozen program had to change, and the owner asked for a new freeze before the registration. At that time neither `REGISTRATION.txt` nor `OPENED.json` existed.
+
+| File | What changed |
+|---|---|
+| `experiments/protocol_v2/run.py` | The lock and its error message. It accepts one complete line `https://doi.org/10.5281/zenodo.NUMBER` and nothing else |
+| `docs/PROTOCOL_V2.md` | Zenodo instead of OSF (section 14), and the corrections of wording from the notes below: format test (first paragraph, section 13), work of 6 December 2026 (section 7), 14 patients in GSE37175 (section 10) |
+| `experiments/protocol_v2/config.yaml` | The first comment line, which still said "DRAFT: not frozen" |
+
+- The other 46 frozen files and all 20 data files have the same hashes as before. No analysis code, gene, sample, margin, seed, setting or decision rule changed.
+- The simulation and the synthetic dry run were calculated again with the new files. Their four result tables are byte-identical.
+- The first freeze is kept as `results/protocol_v2/FREEZE_2027-01-01.json` (SHA-256 `7fc569527cb6b84dd99a140c46cd6dfb94f7d9c7d25ff34ed82b60f79ab59b1c`, added in commit `4c77796`). It is not used any more.
 
 ## Notes on the frozen files
-These are corrections of wording, not deviations. No analysis changes, and the files stay as they were frozen.
+These are corrections of wording, not deviations. They were written about the first freeze. **The files of the second freeze contain them, with one exception:** the sentence "statement" inside
+FREEZE.json is written by `freeze.py`, which did not change. It still says that only headers, row names, sample records and runs on random numbers were used. The second note below completes it.
 
 - **First analysis of GSE90627 and GSE37175: 6 December 2026**, in the exploratory Task B work (`results/SPATIAL-B-02`, `results/HANDLE-B-02`,
   [reports/task_b_forensics](../reports/task_b_forensics)), not 29 December. An earlier version of OSF_REGISTRATION.md gave the wrong date for GSE90627. No frozen file gives a
@@ -26,6 +41,7 @@ Rule: every change after the freeze gets one line before its result is read. The
 
 | Date | Section | Change | Reason | What was known at that time |
 |---|---|---|---|---|
+| 2 January 2027 | 7, 10, 13, 14 | Zenodo instead of OSF, corrections of wording, new freeze (see above) | OSF did not work for the owner | The same as at the first freeze. No data had been opened |
 
 ## Changes while drafting
 Made on synthetic data and records only, before any expression value of a new dataset was opened.
